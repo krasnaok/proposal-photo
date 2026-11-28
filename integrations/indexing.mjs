@@ -19,6 +19,11 @@ ${prod ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-Options: no
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
 
+# Админка никогда не индексируется
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
 # Долгий кэш для файлов с хэшем в имени (CSS/JS от Astro)
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

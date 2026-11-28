@@ -4,8 +4,8 @@
 
 | Версия | Ветка в GitHub | Адрес | Видит Google |
 |---|---|---|---|
-| **Черновик** | `draft` | `https://draft-proposal-photo.<ваш-поддомен>.workers.dev` *(точный адрес появится после подключения Cloudflare)* | Нет |
-| **Рабочий сайт** | `main` | `https://proposal.photo` *(после переноса домена)* | Да |
+| **Черновик** | `draft` | https://draft-proposal-photo.krasnaok.workers.dev | Нет |
+| **Рабочий сайт** | `main` | https://proposal.photo *(после переноса домена; до этого — https://proposal-photo.krasnaok.workers.dev, закрыт от Google)* | Да |
 
 Все правки — и мои, и ваши через админку — сначала попадают в **черновик**.
 На рабочий сайт они попадают только когда вы сами нажмёте «опубликовать» (шаги ниже).

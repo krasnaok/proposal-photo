@@ -1,18 +1,70 @@
 ---
-// Базовый шаблон всех страниц. Мета-теги, canonical, noindex для черновика.
-// Полный набор SEO (Open Graph, Schema.org) добавим в фазе 4.
+// Базовый шаблон всех страниц: мета-теги, canonical, Open Graph, Twitter Card,
+// Schema.org (JSON-LD), хлебные крошки, noindex для черновика.
 import { isProduction } from '../lib/env.mjs';
+import { SITE } from '../config/site';
+import images from '../data/images.json';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { abs, businessSchema, personSchema, websiteSchema, breadcrumbSchema, graph, type Crumb } from '../lib/schema';
 
 interface Props {
+  /** Заголовок страницы (до ~60 символов вместе с суффиксом). */
   title: string;
+  /** true — не добавлять " | proposal.photo" (например, на главной). */
+  titleRaw?: boolean;
+  /** Описание для поисковиков (до ~155 символов). */
   description: string;
-  /** Принудительно закрыть страницу от индексации (например, «Спасибо»). */
+  /** Картинка превью для соцсетей, путь из public/images/. Если нет — общая по умолчанию. */
+  image?: string;
+  imageAlt?: string;
+  /** 'article' для статей блога. */
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  modifiedTime?: Date;
+  /** Хлебные крошки. Первая — Home. Видимые крошки и разметка строятся из этого списка. */
+  breadcrumbs?: Crumb[];
+  /** Дополнительная разметка страницы: Service, BlogPosting, FAQPage... */
+  schema?: (Record<string, unknown> | null)[];
+  /** Закрыть страницу от индексации (например, «Спасибо», 404). */
   noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const {
+  title,
+  titleRaw = false,
+  description,
+  image,
+  imageAlt,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  breadcrumbs,
+  schema = [],
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = titleRaw ? title : `${title} | ${SITE.titleSuffix}`;
+// Чистый адрес без .html, index и слэша на конце: /services/engagement
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const canonical = abs(path);
 const robotsMeta = !isProduction() || noindex ? 'noindex, nofollow' : null;
+
+// Подсказки при сборке: длина title/description (ТЗ, раздел 7)
+if (fullTitle.length > 60) console.warn(`[SEO] ${path}: title длиннее 60 символов (${fullTitle.length}): "${fullTitle}"`);
+if (description.length > 160) console.warn(`[SEO] ${path}: description длиннее 155 символов (${description.length})`);
+if (description.includes('TODO-ДАННЫЕ')) console.warn(`[SEO] ${path}: description не заполнен (TODO-ДАННЫЕ)`);
+
+const ogImagePath = image ?? SITE.defaultOgImage;
+const ogImage = ogImagePath ? abs(ogImagePath) : null;
+const ogDims = ogImagePath ? (images as Record<string, { width: number; height: number }>)[ogImagePath] : undefined;
+
+const jsonLd = graph([
+  websiteSchema(),
+  businessSchema(),
+  personSchema(),
+  breadcrumbs?.length ? breadcrumbSchema(breadcrumbs, path) : null,
+  ...schema,
+]);
 ---
 
 <!doctype html>
@@ -20,12 +72,34 @@ const robotsMeta = !isProduction() || noindex ? 'noindex, nofollow' : null;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {robotsMeta && <meta name="robots" content={robotsMeta} />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={SITE.name ?? SITE.titleSuffix} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_US" />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogDims && <meta property="og:image:width" content={String(ogDims.width)} />}
+    {ogDims && <meta property="og:image:height" content={String(ogDims.height)} />}
+    {ogImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {SITE.twitterHandle && <meta name="twitter:site" content={SITE.twitterHandle} />}
+
+    <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
+    {breadcrumbs && breadcrumbs.length > 1 && <Breadcrumbs crumbs={breadcrumbs} />}
     <slot />
   </body>
 </html>

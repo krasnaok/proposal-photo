@@ -1,14 +1,23 @@
-// Настройки хостинга Cloudflare Workers (статический сайт, без серверного кода).
+// Настройки хостинга Cloudflare Workers.
+// Сайт — статические файлы (dist/). Код Worker'а (worker/index.js) работает
+// ТОЛЬКО для входа в админку (/oauth/*); всё остальное отдаётся как файлы.
 // Документация: https://developers.cloudflare.com/workers/static-assets/
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "proposal-photo",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-28",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Неизвестный адрес -> страница 404.html с кодом 404
     "not_found_handling": "404-page",
     // /about.html отдаётся по адресу /about
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    // Worker вызывается только для входа в админку
+    "run_worker_first": ["/oauth/*"]
+  },
+  // Нужен для `wrangler preview`: черновики веток (draft и др.) получают
+  // постоянный адрес <ветка>-proposal-photo.krasnaok.workers.dev
+  "previews": {}
 }

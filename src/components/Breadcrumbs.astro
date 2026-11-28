@@ -1,0 +1,25 @@
+---
+// Хлебные крошки: Home › Services › Engagement photos
+// Разметка BreadcrumbList добавляется в <head> через BaseLayout (тот же список).
+import type { Crumb } from '../lib/schema';
+
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+---
+
+<nav aria-label="Breadcrumb" class="breadcrumbs">
+  <ol>
+    {
+      crumbs.map((c, i) => {
+        const last = i === crumbs.length - 1;
+        return (
+          <li>
+            {last || !c.href ? <span aria-current={last ? 'page' : undefined}>{c.name}</span> : <a href={c.href}>{c.name}</a>}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>

@@ -10,13 +10,15 @@
     "build": "astro build",
     "build:prod": "SITE_ENV=production astro build",
     "preview": "astro build && wrangler dev",
-    "astro": "astro"
+    "astro": "astro",
+    "images": "node scripts/optimize-images.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
     "astro": "^7.4.13"
   },
   "devDependencies": {
+    "sharp": "^0.35.5",
     "wrangler": "^4.169.0"
   },
   "allowScripts": {
