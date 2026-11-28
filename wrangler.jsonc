@@ -7,6 +7,8 @@
   "name": "proposal-photo",
   "main": "worker/index.js",
   "compatibility_date": "2026-11-28",
+  // Не стирать переменные, добавленные в панели Cloudflare, при каждой публикации
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
