@@ -1,5 +1,4 @@
-# Optimize photos: after every change on the draft branch (for example, a save
-# in the admin), GitHub converts uploaded JPG/PNG/HEIC files to WebP, renames
+# Optimize photos: after every push to the draft branch, GitHub converts uploaded JPG/PNG/HEIC files to WebP, renames
 # them with Latin characters, updates references in the content and commits the result to draft.
 # Cloudflare then rebuilds the draft on its own.
 name: Optimize photos

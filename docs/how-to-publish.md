@@ -7,7 +7,7 @@ In plain terms: the site has two versions.
 | **Draft** | `draft` | https://draft-proposal-photo.krasnaok.workers.dev | No |
 | **Live site** | `main` | https://proposal.photo *(after the domain is moved; until then — https://proposal-photo.krasnaok.workers.dev, hidden from Google)* | Yes |
 
-All changes — mine and yours from the admin panel — go to the **draft** first.
+All changes go to the **draft** first.
 They reach the live site only when you click "publish" yourself (steps below).
 
 ## Publishing steps

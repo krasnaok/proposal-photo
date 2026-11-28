@@ -19,11 +19,6 @@ ${prod ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-Options: no
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
 
-# The admin is never indexed
-/admin/*
-  X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-cache
-
 # Long-term caching for files with a hash in the name (CSS/JS from Astro)
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
@@ -42,7 +37,6 @@ function productionRobots(site) {
   //   Disallow: /
   return `User-agent: *
 Allow: /
-Disallow: /admin
 
 Sitemap: ${new URL('/sitemap-index.xml', site).href}
 `;

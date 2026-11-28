@@ -1,4 +1,4 @@
-// Content collections (spec, section 9). The same fields are in the admin: public/admin/config.yml.
+// Content collections (spec, section 9).
 // If a required field is empty, the build stops with a clear error,
 // so incomplete content never reaches the site.
 import { defineCollection } from 'astro:content';

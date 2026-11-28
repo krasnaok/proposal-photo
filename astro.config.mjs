@@ -11,7 +11,7 @@ export default defineConfig({
   build: { format: 'file' },
   integrations: [
     // Utility pages are excluded from the sitemap
-    sitemap({ filter: (page) => !/\/(404|admin|thank-you)(\/|$)/.test(page) }),
+    sitemap({ filter: (page) => !/\/(404|thank-you)(\/|$)/.test(page) }),
     indexing(),
   ],
 });

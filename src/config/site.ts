@@ -1,6 +1,6 @@
 // SINGLE SOURCE OF BUSINESS DATA.
 // Used in the header/footer, meta tags and Schema.org markup on every page.
-// Edited in the admin ("Site settings" section), stored in src/data/site.json.
+// Stored in src/data/site.json.
 //
 import raw from '../data/site.json';
 
@@ -46,7 +46,6 @@ export interface SiteConfig {
   twitterHandle: string | null;
 }
 
-// Values are edited in the admin: "Site settings" -> src/data/site.json.
 // Empty fields become null and are left out of the markup.
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
 const list = (v: unknown) => (Array.isArray(v) ? v.map(str).filter((x): x is string => !!x) : []);

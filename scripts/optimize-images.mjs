@@ -5,12 +5,12 @@
 //   A. The images-src/ folder on your computer. Drop regular JPG/PNG/HEIC files there
 //      (subfolders are fine) — ready-made WebP files appear in public/images/
 //      with the same structure. Originals are not committed to the repo (.gitignore).
-//   B. The public/images/ folder itself. Photos uploaded through the admin land here.
+//   B. The public/images/ folder itself. Photos added directly here are handled too.
 //      Any non-WebP file (or an oversized WebP) is compressed in place,
 //      the original is deleted, and references to it in the content (src/content/,
 //      src/data/) are replaced with the new URL. GitHub runs this mode
 //      automatically (.github/workflows/optimize-images.yml) after
-//      every save in the admin.
+//      every push to draft.
 //
 // Rules for all photos:
 //   - a single WebP, long side no larger than MAX_SIDE, quality QUALITY;
@@ -174,7 +174,7 @@ async function main() {
     }
   }
 
-  // --- B. public/images/: uploaded through the admin
+  // --- B. public/images/: added directly
   for await (const file of walk(OUT_DIR, INPUT_EXT)) {
     const url = toUrl(file);
     const isWebp = path.extname(file).toLowerCase() === '.webp';
@@ -281,7 +281,7 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY) {
     const lines = errors.length
       ? ['## ⚠ Some photos were rejected', '', ...errors.map((e) => `- ${e}`), '',
-         'What to do: in the admin, remove these photos from the content and upload larger originals.']
+         'What to do: replace these photos with larger originals.']
       : [`## ✅ Photos ready`, '', `Processed: ${stats.converted}. Total images on the site: ${Object.keys(sorted).length}.`];
     await writeFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n', { flag: 'a' });
   }

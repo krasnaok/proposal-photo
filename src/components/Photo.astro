@@ -23,7 +23,7 @@ const dims = (images as Record<string, { width: number; height: number }>)[src];
 if (!dims) {
   const msg = `Photo: image ${src} is missing from src/data/images.json — the photo hasn't been optimized yet (run npm run images or wait for the GitHub photo optimization).`;
   // The production site is never built without image dimensions. In a draft it's only a warning:
-  // after a save in the admin, photo optimization catches up in about a minute.
+  // after a push, GitHub photo optimization catches up in about a minute.
   if (isProduction()) throw new Error(msg);
   console.warn(msg);
 }

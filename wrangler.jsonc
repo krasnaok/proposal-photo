@@ -1,23 +1,18 @@
 // Cloudflare Workers hosting settings.
-// The site is static files (dist/). The Worker code (worker/index.js) runs
-// ONLY for the admin sign-in (/oauth/*); everything else is served as files.
+// The site is plain static files (dist/), no server code.
 // Docs: https://developers.cloudflare.com/workers/static-assets/
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "proposal-photo",
-  "main": "worker/index.js",
   "compatibility_date": "2026-11-28",
   // Don't wipe variables added in the Cloudflare dashboard on every deploy
   "keep_vars": true,
   "assets": {
     "directory": "./dist",
-    "binding": "ASSETS",
     // Unknown URL -> 404.html page with a 404 status
     "not_found_handling": "404-page",
     // /about.html is served at /about
-    "html_handling": "auto-trailing-slash",
-    // The Worker is invoked only for the admin sign-in
-    "run_worker_first": ["/oauth/*"]
+    "html_handling": "auto-trailing-slash"
   },
   // Required for `wrangler preview`: branch drafts (draft, etc.) get
   // a stable URL <branch>-proposal-photo.krasnaok.workers.dev
