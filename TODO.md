@@ -15,7 +15,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 - [~] Find out who the domain registrar is and how to get DNS access — *the domain currently points to another site; access will come later (needed by phase 7)*
 
 ## Phase 1. Project skeleton ✅
-- [x] Create an Astro 7 project, set up the folder structure (URLs without a trailing `/`, like on Tilda; sitemap)
+- [x] Create an Astro 7 project, set up the folder structure (sitemap; URLs switched to a trailing `/` by the structure spec)
 - [x] Create a GitHub repository (private `krasnaok/proposal-photo`), branches `main` and `draft`
   - The repository was made **public** (owner's decision); `main` is protected: changes only via Pull request, no deletion or history rewriting
 - [x] Connect Cloudflare: production from `main`, draft from `draft`
@@ -25,6 +25,24 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 - [x] Enable `noindex` for the draft and previews, check the headers — verified on Cloudflare 2026-11-28 (draft: header + meta + robots.txt; `*.workers.dev` is always noindex)
 - [x] Write a "How to publish" guide for the owner — `docs/how-to-publish.md`
 - [x] Show the empty skeleton on the draft URL and get approval — approved 2026-11-28
+
+## Structure spec — Phase 1 skeleton (docs/site-structure-spec.md, received 2026-11-28)
+The structure spec replaces the old page list. Its phases: 1 skeleton → 2 content via Claude → 3 CRM/filters/image sitemap → 4 admin after launch.
+- [x] Theme (temporary, until the design): Cormorant Garamond + Instrument Sans, self-hosted; header/footer; mobile first
+- [x] Shared components: spot/story/article cards, form block, breadcrumbs, FAQ accordion + schema, gallery (6 + "show more", lightbox), quick facts, honest-truth callout, setup badge, price card, reviews, tag filters, author box
+- [x] Unique pages: Home, Pricing (tabs, canonical /pricing/), Setups, About, Thank you (noindex, `generate_lead` event), Privacy, Terms
+- [x] Collections `locations` (area = `{area}/index.md`, spot = `{area}/{spot}.md`), `stories`, `blog` with Zod schemas; `src/content/settings.json` (prices, counters, reviews, FAQs, contacts, team)
+- [x] Templates: Locations hub (client-side filters), Area (comparison table), Spot, Stories hub (tag filter), Story, Blog hub, Category, Article — with demo entries (`draft: true`, gray placeholder photos in `public/images/demo/`, draft site only)
+- [x] SEO: titles ≤60 (content titles ≤43 + suffix), descriptions ≤160, breadcrumbs, sitemap + image sitemap, noindex pages removed from the production sitemap, schema (ProfessionalService on Home/About, FAQPage, BreadcrumbList, Article + author, Place + geo, ImageObject), spot quality gate (noindex until short answer, ≥6 photos, ≥300 words, no demo text)
+- [x] URLs with a trailing slash (`/pricing/`), srcset (800 px copies), hero preload, lazy images
+- [x] Form #book: 2 steps, stable field keys, UTM + page URL, spam trap → Worker `/api/inquiry` → D1 copy + email via Resend → `/thank-you/` (tested locally with a local D1 database)
+- [ ] Form go-live in Cloudflare (needs GitHub back first):
+  1. Create D1 database `proposal-photo-inquiries`, put its id into `wrangler.jsonc` (`d1_databases`), apply `migrations/0001_inquiries.sql`
+  2. Resend account (owner signs up), verify the sending domain (DNS records), API key → Cloudflare secret `RESEND_API_KEY`
+  3. Cloudflare variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM`
+  4. Send a test inquiry on the draft site
+- [ ] Owner approval of Phase 1 on the draft URL
+- Delete before launch: demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
 
 ## Phase 2. Design system and templates
 - [ ] Move colors, fonts, and spacing into shared settings
@@ -100,4 +118,4 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 9. Whether Google Business, Search Console, and Analytics are set up
 
 ## Blockers
-- **2026-11-28: GitHub account `krasnaok` flagged** — profile and repo return 404 to others, Cloudflare can't see the repo (production build of PR #3 failed), `gh` CLI token invalidated. Owner enabled 2FA and contacted GitHub Support. After restore: `gh auth login`, re-run the production build in Cloudflare, check `/admin` is in English.
+- **2026-11-28: GitHub account `krasnaok` flagged** — profile and repo return 404 to others, Cloudflare can't see the repo (production build of PR #3 failed), `gh` CLI token invalidated. Owner enabled 2FA and contacted GitHub Support. After restore: `gh auth login`, push the local `draft` commits, re-run the Cloudflare builds.

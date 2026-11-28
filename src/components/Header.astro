@@ -1,0 +1,43 @@
+---
+// Header menu (spec, section 1): Locations · Stories · Setups · Pricing · Blog · [Plan my proposal]
+const path = Astro.url.pathname;
+const links = [
+  { href: '/locations/', label: 'Locations' },
+  { href: '/stories/', label: 'Stories' },
+  { href: '/setups/', label: 'Setups' },
+  { href: '/pricing/', label: 'Pricing' },
+  { href: '/blog/', label: 'Blog' },
+];
+---
+
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="/" class="logo">Proposal<span>.</span>Photo</a>
+    <a href="#book" class="btn cta">Plan my proposal</a>
+    <nav aria-label="Main">
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={path.startsWith(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { border-bottom: 1px solid var(--line); background: var(--paper); position: sticky; top: 0; z-index: 10; }
+  /* Mobile: logo + button on the first row, links on the second (no hidden menu) */
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 1rem; padding-block: 0.6rem; }
+  .logo { font-family: var(--serif); font-size: 1.45rem; font-weight: 600; text-decoration: none; margin-right: auto; }
+  .logo span { color: var(--accent); }
+  .cta { padding: 0.6rem 0.9rem; font-size: 0.8rem; white-space: nowrap; }
+  nav { width: 100%; overflow-x: auto; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.25rem; }
+  nav a { text-decoration: none; font-size: 0.92rem; white-space: nowrap; display: block; padding-block: 0.35rem; }
+  nav a[aria-current='page'] { color: var(--accent); }
+  /* Desktop: everything on one row */
+  @media (min-width: 52rem) {
+    .bar { flex-wrap: nowrap; min-height: 4.5rem; }
+    nav { width: auto; order: 1; }
+    .cta { order: 2; }
+    ul { gap: 1.75rem; }
+  }
+</style>

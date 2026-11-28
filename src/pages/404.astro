@@ -2,9 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Page not found | proposal.photo" description="This page does not exist." noindex>
-  <main>
-    <h1>Page not found</h1>
-    <p><a href="/">Go to the homepage</a></p>
-  </main>
+<BaseLayout title="Page not found" description="This page does not exist. Find proposal locations, stories and pricing on Proposal.Photo." noindex>
+  <section class="section">
+    <div class="wrap narrow">
+      <h1>Page not found</h1>
+      <p class="lede">This page doesn't exist or has moved.</p>
+      <p><a href="/locations/" class="link-arrow">Proposal locations</a></p>
+      <p><a href="/" class="link-arrow">Homepage</a></p>
+    </div>
+  </section>
 </BaseLayout>

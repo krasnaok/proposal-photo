@@ -1,0 +1,120 @@
+// Cloudflare Worker: handles ONLY the inquiry form (POST /api/inquiry).
+// All other URLs are static site files (see assets.run_worker_first in wrangler.jsonc).
+//
+// Every inquiry is:
+//   1. saved to the D1 database "proposal-photo-inquiries" (binding DB) — so nothing is lost;
+//   2. emailed to INQUIRY_TO via Resend (https://resend.com, free up to 3,000 emails/month);
+//   3. answered with a redirect to /thank-you/.
+// If one of the two fails, the other still works. If both fail, the visitor sees
+// an error page with a contact link.
+//
+// Settings in Cloudflare (Workers → proposal-photo → Settings → Variables and Secrets),
+// never in the code:
+//   RESEND_API_KEY (secret) — from Resend
+//   INQUIRY_TO   — where inquiries go, e.g. the business inbox
+//   INQUIRY_FROM — sender on a domain verified in Resend, e.g. "Proposal.Photo <forms@proposal.photo>"
+
+// Stable field keys (spec, section 5) — mapped to a CRM later. Don't rename.
+const FIELDS = [
+  'first_name', 'last_name', 'email', 'phone', 'contact_pref', 'proposal_date', 'location',
+  'visiting', 'need_location_help', 'booking_for_other', 'privacy', 'package', 'extras', 'idea',
+  'source', 'page_url', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+];
+const REQUIRED = ['first_name', 'email', 'phone'];
+const MAX_LEN = 3000;
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname === '/api/inquiry' || url.pathname === '/api/inquiry/') {
+      if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
+      return inquiry(request, env, ctx, url);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
+
+async function inquiry(request, env, ctx, url) {
+  // Only our own pages may post here
+  const origin = request.headers.get('Origin');
+  if (origin && origin !== url.origin) return errorPage('This form can only be sent from our website.', 403);
+
+  let form;
+  try {
+    form = await request.formData();
+  } catch {
+    return errorPage('We could not read the form. Please try again.', 400);
+  }
+
+  // Spam trap filled in -> pretend success, store nothing
+  if ((form.get('website') || '').toString().trim()) return redirect(url, '/thank-you/');
+
+  const data = {};
+  for (const key of FIELDS) {
+    const values = form.getAll(key).map((v) => v.toString().trim().slice(0, MAX_LEN)).filter(Boolean);
+    data[key] = key === 'extras' ? values.join(', ') : (values[0] ?? '');
+  }
+  const missing = REQUIRED.filter((k) => !data[k]);
+  if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+    return errorPage('Please fill in your name, a valid email and phone, then send the form again.', 400);
+  }
+
+  const meta = {
+    received_at: new Date().toISOString(),
+    country: request.cf?.country ?? '',
+    referer: request.headers.get('Referer') ?? '',
+  };
+
+  const [saved, emailed] = await Promise.allSettled([save(env, data, meta), email(env, data, meta)]);
+  for (const r of [saved, emailed]) if (r.status === 'rejected') console.error('inquiry:', r.reason?.message ?? r.reason);
+
+  if (saved.status === 'rejected' && emailed.status === 'rejected') {
+    return errorPage('Sorry — something went wrong on our side and your request was not sent. Please email us directly.', 500);
+  }
+  return redirect(url, '/thank-you/');
+}
+
+async function save(env, data, meta) {
+  if (!env.DB) throw new Error('D1 binding DB is not configured');
+  await env.DB.prepare('INSERT INTO inquiries (received_at, email, name, data, country) VALUES (?, ?, ?, ?, ?)')
+    .bind(meta.received_at, data.email, `${data.first_name} ${data.last_name}`.trim(), JSON.stringify({ ...data, ...meta }), meta.country)
+    .run();
+}
+
+async function email(env, data, meta) {
+  if (!env.RESEND_API_KEY || !env.INQUIRY_TO || !env.INQUIRY_FROM) throw new Error('Email is not configured (RESEND_API_KEY / INQUIRY_TO / INQUIRY_FROM)');
+  const name = `${data.first_name} ${data.last_name}`.trim();
+  const rows = [...FIELDS.map((k) => [k, data[k]]), ['received_at', meta.received_at], ['country', meta.country]].filter(([, v]) => v);
+  const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
+  const html = `<table cellpadding="6" style="border-collapse:collapse;font:14px sans-serif">${rows
+    .map(([k, v]) => `<tr><td style="color:#666;vertical-align:top">${esc(k)}</td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`)
+    .join('')}</table>`;
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: env.INQUIRY_FROM,
+      to: env.INQUIRY_TO.split(',').map((s) => s.trim()),
+      reply_to: data.email,
+      subject: `New inquiry: ${name}${data.proposal_date ? ` · ${data.proposal_date}` : ''}${data.location ? ` · ${data.location}` : ''}`,
+      text,
+      html,
+    }),
+  });
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
+}
+
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function redirect(url, path) {
+  return new Response(null, { status: 303, headers: { Location: new URL(path, url.origin).href, 'Cache-Control': 'no-store' } });
+}
+
+function errorPage(message, status) {
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Request not sent</title>
+<style>body{font:17px/1.6 Georgia,serif;max-width:36rem;margin:15vh auto;padding:0 1rem;color:#1d1a17;background:#f6f2ec}a{color:#8c3b2a}</style></head>
+<body><h1>Request not sent</h1><p>${esc(message)}</p><p><a href="javascript:history.back()">← Back to the form</a></p></body></html>`;
+  return new Response(html, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });
+}

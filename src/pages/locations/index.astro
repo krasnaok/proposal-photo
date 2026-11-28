@@ -1,0 +1,86 @@
+---
+// Locations hub (structure spec, section 3). Filters work client-side only —
+// no indexable filter URLs (spec 7).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SpotCard from '../../components/SpotCard.astro';
+import BookForm from '../../components/BookForm.astro';
+import { getAreas, spotsInArea, areaSlug, locationUrl, LABELS } from '../../lib/content';
+
+const areas = await getAreas();
+const groups = await Promise.all(areas.map(async (a) => ({ area: a, spots: await spotsInArea(a) })));
+---
+
+<BaseLayout
+  title="Best Places to Propose in NYC"
+  description="The best places to propose in New York City, spot by spot: privacy, crowds, best time and where a proposal setup is allowed."
+  breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Locations' }]}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Not sure where? Start here.</h1>
+      <p class="lede">The best places to propose in NYC, compared by privacy, crowds and whether a setup is allowed.</p>
+
+      <form class="filters" data-filters hidden aria-label="Filter spots">
+        <label>Area
+          <select name="area"><option value="">All areas</option>{areas.map((a) => <option value={areaSlug(a)}>{a.data.name}</option>)}</select>
+        </label>
+        <label>Type
+          <select name="type"><option value="">Any type</option>{Object.entries(LABELS.spotType).map(([v, l]) => <option value={v}>{l}</option>)}</select>
+        </label>
+        <label>Privacy
+          <select name="privacy"><option value="">Any</option>{Object.entries(LABELS.privacy).map(([v, l]) => <option value={v}>{l}</option>)}</select>
+        </label>
+        <label class="check"><input type="checkbox" name="setup" value="true" /> Setup allowed</label>
+        <label class="check"><input type="checkbox" name="covered" value="true" /> Covered option</label>
+        <p class="count muted" aria-live="polite"></p>
+      </form>
+
+      {groups.filter((g) => g.spots.length).map((g) => (
+        <section class="area" data-group>
+          <div class="section-head">
+            <h2>{g.area.data.name}</h2>
+            <a href={locationUrl(g.area)} class="link-arrow">Where to propose in {g.area.data.name}</a>
+          </div>
+          <div class="grid">{g.spots.map((s) => <SpotCard spot={s} areaName={g.area.data.name} />)}</div>
+        </section>
+      ))}
+    </div>
+  </section>
+
+  <BookForm title="Describe your idea, we'll suggest a spot" subtitle="Tell us what you imagine — quiet or iconic, park or skyline — and we'll suggest where." />
+</BaseLayout>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: end; margin: 2rem 0 1rem; padding: 1rem 0; border-block: 1px solid var(--line); }
+  .filters label { display: grid; gap: 0.25rem; font-size: 0.85rem; }
+  .filters .check { display: flex; align-items: center; gap: 0.4rem; }
+  .filters select { font: inherit; padding: 0.5rem; border: 1px solid var(--line); background: var(--paper); }
+  .count { margin: 0 0 0 auto; font-size: 0.85rem; }
+  .area { margin-top: 3rem; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  if (form) {
+    form.hidden = false;
+    const cards = [...document.querySelectorAll<HTMLElement>('[data-spot]')];
+    const apply = () => {
+      const f = new FormData(form);
+      let shown = 0;
+      for (const c of cards) {
+        const ok =
+          (!f.get('area') || c.dataset.area === f.get('area')) &&
+          (!f.get('type') || c.dataset.type === f.get('type')) &&
+          (!f.get('privacy') || c.dataset.privacy === f.get('privacy')) &&
+          (!f.get('setup') || c.dataset.setup === 'true') &&
+          (!f.get('covered') || c.dataset.covered === 'true');
+        c.hidden = !ok;
+        if (ok) shown++;
+      }
+      document.querySelectorAll<HTMLElement>('[data-group]').forEach((g) => (g.hidden = !g.querySelector('[data-spot]:not([hidden])')));
+      form.querySelector('.count')!.textContent = `${shown} of ${cards.length} spots`;
+    };
+    form.addEventListener('change', apply);
+    apply();
+  }
+</script>

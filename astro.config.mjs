@@ -5,13 +5,13 @@ import indexing from './integrations/indexing.mjs';
 
 export default defineConfig({
   site: 'https://proposal.photo',
-  // URLs without a trailing slash (/about, not /about/), same as on Tilda,
-  // so old links still match and fewer redirects are needed.
-  trailingSlash: 'never',
-  build: { format: 'file' },
+  // URLs end with a slash: /pricing/, /locations/central-park/ (structure spec, section 1)
+  trailingSlash: 'always',
+  build: { format: 'directory' },
   integrations: [
-    // Utility pages are excluded from the sitemap
-    sitemap({ filter: (page) => !/\/(404|thank-you)(\/|$)/.test(page) }),
+    // Utility pages are excluded from the sitemap. Pages with noindex
+    // (unfinished spots, etc.) are removed from it by integrations/indexing.mjs.
+    sitemap({ filter: (page) => !/\/(404|thank-you)\/?$/.test(page) }),
     indexing(),
   ],
 });

@@ -1,0 +1,34 @@
+---
+// Spot card: image, name, area, 2 badges. data-* attributes power the hub filters.
+import Photo from './Photo.astro';
+import SetupBadge from './SetupBadge.astro';
+import { locationUrl, LABELS, type Spot } from '../lib/content';
+
+interface Props { spot: Spot; areaName?: string }
+const { spot, areaName } = Astro.props;
+const d = spot.data;
+---
+
+<article
+  class="card"
+  data-spot
+  data-area={spot.id.split('/')[0]}
+  data-type={d.spot_type}
+  data-privacy={d.privacy}
+  data-setup={String(d.setup_allowed)}
+  data-covered={String(d.covered_option)}
+>
+  <a href={locationUrl(spot)} class="media"><Photo src={d.hero_image} alt={d.hero_alt} sizes="(min-width: 48rem) 33vw, 100vw" /></a>
+  {areaName && <p class="eyebrow">{areaName}</p>}
+  <h3><a href={locationUrl(spot)}>{d.name} proposal guide</a></h3>
+  <p class="badges"><SetupBadge allowed={d.setup_allowed} /><span class="badge">{LABELS.privacy[d.privacy]}</span></p>
+</article>
+
+<style>
+  .card h3 { margin: 0.25rem 0 0.5rem; }
+  .card h3 a { text-decoration: none; }
+  .media { display: block; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 0.85rem; background: var(--paper-2); }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .badges { display: flex; gap: 0.4rem; flex-wrap: wrap; margin: 0; }
+  .eyebrow { margin: 0; }
+</style>

@@ -1,0 +1,95 @@
+---
+// Pricing (structure spec, section 3). Tabs: ?tab=secret | ?tab=setup — both tabs are in the HTML;
+// the canonical is always /pricing/ (BaseLayout uses the path without the query).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PriceCard from '../components/PriceCard.astro';
+import Faq from '../components/Faq.astro';
+import BookForm from '../components/BookForm.astro';
+import Todo from '../components/Todo.astro';
+import { SITE, formatPrice } from '../config/site';
+import { faqSchema } from '../lib/schema';
+---
+
+<BaseLayout
+  title="Proposal Photographer NYC Cost and Pricing"
+  description="Proposal photography pricing in NYC: secret proposal packages, proposal setups and add-ons. Free reschedule for rain."
+  breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Pricing' }]}
+  schema={[faqSchema(SITE.pricingFaq)]}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Proposal Photography Pricing in NYC</h1>
+
+      <div class="tabs" role="tablist" aria-label="Package type">
+        <a href="?tab=secret" role="tab" id="tab-secret" aria-controls="panel-secret" aria-selected="true" data-tab="secret">Secret proposal</a>
+        <a href="?tab=setup" role="tab" id="tab-setup" aria-controls="panel-setup" aria-selected="false" data-tab="setup">Proposal with setup</a>
+      </div>
+
+      <div id="panel-secret" role="tabpanel" aria-labelledby="tab-secret" data-panel="secret">
+        <h2 class="visually-hidden">Secret proposal packages</h2>
+        <div class="grid">{SITE.packagesSecret.map((p) => <PriceCard pkg={p} label="Secret proposal" />)}</div>
+      </div>
+      <div id="panel-setup" role="tabpanel" aria-labelledby="tab-setup" data-panel="setup">
+        <h2 class="visually-hidden">Proposal setup packages</h2>
+        <div class="grid">{SITE.packagesSetup.map((p) => <PriceCard pkg={p} label="Proposal with setup" />)}</div>
+      </div>
+      <Todo>prices and "includes" lists in settings.json → prices, packages_secret, packages_setup</Todo>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Add-ons</h2>
+      <table class="addons">
+        <tbody>
+          {SITE.addons.map((a) => {
+            const p = formatPrice(a.price);
+            return <tr><th scope="row">{a.name}</th><td>{p ? `${p}${a.unit ? ` ${a.unit}` : ''}` : 'On request'}</td></tr>;
+          })}
+        </tbody>
+      </table>
+      <ul class="notes">
+        <li><strong>Rain:</strong> free reschedule.</li>
+        <li><strong>The surprise stays safe:</strong> we contact only you.</li>
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={SITE.pricingFaq} title="Payment, deposit and rescheduling" />
+  {SITE.pricingFaq.length === 0 && <div class="wrap"><Todo>payment / deposit / reschedule FAQ (settings.json → pricing_faq)</Todo></div>}
+
+  <BookForm />
+</BaseLayout>
+
+<style>
+  .tabs { display: flex; gap: 0; margin: 1.5rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+  .tabs a { padding: 0.75rem 1.25rem; text-decoration: none; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs a[aria-selected='true'] { border-color: var(--accent); color: var(--accent); }
+  :global(.js) [data-panel][hidden] { display: none; }
+  [data-panel] + [data-panel] { margin-top: 3rem; }
+  :global(.js) [data-panel] + [data-panel] { margin-top: 0; }
+  .grid { padding-top: 0.8rem; }
+  .addons { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+  .addons th, .addons td { text-align: left; padding: 0.75rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+  .addons td { text-align: right; }
+  .notes { padding-left: 1.1rem; }
+</style>
+
+<script>
+  document.documentElement.classList.add('js');
+  const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const show = (name: string) => {
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== name));
+  };
+  const initial = new URLSearchParams(location.search).get('tab');
+  show(initial === 'setup' ? 'setup' : 'secret');
+  tabs.forEach((t) =>
+    t.addEventListener('click', (e) => {
+      e.preventDefault();
+      show(t.dataset.tab!);
+      history.replaceState(null, '', `?tab=${t.dataset.tab}`);
+    }),
+  );
+</script>

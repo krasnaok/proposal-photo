@@ -1,0 +1,31 @@
+---
+// Blog hub / category archive (same template)
+import ArticleCard from './ArticleCard.astro';
+import BookForm from './BookForm.astro';
+import { getPosts, type Post } from '../lib/content';
+import { BLOG_CATEGORIES } from '../content.config';
+
+interface Props { posts: Post[]; heading: string; current?: string }
+const { posts, heading, current } = Astro.props;
+// Only categories that have posts (empty archives aren't built)
+const used = new Set((await getPosts()).map((p) => p.data.category));
+const cats = Object.entries(BLOG_CATEGORIES).filter(([k]) => used.has(k as keyof typeof BLOG_CATEGORIES));
+---
+
+<section class="section">
+  <div class="wrap">
+    <h1>{heading}</h1>
+    <nav class="cats" aria-label="Categories">
+      {cats.length > 1 && <a href="/blog/" aria-current={!current ? 'page' : undefined}>All</a>}
+      {cats.length > 1 && cats.map(([k, v]) => <a href={`/blog/category/${k}/`} aria-current={current === k ? 'page' : undefined}>{v}</a>)}
+    </nav>
+    <div class="grid">{posts.map((p) => <ArticleCard post={p} />)}</div>
+  </div>
+</section>
+<BookForm />
+
+<style>
+  .cats { display: flex; flex-wrap: wrap; gap: 1.25rem; margin: 1.5rem 0 2.5rem; border-bottom: 1px solid var(--line); }
+  .cats a { text-decoration: none; padding-bottom: 0.6rem; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .cats a[aria-current='page'] { border-color: var(--accent); color: var(--accent); }
+</style>

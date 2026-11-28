@@ -18,7 +18,8 @@
 //   - Latin-only, lowercase, hyphenated file names
 //     ("Предложение Central Park 01.JPG" -> "predlozhenie-central-park-01.webp");
 //   - metadata (EXIF, GPS, camera model) is stripped;
-//   - width and height of every image are written to src/data/images.json.
+//   - width and height of every image are written to src/data/images.json;
+//   - an 800 px copy (photo.w800.webp) is made for phones (srcset).
 
 import { readdir, stat, mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
 import path from 'node:path';
@@ -29,6 +30,9 @@ const MIN_SIDE = 1200; // px, long side: anything smaller is rejected (looks blu
 // Folders where small images are allowed (logo, icons)
 const SMALL_OK = [/^\/images\/site\//];
 const QUALITY = 78; // WebP quality (0–100)
+// Smaller copies for phones (srcset): photo.webp -> photo.w800.webp
+const VARIANT_WIDTHS = [800];
+const VARIANT_RE = /\.w\d+\.webp$/i;
 const SRC_DIR = 'images-src';
 const PUBLIC_DIR = 'public';
 const OUT_DIR = 'public/images';
@@ -176,7 +180,9 @@ async function main() {
 
   // --- B. public/images/: added directly
   for await (const file of walk(OUT_DIR, INPUT_EXT)) {
+    if (VARIANT_RE.test(file)) continue; // generated copies, handled below
     const url = toUrl(file);
+    if (claimed.has(url)) continue; // just produced from images-src/ in step A
     const isWebp = path.extname(file).toLowerCase() === '.webp';
     const outRel = webpRelPath(path.relative(OUT_DIR, file));
     if (!outRel) {
@@ -261,6 +267,24 @@ async function main() {
   for (const key of Object.keys(manifest)) {
     if (!(await exists(path.join(PUBLIC_DIR, key)))) delete manifest[key];
   }
+  // Smaller copies for srcset: create missing/outdated ones, delete orphans
+  for (const [url, dims] of Object.entries(manifest)) {
+    const main = path.join(PUBLIC_DIR, url);
+    for (const w of VARIANT_WIDTHS) {
+      const variant = main.replace(/\.webp$/i, `.w${w}.webp`);
+      if (dims.width <= w) {
+        if (await exists(variant)) await rm(variant);
+        continue;
+      }
+      if ((await mtime(variant)) >= (await mtime(main))) continue;
+      await sharp(main).resize({ width: w }).webp({ quality: QUALITY, effort: 5 }).toFile(variant);
+    }
+  }
+  for await (const file of walk(OUT_DIR, new Set(['.webp']))) {
+    if (!VARIANT_RE.test(file)) continue;
+    if (!manifest[toUrl(file.replace(VARIANT_RE, '.webp'))]) await rm(file);
+  }
+
   const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
   await mkdir(path.dirname(MANIFEST), { recursive: true });
   await writeFile(MANIFEST, JSON.stringify(sorted, null, 2) + '\n');

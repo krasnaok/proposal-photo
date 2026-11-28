@@ -1,45 +1,43 @@
 ---
 // An image from public/images/ (ready-made WebP files from `npm run images`).
-// Width and height come from src/data/images.json, so the page doesn't shift while loading.
+// Width/height come from src/data/images.json (no layout shift); srcset adds the 800 px copy.
 //
-//   <Photo src="/images/blog/central-park/proposal-01.webp" alt="..." />
-//   <Photo src="..." alt="..." priority />   ← the first large image on the page (LCP)
-import images from '../data/images.json';
+//   <Photo src="/images/..." alt="..." />
+//   <Photo src="..." alt="..." priority />   ← the hero image (LCP): not lazy, high priority
+import { dims, srcset } from '../lib/images';
 import { isProduction } from '../lib/env.mjs';
 
 interface Props {
   src: string;
-  /** Required description for search engines and screen reader users. Use an empty string only for decorative images. */
+  /** Required. Use an empty string only for decorative images. */
   alt: string;
-  /** Main above-the-fold image: loads immediately with high priority. */
   priority?: boolean;
+  /** How wide the image is on screen, e.g. "(min-width: 48rem) 50vw, 100vw". */
   sizes?: string;
   class?: string;
 }
 
-const { src, alt, priority = false, sizes, class: className } = Astro.props;
-const dims = (images as Record<string, { width: number; height: number }>)[src];
+const { src, alt, priority = false, sizes = '100vw', class: className } = Astro.props;
+const d = dims(src);
 
-if (!dims) {
-  const msg = `Photo: image ${src} is missing from src/data/images.json — the photo hasn't been optimized yet (run npm run images or wait for the GitHub photo optimization).`;
-  // The production site is never built without image dimensions. In a draft it's only a warning:
-  // after a push, GitHub photo optimization catches up in about a minute.
+if (!d) {
+  const msg = `Photo: ${src} is missing from src/data/images.json — run npm run images.`;
   if (isProduction()) throw new Error(msg);
   console.warn(msg);
 }
-if (alt === undefined || alt === null) {
-  throw new Error(`Photo: ${src} has no alt.`);
-}
+if (alt === undefined || alt === null) throw new Error(`Photo: ${src} has no alt.`);
+const set = srcset(src);
 ---
 
 <img
   src={src}
+  srcset={set}
+  sizes={set ? sizes : undefined}
   alt={alt}
-  width={dims?.width}
-  height={dims?.height}
+  width={d?.width}
+  height={d?.height}
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
   decoding={priority ? 'sync' : 'async'}
-  sizes={sizes}
   class={className}
 />

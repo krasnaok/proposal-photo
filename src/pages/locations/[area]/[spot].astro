@@ -1,0 +1,134 @@
+---
+// Spot page (structure spec, section 3): /locations/{area}/{spot}/
+// noindex until it passes the quality gate (spec 7): short answer, quick facts,
+// ≥6 own photos, ≥300 words of unique text.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Photo from '../../../components/Photo.astro';
+import QuickFacts from '../../../components/QuickFacts.astro';
+import Gallery from '../../../components/Gallery.astro';
+import SpotCard from '../../../components/SpotCard.astro';
+import StoryCard from '../../../components/StoryCard.astro';
+import ArticleCard from '../../../components/ArticleCard.astro';
+import Faq from '../../../components/Faq.astro';
+import AuthorBox from '../../../components/AuthorBox.astro';
+import BookForm from '../../../components/BookForm.astro';
+import { render } from 'astro:content';
+import { faqSchema, placeSchema, imageObjects } from '../../../lib/schema';
+import {
+  getSpots, getArea, areaSlug, spotSlug, locationUrl, relatedSpots, storiesAt, postsMentioning,
+  resolveSpots, spotGaps, monthYear, type Spot,
+} from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getSpots()).map((spot) => ({ params: { area: areaSlug(spot), spot: spotSlug(spot) }, props: { spot } }));
+}
+
+const { spot } = Astro.props as { spot: Spot };
+const d = spot.data;
+const area = await getArea(spot);
+const { Content } = await render(spot);
+const rainBackup = d.rain_backup ? (await resolveSpots([d.rain_backup]))[0] : undefined;
+const related = await relatedSpots(spot);
+const stories = (await storiesAt([spot.id])).slice(0, 3);
+const posts = (await postsMentioning(spot.id)).slice(0, 3);
+const gaps = spotGaps(spot);
+if (gaps.length) console.warn(`[SEO] ${locationUrl(spot)}: noindex until complete — missing: ${gaps.join(', ')}`);
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  image={d.hero_image}
+  imageAlt={d.hero_alt}
+  preload={d.hero_image}
+  noindex={gaps.length > 0}
+  breadcrumbs={[
+    { name: 'Home', href: '/' },
+    { name: 'Locations', href: '/locations/' },
+    { name: area.data.name, href: locationUrl(area) },
+    { name: d.name },
+  ]}
+  schema={[
+    placeSchema({ name: d.name, path: locationUrl(spot), address: d.address, lat: d.lat, lng: d.lng, image: d.hero_image, mapsUrl: d.google_maps_url }),
+    ...imageObjects(d.gallery, d.name),
+    faqSchema(d.faq),
+  ]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Proposing at {d.name}</h1>
+      <p class="lede">{area.data.name}, New York · <a href="#book">Plan my proposal here</a></p>
+      <Photo src={d.hero_image} alt={d.hero_alt} priority />
+    </div>
+  </section>
+
+  <section class="section top">
+    <div class="wrap layout">
+      <div>
+        <p class="answer">{d.short_answer}</p>
+        {d.honest_truth && <aside class="truth"><p class="eyebrow">The honest truth</p><p>{d.honest_truth}</p></aside>}
+        {d.cover_stories.length > 0 && (
+          <>
+            <h2>How to get your partner here</h2>
+            <ul class="covers">{d.cover_stories.map((c) => <li>{c}</li>)}</ul>
+          </>
+        )}
+        {d.venue_rules.length > 0 && (
+          <>
+            <h2>{d.name} rules for proposals</h2>
+            <ul>{d.venue_rules.map((r) => <li>{r}</li>)}</ul>
+          </>
+        )}
+        <div class="prose"><Content /></div>
+        <p class="muted updated">Updated <time datetime={d.last_updated.toISOString()}>{monthYear(d.last_updated)}</time></p>
+      </div>
+      <QuickFacts spot={spot} rainBackup={rainBackup} />
+    </div>
+  </section>
+
+  <section class="section"><div class="wrap"><Gallery photos={d.gallery} title={`${d.name} proposal photos`} /></div></section>
+
+  {stories.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Proposals at {d.name}</h2>
+        <div class="grid">{stories.map((s) => <StoryCard story={s} spot={spot} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Faq items={d.faq} title={`${d.name} proposal questions`} />
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Nearby and similar spots</h2>
+        <div class="grid">{related.map((s) => <SpotCard spot={s} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Articles about {d.name}</h2>
+        <div class="grid">{posts.map((p) => <ArticleCard post={p} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <AuthorBox />
+  <BookForm location={d.name} title={`Plan your ${d.name} proposal`} />
+</BaseLayout>
+
+<style>
+  .hero { padding-block: 1.5rem 0; }
+  .hero :global(img) { width: 100%; max-height: 75vh; object-fit: cover; margin-top: 1.5rem; }
+  .top { border-top: 0; }
+  .layout { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .layout { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; } }
+  .answer { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 1.75rem); line-height: 1.35; max-width: 42rem; }
+  .truth { border-left: 3px solid var(--accent); padding: 0.25rem 0 0.25rem 1.25rem; margin: 2rem 0; max-width: 42rem; }
+  .covers { padding-left: 1.1rem; max-width: 42rem; }
+  .updated { font-size: 0.85rem; margin-top: 2rem; }
+</style>

@@ -1,6 +1,6 @@
 // After the build, writes robots.txt and _headers to dist/
 // depending on the environment (production or draft). See src/lib/env.mjs.
-import { writeFile } from 'node:fs/promises';
+import { writeFile, readFile, readdir } from 'node:fs/promises';
 import { isProduction } from '../src/lib/env.mjs';
 
 // Headers. Each URL pattern must appear only ONCE in the file
@@ -54,8 +54,49 @@ export default function indexing() {
         const prod = isProduction();
         await writeFile(new URL('_headers', dir), headersFile(prod));
         await writeFile(new URL('robots.txt', dir), prod ? productionRobots(site) : DRAFT_ROBOTS);
+        const { removed, images } = await tuneSitemaps(dir, prod);
         logger.info(prod ? 'Production build: indexing ALLOWED' : 'Draft build: indexing DISALLOWED (noindex)');
+        logger.info(`Sitemap: ${images} images added${prod ? `, ${removed.length} noindex pages removed` : ''}`);
+        for (const u of removed) logger.info(`  not in sitemap (noindex): ${u}`);
       },
     },
   };
+}
+
+// Sitemap tuning (spec 7):
+//  - production: pages with <meta name="robots" content="noindex"> (unfinished spots,
+//    thank-you...) are removed, so the sitemap lists only indexable pages;
+//  - every page gets its photos as <image:image> entries (image sitemap).
+async function tuneSitemaps(dir, prod) {
+  const removed = [];
+  let images = 0;
+  const files = (await readdir(dir)).filter((f) => /^sitemap-\d+\.xml$/.test(f));
+  for (const file of files) {
+    const url = new URL(file, dir);
+    let xml = await readFile(url, 'utf8');
+    const entries = [...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => m[0]);
+    const out = [];
+    for (const entry of entries) {
+      const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+      if (!loc) continue;
+      const pathname = new URL(loc).pathname;
+      let html = '';
+      try {
+        html = await readFile(new URL(`.${pathname}${pathname.endsWith('/') ? 'index.html' : ''}`, dir), 'utf8');
+      } catch {}
+      if (prod && /<meta name="robots" content="[^"]*noindex/.test(html)) {
+        removed.push(pathname);
+        continue;
+      }
+      const srcs = [...new Set([...html.matchAll(/<img[^>]+src="(\/images\/[^"]+)"/g)].map((m) => m[1]))];
+      images += srcs.length;
+      const tags = srcs.map((s) => `<image:image><image:loc>${new URL(s, loc).href}</image:loc></image:image>`).join('');
+      out.push(tags ? entry.replace('</url>', `${tags}</url>`) : entry);
+    }
+    const head = xml.slice(0, xml.indexOf('<url>') === -1 ? xml.indexOf('</urlset>') : xml.indexOf('<url>'));
+    const ns = head.includes('xmlns:image') ? head : head.replace('<urlset ', '<urlset xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" ');
+    xml = `${ns}${out.join('')}</urlset>`;
+    await writeFile(url, xml);
+  }
+  return { removed, images };
 }

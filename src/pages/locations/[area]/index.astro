@@ -1,0 +1,88 @@
+---
+// Area page (structure spec, section 3): /locations/{area}/
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Photo from '../../../components/Photo.astro';
+import SpotCard from '../../../components/SpotCard.astro';
+import StoryCard from '../../../components/StoryCard.astro';
+import Faq from '../../../components/Faq.astro';
+import AuthorBox from '../../../components/AuthorBox.astro';
+import BookForm from '../../../components/BookForm.astro';
+import { faqSchema } from '../../../lib/schema';
+import { getAreas, spotsInArea, storiesAt, areaSlug, locationUrl, paragraphs, resolveSpots, LABELS, type Area } from '../../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getAreas()).map((area) => ({ params: { area: areaSlug(area) }, props: { area } }));
+}
+
+const { area } = Astro.props as { area: Area };
+const d = area.data;
+const spots = await spotsInArea(area);
+const stories = (await storiesAt(spots.map((s) => s.id))).slice(0, 3);
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  image={d.hero_image}
+  imageAlt={d.hero_alt}
+  preload={d.hero_image}
+  breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Locations', href: '/locations/' }, { name: d.name }]}
+  schema={[faqSchema(d.faq)]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Proposing in {d.name}</h1>
+      <Photo src={d.hero_image} alt={d.hero_alt} priority />
+      <div class="intro">{paragraphs(d.intro).map((p) => <p class="lede">{p}</p>)}</div>
+    </div>
+  </section>
+
+  {spots.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>{d.name} proposal spots compared</h2>
+        <div class="table-scroll">
+          <table class="compare">
+            <thead><tr><th scope="col">Spot</th><th scope="col">Privacy</th><th scope="col">Best time</th><th scope="col">Type</th><th scope="col">Setup</th></tr></thead>
+            <tbody>
+              {spots.map((s) => (
+                <tr>
+                  <th scope="row"><a href={locationUrl(s)}>{s.data.name}</a></th>
+                  <td>{LABELS.privacy[s.data.privacy]}</td>
+                  <td>{s.data.best_time}</td>
+                  <td>{LABELS.spotType[s.data.spot_type]}</td>
+                  <td>{s.data.setup_allowed ? 'Yes' : 'Photo only'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="grid spots">{spots.map((s) => <SpotCard spot={s} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {stories.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>Proposals in {d.name}</h2>
+        <div class="grid">{stories.map(async (s) => <StoryCard story={s} spot={(await resolveSpots(s.data.locations))[0]} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Faq items={d.faq} title={`${d.name} proposal questions`} />
+  <AuthorBox />
+  <BookForm location={d.name} />
+</BaseLayout>
+
+<style>
+  .hero { padding-block: 1.5rem var(--space); }
+  .hero :global(img) { width: 100%; max-height: 70vh; object-fit: cover; margin-block: 1.5rem; }
+  .intro { max-width: 44rem; }
+  .table-scroll { overflow-x: auto; margin-bottom: 3rem; }
+  .compare { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 0.95rem; }
+  .compare th, .compare td { text-align: left; padding: 0.75rem 1rem 0.75rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .compare thead th { font-weight: 500; color: var(--ink-2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .compare tbody th { font-weight: 500; }
+</style>
