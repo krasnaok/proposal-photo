@@ -1,0 +1,54 @@
+# Автосжатие фото: после каждого изменения в ветке draft (например, сохранения
+# в админке) GitHub переводит загруженные JPG/PNG/HEIC в WebP, переименовывает
+# их латиницей, обновляет ссылки в материалах и сохраняет результат в draft.
+# Cloudflare после этого сам пересобирает черновик.
+name: Автосжатие фото
+
+on:
+  push:
+    branches: [draft]
+    paths:
+      - 'public/images/**'
+      - 'src/content/**'
+      - 'src/data/**'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimize-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      # sharp ставит готовую сборку под Linux отдельным пакетом
+      - run: npm rebuild sharp
+
+      - name: Сжать фото
+        run: npm run images
+
+      - name: Сохранить результат
+        run: |
+          git add -A public/images src/content src/data
+          if git diff --cached --quiet; then
+            echo "Новых фото нет — сохранять нечего."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Автосжатие фото в WebP"
+          # Если за это время в draft появились новые правки — встаём поверх них
+          git pull --rebase origin draft
+          git push origin HEAD:draft

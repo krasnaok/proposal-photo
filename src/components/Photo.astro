@@ -5,6 +5,7 @@
 //   <Photo src="/images/blog/central-park/proposal-01.webp" alt="..." />
 //   <Photo src="..." alt="..." priority />   ← первая крупная картинка страницы (LCP)
 import images from '../data/images.json';
+import { isProduction } from '../lib/env.mjs';
 
 interface Props {
   src: string;
@@ -20,9 +21,11 @@ const { src, alt, priority = false, sizes, class: className } = Astro.props;
 const dims = (images as Record<string, { width: number; height: number }>)[src];
 
 if (!dims) {
-  throw new Error(
-    `Photo: картинки ${src} нет в src/data/images.json. Положите исходник в images-src/ и запустите npm run images.`,
-  );
+  const msg = `Photo: картинки ${src} нет в src/data/images.json — фото ещё не сжато (npm run images или автосжатие в GitHub).`;
+  // Боевой сайт без размеров картинок не собираем. В черновике — только предупреждение:
+  // после сохранения в админке автосжатие догоняет через ~1 минуту.
+  if (isProduction()) throw new Error(msg);
+  console.warn(msg);
 }
 if (alt === undefined || alt === null) {
   throw new Error(`Photo: у ${src} нет alt.`);
@@ -32,8 +35,8 @@ if (alt === undefined || alt === null) {
 <img
   src={src}
   alt={alt}
-  width={dims.width}
-  height={dims.height}
+  width={dims?.width}
+  height={dims?.height}
   loading={priority ? 'eager' : 'lazy'}
   fetchpriority={priority ? 'high' : undefined}
   decoding={priority ? 'sync' : 'async'}

@@ -1,32 +1,37 @@
 #!/usr/bin/env node
-// Конвертация фото в WebP перед публикацией (ТЗ, раздел 6).
+// Подготовка фото для сайта (ТЗ, раздел 6). Запуск: npm run images
 //
-// Как пользоваться:
-//   1. Положите обычные JPG/PNG/HEIC/TIFF в папку images-src/ (можно с подпапками,
-//      например images-src/blog/central-park-proposal/).
-//   2. Запустите:  npm run images
-//   3. Готовые WebP появятся в public/images/ с той же структурой папок,
-//      а размеры всех картинок запишутся в src/data/images.json.
+// Работает в двух местах:
+//   А. Папка images-src/ на компьютере. Кладёте туда обычные JPG/PNG/HEIC
+//      (можно с подпапками) — готовые WebP появляются в public/images/
+//      с той же структурой. Оригиналы в репозиторий не попадают (.gitignore).
+//   Б. Сама папка public/images/. Сюда попадают фото, загруженные через админку.
+//      Любой не-WebP файл (или слишком большой WebP) сжимается на месте,
+//      оригинал удаляется, а ссылки на него в материалах (src/content/,
+//      src/data/) заменяются на новый адрес. Этот режим автоматически
+//      запускает GitHub (.github/workflows/optimize-images.yml) после
+//      каждого сохранения в админке.
 //
-// Правила:
-//   - один WebP на фото, длинная сторона не больше MAX_SIDE, качество QUALITY;
-//   - имя файла латиницей, маленькими буквами, через дефис
+// Правила для всех фото:
+//   - один WebP, длинная сторона не больше MAX_SIDE, качество QUALITY;
+//   - имя латиницей, маленькими буквами, через дефис
 //     ("Предложение Central Park 01.JPG" -> "predlozhenie-central-park-01.webp");
-//   - метаданные (EXIF, GPS-координаты, модель камеры) удаляются;
-//   - уже сконвертированные фото пропускаются (если исходник не новее).
-//
-// Исходники в images-src/ в репозиторий НЕ попадают (.gitignore) — храните оригиналы у себя.
+//   - метаданные (EXIF, GPS, модель камеры) удаляются;
+//   - ширина и высота всех картинок записываются в src/data/images.json.
 
-import { readdir, stat, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readdir, stat, mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
 const MAX_SIDE = 2000; // px, длинная сторона
 const QUALITY = 78; // качество WebP (0–100)
 const SRC_DIR = 'images-src';
+const PUBLIC_DIR = 'public';
 const OUT_DIR = 'public/images';
 const MANIFEST = 'src/data/images.json';
-const INPUT_EXT = new Set(['.jpg', '.jpeg', '.png', '.tif', '.tiff', '.heic', '.heif', '.webp', '.avif']);
+const REF_DIRS = ['src/content', 'src/data']; // где искать ссылки на картинки
+const REF_EXT = new Set(['.md', '.mdx', '.mdoc', '.json', '.yaml', '.yml']);
+const INPUT_EXT = new Set(['.jpg', '.jpeg', '.png', '.tif', '.tiff', '.heic', '.heif', '.webp', '.avif', '.gif']);
 
 const TRANSLIT = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'y',
@@ -44,7 +49,7 @@ export function slugify(name) {
     .replace(/^-+|-+$/g, '');
 }
 
-async function* walk(dir) {
+async function* walk(dir, exts) {
   let entries;
   try {
     entries = await readdir(dir, { withFileTypes: true });
@@ -54,8 +59,17 @@ async function* walk(dir) {
   for (const e of entries) {
     if (e.name.startsWith('.')) continue;
     const full = path.join(dir, e.name);
-    if (e.isDirectory()) yield* walk(full);
-    else if (INPUT_EXT.has(path.extname(e.name).toLowerCase())) yield full;
+    if (e.isDirectory()) yield* walk(full, exts);
+    else if (exts.has(path.extname(e.name).toLowerCase())) yield full;
+  }
+}
+
+async function exists(file) {
+  try {
+    await stat(file);
+    return true;
+  } catch {
+    return false;
   }
 }
 
@@ -68,6 +82,28 @@ async function mtime(file) {
 }
 
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
+const toUrl = (file) => '/' + path.relative(PUBLIC_DIR, file).split(path.sep).join('/');
+
+/** Путь "a/B C/Фото 1.JPG" -> "a/b-c/foto-1.webp" (каждая часть латиницей). */
+function webpRelPath(rel) {
+  const parts = rel.split(path.sep);
+  const file = parts.pop();
+  const base = slugify(path.basename(file, path.extname(file)));
+  if (!base) return null;
+  return [...parts.map(slugify).filter(Boolean), `${base}.webp`].join('/');
+}
+
+async function encode(src, out) {
+  const tmp = `${out}.tmp-${process.pid}`;
+  await mkdir(path.dirname(out), { recursive: true });
+  const info = await sharp(src)
+    .rotate() // учесть ориентацию из EXIF; сами метаданные не сохраняются
+    .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: QUALITY, effort: 5 })
+    .toFile(tmp);
+  await rename(tmp, out);
+  return info;
+}
 
 async function main() {
   let manifest = {};
@@ -75,60 +111,134 @@ async function main() {
     manifest = JSON.parse(await readFile(MANIFEST, 'utf8'));
   } catch {}
 
-  const seen = new Map(); // выходной путь -> исходник (ловим одинаковые имена)
-  let converted = 0, skipped = 0, totalIn = 0, totalOut = 0;
+  const stats = { converted: 0, skipped: 0, inBytes: 0, outBytes: 0 };
   const errors = [];
+  const renamed = new Map(); // старый адрес -> новый адрес (для замены ссылок)
+  const claimed = new Map(); // новый адрес -> откуда (ловим совпадения имён)
 
-  for await (const src of walk(SRC_DIR)) {
+  const claim = (url, from) => {
+    if (claimed.has(url) && claimed.get(url) !== from) {
+      errors.push(`${from}: даёт то же имя, что и ${claimed.get(url)} -> ${url}. Переименуйте один из файлов`);
+      return false;
+    }
+    claimed.set(url, from);
+    return true;
+  };
+
+  const record = async (src, info, url) => {
+    const inSize = (await stat(src).catch(() => ({ size: 0 }))).size;
+    manifest[url] = { width: info.width, height: info.height };
+    stats.converted++;
+    stats.inBytes += inSize;
+    stats.outBytes += info.size;
+    console.log(`✓ ${src} -> ${url}  ${info.width}×${info.height}, ${kb(inSize)} -> ${kb(info.size)}`);
+  };
+
+  // --- А. images-src/ -> public/images/
+  for await (const src of walk(SRC_DIR, INPUT_EXT)) {
     const rel = path.relative(SRC_DIR, src);
-    const dirParts = path.dirname(rel).split(path.sep).filter((p) => p !== '.').map(slugify);
-    const base = slugify(path.basename(rel, path.extname(rel)));
-    if (!base) {
-      errors.push(`${rel}: не получилось сделать имя латиницей — переименуйте файл`);
+    const outRel = webpRelPath(rel);
+    if (!outRel) {
+      errors.push(`${src}: не получилось сделать имя латиницей — переименуйте файл`);
       continue;
     }
-    const outRel = [...dirParts, `${base}.webp`].join('/');
-    if (seen.has(outRel)) {
-      errors.push(`${rel}: даёт то же имя, что и ${seen.get(outRel)} -> ${outRel}. Переименуйте один из файлов`);
-      continue;
-    }
-    seen.set(outRel, rel);
-
     const out = path.join(OUT_DIR, outRel);
-    const key = `/images/${outRel}`;
-    if (manifest[key] && (await mtime(out)) >= (await mtime(src))) {
-      skipped++;
+    const url = toUrl(out);
+    if (!claim(url, src)) continue;
+    if (manifest[url] && (await mtime(out)) >= (await mtime(src))) {
+      stats.skipped++;
       continue;
     }
-
     try {
-      await mkdir(path.dirname(out), { recursive: true });
-      const info = await sharp(src)
-        .rotate() // учесть ориентацию из EXIF, потом EXIF выбрасывается
-        .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: QUALITY, effort: 5 })
-        .toFile(out);
-      manifest[key] = { width: info.width, height: info.height };
-      const inSize = (await stat(src)).size;
-      totalIn += inSize;
-      totalOut += info.size;
-      converted++;
-      console.log(`✓ ${rel} -> ${key}  ${info.width}×${info.height}, ${kb(inSize)} -> ${kb(info.size)}`);
+      await record(src, await encode(src, out), url);
     } catch (err) {
-      errors.push(`${rel}: ${err.message}`);
+      errors.push(`${src}: ${err.message}`);
     }
   }
 
-  // Убираем из списка картинки, файлов которых больше нет
+  // --- Б. public/images/: загруженные через админку
+  for await (const file of walk(OUT_DIR, INPUT_EXT)) {
+    const url = toUrl(file);
+    const isWebp = path.extname(file).toLowerCase() === '.webp';
+    const outRel = webpRelPath(path.relative(OUT_DIR, file));
+    if (!outRel) {
+      errors.push(`${file}: не получилось сделать имя латиницей — переименуйте файл`);
+      continue;
+    }
+    const out = path.join(OUT_DIR, outRel);
+    const newUrl = toUrl(out);
+
+    // Уже готовый WebP с правильным именем
+    if (isWebp && out === file) {
+      if (manifest[url]) {
+        claim(url, file);
+        stats.skipped++;
+        continue;
+      }
+      const meta = await sharp(file).metadata().catch(() => null);
+      if (meta && Math.max(meta.width, meta.height) <= MAX_SIDE && !meta.exif) {
+        claim(url, file);
+        manifest[url] = { width: meta.width, height: meta.height };
+        console.log(`✓ ${file}: уже готов, ${meta.width}×${meta.height}`);
+        continue;
+      }
+    }
+
+    if (!claim(newUrl, file)) continue;
+    try {
+      const buf = await readFile(file); // читаем в память: исходник и результат могут совпадать
+      const info = await encode(buf, out);
+      if (out !== file) {
+        await rm(file);
+        renamed.set(url, newUrl);
+      }
+      const inSize = buf.length;
+      manifest[newUrl] = { width: info.width, height: info.height };
+      stats.converted++;
+      stats.inBytes += inSize;
+      stats.outBytes += info.size;
+      console.log(`✓ ${file} -> ${newUrl}  ${info.width}×${info.height}, ${kb(inSize)} -> ${kb(info.size)}`);
+    } catch (err) {
+      errors.push(`${file}: ${err.message}`);
+    }
+  }
+
+  // --- Замена ссылок на переименованные файлы в материалах
+  if (renamed.size) {
+    for (const dir of REF_DIRS) {
+      for await (const f of walk(dir, REF_EXT)) {
+        if (path.resolve(f) === path.resolve(MANIFEST)) continue;
+        const text = await readFile(f, 'utf8');
+        let next = text;
+        for (const [from, to] of renamed) {
+          for (const variant of new Set([from, encodeURI(from), from.replace(/ /g, '%20')])) {
+            next = next.split(variant).join(to);
+            // ссылки без ведущего слэша (images/...) тоже встречаются
+            next = next.split(variant.slice(1)).join(to.slice(1));
+          }
+        }
+        if (next !== text) {
+          await writeFile(f, next);
+          console.log(`↻ ссылки обновлены: ${f}`);
+        }
+      }
+    }
+  }
+
+  // Убираем из списка картинки, которых больше нет
   for (const key of Object.keys(manifest)) {
-    if (!(await mtime(path.join('public', key)))) delete manifest[key];
+    if (!(await exists(path.join(PUBLIC_DIR, key)))) delete manifest[key];
   }
   const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));
   await mkdir(path.dirname(MANIFEST), { recursive: true });
   await writeFile(MANIFEST, JSON.stringify(sorted, null, 2) + '\n');
 
-  console.log(`\nГотово: сконвертировано ${converted}, пропущено (уже готовы) ${skipped}, всего картинок на сайте ${Object.keys(sorted).length}.`);
-  if (converted) console.log(`Вес: было ${kb(totalIn)}, стало ${kb(totalOut)} (в среднем ${kb(totalOut / converted)} на фото).`);
+  console.log(
+    `\nГотово: обработано ${stats.converted}, без изменений ${stats.skipped}, всего картинок на сайте ${Object.keys(sorted).length}.`,
+  );
+  if (stats.converted) {
+    console.log(`Вес: было ${kb(stats.inBytes)}, стало ${kb(stats.outBytes)} (в среднем ${kb(stats.outBytes / stats.converted)} на фото).`);
+  }
   if (errors.length) {
     console.log(`\n⚠ Ошибки (${errors.length}):`);
     errors.forEach((e) => console.log(`  - ${e}`));
