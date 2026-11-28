@@ -1,0 +1,18 @@
+# сборка
+dist/
+.astro/
+.wrangler/
+
+# зависимости
+node_modules/
+
+# секреты и локальные настройки — НЕ коммитить
+.env
+.env.*
+!.env.example
+.dev.vars
+.claude/settings.local.json
+
+# системные
+.DS_Store
+*.log
