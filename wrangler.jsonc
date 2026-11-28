@@ -10,5 +10,8 @@
     "not_found_handling": "404-page",
     // /about.html отдаётся по адресу /about
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Нужен для `wrangler preview`: черновики веток (draft и др.) получают
+  // постоянный адрес <ветка>-proposal-photo.krasnaok.workers.dev
+  "previews": {}
 }
