@@ -1,3 +1,3 @@
 ---
-image: /images/test-upload/Тест Фото.JPG
+image: /images/test-upload/test-foto.webp
 ---
