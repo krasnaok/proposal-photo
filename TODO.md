@@ -48,7 +48,11 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 - [x] Bilingual setup and `hreflang` — not needed, the site is English-only
 
 ## Phase 5. Features
-- [ ] Admin panel (section 9), check: the owner adds a test article to `draft` on their own
+- [~] Admin panel (section 9), check: the owner adds a test article to `draft` on their own
+  - Decap CMS 3.18 at `/admin`, GitHub login via our Worker (`/oauth/*`), saves to `draft`; collections: blog, portfolio, services, locations, reviews, FAQ, site settings
+  - Photos: per-entry folders, auto-optimized to WebP by GitHub Actions (max 1600 px, min 1200 px); tested end to end on 2026-11-28
+  - Guides: `docs/how-to-add-a-post.md`, `docs/how-to-upload-photos.md`
+  - *Remaining: the owner adds a post on their own; publish PR #3 (English admin)*
 - [ ] Inquiry form (section 10), check delivery
 - [ ] Map (section 11) — *postponed by the owner*
 - [ ] Analytics and goals (section 13) — *postponed by the owner*
