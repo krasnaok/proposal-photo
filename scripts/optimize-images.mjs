@@ -24,7 +24,7 @@ import { readdir, stat, mkdir, readFile, writeFile, rm, rename } from 'node:fs/p
 import path from 'node:path';
 import sharp from 'sharp';
 
-const MAX_SIDE = 2000; // px, длинная сторона: больше — уменьшаем
+const MAX_SIDE = 1600; // px, длинная сторона: больше — уменьшаем
 const MIN_SIDE = 1200; // px, длинная сторона: меньше — не принимаем (размыто на экране)
 // Папки, где маленькие картинки разрешены (логотип, иконки)
 const SMALL_OK = [/^\/images\/site\//];
