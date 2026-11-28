@@ -37,6 +37,9 @@ jobs:
       - run: npm rebuild sharp
 
       - name: Сжать фото
+        id: images
+        # Не останавливаемся на ошибке: нормальные фото сохраняем, о плохих сообщаем в конце
+        continue-on-error: true
         run: npm run images
 
       - name: Сохранить результат
@@ -52,3 +55,9 @@ jobs:
           # Если за это время в draft появились новые правки — встаём поверх них
           git pull --rebase origin draft
           git push origin HEAD:draft
+
+      - name: Есть фото, которые не приняты
+        if: steps.images.outcome == 'failure'
+        run: |
+          echo "::error::Есть фото, которые не приняты (слишком маленькие или повреждённые). Подробности — в отчёте этого запуска."
+          exit 1

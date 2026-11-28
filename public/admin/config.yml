@@ -51,7 +51,7 @@ collections:
       - { label: 'Автор', name: author, widget: string, hint: 'Имя автора, как на странице «О нас»' }
       - { label: 'Рубрика', name: category, widget: string, hint: 'Например: Proposal Ideas, Locations, Tips' }
       - { label: 'Теги', name: tags, widget: list, required: false, hint: 'Через запятую' }
-      - &cover { label: 'Главное фото', name: cover, widget: image, choose_url: false, hint: 'Можно JPG/PNG — сайт сам сожмёт в WebP' }
+      - &cover { label: 'Главное фото', name: cover, widget: image, choose_url: false, hint: 'JPG, PNG или HEIC, минимум 1200 px по длинной стороне (лучше оригинал 2000+ px), до 20 МБ. Большие фото сайт сам уменьшит до 2000 px и сожмёт в WebP за ~1 минуту.' }
       - &cover_alt { label: 'Описание главного фото (alt)', name: cover_alt, widget: string, hint: 'Что на фото, по-английски: «Couple kissing after proposal at Bow Bridge, Central Park»', pattern: ['^.{3,}$', 'Обязательно опишите фото'] }
       - { label: 'Текст статьи', name: body, widget: markdown, hint: 'Начните с короткого прямого ответа (2–4 предложения). У каждой картинки в тексте заполните описание (alt).' }
       - &faq { label: 'Вопросы и ответы (FAQ)', name: faq, widget: list, required: false, summary: '{{fields.question}}', fields: [ { label: 'Вопрос', name: question, widget: string }, { label: 'Ответ', name: answer, widget: text } ] }
@@ -82,7 +82,7 @@ collections:
         required: false
         summary: '{{fields.alt}}'
         fields:
-          - { label: 'Фото', name: image, widget: image, choose_url: false }
+          - { label: 'Фото', name: image, widget: image, choose_url: false, hint: 'JPG, PNG или HEIC, минимум 1200 px по длинной стороне (лучше оригинал 2000+ px), до 20 МБ. Большие фото сайт сам уменьшит до 2000 px и сожмёт в WebP за ~1 минуту.' }
           - { label: 'Описание фото (alt)', name: alt, widget: string, pattern: ['^.{3,}$', 'Обязательно опишите фото'] }
       - { label: 'История съёмки', name: body, widget: markdown, required: false }
       - *draft

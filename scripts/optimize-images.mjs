@@ -14,6 +14,7 @@
 //
 // Правила для всех фото:
 //   - один WebP, длинная сторона не больше MAX_SIDE, качество QUALITY;
+//   - фото меньше MIN_SIDE по длинной стороне не принимаются (кроме папки images/site/);
 //   - имя латиницей, маленькими буквами, через дефис
 //     ("Предложение Central Park 01.JPG" -> "predlozhenie-central-park-01.webp");
 //   - метаданные (EXIF, GPS, модель камеры) удаляются;
@@ -23,7 +24,10 @@ import { readdir, stat, mkdir, readFile, writeFile, rm, rename } from 'node:fs/p
 import path from 'node:path';
 import sharp from 'sharp';
 
-const MAX_SIDE = 2000; // px, длинная сторона
+const MAX_SIDE = 2000; // px, длинная сторона: больше — уменьшаем
+const MIN_SIDE = 1200; // px, длинная сторона: меньше — не принимаем (размыто на экране)
+// Папки, где маленькие картинки разрешены (логотип, иконки)
+const SMALL_OK = [/^\/images\/site\//];
 const QUALITY = 78; // качество WebP (0–100)
 const SRC_DIR = 'images-src';
 const PUBLIC_DIR = 'public';
@@ -105,6 +109,15 @@ async function encode(src, out) {
   return info;
 }
 
+/** Ошибка, если фото слишком маленькое; иначе null. */
+async function sizeProblem(input, url) {
+  if (SMALL_OK.some((re) => re.test(url))) return null;
+  const meta = await sharp(input).metadata();
+  const side = Math.max(meta.width ?? 0, meta.height ?? 0);
+  if (side >= MIN_SIDE) return null;
+  return `слишком маленькое фото: ${meta.width}×${meta.height} px. Нужно минимум ${MIN_SIDE} px по длинной стороне — загрузите оригинал в большем размере`;
+}
+
 async function main() {
   let manifest = {};
   try {
@@ -150,6 +163,11 @@ async function main() {
       continue;
     }
     try {
+      const problem = await sizeProblem(src, url);
+      if (problem) {
+        errors.push(`${src}: ${problem}`);
+        continue;
+      }
       await record(src, await encode(src, out), url);
     } catch (err) {
       errors.push(`${src}: ${err.message}`);
@@ -169,12 +187,26 @@ async function main() {
     const newUrl = toUrl(out);
 
     // Уже готовый WebP с правильным именем
-    if (isWebp && out === file) {
-      if (manifest[url]) {
-        claim(url, file);
-        stats.skipped++;
+    if (isWebp && out === file && manifest[url]) {
+      claim(url, file);
+      stats.skipped++;
+      continue;
+    }
+
+    // Новое фото: проверяем, что оно не слишком маленькое.
+    // Маленькое не сжимаем и не добавляем в список — боевой сайт с ним не соберётся.
+    try {
+      const problem = await sizeProblem(file, newUrl);
+      if (problem) {
+        errors.push(`${file}: ${problem}`);
         continue;
       }
+    } catch (err) {
+      errors.push(`${file}: не удалось прочитать фото (${err.message})`);
+      continue;
+    }
+
+    if (isWebp && out === file) {
       const meta = await sharp(file).metadata().catch(() => null);
       if (meta && Math.max(meta.width, meta.height) <= MAX_SIDE && !meta.exif) {
         claim(url, file);
@@ -243,6 +275,15 @@ async function main() {
     console.log(`\n⚠ Ошибки (${errors.length}):`);
     errors.forEach((e) => console.log(`  - ${e}`));
     process.exitCode = 1;
+  }
+
+  // Отчёт на странице запуска в GitHub (вкладка Actions)
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const lines = errors.length
+      ? ['## ⚠ Некоторые фото не приняты', '', ...errors.map((e) => `- ${e}`), '',
+         'Что сделать: в админке удалите эти фото из материала и загрузите оригиналы большего размера.']
+      : [`## ✅ Фото готовы`, '', `Обработано: ${stats.converted}. Всего картинок на сайте: ${Object.keys(sorted).length}.`];
+    await writeFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n', { flag: 'a' });
   }
 }
 
