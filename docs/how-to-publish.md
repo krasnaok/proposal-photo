@@ -1,28 +1,28 @@
-# Как публиковать изменения на сайт
+# How to publish changes to the site
 
-Простыми словами: у сайта две версии.
+In plain terms: the site has two versions.
 
-| Версия | Ветка в GitHub | Адрес | Видит Google |
+| Version | GitHub branch | URL | Google sees it |
 |---|---|---|---|
-| **Черновик** | `draft` | https://draft-proposal-photo.krasnaok.workers.dev | Нет |
-| **Рабочий сайт** | `main` | https://proposal.photo *(после переноса домена; до этого — https://proposal-photo.krasnaok.workers.dev, закрыт от Google)* | Да |
+| **Draft** | `draft` | https://draft-proposal-photo.krasnaok.workers.dev | No |
+| **Live site** | `main` | https://proposal.photo *(after the domain is moved; until then — https://proposal-photo.krasnaok.workers.dev, hidden from Google)* | Yes |
 
-Все правки — и мои, и ваши через админку — сначала попадают в **черновик**.
-На рабочий сайт они попадают только когда вы сами нажмёте «опубликовать» (шаги ниже).
+All changes — mine and yours from the admin panel — go to the **draft** first.
+They reach the live site only when you click "publish" yourself (steps below).
 
-## Шаги публикации
+## Publishing steps
 
-1. Откройте черновик и проверьте, что всё выглядит как надо (на телефоне тоже).
-2. Откройте репозиторий: **github.com/krasnaok/proposal-photo**.
-3. Вверху нажмите вкладку **Pull requests**, затем зелёную кнопку **New pull request**.
-4. В двух выпадающих списках выберите: **base: `main`** ← **compare: `draft`**. Ниже появится список изменений.
-5. Нажмите **Create pull request**, впишите короткое название (например, «Новая статья про Central Park») и снова **Create pull request**.
-6. Нажмите **Merge pull request**, затем **Confirm merge**.
-7. Через 1–2 минуты Cloudflare соберёт сайт. Откройте рабочий сайт и проверьте изменения.
+1. Open the draft and check that everything looks right (on your phone too).
+2. Open the repository: **github.com/krasnaok/proposal-photo**.
+3. At the top, click the **Pull requests** tab, then the green **New pull request** button.
+4. In the two dropdowns, choose: **base: `main`** ← **compare: `draft`**. A list of changes will appear below.
+5. Click **Create pull request**, type a short title (for example, "New article about Central Park"), and click **Create pull request** again.
+6. Click **Merge pull request**, then **Confirm merge**.
+7. In 1–2 minutes Cloudflare will build the site. Open the live site and check your changes.
 
-Если что-то пошло не так — напишите мне, любую публикацию можно откатить.
+If something goes wrong, message me — any publish can be rolled back.
 
-## Чего не делать
+## What not to do
 
-- Не редактировать файлы прямо в ветке `main` на GitHub — только через `draft`.
-- Не удалять ветку `draft` после публикации (GitHub может предложить кнопку **Delete branch** — нажимать не нужно).
+- Don't edit files directly in the `main` branch on GitHub — only through `draft`.
+- Don't delete the `draft` branch after publishing (GitHub may offer a **Delete branch** button — you don't need to click it).

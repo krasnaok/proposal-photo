@@ -1,27 +1,27 @@
 # proposal.photo
 
-Сайт на [Astro](https://astro.build), хостинг — Cloudflare Workers (статические файлы).
-Полное ТЗ: [TZ-site.md](TZ-site.md). Ход работ: [TODO.md](TODO.md).
+A site built with [Astro](https://astro.build), hosted on Cloudflare Workers (static assets).
+Full spec: [TZ-site.md](TZ-site.md). Progress: [TODO.md](TODO.md).
 
-## Ветки
-- `main` — рабочий сайт (proposal.photo). Индексируется.
-- `draft` — черновик, сюда идут все правки. Закрыт от индексации.
-- Инструкция для владельца: [docs/how-to-publish.md](docs/how-to-publish.md).
+## Branches
+- `main` — the live site (proposal.photo). Indexed.
+- `draft` — the draft; all changes go here. Hidden from search engines.
+- Guide for the owner: [docs/how-to-publish.md](docs/how-to-publish.md).
 
-## Команды
+## Commands
 ```bash
-npm install          # установить зависимости (Node.js — см. .nvmrc)
-npm run dev          # локальный сервер для разработки
-npm run build        # сборка (по умолчанию — как черновик, с noindex)
-npm run build:prod   # сборка как боевой сайт
-npm run preview      # сборка + локальный сервер Cloudflare
+npm install          # install dependencies (Node.js — see .nvmrc)
+npm run dev          # local development server
+npm run build        # build (draft by default, with noindex)
+npm run build:prod   # build as the production site
+npm run preview      # build + local Cloudflare server
 ```
 
-## Как устроен noindex
-Решение «боевой / черновик» принимается в [src/lib/env.mjs](src/lib/env.mjs):
-боевая только сборка ветки `main` в Cloudflare (`WORKERS_CI_BRANCH=main`).
-[integrations/indexing.mjs](integrations/indexing.mjs) после сборки пишет `robots.txt` и `_headers`.
-Адреса `*.workers.dev` закрыты от индексации всегда.
+## How noindex works
+The production vs. draft decision is made in [src/lib/env.mjs](src/lib/env.mjs):
+only a Cloudflare build of the `main` branch is production (`WORKERS_CI_BRANCH=main`).
+[integrations/indexing.mjs](integrations/indexing.mjs) writes `robots.txt` and `_headers` after the build.
+`*.workers.dev` URLs are always hidden from search engines.
 
-## Секреты
-Никаких паролей и ключей в репозитории. Локальные секреты — в `.env` / `.dev.vars` (в `.gitignore`).
+## Secrets
+No passwords or keys in the repository. Local secrets go in `.env` / `.dev.vars` (both in `.gitignore`).

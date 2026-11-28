@@ -1,17 +1,17 @@
-// Cloudflare Worker: только вход в админку через GitHub (OAuth для Decap CMS).
-// Все остальные адреса — обычные статические файлы сайта, Worker их не трогает
-// (см. assets.run_worker_first в wrangler.jsonc).
+// Cloudflare Worker: handles only the admin sign-in via GitHub (OAuth for Decap CMS).
+// All other URLs are regular static site files; the Worker doesn't touch them
+// (see assets.run_worker_first in wrangler.jsonc).
 //
-// Секреты задаются в Cloudflare (Settings → Variables and Secrets), в коде их нет:
-//   GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET — из GitHub OAuth App.
+// Secrets are set in Cloudflare (Settings → Variables and Secrets), not in the code:
+//   GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET — from the GitHub OAuth App.
 //
-// Поток: админка открывает окно /oauth/auth → GitHub → /oauth/callback →
-// окно передаёт ключ доступа обратно в админку (только на наши адреса).
+// Flow: the admin opens a /oauth/auth window → GitHub → /oauth/callback →
+// the window passes the access token back to the admin (only to our own origins).
 
 const SCOPE = 'public_repo,read:user';
 const STATE_COOKIE = 'oauth_state';
 
-// Откуда админке разрешено получить ключ доступа
+// Origins the admin is allowed to receive the access token on
 const ALLOWED_ORIGINS = [
   /^https:\/\/(www\.)?proposal\.photo$/,
   /^https:\/\/([a-z0-9-]+-)?proposal-photo\.krasnaok\.workers\.dev$/,
@@ -29,7 +29,7 @@ export default {
 };
 
 function auth(url, env) {
-  if (!env.GITHUB_CLIENT_ID) return text('Вход не настроен: нет GITHUB_CLIENT_ID', 500);
+  if (!env.GITHUB_CLIENT_ID) return text('Sign-in is not configured: GITHUB_CLIENT_ID is missing', 500);
   const state = crypto.randomUUID();
   const gh = new URL('https://github.com/login/oauth/authorize');
   gh.searchParams.set('client_id', env.GITHUB_CLIENT_ID);
@@ -50,7 +50,7 @@ async function callback(request, url, env) {
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
   const cookie = (request.headers.get('Cookie') || '').match(new RegExp(`${STATE_COOKIE}=([\\w-]+)`))?.[1];
-  if (!code || !state || state !== cookie) return page('error', { message: 'Вход не подтверждён. Закройте окно и попробуйте ещё раз.' });
+  if (!code || !state || state !== cookie) return page('error', { message: 'Sign-in could not be verified. Close this window and try again.' });
 
   const res = await fetch('https://github.com/login/oauth/access_token', {
     method: 'POST',
@@ -63,16 +63,16 @@ async function callback(request, url, env) {
     }),
   });
   const data = await res.json().catch(() => ({}));
-  if (!data.access_token) return page('error', { message: data.error_description || 'GitHub не выдал доступ.' });
+  if (!data.access_token) return page('error', { message: data.error_description || 'GitHub did not grant access.' });
   return page('success', { token: data.access_token, provider: 'github' });
 }
 
-// Протокол Decap CMS: окно сообщает «authorizing:github», админка отвечает,
-// и окно отправляет результат строго на адрес админки (если он в списке разрешённых).
+// Decap CMS protocol: the window announces "authorizing:github", the admin replies,
+// and the window sends the result only to the admin's origin (if it's on the allowlist).
 function page(status, payload) {
   const message = `authorization:github:${status}:${JSON.stringify(payload)}`;
   const html = `<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex">
-<title>Вход…</title></head><body><p id="m">Завершаем вход…</p><script>
+<title>Signing in…</title></head><body><p id="m">Finishing sign-in…</p><script>
 (function () {
   var allowed = ${JSON.stringify(ALLOWED_ORIGINS.map((r) => r.source))}.map(function (s) { return new RegExp(s); });
   var msg = ${JSON.stringify(message).replace(/</g, '\\u003c')};
@@ -82,7 +82,7 @@ function page(status, payload) {
     window.opener.postMessage(msg, e.origin);
     setTimeout(function () { window.close(); }, 300);
   }
-  if (!window.opener) { document.getElementById('m').textContent = 'Откройте админку и нажмите «Login with GitHub».'; return; }
+  if (!window.opener) { document.getElementById('m').textContent = 'Open the admin and click "Login with GitHub".'; return; }
   window.addEventListener('message', onMessage);
   window.opener.postMessage('authorizing:github', '*');
 })();

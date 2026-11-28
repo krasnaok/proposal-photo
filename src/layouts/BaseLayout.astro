@@ -1,6 +1,6 @@
 ---
-// Базовый шаблон всех страниц: мета-теги, canonical, Open Graph, Twitter Card,
-// Schema.org (JSON-LD), хлебные крошки, noindex для черновика.
+// Base layout for every page: meta tags, canonical, Open Graph, Twitter Card,
+// Schema.org (JSON-LD), breadcrumbs, noindex for the draft.
 import { isProduction } from '../lib/env.mjs';
 import { SITE } from '../config/site';
 import images from '../data/images.json';
@@ -8,24 +8,24 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { abs, businessSchema, personSchema, websiteSchema, breadcrumbSchema, graph, type Crumb } from '../lib/schema';
 
 interface Props {
-  /** Заголовок страницы (до ~60 символов вместе с суффиксом). */
+  /** Page title (up to ~60 characters including the suffix). */
   title: string;
-  /** true — не добавлять " | proposal.photo" (например, на главной). */
+  /** true — don't append " | proposal.photo" (e.g. on the homepage). */
   titleRaw?: boolean;
-  /** Описание для поисковиков (до ~155 символов). */
+  /** Description for search engines (up to ~155 characters). */
   description: string;
-  /** Картинка превью для соцсетей, путь из public/images/. Если нет — общая по умолчанию. */
+  /** Social preview image, path from public/images/. If omitted, the site-wide default is used. */
   image?: string;
   imageAlt?: string;
-  /** 'article' для статей блога. */
+  /** 'article' for blog posts. */
   type?: 'website' | 'article';
   publishedTime?: Date;
   modifiedTime?: Date;
-  /** Хлебные крошки. Первая — Home. Видимые крошки и разметка строятся из этого списка. */
+  /** Breadcrumbs. The first one is Home. Both the visible breadcrumbs and the markup are built from this list. */
   breadcrumbs?: Crumb[];
-  /** Дополнительная разметка страницы: Service, BlogPosting, FAQPage... */
+  /** Additional page markup: Service, BlogPosting, FAQPage... */
   schema?: (Record<string, unknown> | null)[];
-  /** Закрыть страницу от индексации (например, «Спасибо», 404). */
+  /** Block the page from indexing (e.g. "Thank you", 404). */
   noindex?: boolean;
 }
 
@@ -44,15 +44,15 @@ const {
 } = Astro.props;
 
 const fullTitle = titleRaw ? title : `${title} | ${SITE.titleSuffix}`;
-// Чистый адрес без .html, index и слэша на конце: /services/engagement
+// Clean URL without .html, index or a trailing slash: /services/engagement
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const canonical = abs(path);
 const robotsMeta = !isProduction() || noindex ? 'noindex, nofollow' : null;
 
-// Подсказки при сборке: длина title/description (ТЗ, раздел 7)
-if (fullTitle.length > 60) console.warn(`[SEO] ${path}: title длиннее 60 символов (${fullTitle.length}): "${fullTitle}"`);
-if (description.length > 160) console.warn(`[SEO] ${path}: description длиннее 155 символов (${description.length})`);
-if (description.includes('TODO-ДАННЫЕ')) console.warn(`[SEO] ${path}: description не заполнен (TODO-ДАННЫЕ)`);
+// Build-time hints: title/description length (spec, section 7)
+if (fullTitle.length > 60) console.warn(`[SEO] ${path}: title is longer than 60 characters (${fullTitle.length}): "${fullTitle}"`);
+if (description.length > 160) console.warn(`[SEO] ${path}: description is longer than 155 characters (${description.length})`);
+if (description.includes('TODO-DATA')) console.warn(`[SEO] ${path}: description is not filled in (TODO-DATA)`);
 
 const ogImagePath = image ?? SITE.defaultOgImage;
 const ogImage = ogImagePath ? abs(ogImagePath) : null;
