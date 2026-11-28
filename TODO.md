@@ -101,3 +101,6 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 7. Domain registrar and DNS access
 8. Content from the old site to move over and a list of old URLs for redirects
 9. Whether Google Business, Search Console, and Analytics are set up
+
+## Blockers
+- **2026-11-28: GitHub account `krasnaok` flagged** — profile and repo return 404 to others, Cloudflare can't see the repo (production build of PR #3 failed), `gh` CLI token invalidated. Owner enabled 2FA and contacted GitHub Support. After restore: `gh auth login`, re-run the production build in Cloudflare, check `/admin` is in English.
