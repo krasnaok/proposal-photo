@@ -1,30 +1,30 @@
-// ЕДИНЫЕ ДАННЫЕ О БИЗНЕСЕ.
-// Используются в шапке/подвале, мета-тегах и разметке Schema.org на всех страницах.
-// Меняются в админке (раздел «Настройки сайта»), хранятся в src/data/site.json.
+// SINGLE SOURCE OF BUSINESS DATA.
+// Used in the header/footer, meta tags and Schema.org markup on every page.
+// Edited in the admin ("Site settings" section), stored in src/data/site.json.
 //
 import raw from '../data/site.json';
 
-// Правило ТЗ: никаких выдуманных фактов. Пока данных нет — значение null
-// и пометка TODO-ДАННЫЕ. Поля со значением null в разметку не попадают.
+// Spec rule: no made-up facts. Until the data is available, the value is null
+// and marked TODO-DATA. Fields set to null are left out of the markup.
 
 export interface SiteConfig {
   url: string;
-  /** Название бизнеса, как в Google Business Profile. */
+  /** Business name, as in the Google Business Profile. */
   name: string | null;
-  /** Добавляется к title страниц: "Заголовок | {titleSuffix}". */
+  /** Appended to page titles: "Title | {titleSuffix}". */
   titleSuffix: string;
-  /** Короткое описание бизнеса (1–2 предложения) для разметки. */
+  /** Short business description (1–2 sentences) for the markup. */
   description: string | null;
   email: string | null;
-  /** В международном формате: +1 212 555 0100 */
+  /** In international format: +1 212 555 0100 */
   phone: string | null;
-  /** Ссылки на профили: Instagram, Facebook, The Knot, WeddingWire, Google Business... */
+  /** Profile links: Instagram, Facebook, The Knot, WeddingWire, Google Business... */
   sameAs: string[];
-  /** Логотип: путь к файлу в public/, квадрат или прямоугольник ≥ 112 px. */
+  /** Logo: file path in public/, square or rectangle ≥ 112 px. */
   logo: string | null;
-  /** Картинка превью для соцсетей по умолчанию (1200×630), путь из public/images/. */
+  /** Default social preview image (1200×630), path from public/images/. */
   defaultOgImage: string | null;
-  /** Адрес студии. Если студии нет — null, тогда указываем только areaServed. */
+  /** Studio address. If there is no studio, null, and only areaServed is used. */
   address: {
     streetAddress: string;
     addressLocality: string;
@@ -32,22 +32,22 @@ export interface SiteConfig {
     postalCode: string;
     addressCountry: string;
   } | null;
-  /** Районы и города, где проходят съёмки. */
+  /** Neighborhoods and cities where shoots take place. */
   areaServed: string[];
   priceRange: string | null;
-  /** Владелец/фотограф — для разметки Person и автора статей. */
+  /** Owner/photographer — for the Person markup and article author. */
   owner: {
     name: string;
     jobTitle: string | null;
     image: string | null;
     sameAs: string[];
   } | null;
-  /** Ник в X/Twitter для Twitter Card, например "@proposalphoto". */
+  /** X/Twitter handle for the Twitter Card, e.g. "@proposalphoto". */
   twitterHandle: string | null;
 }
 
-// Значения редактируются в админке: «Настройки сайта» -> src/data/site.json.
-// Пустые поля превращаются в null и в разметку не попадают.
+// Values are edited in the admin: "Site settings" -> src/data/site.json.
+// Empty fields become null and are left out of the markup.
 const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
 const list = (v: unknown) => (Array.isArray(v) ? v.map(str).filter((x): x is string => !!x) : []);
 
@@ -56,15 +56,15 @@ const ownerName = str(raw.owner?.name);
 
 export const SITE: SiteConfig = {
   url: 'https://proposal.photo',
-  name: str(raw.name), // TODO-ДАННЫЕ
+  name: str(raw.name), // TODO-DATA
   titleSuffix: str(raw.titleSuffix) ?? 'proposal.photo',
-  description: str(raw.description), // TODO-ДАННЫЕ
-  email: str(raw.email), // TODO-ДАННЫЕ
-  phone: str(raw.phone), // TODO-ДАННЫЕ
-  sameAs: list(raw.sameAs), // TODO-ДАННЫЕ
-  logo: str(raw.logo), // TODO-ДАННЫЕ
-  defaultOgImage: str(raw.defaultOgImage), // TODO-ДАННЫЕ
-  // Адрес учитывается, только если заполнены улица и город
+  description: str(raw.description), // TODO-DATA
+  email: str(raw.email), // TODO-DATA
+  phone: str(raw.phone), // TODO-DATA
+  sameAs: list(raw.sameAs), // TODO-DATA
+  logo: str(raw.logo), // TODO-DATA
+  defaultOgImage: str(raw.defaultOgImage), // TODO-DATA
+  // The address is used only if the street and city are filled in
   address:
     addr && str(addr.streetAddress) && str(addr.addressLocality)
       ? {
@@ -75,10 +75,10 @@ export const SITE: SiteConfig = {
           addressCountry: addr.addressCountry?.trim() || 'US',
         }
       : null,
-  areaServed: list(raw.areaServed), // TODO-ДАННЫЕ
-  priceRange: str(raw.priceRange), // TODO-ДАННЫЕ
+  areaServed: list(raw.areaServed), // TODO-DATA
+  priceRange: str(raw.priceRange), // TODO-DATA
   owner: ownerName
     ? { name: ownerName, jobTitle: str(raw.owner.jobTitle), image: str(raw.owner.image), sameAs: list(raw.owner.sameAs) }
-    : null, // TODO-ДАННЫЕ
+    : null, // TODO-DATA
   twitterHandle: str(raw.twitterHandle),
 };

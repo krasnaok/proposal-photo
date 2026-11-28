@@ -1,26 +1,26 @@
-# Админка Decap CMS (ТЗ, раздел 9). Поля совпадают со схемой src/content.config.ts.
-# Все сохранения идут в ветку draft. На рабочий сайт — только через Pull request.
+# Decap CMS admin (spec, section 9). Fields match the schema in src/content.config.ts.
+# Every save goes to the draft branch. The live site is updated only through a pull request.
 
 backend:
   name: github
   repo: krasnaok/proposal-photo
   branch: draft
-  # Вход через GitHub обрабатывает наш Worker (worker/index.js), маршрут /oauth/auth
+  # GitHub login is handled by our Worker (worker/index.js), route /oauth/auth
   base_url: https://proposal-photo.krasnaok.workers.dev
   auth_endpoint: oauth/auth
   commit_messages:
-    create: 'Админка: создано «{{slug}}» ({{collection}})'
-    update: 'Админка: изменено «{{slug}}» ({{collection}})'
-    delete: 'Админка: удалено «{{slug}}» ({{collection}})'
-    uploadMedia: 'Админка: загружено фото {{path}}'
-    deleteMedia: 'Админка: удалено фото {{path}}'
+    create: 'Admin: create "{{slug}}" ({{collection}})'
+    update: 'Admin: update "{{slug}}" ({{collection}})'
+    delete: 'Admin: delete "{{slug}}" ({{collection}})'
+    uploadMedia: 'Admin: upload {{path}}'
+    deleteMedia: 'Admin: delete {{path}}'
 
 locale: en
 site_url: https://draft-proposal-photo.krasnaok.workers.dev
 display_url: https://draft-proposal-photo.krasnaok.workers.dev
 logo_url: ''
 
-# Фото, загруженные вне материалов. Любые JPG/PNG автоматически сжимаются в WebP (GitHub Actions).
+# Photos uploaded outside a specific entry. Any JPG/PNG is converted to WebP automatically (GitHub Actions).
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
@@ -30,10 +30,10 @@ slug:
   sanitize_replacement: '-'
 
 collections:
-  # ───────────────────────── СТАТЬИ ─────────────────────────
+  # ───────────────────────── BLOG ─────────────────────────
   - name: blog
-    label: Статьи блога
-    label_singular: Статья
+    label: Blog posts
+    label_singular: Blog post
     folder: src/content/blog
     create: true
     slug: '{{slug}}'
@@ -44,23 +44,23 @@ collections:
     summary: '{{title}} — {{date}}'
     sortable_fields: [date, title]
     fields:
-      - &title { label: 'Заголовок (title)', name: title, widget: string, hint: 'До 60 символов. Главный запрос в начале: «Central Park Proposal Photographer…»', pattern: ['^.{5,70}$', 'От 5 до 70 символов'] }
-      - &description { label: 'Описание для Google (description)', name: description, widget: text, hint: '120–155 символов. Что человек найдёт на странице. Показывается в поиске.', pattern: ['^[\s\S]{50,160}$', 'От 50 до 160 символов'] }
-      - { label: 'Дата публикации', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
-      - { label: 'Дата обновления', name: updated, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false, required: false, hint: 'Ставьте при заметной правке статьи' }
-      - { label: 'Автор', name: author, widget: string, hint: 'Имя автора, как на странице «О нас»' }
-      - { label: 'Рубрика', name: category, widget: string, hint: 'Например: Proposal Ideas, Locations, Tips' }
-      - { label: 'Теги', name: tags, widget: list, required: false, hint: 'Через запятую' }
-      - &cover { label: 'Главное фото', name: cover, widget: image, choose_url: false, hint: 'JPG, PNG или HEIC, минимум 1200 px по длинной стороне (лучше оригинал 2000+ px), до 20 МБ. Большие фото сайт сам уменьшит до 1600 px и сожмёт в WebP за ~1 минуту.' }
-      - &cover_alt { label: 'Описание главного фото (alt)', name: cover_alt, widget: string, hint: 'Что на фото, по-английски: «Couple kissing after proposal at Bow Bridge, Central Park»', pattern: ['^.{3,}$', 'Обязательно опишите фото'] }
-      - { label: 'Текст статьи', name: body, widget: markdown, hint: 'Начните с короткого прямого ответа (2–4 предложения). У каждой картинки в тексте заполните описание (alt).' }
-      - &faq { label: 'Вопросы и ответы (FAQ)', name: faq, widget: list, required: false, summary: '{{fields.question}}', fields: [ { label: 'Вопрос', name: question, widget: string }, { label: 'Ответ', name: answer, widget: text } ] }
-      - &draft { label: 'Скрыть с сайта (черновик)', name: draft, widget: boolean, default: false, required: false }
+      - &title { label: 'Title', name: title, widget: string, hint: 'Up to 60 characters. Put the main search phrase first, e.g. "Central Park Proposal Photographer…"', pattern: ['^.{5,70}$', 'Must be 5–70 characters'] }
+      - &description { label: 'Meta description (for Google)', name: description, widget: text, hint: '120–155 characters. What the reader will find on this page. Shown in search results.', pattern: ['^[\s\S]{50,160}$', 'Must be 50–160 characters'] }
+      - { label: 'Publish date', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: 'Last updated', name: updated, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false, required: false, hint: 'Set this when you make a meaningful update to the post' }
+      - { label: 'Author', name: author, widget: string, hint: 'Author name, as shown on the About page' }
+      - { label: 'Category', name: category, widget: string, hint: 'e.g. Proposal Ideas, Locations, Tips' }
+      - { label: 'Tags', name: tags, widget: list, required: false, hint: 'Comma-separated' }
+      - &cover { label: 'Cover photo', name: cover, widget: image, choose_url: false, hint: 'JPG, PNG or HEIC, at least 1200 px on the long side (originals 2000+ px are best), up to 20 MB. Larger photos are automatically resized to 1600 px and converted to WebP within about a minute.' }
+      - &cover_alt { label: 'Cover photo description (alt text)', name: cover_alt, widget: string, hint: 'Describe what is in the photo and where, e.g. "Couple kissing after a proposal at Bow Bridge, Central Park"', pattern: ['^.{3,}$', 'Please describe the photo'] }
+      - { label: 'Body', name: body, widget: markdown, hint: 'Start with a short, direct answer (2–4 sentences). Add a description (alt text) to every image in the text.' }
+      - &faq { label: 'FAQ', name: faq, widget: list, required: false, summary: '{{fields.question}}', fields: [ { label: 'Question', name: question, widget: string }, { label: 'Answer', name: answer, widget: text } ] }
+      - &draft { label: 'Hide from site (draft)', name: draft, widget: boolean, default: false, required: false }
 
-  # ───────────────────────── ПОРТФОЛИО ─────────────────────────
+  # ───────────────────────── PORTFOLIO ─────────────────────────
   - name: portfolio
-    label: Портфолио (съёмки)
-    label_singular: Съёмка
+    label: Portfolio
+    label_singular: Session
     folder: src/content/portfolio
     create: true
     slug: '{{slug}}'
@@ -72,25 +72,25 @@ collections:
     fields:
       - *title
       - *description
-      - { label: 'Дата съёмки', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
-      - { label: 'Локация', name: location, widget: relation, collection: locations, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false }
+      - { label: 'Session date', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: 'Location', name: location, widget: relation, collection: locations, search_fields: [title], value_field: '{{slug}}', display_fields: [title], required: false }
       - *cover
       - *cover_alt
-      - label: 'Галерея'
+      - label: 'Gallery'
         name: gallery
         widget: list
         required: false
         summary: '{{fields.alt}}'
         fields:
-          - { label: 'Фото', name: image, widget: image, choose_url: false, hint: 'JPG, PNG или HEIC, минимум 1200 px по длинной стороне (лучше оригинал 2000+ px), до 20 МБ. Большие фото сайт сам уменьшит до 1600 px и сожмёт в WebP за ~1 минуту.' }
-          - { label: 'Описание фото (alt)', name: alt, widget: string, pattern: ['^.{3,}$', 'Обязательно опишите фото'] }
-      - { label: 'История съёмки', name: body, widget: markdown, required: false }
+          - { label: 'Photo', name: image, widget: image, choose_url: false, hint: 'JPG, PNG or HEIC, at least 1200 px on the long side (originals 2000+ px are best), up to 20 MB. Larger photos are automatically resized to 1600 px and converted to WebP within about a minute.' }
+          - { label: 'Photo description (alt text)', name: alt, widget: string, pattern: ['^.{3,}$', 'Please describe the photo'] }
+      - { label: 'Story', name: body, widget: markdown, required: false }
       - *draft
 
-  # ───────────────────────── УСЛУГИ ─────────────────────────
+  # ───────────────────────── SERVICES ─────────────────────────
   - name: services
-    label: Услуги
-    label_singular: Услуга
+    label: Services
+    label_singular: Service
     folder: src/content/services
     create: true
     slug: '{{slug}}'
@@ -101,19 +101,19 @@ collections:
     fields:
       - *title
       - *description
-      - &summary { label: 'Короткий ответ', name: summary, widget: text, hint: '2–4 предложения в начале страницы: что это, для кого, сколько стоит. Это читают Google и ИИ-поиск.', pattern: ['^[\s\S]{50,}$', 'Минимум 50 символов'] }
-      - { label: 'Цена', name: price, widget: string, required: false, hint: 'Например «from $650» или «Price on request». Только реальные цены.' }
-      - { label: 'Порядок в списке', name: order, widget: number, value_type: int, default: 100, required: false }
+      - &summary { label: 'Short answer', name: summary, widget: text, hint: '2–4 sentences at the top of the page: what it is, who it is for, what it costs. Google and AI search read this first.', pattern: ['^[\s\S]{50,}$', 'At least 50 characters'] }
+      - { label: 'Price', name: price, widget: string, required: false, hint: 'e.g. "from $650" or "Price on request". Real prices only.' }
+      - { label: 'Sort order', name: order, widget: number, value_type: int, default: 100, required: false }
       - *cover
       - *cover_alt
-      - { label: 'Описание услуги', name: body, widget: markdown }
+      - { label: 'Service description', name: body, widget: markdown }
       - *faq
       - *draft
 
-  # ───────────────────────── ЛОКАЦИИ ─────────────────────────
+  # ───────────────────────── LOCATIONS ─────────────────────────
   - name: locations
-    label: Локации
-    label_singular: Локация
+    label: Locations
+    label_singular: Location
     folder: src/content/locations
     create: true
     slug: '{{slug}}'
@@ -125,19 +125,19 @@ collections:
       - *title
       - *description
       - *summary
-      - { label: 'Адрес или ориентир', name: address, widget: string, required: false, hint: 'Например «Bow Bridge, Central Park, New York, NY»' }
-      - { label: 'Широта (для карты)', name: lat, widget: number, value_type: float, required: false, hint: 'Из Google Maps: правый клик по месту → первые цифры' }
-      - { label: 'Долгота (для карты)', name: lng, widget: number, value_type: float, required: false }
+      - { label: 'Address or landmark', name: address, widget: string, required: false, hint: 'e.g. "Bow Bridge, Central Park, New York, NY"' }
+      - { label: 'Latitude (for the map)', name: lat, widget: number, value_type: float, required: false, hint: 'In Google Maps, right-click the spot — the first number' }
+      - { label: 'Longitude (for the map)', name: lng, widget: number, value_type: float, required: false, hint: 'The second number' }
       - *cover
       - *cover_alt
-      - { label: 'Описание локации', name: body, widget: markdown }
+      - { label: 'Location description', name: body, widget: markdown }
       - *faq
       - *draft
 
-  # ───────────────────────── ОТЗЫВЫ ─────────────────────────
+  # ───────────────────────── REVIEWS ─────────────────────────
   - name: reviews
-    label: Отзывы
-    label_singular: Отзыв
+    label: Reviews
+    label_singular: Review
     folder: src/content/reviews
     create: true
     slug: '{{year}}-{{slug}}'
@@ -146,18 +146,18 @@ collections:
     format: frontmatter
     summary: '{{name}} — {{date}}'
     fields:
-      - { label: 'Имя клиента', name: name, widget: string, hint: 'Как разрешил клиент: «Anna & Mike»' }
-      - { label: 'Текст отзыва', name: text, widget: text, hint: 'Только настоящий отзыв, без правок по смыслу' }
-      - { label: 'Дата', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
-      - { label: 'Источник', name: source, widget: string, required: false, hint: 'Google, The Knot, WeddingWire, Instagram...' }
-      - { label: 'Ссылка на отзыв', name: source_url, widget: string, required: false }
-      - { label: 'Оценка (1–5)', name: rating, widget: number, value_type: int, min: 1, max: 5, required: false, hint: 'Только если клиент сам поставил оценку' }
+      - { label: 'Client name', name: name, widget: string, hint: 'As the client agreed to be shown, e.g. "Anna & Mike"' }
+      - { label: 'Review text', name: text, widget: text, hint: 'Real reviews only, without changing the meaning' }
+      - { label: 'Date', name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+      - { label: 'Source', name: source, widget: string, required: false, hint: 'Google, The Knot, WeddingWire, Instagram...' }
+      - { label: 'Link to the review', name: source_url, widget: string, required: false }
+      - { label: 'Rating (1–5)', name: rating, widget: number, value_type: int, min: 1, max: 5, required: false, hint: 'Only if the client gave a rating themselves' }
       - *draft
 
   # ───────────────────────── FAQ ─────────────────────────
   - name: faq
-    label: Вопросы и ответы (общие)
-    label_singular: Вопрос
+    label: FAQ (general)
+    label_singular: Question
     folder: src/content/faq
     create: true
     slug: '{{slug}}'
@@ -166,53 +166,53 @@ collections:
     format: frontmatter
     summary: '{{question}}'
     fields:
-      - { label: 'Вопрос', name: question, widget: string, hint: 'Как спрашивают клиенты: «How much does a proposal photographer cost in NYC?»' }
-      - { label: 'Ответ', name: answer, widget: text, hint: 'Прямой ответ в первом предложении' }
-      - { label: 'Порядок', name: order, widget: number, value_type: int, default: 100, required: false }
+      - { label: 'Question', name: question, widget: string, hint: 'Phrase it the way clients ask, e.g. "How much does a proposal photographer cost in NYC?"' }
+      - { label: 'Answer', name: answer, widget: text, hint: 'Give the direct answer in the first sentence' }
+      - { label: 'Sort order', name: order, widget: number, value_type: int, default: 100, required: false }
       - *draft
 
-  # ───────────────────────── НАСТРОЙКИ ─────────────────────────
+  # ───────────────────────── SETTINGS ─────────────────────────
   - name: settings
-    label: Настройки сайта
+    label: Site settings
     editor: { preview: false }
     files:
       - name: site
-        label: Контакты и данные бизнеса
+        label: Contacts & business info
         file: src/data/site.json
         format: json
         media_folder: '/public/images/site'
         public_folder: '/images/site'
         fields:
-          - { label: 'Название бизнеса', name: name, widget: string, required: false, hint: 'Точно как в Google Business Profile' }
-          - { label: 'Подпись в заголовках страниц', name: titleSuffix, widget: string, hint: 'Добавляется в конец title: «… | proposal.photo»' }
-          - { label: 'Описание бизнеса', name: description, widget: text, required: false, hint: '1–2 предложения' }
-          - { label: 'Почта', name: email, widget: string, required: false }
-          - { label: 'Телефон', name: phone, widget: string, required: false, hint: 'В формате +1 212 555 0100' }
-          - { label: 'Соцсети и каталоги (ссылки)', name: sameAs, widget: list, required: false, field: { label: 'Ссылка', name: url, widget: string } }
-          - { label: 'Логотип', name: logo, widget: image, required: false, choose_url: false }
-          - { label: 'Картинка превью для соцсетей (1200×630)', name: defaultOgImage, widget: image, required: false, choose_url: false }
-          - label: 'Адрес студии'
+          - { label: 'Business name', name: name, widget: string, required: false, hint: 'Exactly as in your Google Business Profile' }
+          - { label: 'Title suffix', name: titleSuffix, widget: string, hint: 'Added to the end of page titles: "… | proposal.photo"' }
+          - { label: 'Business description', name: description, widget: text, required: false, hint: '1–2 sentences' }
+          - { label: 'Email', name: email, widget: string, required: false }
+          - { label: 'Phone', name: phone, widget: string, required: false, hint: 'Format: +1 212 555 0100' }
+          - { label: 'Social profiles & directories (links)', name: sameAs, widget: list, required: false, field: { label: 'Link', name: url, widget: string } }
+          - { label: 'Logo', name: logo, widget: image, required: false, choose_url: false }
+          - { label: 'Social share image (1200×630)', name: defaultOgImage, widget: image, required: false, choose_url: false }
+          - label: 'Studio address'
             name: address
             widget: object
             required: false
             collapsed: true
-            hint: 'Оставьте пустым, если студии нет — тогда укажите районы ниже'
+            hint: 'Leave empty if you have no studio — list your service areas below instead'
             fields:
-              - { label: 'Улица, дом', name: streetAddress, widget: string, required: false }
-              - { label: 'Город', name: addressLocality, widget: string, required: false }
-              - { label: 'Штат', name: addressRegion, widget: string, required: false }
-              - { label: 'Индекс', name: postalCode, widget: string, required: false }
-              - { label: 'Страна', name: addressCountry, widget: string, required: false, default: 'US' }
-          - { label: 'Районы съёмок', name: areaServed, widget: list, required: false, field: { label: 'Район', name: area, widget: string } }
-          - { label: 'Уровень цен', name: priceRange, widget: string, required: false, hint: 'Например «$$» или «$500–$1500»' }
-          - label: 'Фотограф'
+              - { label: 'Street address', name: streetAddress, widget: string, required: false }
+              - { label: 'City', name: addressLocality, widget: string, required: false }
+              - { label: 'State', name: addressRegion, widget: string, required: false }
+              - { label: 'ZIP code', name: postalCode, widget: string, required: false }
+              - { label: 'Country', name: addressCountry, widget: string, required: false, default: 'US' }
+          - { label: 'Service areas', name: areaServed, widget: list, required: false, field: { label: 'Area', name: area, widget: string } }
+          - { label: 'Price range', name: priceRange, widget: string, required: false, hint: 'e.g. "$$" or "$500–$1,500"' }
+          - label: 'Photographer'
             name: owner
             widget: object
             required: false
             collapsed: true
             fields:
-              - { label: 'Имя', name: name, widget: string, required: false }
-              - { label: 'Должность', name: jobTitle, widget: string, required: false }
-              - { label: 'Фото', name: image, widget: image, required: false, choose_url: false }
-              - { label: 'Личные соцсети', name: sameAs, widget: list, required: false, field: { label: 'Ссылка', name: url, widget: string } }
-          - { label: 'X / Twitter (ник)', name: twitterHandle, widget: string, required: false }
+              - { label: 'Name', name: name, widget: string, required: false }
+              - { label: 'Job title', name: jobTitle, widget: string, required: false }
+              - { label: 'Photo', name: image, widget: image, required: false, choose_url: false }
+              - { label: 'Personal social profiles', name: sameAs, widget: list, required: false, field: { label: 'Link', name: url, widget: string } }
+          - { label: 'X / Twitter handle', name: twitterHandle, widget: string, required: false }

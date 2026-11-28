@@ -1,39 +1,39 @@
 #!/usr/bin/env node
-// Подготовка фото для сайта (ТЗ, раздел 6). Запуск: npm run images
+// Prepares photos for the site (spec, section 6). Run: npm run images
 //
-// Работает в двух местах:
-//   А. Папка images-src/ на компьютере. Кладёте туда обычные JPG/PNG/HEIC
-//      (можно с подпапками) — готовые WebP появляются в public/images/
-//      с той же структурой. Оригиналы в репозиторий не попадают (.gitignore).
-//   Б. Сама папка public/images/. Сюда попадают фото, загруженные через админку.
-//      Любой не-WebP файл (или слишком большой WebP) сжимается на месте,
-//      оригинал удаляется, а ссылки на него в материалах (src/content/,
-//      src/data/) заменяются на новый адрес. Этот режим автоматически
-//      запускает GitHub (.github/workflows/optimize-images.yml) после
-//      каждого сохранения в админке.
+// Works in two places:
+//   A. The images-src/ folder on your computer. Drop regular JPG/PNG/HEIC files there
+//      (subfolders are fine) — ready-made WebP files appear in public/images/
+//      with the same structure. Originals are not committed to the repo (.gitignore).
+//   B. The public/images/ folder itself. Photos uploaded through the admin land here.
+//      Any non-WebP file (or an oversized WebP) is compressed in place,
+//      the original is deleted, and references to it in the content (src/content/,
+//      src/data/) are replaced with the new URL. GitHub runs this mode
+//      automatically (.github/workflows/optimize-images.yml) after
+//      every save in the admin.
 //
-// Правила для всех фото:
-//   - один WebP, длинная сторона не больше MAX_SIDE, качество QUALITY;
-//   - фото меньше MIN_SIDE по длинной стороне не принимаются (кроме папки images/site/);
-//   - имя латиницей, маленькими буквами, через дефис
+// Rules for all photos:
+//   - a single WebP, long side no larger than MAX_SIDE, quality QUALITY;
+//   - photos smaller than MIN_SIDE on the long side are rejected (except in images/site/);
+//   - Latin-only, lowercase, hyphenated file names
 //     ("Предложение Central Park 01.JPG" -> "predlozhenie-central-park-01.webp");
-//   - метаданные (EXIF, GPS, модель камеры) удаляются;
-//   - ширина и высота всех картинок записываются в src/data/images.json.
+//   - metadata (EXIF, GPS, camera model) is stripped;
+//   - width and height of every image are written to src/data/images.json.
 
 import { readdir, stat, mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const MAX_SIDE = 1600; // px, длинная сторона: больше — уменьшаем
-const MIN_SIDE = 1200; // px, длинная сторона: меньше — не принимаем (размыто на экране)
-// Папки, где маленькие картинки разрешены (логотип, иконки)
+const MAX_SIDE = 1600; // px, long side: anything larger is downscaled
+const MIN_SIDE = 1200; // px, long side: anything smaller is rejected (looks blurry on screen)
+// Folders where small images are allowed (logo, icons)
 const SMALL_OK = [/^\/images\/site\//];
-const QUALITY = 78; // качество WebP (0–100)
+const QUALITY = 78; // WebP quality (0–100)
 const SRC_DIR = 'images-src';
 const PUBLIC_DIR = 'public';
 const OUT_DIR = 'public/images';
 const MANIFEST = 'src/data/images.json';
-const REF_DIRS = ['src/content', 'src/data']; // где искать ссылки на картинки
+const REF_DIRS = ['src/content', 'src/data']; // where to look for image references
 const REF_EXT = new Set(['.md', '.mdx', '.mdoc', '.json', '.yaml', '.yml']);
 const INPUT_EXT = new Set(['.jpg', '.jpeg', '.png', '.tif', '.tiff', '.heic', '.heif', '.webp', '.avif', '.gif']);
 
@@ -88,7 +88,7 @@ async function mtime(file) {
 const kb = (bytes) => `${Math.round(bytes / 1024)} KB`;
 const toUrl = (file) => '/' + path.relative(PUBLIC_DIR, file).split(path.sep).join('/');
 
-/** Путь "a/B C/Фото 1.JPG" -> "a/b-c/foto-1.webp" (каждая часть латиницей). */
+/** Path "a/B C/Фото 1.JPG" -> "a/b-c/foto-1.webp" (each part in Latin characters). */
 function webpRelPath(rel) {
   const parts = rel.split(path.sep);
   const file = parts.pop();
@@ -101,7 +101,7 @@ async function encode(src, out) {
   const tmp = `${out}.tmp-${process.pid}`;
   await mkdir(path.dirname(out), { recursive: true });
   const info = await sharp(src)
-    .rotate() // учесть ориентацию из EXIF; сами метаданные не сохраняются
+    .rotate() // apply the EXIF orientation; the metadata itself is not kept
     .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
     .webp({ quality: QUALITY, effort: 5 })
     .toFile(tmp);
@@ -109,13 +109,13 @@ async function encode(src, out) {
   return info;
 }
 
-/** Ошибка, если фото слишком маленькое; иначе null. */
+/** An error if the photo is too small; otherwise null. */
 async function sizeProblem(input, url) {
   if (SMALL_OK.some((re) => re.test(url))) return null;
   const meta = await sharp(input).metadata();
   const side = Math.max(meta.width ?? 0, meta.height ?? 0);
   if (side >= MIN_SIDE) return null;
-  return `слишком маленькое фото: ${meta.width}×${meta.height} px. Нужно минимум ${MIN_SIDE} px по длинной стороне — загрузите оригинал в большем размере`;
+  return `photo is too small: ${meta.width}×${meta.height} px. At least ${MIN_SIDE} px on the long side is required — upload a larger original`;
 }
 
 async function main() {
@@ -126,12 +126,12 @@ async function main() {
 
   const stats = { converted: 0, skipped: 0, inBytes: 0, outBytes: 0 };
   const errors = [];
-  const renamed = new Map(); // старый адрес -> новый адрес (для замены ссылок)
-  const claimed = new Map(); // новый адрес -> откуда (ловим совпадения имён)
+  const renamed = new Map(); // old URL -> new URL (for replacing references)
+  const claimed = new Map(); // new URL -> source (to catch name collisions)
 
   const claim = (url, from) => {
     if (claimed.has(url) && claimed.get(url) !== from) {
-      errors.push(`${from}: даёт то же имя, что и ${claimed.get(url)} -> ${url}. Переименуйте один из файлов`);
+      errors.push(`${from}: produces the same name as ${claimed.get(url)} -> ${url}. Rename one of the files`);
       return false;
     }
     claimed.set(url, from);
@@ -147,12 +147,12 @@ async function main() {
     console.log(`✓ ${src} -> ${url}  ${info.width}×${info.height}, ${kb(inSize)} -> ${kb(info.size)}`);
   };
 
-  // --- А. images-src/ -> public/images/
+  // --- A. images-src/ -> public/images/
   for await (const src of walk(SRC_DIR, INPUT_EXT)) {
     const rel = path.relative(SRC_DIR, src);
     const outRel = webpRelPath(rel);
     if (!outRel) {
-      errors.push(`${src}: не получилось сделать имя латиницей — переименуйте файл`);
+      errors.push(`${src}: couldn't convert the name to Latin characters — rename the file`);
       continue;
     }
     const out = path.join(OUT_DIR, outRel);
@@ -174,27 +174,27 @@ async function main() {
     }
   }
 
-  // --- Б. public/images/: загруженные через админку
+  // --- B. public/images/: uploaded through the admin
   for await (const file of walk(OUT_DIR, INPUT_EXT)) {
     const url = toUrl(file);
     const isWebp = path.extname(file).toLowerCase() === '.webp';
     const outRel = webpRelPath(path.relative(OUT_DIR, file));
     if (!outRel) {
-      errors.push(`${file}: не получилось сделать имя латиницей — переименуйте файл`);
+      errors.push(`${file}: couldn't convert the name to Latin characters — rename the file`);
       continue;
     }
     const out = path.join(OUT_DIR, outRel);
     const newUrl = toUrl(out);
 
-    // Уже готовый WebP с правильным именем
+    // Already a finished WebP with the correct name
     if (isWebp && out === file && manifest[url]) {
       claim(url, file);
       stats.skipped++;
       continue;
     }
 
-    // Новое фото: проверяем, что оно не слишком маленькое.
-    // Маленькое не сжимаем и не добавляем в список — боевой сайт с ним не соберётся.
+    // New photo: check that it isn't too small.
+    // A small one is neither compressed nor added to the list — the production site won't build with it.
     try {
       const problem = await sizeProblem(file, newUrl);
       if (problem) {
@@ -202,7 +202,7 @@ async function main() {
         continue;
       }
     } catch (err) {
-      errors.push(`${file}: не удалось прочитать фото (${err.message})`);
+      errors.push(`${file}: couldn't read the photo (${err.message})`);
       continue;
     }
 
@@ -211,14 +211,14 @@ async function main() {
       if (meta && Math.max(meta.width, meta.height) <= MAX_SIDE && !meta.exif) {
         claim(url, file);
         manifest[url] = { width: meta.width, height: meta.height };
-        console.log(`✓ ${file}: уже готов, ${meta.width}×${meta.height}`);
+        console.log(`✓ ${file}: already done, ${meta.width}×${meta.height}`);
         continue;
       }
     }
 
     if (!claim(newUrl, file)) continue;
     try {
-      const buf = await readFile(file); // читаем в память: исходник и результат могут совпадать
+      const buf = await readFile(file); // read into memory: the source and the output may be the same file
       const info = await encode(buf, out);
       if (out !== file) {
         await rm(file);
@@ -235,7 +235,7 @@ async function main() {
     }
   }
 
-  // --- Замена ссылок на переименованные файлы в материалах
+  // --- Replace references to renamed files in the content
   if (renamed.size) {
     for (const dir of REF_DIRS) {
       for await (const f of walk(dir, REF_EXT)) {
@@ -245,19 +245,19 @@ async function main() {
         for (const [from, to] of renamed) {
           for (const variant of new Set([from, encodeURI(from), from.replace(/ /g, '%20')])) {
             next = next.split(variant).join(to);
-            // ссылки без ведущего слэша (images/...) тоже встречаются
+            // references without a leading slash (images/...) occur too
             next = next.split(variant.slice(1)).join(to.slice(1));
           }
         }
         if (next !== text) {
           await writeFile(f, next);
-          console.log(`↻ ссылки обновлены: ${f}`);
+          console.log(`↻ references updated: ${f}`);
         }
       }
     }
   }
 
-  // Убираем из списка картинки, которых больше нет
+  // Remove images that no longer exist from the list
   for (const key of Object.keys(manifest)) {
     if (!(await exists(path.join(PUBLIC_DIR, key)))) delete manifest[key];
   }
@@ -266,23 +266,23 @@ async function main() {
   await writeFile(MANIFEST, JSON.stringify(sorted, null, 2) + '\n');
 
   console.log(
-    `\nГотово: обработано ${stats.converted}, без изменений ${stats.skipped}, всего картинок на сайте ${Object.keys(sorted).length}.`,
+    `\nDone: processed ${stats.converted}, unchanged ${stats.skipped}, total images on the site ${Object.keys(sorted).length}.`,
   );
   if (stats.converted) {
-    console.log(`Вес: было ${kb(stats.inBytes)}, стало ${kb(stats.outBytes)} (в среднем ${kb(stats.outBytes / stats.converted)} на фото).`);
+    console.log(`Size: before ${kb(stats.inBytes)}, after ${kb(stats.outBytes)} (average ${kb(stats.outBytes / stats.converted)} per photo).`);
   }
   if (errors.length) {
-    console.log(`\n⚠ Ошибки (${errors.length}):`);
+    console.log(`\n⚠ Errors (${errors.length}):`);
     errors.forEach((e) => console.log(`  - ${e}`));
     process.exitCode = 1;
   }
 
-  // Отчёт на странице запуска в GitHub (вкладка Actions)
+  // Summary on the GitHub run page (Actions tab)
   if (process.env.GITHUB_STEP_SUMMARY) {
     const lines = errors.length
-      ? ['## ⚠ Некоторые фото не приняты', '', ...errors.map((e) => `- ${e}`), '',
-         'Что сделать: в админке удалите эти фото из материала и загрузите оригиналы большего размера.']
-      : [`## ✅ Фото готовы`, '', `Обработано: ${stats.converted}. Всего картинок на сайте: ${Object.keys(sorted).length}.`];
+      ? ['## ⚠ Some photos were rejected', '', ...errors.map((e) => `- ${e}`), '',
+         'What to do: in the admin, remove these photos from the content and upload larger originals.']
+      : [`## ✅ Photos ready`, '', `Processed: ${stats.converted}. Total images on the site: ${Object.keys(sorted).length}.`];
     await writeFile(process.env.GITHUB_STEP_SUMMARY, lines.join('\n') + '\n', { flag: 'a' });
   }
 }

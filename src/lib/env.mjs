@@ -1,13 +1,13 @@
-// Единственное место, где решается: это боевой сайт или нет.
+// The single place that decides whether this is the production site.
 //
-// Боевым считается ТОЛЬКО сборка ветки `main` в Cloudflare Workers Builds
-// (переменная WORKERS_CI_BRANCH выставляется Cloudflare автоматически).
-// Всё остальное (ветка draft, временные ветки, локальная сборка) — черновик:
-// получает noindex в <meta>, заголовок X-Robots-Tag и robots.txt с запретом.
-// По умолчанию сайт ЗАКРЫТ от индексации — так ошибка настройки не выпустит
-// черновик в Google.
+// ONLY a build of the `main` branch in Cloudflare Workers Builds counts as production
+// (Cloudflare sets the WORKERS_CI_BRANCH variable automatically).
+// Everything else (the draft branch, temporary branches, local builds) is a draft:
+// it gets noindex in <meta>, an X-Robots-Tag header and a disallowing robots.txt.
+// By default the site is BLOCKED from indexing, so a misconfiguration can't leak
+// the draft into Google.
 //
-// Для локальной проверки боевой сборки: SITE_ENV=production npm run build
+// To test a production build locally: SITE_ENV=production npm run build
 
 export const PRODUCTION_BRANCH = 'main';
 

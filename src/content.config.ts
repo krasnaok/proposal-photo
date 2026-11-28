@@ -1,16 +1,16 @@
-// Коллекции материалов (ТЗ, раздел 9). Те же поля — в админке: public/admin/config.yml.
-// Если обязательное поле пустое, сборка остановится с понятной ошибкой,
-// и неполный материал не попадёт на сайт.
+// Content collections (spec, section 9). The same fields are in the admin: public/admin/config.yml.
+// If a required field is empty, the build stops with a clear error,
+// so incomplete content never reaches the site.
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
-const title = z.string().min(5, 'Заголовок слишком короткий').max(70, 'Заголовок длиннее 70 символов');
-const description = z.string().min(50, 'Описание короче 50 символов').max(160, 'Описание длиннее 160 символов');
-const image = z.string().regex(/^\/images\//, 'Картинка должна лежать в /images/');
-const alt = z.string().min(3, 'Заполните описание картинки (alt)');
+const title = z.string().min(5, 'Title is too short').max(70, 'Title is longer than 70 characters');
+const description = z.string().min(50, 'Description is shorter than 50 characters').max(160, 'Description is longer than 160 characters');
+const image = z.string().regex(/^\/images\//, 'Image must be in /images/');
+const alt = z.string().min(3, 'Fill in the image description (alt)');
 const faqItem = z.object({ question: z.string().min(3), answer: z.string().min(3) });
-const draft = z.boolean().default(false); // true — материал не публикуется
+const draft = z.boolean().default(false); // true — the item is not published
 
 const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
@@ -35,7 +35,7 @@ const portfolio = defineCollection({
     title,
     description,
     date: z.coerce.date(),
-    location: z.string().optional(), // slug локации
+    location: z.string().optional(), // location slug
     cover: image,
     cover_alt: alt,
     gallery: z.array(z.object({ image, alt })).default([]),
@@ -48,7 +48,7 @@ const services = defineCollection({
   schema: z.object({
     title,
     description,
-    /** Короткий прямой ответ в начале страницы (2–4 предложения) — для Google и ИИ-поиска. */
+    /** Short, direct answer at the top of the page (2–4 sentences) — for Google and AI search. */
     summary: z.string().min(50),
     price: z.string().optional(),
     order: z.number().default(100),

@@ -1,21 +1,21 @@
-# сборка
+# build
 dist/
 .astro/
 .wrangler/
 
-# зависимости
+# dependencies
 node_modules/
 
-# секреты и локальные настройки — НЕ коммитить
+# secrets and local settings — DO NOT commit
 .env
 .env.*
 !.env.example
 .dev.vars
 .claude/settings.local.json
 
-# системные
+# system files
 .DS_Store
 *.log
 
-# исходные фото (оригиналы храните у себя; в проект попадают только WebP)
+# source photos (keep the originals yourself; only WebP goes into the project)
 images-src/

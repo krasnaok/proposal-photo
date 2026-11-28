@@ -1,12 +1,12 @@
-// Разметка Schema.org (JSON-LD). Только реальные данные из src/config/site.ts
-// и из материалов страницы. Пустые поля выбрасываются.
+// Schema.org markup (JSON-LD). Only real data from src/config/site.ts
+// and from the page content. Empty fields are dropped.
 import { SITE } from '../config/site';
 
 type Json = Record<string, unknown>;
 
 export const abs = (path: string) => new URL(path, SITE.url).href;
 
-/** Убирает null, undefined, пустые строки и пустые массивы. */
+/** Removes null, undefined, empty strings and empty arrays. */
 function clean<T extends Json>(obj: T): T {
   return Object.fromEntries(
     Object.entries(obj).filter(([, v]) => v !== null && v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0)),
@@ -17,7 +17,7 @@ export const ORG_ID = abs('/#business');
 export const PERSON_ID = abs('/#owner');
 export const WEBSITE_ID = abs('/#website');
 
-/** Бизнес. ProfessionalService — подтип LocalBusiness для услуг. */
+/** The business. ProfessionalService is a LocalBusiness subtype for services. */
 export function businessSchema(): Json {
   return clean({
     '@type': 'ProfessionalService',
@@ -63,7 +63,7 @@ export function websiteSchema(): Json {
 
 export interface Crumb {
   name: string;
-  /** Путь страницы, например "/services". У последней крошки (текущая страница) можно не указывать. */
+  /** Page path, e.g. "/services". Can be omitted for the last crumb (the current page). */
   href?: string;
 }
 
@@ -117,7 +117,7 @@ export function articleSchema(a: {
   });
 }
 
-/** Только если на странице реально виден блок вопросов и ответов. */
+/** Only if a Q&A block is actually visible on the page. */
 export function faqSchema(items: { question: string; answer: string }[]): Json | null {
   if (!items.length) return null;
   return {
@@ -130,7 +130,7 @@ export function faqSchema(items: { question: string; answer: string }[]): Json |
   };
 }
 
-/** Собирает всё в один <script type="application/ld+json"> через @graph. */
+/** Combines everything into a single <script type="application/ld+json"> via @graph. */
 export function graph(nodes: (Json | null | undefined)[]): string {
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes.filter(Boolean) }).replace(/</g, '\\u003c');
 }

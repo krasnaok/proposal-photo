@@ -1,8 +1,8 @@
-# Автосжатие фото: после каждого изменения в ветке draft (например, сохранения
-# в админке) GitHub переводит загруженные JPG/PNG/HEIC в WebP, переименовывает
-# их латиницей, обновляет ссылки в материалах и сохраняет результат в draft.
-# Cloudflare после этого сам пересобирает черновик.
-name: Автосжатие фото
+# Optimize photos: after every change on the draft branch (for example, a save
+# in the admin), GitHub converts uploaded JPG/PNG/HEIC files to WebP, renames
+# them with Latin characters, updates references in the content and commits the result to draft.
+# Cloudflare then rebuilds the draft on its own.
+name: Optimize photos
 
 on:
   push:
@@ -33,31 +33,31 @@ jobs:
           cache: npm
 
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      # sharp ставит готовую сборку под Linux отдельным пакетом
+      # sharp installs its prebuilt Linux binary as a separate package
       - run: npm rebuild sharp
 
-      - name: Сжать фото
+      - name: Compress photos
         id: images
-        # Не останавливаемся на ошибке: нормальные фото сохраняем, о плохих сообщаем в конце
+        # Don't stop on error: save the good photos, report the bad ones at the end
         continue-on-error: true
         run: npm run images
 
-      - name: Сохранить результат
+      - name: Commit the result
         run: |
           git add -A public/images src/content src/data
           if git diff --cached --quiet; then
-            echo "Новых фото нет — сохранять нечего."
+            echo "No new photos — nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Автосжатие фото в WebP"
-          # Если за это время в draft появились новые правки — встаём поверх них
+          git commit -m "Optimize photos to WebP"
+          # If new changes landed on draft in the meantime, rebase on top of them
           git pull --rebase origin draft
           git push origin HEAD:draft
 
-      - name: Есть фото, которые не приняты
+      - name: Some photos were rejected
         if: steps.images.outcome == 'failure'
         run: |
-          echo "::error::Есть фото, которые не приняты (слишком маленькие или повреждённые). Подробности — в отчёте этого запуска."
+          echo "::error::Some photos were rejected (too small or corrupted). See this run's summary for details."
           exit 1

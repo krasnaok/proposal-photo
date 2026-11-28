@@ -1,7 +1,7 @@
-# 301-редиректы со старых адресов на новые (ТЗ, раздел 7).
-# Формат: старый-адрес  новый-адрес  301
-# Заполним, когда будет список старых страниц и финальные адреса новых.
-# Лимит Cloudflare: 2000 статических + 100 динамических правил.
+# 301 redirects from old URLs to new ones (spec, section 7).
+# Format: old-url  new-url  301
+# To be filled in once we have the list of old pages and the final new URLs.
+# Cloudflare limit: 2000 static + 100 dynamic rules.
 #
-# Пример:
+# Example:
 # /old-page   /new-page   301
