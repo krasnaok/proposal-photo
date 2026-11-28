@@ -1,7 +1,9 @@
 // ЕДИНЫЕ ДАННЫЕ О БИЗНЕСЕ.
 // Используются в шапке/подвале, мета-тегах и разметке Schema.org на всех страницах.
-// Меняются только здесь (позже — через админку, раздел «Настройки сайта»).
+// Меняются в админке (раздел «Настройки сайта»), хранятся в src/data/site.json.
 //
+import raw from '../data/site.json';
+
 // Правило ТЗ: никаких выдуманных фактов. Пока данных нет — значение null
 // и пометка TODO-ДАННЫЕ. Поля со значением null в разметку не попадают.
 
@@ -44,19 +46,39 @@ export interface SiteConfig {
   twitterHandle: string | null;
 }
 
+// Значения редактируются в админке: «Настройки сайта» -> src/data/site.json.
+// Пустые поля превращаются в null и в разметку не попадают.
+const str = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : null);
+const list = (v: unknown) => (Array.isArray(v) ? v.map(str).filter((x): x is string => !!x) : []);
+
+const addr = raw.address;
+const ownerName = str(raw.owner?.name);
+
 export const SITE: SiteConfig = {
   url: 'https://proposal.photo',
-  name: null, // TODO-ДАННЫЕ: точное название бизнеса
-  titleSuffix: 'proposal.photo', // TODO-ДАННЫЕ: уточнить, что показывать в конце заголовков
-  description: null, // TODO-ДАННЫЕ
-  email: null, // TODO-ДАННЫЕ
-  phone: null, // TODO-ДАННЫЕ
-  sameAs: [], // TODO-ДАННЫЕ: соцсети и каталоги
-  logo: null, // TODO-ДАННЫЕ: файл логотипа
-  defaultOgImage: null, // TODO-ДАННЫЕ: картинка превью 1200×630
-  address: null, // TODO-ДАННЫЕ: адрес студии или оставить null
-  areaServed: [], // TODO-ДАННЫЕ: например ["Manhattan", "Brooklyn", "Central Park"]
-  priceRange: null, // TODO-ДАННЫЕ: например "$$" или "$500–$1500"
-  owner: null, // TODO-ДАННЫЕ: имя фотографа, должность, фото, соцсети
-  twitterHandle: null,
+  name: str(raw.name), // TODO-ДАННЫЕ
+  titleSuffix: str(raw.titleSuffix) ?? 'proposal.photo',
+  description: str(raw.description), // TODO-ДАННЫЕ
+  email: str(raw.email), // TODO-ДАННЫЕ
+  phone: str(raw.phone), // TODO-ДАННЫЕ
+  sameAs: list(raw.sameAs), // TODO-ДАННЫЕ
+  logo: str(raw.logo), // TODO-ДАННЫЕ
+  defaultOgImage: str(raw.defaultOgImage), // TODO-ДАННЫЕ
+  // Адрес учитывается, только если заполнены улица и город
+  address:
+    addr && str(addr.streetAddress) && str(addr.addressLocality)
+      ? {
+          streetAddress: addr.streetAddress.trim(),
+          addressLocality: addr.addressLocality.trim(),
+          addressRegion: addr.addressRegion?.trim() ?? '',
+          postalCode: addr.postalCode?.trim() ?? '',
+          addressCountry: addr.addressCountry?.trim() || 'US',
+        }
+      : null,
+  areaServed: list(raw.areaServed), // TODO-ДАННЫЕ
+  priceRange: str(raw.priceRange), // TODO-ДАННЫЕ
+  owner: ownerName
+    ? { name: ownerName, jobTitle: str(raw.owner.jobTitle), image: str(raw.owner.image), sameAs: list(raw.owner.sameAs) }
+    : null, // TODO-ДАННЫЕ
+  twitterHandle: str(raw.twitterHandle),
 };
