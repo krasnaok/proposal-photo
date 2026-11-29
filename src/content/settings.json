@@ -1,75 +1,20 @@
 {
-  "name": "Proposal.Photo",
-  "titleSuffix": "proposal.photo",
-  "description": "",
-  "contact": {
-    "email": "",
-    "phone": "",
-    "whatsapp": "",
-    "instagram": ""
-  },
-  "sameAs": [],
-  "address": {
-    "streetAddress": "",
-    "addressLocality": "",
-    "addressRegion": "",
-    "postalCode": "",
-    "addressCountry": ""
-  },
-  "areaServed": ["New York City"],
-  "logo": "",
-  "defaultOgImage": "",
-  "twitterHandle": "",
-  "reply_within_hours": null,
-
-  "prices": {
-    "price_secret_30": null,
-    "price_secret_60": null,
-    "price_secret_90": null,
-    "price_setup_simple": null,
-    "price_setup_signature": null,
-    "price_setup_rooftop": null,
-    "price_video_hr": null,
-    "price_musician": null,
-    "price_flowers": null,
-    "price_extra_hr": null
-  },
-  "packages_secret": [
-    { "package": "secret-30", "name": "30 minutes", "price": "price_secret_30", "includes": [], "featured": false },
-    { "package": "secret-60", "name": "1 hour", "price": "price_secret_60", "includes": [], "featured": true },
-    { "package": "secret-90", "name": "1.5 hours", "price": "price_secret_90", "includes": [], "featured": false }
+  "brand": "proposal.photo",
+  "legal_name": "Kaple Photo & Video",
+  "tagline": "Secret proposals, planned and photographed.",
+  "phone": "+1 (347) 357-8018",
+  "phone_e164": "+13473578018",
+  "email": "proposalphoto@gmail.com",
+  "address": { "street": "21 E 61 St", "city": "New York", "region": "NY", "postal": "10065", "country": "US" },
+  "maps_url": "https://maps.google.com/?q=21+E+61+St,+New+York,+NY+10065",
+  "socials": [
+    { "name": "Instagram", "url": "", "icon": "instagram" },
+    { "name": "TikTok", "url": "", "icon": "tiktok" },
+    { "name": "YouTube", "url": "", "icon": "youtube" }
   ],
-  "packages_setup": [
-    { "package": "setup", "name": "Simple", "price": "price_setup_simple", "includes": [], "featured": false, "image": "", "image_alt": "" },
-    { "package": "setup", "name": "Signature", "price": "price_setup_signature", "includes": [], "featured": true, "image": "", "image_alt": "" },
-    { "package": "setup", "name": "Rooftop", "price": "price_setup_rooftop", "includes": [], "featured": false, "image": "", "image_alt": "" }
-  ],
-  "addons": [
-    { "name": "Video", "price": "price_video_hr", "unit": "per hour" },
-    { "name": "Musician", "price": "price_musician", "unit": "" },
-    { "name": "Flowers", "price": "price_flowers", "unit": "" },
-    { "name": "Extra hour", "price": "price_extra_hr", "unit": "" }
-  ],
-
-  "proposals_count": null,
-  "years_in_business": null,
-  "locations_count": null,
-
-  "owner": {
-    "name": "Eugene",
-    "jobTitle": "Proposal photographer",
-    "bio": "",
-    "image": "",
-    "image_alt": "",
-    "sameAs": []
-  },
-  "team": [
-    { "name": "Eugene", "role": "Proposal photographer", "bio": "", "image": "", "image_alt": "" }
-  ],
-  "about_story": "",
-
-  "reviews": [],
-  "faq": [],
-  "pricing_faq": [],
-  "setups_faq": []
+  "google_reviews_url": "",
+  "reply_time": "",
+  "deposit_terms": "",
+  "secret_line": "Shh. Your secret is safe with us.",
+  "from_price_note": "no hidden fees."
 }

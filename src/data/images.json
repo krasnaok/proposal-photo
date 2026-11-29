@@ -1,142 +1,46 @@
 {
-  "/images/demo/blog/rainy-day-proposal-nyc/hero.webp": {
-    "width": 1600,
-    "height": 1066
+  "/images/draft/bethesda-terrace-proposal.webp": {
+    "width": 1400,
+    "height": 933
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-1.webp": {
-    "width": 1600,
-    "height": 1066
+  "/images/draft/couple-laughing-market.webp": {
+    "width": 1400,
+    "height": 933
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-2.webp": {
-    "width": 1066,
-    "height": 1600
+  "/images/draft/couple-night-city-lights.webp": {
+    "width": 1400,
+    "height": 933
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-3.webp": {
-    "width": 1600,
-    "height": 1066
+  "/images/draft/couple-skyline-view.webp": {
+    "width": 1400,
+    "height": 933
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-4.webp": {
-    "width": 1600,
-    "height": 1066
+  "/images/draft/flower-arch-setup-kiss.webp": {
+    "width": 933,
+    "height": 1400
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-5.webp": {
-    "width": 1066,
-    "height": 1600
+  "/images/draft/museum-bench-couple.webp": {
+    "width": 1400,
+    "height": 933
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-6.webp": {
-    "width": 1600,
-    "height": 1066
+  "/images/draft/pier-proposal-skyline.webp": {
+    "width": 934,
+    "height": 1400
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-7.webp": {
-    "width": 1600,
-    "height": 1066
+  "/images/draft/rooftop-skyline-couple.webp": {
+    "width": 1400,
+    "height": 788
   },
-  "/images/demo/locations/central-park/bow-bridge/gallery-8.webp": {
-    "width": 1066,
-    "height": 1600
+  "/images/draft/spring-blossoms-embrace.webp": {
+    "width": 933,
+    "height": 1400
   },
-  "/images/demo/locations/central-park/bow-bridge/hero.webp": {
-    "width": 1600,
-    "height": 1066
+  "/images/draft/sunset-proposal-hudson.webp": {
+    "width": 1400,
+    "height": 934
   },
-  "/images/demo/locations/central-park/gapstow-bridge/gallery-1.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/central-park/gapstow-bridge/gallery-2.webp": {
-    "width": 1066,
-    "height": 1600
-  },
-  "/images/demo/locations/central-park/gapstow-bridge/gallery-3.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/central-park/gapstow-bridge/gallery-4.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/central-park/gapstow-bridge/gallery-5.webp": {
-    "width": 1066,
-    "height": 1600
-  },
-  "/images/demo/locations/central-park/gapstow-bridge/gallery-6.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/central-park/gapstow-bridge/hero.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/central-park/hero.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/rooftops-and-venues/edge/gallery-1.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/rooftops-and-venues/edge/gallery-2.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/rooftops-and-venues/edge/gallery-3.webp": {
-    "width": 1066,
-    "height": 1600
-  },
-  "/images/demo/locations/rooftops-and-venues/edge/gallery-4.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/rooftops-and-venues/edge/gallery-5.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/rooftops-and-venues/edge/gallery-6.webp": {
-    "width": 1066,
-    "height": 1600
-  },
-  "/images/demo/locations/rooftops-and-venues/edge/hero.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/locations/rooftops-and-venues/hero.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/bow-bridge-proposal-alex-maria/hero.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/bow-bridge-proposal-alex-maria/moment-1.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/bow-bridge-proposal-alex-maria/moment-2.webp": {
-    "width": 1066,
-    "height": 1600
-  },
-  "/images/demo/stories/bow-bridge-proposal-alex-maria/moment-3.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/bow-bridge-proposal-alex-maria/moment-4.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/edge-proposal-sam-jordan/hero.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/edge-proposal-sam-jordan/moment-1.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/edge-proposal-sam-jordan/moment-2.webp": {
-    "width": 1600,
-    "height": 1066
-  },
-  "/images/demo/stories/edge-proposal-sam-jordan/moment-3.webp": {
-    "width": 1066,
-    "height": 1600
+  "/images/draft/two-men-hugging-proposal.webp": {
+    "width": 1400,
+    "height": 933
   }
 }

@@ -1,0 +1,15 @@
+---
+// Sticky bottom bar on phones: one full-width "Plan my proposal" button
+// (no WhatsApp — owner decision, SPEC 10.1).
+interface Props { label?: string }
+const { label = 'Plan my proposal' } = Astro.props;
+---
+
+<div class="mbar">
+  <a href="#plan" data-plan class="btn btn-primary btn-block">{label}</a>
+</div>
+
+<style>
+  .mbar { display: none; position: sticky; bottom: 0; z-index: 3; padding: 10px 16px; background: var(--white); border-top: 1px solid var(--line); }
+  @media (max-width: 767px) { .mbar { display: flex; } }
+</style>

@@ -1,0 +1,30 @@
+---
+// Pagination 1-2-3 … Next (SPEC 4.11). Page 1 is `base`, others `${base}page/N/`.
+interface Props { current: number; total: number; base: string }
+const { current, total, base } = Astro.props;
+const url = (n: number) => (n === 1 ? base : `${base}page/${n}/`);
+// 1 … (current-1) current (current+1) … total
+const pages: (number | '…')[] = [];
+for (let n = 1; n <= total; n++) {
+  if (n === 1 || n === total || Math.abs(n - current) <= 1) pages.push(n);
+  else if (pages[pages.length - 1] !== '…') pages.push('…');
+}
+---
+
+{total > 1 && (
+  <nav class="pager" aria-label="Pagination">
+    {current > 1 && <a href={url(current - 1)} rel="prev" class="step">Previous</a>}
+    {pages.map((p) =>
+      p === '…' ? <span class="gap">…</span> : <a href={url(p)} class:list={['num', { on: p === current }]} aria-current={p === current ? 'page' : undefined}>{p}</a>,
+    )}
+    {current < total && <a href={url(current + 1)} rel="next" class="step">Next</a>}
+  </nav>
+)}
+
+<style>
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
+  .num, .step { display: inline-flex; align-items: center; justify-content: center; min-width: var(--btn-h-sm); height: var(--btn-h-sm); padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-btn); text-decoration: none; font-weight: 600; font-size: var(--small); }
+  .on { background: var(--pine); border-color: var(--pine); color: var(--white); }
+  .on:hover { color: var(--white); }
+  .gap { padding: 0 4px; color: var(--mut); }
+</style>

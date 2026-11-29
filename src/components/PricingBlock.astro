@@ -1,0 +1,217 @@
+---
+// Packages + extras switcher (home and /pricing/), SPEC 5 "Pricing":
+// Photo only / Photo + setup tabs; extras are switches added to every package price.
+// Desktop: 3 cards. ≤1023 px: tier picker + one card. Prices come from src/content/packages.json
+// and extras.json only.
+import Icon from './Icon.astro';
+import { packagesData, packagesIn, extras, extraLabel, money, rich } from '../lib/data';
+
+interface Props {
+  title: string;
+  lead: string;
+  included: string;
+  mostChosen: string;
+  cta: string;
+  extrasTitle: string;
+  extrasLead: string;
+  extrasNone: string;
+  /** Heading tag for the block title. */
+  as?: 'h1' | 'h2';
+  titleClass?: string;
+}
+const p = Astro.props;
+const Title = p.as ?? 'h2';
+const tabs = packagesData.tabs;
+const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tabId)!.price_prefix}${money(n)}`;
+---
+
+<div class="pk" data-pk data-tab={tabs[0].id}>
+  <div class="head">
+    <div class="intro">
+      <Title class={p.titleClass ?? 'pk-title'}>{p.title}</Title>
+      <p class="muted lead">{p.lead}</p>
+    </div>
+    <div class="seg-wrap">
+      <div role="tablist" aria-label="Package type" class="seg">
+        {tabs.map((t, i) => (
+          <button type="button" role="tab" aria-selected={String(i === 0)} data-pk-tab={t.id}>{t.label}<span>{t.sub}</span></button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  {tabs.map((t, ti) => {
+    const pkgs = packagesIn(t.id);
+    const popular = Math.max(0, pkgs.findIndex((x) => x.popular));
+    return (
+      <div class="tab" data-pk-panel={t.id} hidden={ti !== 0}>
+        <div class="cards">
+          {pkgs.map((pk) => (
+            <div class:list={['card', { pop: pk.popular }]} data-pk-card data-base={pk.price} data-video={pk.video} data-prefix={t.price_prefix} data-label={`${t.label} · ${pk.name}`}>
+              <div class="card-top"><p class="name">{pk.name}</p>{pk.popular && <span class="badge">{p.mostChosen}</span>}</div>
+              <p class="price"><span data-pk-price>{priceText(t.id, pk.price)}</span></p>
+              <p class="adds muted" data-pk-adds hidden></p>
+              <p class="incl-title">{p.included}</p>
+              <ul>{pk.includes.map((i) => <li><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /><span set:html={rich(i)} /></li>)}</ul>
+              <a href="#plan" data-plan data-plan-package={`${t.label} · ${pk.name}`} class:list={['btn', 'btn-sm', 'btn-block', pk.popular ? 'btn-primary' : 'btn-secondary']}>{p.cta}</a>
+            </div>
+          ))}
+        </div>
+        <div class="mob">
+          <div role="radiogroup" aria-label={t.group} class="tiers">
+            {pkgs.map((pk, i) => (
+              <button type="button" role="radio" aria-checked={String(i === popular)} data-pk-tier={i} class:list={{ pop: pk.popular }}>
+                <span class="tier-name">{pk.name}</span><span class="tier-price" data-pk-tier-price data-base={pk.price} data-video={pk.video} data-prefix={t.price_prefix}>{priceText(t.id, pk.price)}</span>
+                {pk.popular && <span class="tier-badge">{p.mostChosen}</span>}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  })}
+
+  <div class="extras">
+    <div>
+      <h3>{p.extrasTitle}</h3>
+      <p class="muted small">{p.extrasLead}</p>
+      <p class="total" aria-live="polite" data-pk-total><span class="muted">{p.extrasNone}</span></p>
+    </div>
+    <div class="switches">
+      {extras.map((e) => (
+        <button type="button" role="switch" aria-checked="false" data-pk-extra={e.id} data-short={e.short} data-price={e.price ?? ''} data-per-package={e.per_package ? '1' : ''}>
+          <span class="sw-text"><span class="sw-name">{e.name}</span><span class="sw-note">{e.note} · {extraLabel(e, packagesIn(tabs[0].id))}</span></span>
+          <span class="sw" aria-hidden="true"><span class="knob"></span></span>
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ none: p.extrasNone }}>
+  window.__PK_NONE__ = none;
+</script>
+
+<style>
+  .head { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
+  .intro { max-width: 680px; }
+  .pk-title { font-size: clamp(40px, 4.2vw, 56px); line-height: 1.08; }
+  .lead { margin-top: 14px; }
+  .seg-wrap { width: min(100%, 460px); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 8px; background: var(--mist); gap: 4px; }
+  .seg button { font-size: var(--small); font-weight: 600; padding: 12px 18px; border-radius: var(--r-btn); border: 0; cursor: pointer; line-height: 1.3; background: transparent; color: var(--ink); }
+  .seg button span { display: block; font-weight: 400; font-size: var(--caption); color: var(--mut); }
+  .seg button[aria-selected='true'] { background: var(--pine); color: var(--white); }
+  .seg button[aria-selected='true'] span { color: var(--lg); }
+  .tab[hidden] { display: none; }
+  .cards { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card { border: 1px solid var(--line); border-radius: var(--r-band); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
+  .card.pop { border: 2px solid var(--brass); padding: 23px; box-shadow: var(--ring-brass); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .name { font-weight: 600; }
+  .badge, .tier-badge { font-size: var(--caption); font-weight: 600; background: var(--brass); color: var(--ink); padding: 4px 10px; border-radius: var(--r-pill); white-space: nowrap; }
+  .price { font-family: var(--serif); font-size: 48px; line-height: 1.08; }
+  .adds { font-size: 15px; }
+  .adds[hidden] { display: none; }
+  .incl-title { margin-top: 8px; font-size: 15px; font-weight: 600; }
+  ul { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--mut); font-size: 17px; }
+  li { display: flex; gap: 10px; }
+  li :global(svg) { margin-top: 4px; }
+  .card .btn { margin-top: auto; }
+  .mob { display: none; margin-top: 24px; max-width: 560px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .tiers button { position: relative; text-align: center; padding: 14px 6px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); background: var(--white); border: 1px solid var(--line); margin: 1px; }
+  .tiers button[aria-checked='true'] { border: 2px solid var(--pine); margin: 0; }
+  .tiers button.pop[aria-checked='true'] { border-color: var(--brass); }
+  .tier-name { display: block; font-size: var(--caption); font-weight: 600; line-height: 1.25; }
+  .tier-price { display: block; margin-top: 2px; font-size: var(--small); }
+  .tier-badge { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 12px; padding: 2px 8px; }
+  .extras { margin-top: 40px; background: var(--mist); border-radius: var(--r-band); padding: 32px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; align-items: start; }
+  .extras h3 { font-family: var(--serif); font-size: 32px; line-height: 1.1; }
+  .small { margin-top: 8px; font-size: var(--small); }
+  .total { margin-top: 16px; font-size: var(--small); font-weight: 600; }
+  .total .muted { font-weight: 400; }
+  .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; }
+  .switches button { display: flex; align-items: center; gap: 16px; padding: 14px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); cursor: pointer; text-align: left; min-height: var(--btn-h-sm); }
+  .sw-text { flex: 1; min-width: 0; }
+  .sw-name { display: block; font-size: 17px; font-weight: 600; }
+  .sw-note { display: block; font-size: 15px; color: var(--mut); }
+  .sw { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: var(--white); border: 1px solid var(--check-border); }
+  .knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--check-border); transition: left 150ms; }
+  [aria-checked='true'] > .sw { background: var(--pine); border-color: var(--pine); }
+  [aria-checked='true'] > .sw .knob { left: 20px; background: var(--white); }
+  /* ≤1023: tier picker + one card */
+  @media (max-width: 1023px) {
+    .mob { display: block; }
+    .cards { display: block; max-width: 560px; margin-top: 0; }
+    .card { display: none; }
+    .card.current { display: flex; border: 2px solid var(--pine); padding: 19px; box-shadow: none; }
+    .card.current.pop { border-color: var(--brass); }
+    .tab { display: flex; flex-direction: column-reverse; }
+    .tab[hidden] { display: none; }
+    .extras { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 767px) {
+    .seg-wrap { width: 100%; }
+    .switches { grid-template-columns: 1fr; }
+    .extras { padding: 24px 20px; }
+  }
+</style>
+
+<script>
+  const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+  document.querySelectorAll<HTMLElement>('[data-pk]').forEach((root) => {
+    const none = (window as any).__PK_NONE__ as string;
+    const switches = [...root.querySelectorAll<HTMLButtonElement>('[data-pk-extra]')];
+    const on = () => switches.filter((s) => s.getAttribute('aria-checked') === 'true');
+    const extraSum = (video: number) => on().reduce((sum, s) => sum + (s.dataset.perPackage ? video : Number(s.dataset.price)), 0);
+
+    function render() {
+      const active = on();
+      root.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
+        const base = Number(card.dataset.base), video = Number(card.dataset.video), add = extraSum(video);
+        card.querySelector('[data-pk-price]')!.textContent = `${card.dataset.prefix}${money(base + add)}`;
+        const adds = card.querySelector<HTMLElement>('[data-pk-adds]')!;
+        adds.hidden = !active.length;
+        adds.textContent = active.length ? `incl. ${active.map((s) => s.dataset.short).join(', ')} (+${money(add)})` : '';
+        const btn = card.querySelector<HTMLElement>('[data-plan]')!;
+        btn.dataset.planExtras = active.map((s) => s.dataset.short).join(',');
+      });
+      root.querySelectorAll<HTMLElement>('[data-pk-tier-price]').forEach((el) => {
+        el.textContent = `${el.dataset.prefix}${money(Number(el.dataset.base) + extraSum(Number(el.dataset.video)))}`;
+      });
+      const total = root.querySelector<HTMLElement>('[data-pk-total]')!;
+      if (!active.length) total.innerHTML = `<span class="muted">${none}</span>`;
+      else {
+        const panel = root.querySelector<HTMLElement>(`[data-pk-panel="${root.dataset.tab}"]`)!;
+        const cards = [...panel.querySelectorAll<HTMLElement>('[data-pk-card]')];
+        const mid = cards.find((c) => c.classList.contains('pop')) ?? cards[0];
+        total.textContent = `Added: ${active.map((s) => s.dataset.short).join(', ')} · +${money(extraSum(Number(mid.dataset.video)))}`;
+      }
+    }
+
+    function pickTier(panel: HTMLElement, i: number) {
+      panel.querySelectorAll<HTMLElement>('[data-pk-tier]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.pkTier) === i)));
+      panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((c, ci) => c.classList.toggle('current', ci === i));
+    }
+
+    root.querySelectorAll<HTMLElement>('[data-pk-panel]').forEach((panel) => {
+      const checked = panel.querySelector<HTMLElement>('[data-pk-tier][aria-checked="true"]');
+      pickTier(panel, Number(checked?.dataset.pkTier ?? 0));
+      panel.querySelectorAll<HTMLElement>('[data-pk-tier]').forEach((b) => b.addEventListener('click', () => pickTier(panel, Number(b.dataset.pkTier))));
+    });
+
+    function setTab(id: string) {
+      root.dataset.tab = id;
+      root.querySelectorAll<HTMLElement>('[data-pk-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pkTab === id)));
+      root.querySelectorAll<HTMLElement>('[data-pk-panel]').forEach((p) => (p.hidden = p.dataset.pkPanel !== id));
+      render();
+    }
+    root.querySelectorAll<HTMLElement>('[data-pk-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.pkTab!)));
+    const fromUrl = new URLSearchParams(location.search).get('tab');
+    if (fromUrl && root.querySelector(`[data-pk-tab="${fromUrl}"]`)) setTab(fromUrl);
+
+    switches.forEach((s) => s.addEventListener('click', () => { s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')); render(); }));
+    render();
+  });
+</script>

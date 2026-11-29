@@ -1,186 +1,308 @@
 ---
-// Home (structure spec, section 3)
+// Home (handoff static/home.html). Copy: src/content/pages/home.json.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
-import SpotCard from '../components/SpotCard.astro';
-import StoryCard from '../components/StoryCard.astro';
-import Reviews from '../components/Reviews.astro';
+import Icon from '../components/Icon.astro';
+import AreaTile from '../components/AreaTile.astro';
+import CtaBand from '../components/CtaBand.astro';
+import PricingBlock from '../components/PricingBlock.astro';
+import ReviewCard from '../components/ReviewCard.astro';
 import Faq from '../components/Faq.astro';
-import BookForm from '../components/BookForm.astro';
-import Todo from '../components/Todo.astro';
-import { SITE, fromPrice } from '../config/site';
+import page from '../content/pages/home.json';
+import { ideas, fill, money, fromPrice, settings } from '../lib/data';
+import { getAreas, getReviews } from '../lib/content';
 import { faqSchema } from '../lib/schema';
-import { getSpots, getAreas, getStories, resolveSpots, areaSlug, postLink } from '../lib/content';
 
-const areas = await getAreas();
-const spots = (await getSpots()).slice(0, 6);
-const stories = (await getStories()).slice(0, 4);
-const areaName = (id: string) => areas.find((a) => areaSlug(a) === id.split('/')[0])?.data.name;
-const storySpot = async (s: (typeof stories)[number]) => (await resolveSpots(s.data.locations))[0];
-const heroImage = stories[0]?.data.hero_image;
-const heroAlt = stories[0]?.data.hero_alt ?? '';
-const secretFrom = fromPrice(['price_secret_30', 'price_secret_60', 'price_secret_90']);
-const setupFrom = fromPrice(['price_setup_simple', 'price_setup_signature', 'price_setup_rooftop']);
-const team = SITE.team;
-const hiddenPost = await postLink('how-we-stay-hidden-during-a-surprise-proposal');
-const outOfTownPost = await postLink('planning-a-nyc-proposal-from-out-of-town');
+const areas = (await getAreas()).filter((a) => a.data.home);
+const [bigArea, ...otherAreas] = areas;
+const reviews = await getReviews();
+const cards = reviews.filter((r) => r.data.photo).slice(0, 3);
+const quote = reviews.find((r) => r.data.quote);
+const teamQuote = reviews.find((r) => r.id === page.team.review_id);
+const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
 ---
 
-<BaseLayout
-  title="NYC Proposal Photographer · Secret Proposals"
-  titleRaw
-  description="Surprise proposal photographer in New York City. We help you plan the moment, stay hidden and capture it. Proposal setups available."
-  image={heroImage}
-  imageAlt={heroAlt}
-  preload={heroImage}
-  business
-  schema={[faqSchema(SITE.faq)]}
->
-  <!-- 1. Hero -->
+<BaseLayout title={page.seo.title} description={page.seo.description} image={hero.image_main.src} preload={hero.image_main.src} business schema={[faqSchema(faq.items)]}>
+  <!-- Hero -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Secret proposal photography · New York City</p>
-        <h1>You propose. We stay hidden and catch every second.</h1>
-        <p class="lede">A photographer for your surprise proposal in NYC: we help you pick the spot, plan the timing and stay unnoticed until the moment.</p>
-        {SITE.proposalsCount && <p class="counter"><strong>{SITE.proposalsCount}+</strong> proposals in NYC</p>}
-        <Todo>proposals_count in settings.json (counter in the hero)</Todo>
-        <a href="#book" class="btn">Plan my proposal</a>
+    <div class="container hero-wrap">
+      <div class="hero-copy">
+        <h1 class="h1-home">{hero.title}</h1>
+        <p class="hero-lead">{hero.lead}</p>
+        <ul class="ticks">{hero.points.map((pt) => <li><Icon name="check" size={20} stroke="var(--pine)" width={2.4} />{pt}</li>)}</ul>
+        <div class="hero-ctas">
+          <a href="#plan" data-plan class="btn btn-primary">{hero.cta}</a>
+          <button type="button" class="link-btn" data-video-open>{hero.video_cta}</button>
+        </div>
+        <p class="from">{fill(hero.from_note, { from: money(fromPrice) })} <a href="#reviews">{hero.reviews_link}</a></p>
       </div>
-      {heroImage && <div class="hero-photo"><Photo src={heroImage} alt={heroAlt} priority sizes="(min-width: 56rem) 50vw, 100vw" /></div>}
-    </div>
-  </section>
-
-  <!-- 2. Short reviews -->
-  <section class="section"><div class="wrap"><Reviews limit={3} /></div></section>
-
-  <!-- 3. How it works -->
-  <section class="section">
-    <div class="wrap">
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><h3>Connect</h3><p>Tell us your idea, date and the place you have in mind — or that you have no idea yet.</p></li>
-        <li><h3>We plan</h3><p>Spot, timing, light, a cover story and a signal. You get a simple plan for the day.</p></li>
-        <li><h3>You just show up</h3><p>We are already there, hidden. You walk in, propose, and we capture all of it.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 4. How we stay hidden -->
-  <section class="section">
-    <div class="wrap">
-      <h2>How we stay hidden</h2>
-      <ul class="hidden-list">
-        <li><strong>We arrive early</strong> and take position before you get there.</li>
-        <li><strong>Long lens</strong> — we shoot from a distance, not from next to you.</li>
-        <li><strong>We look like tourists</strong> — no big gear bags, no staring.</li>
-        <li><strong>A clear signal</strong> so we know the moment is coming.</li>
-        <li><strong>We contact only you</strong> — never your partner.</li>
-      </ul>
-      {hiddenPost && <p><a href={hiddenPost} class="link-arrow">How we stay hidden during a surprise proposal</a></p>}
-    </div>
-  </section>
-
-  <!-- 5. Top locations -->
-  {spots.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head"><h2>Where to propose in NYC</h2><a href="/locations/" class="link-arrow">All proposal locations</a></div>
-        <div class="grid">{spots.map((s) => <SpotCard spot={s} areaName={areaName(s.id)} />)}</div>
+      <div class="hero-img">
+        <Photo img={hero.image_main} eager sizes="(min-width: 1024px) 460px, 100vw" class="img-main" />
+        <Photo img={hero.image_small} sizes="(min-width: 1024px) 250px, 42vw" class="img-small" />
       </div>
-    </section>
-  )}
-
-  <!-- 6. Stories -->
-  {stories.length > 0 && (
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head"><h2>Real proposal stories</h2><a href="/stories/" class="link-arrow">All proposal stories</a></div>
-        <div class="grid">{stories.map(async (s) => <StoryCard story={s} spot={await storySpot(s)} />)}</div>
-      </div>
-    </section>
-  )}
-
-  <!-- 7. Pricing -->
-  <section class="section">
-    <div class="wrap">
-      <h2>Two ways to propose</h2>
-      <div class="grid two">
-        <a class="offer" href="/pricing/?tab=secret">
-          <h3>Secret proposal</h3>
-          <p class="muted">A hidden photographer, you plan the words.</p>
-          <p>{secretFrom ? <>from <strong>{secretFrom}</strong></> : 'See pricing'}</p>
-        </a>
-        <a class="offer" href="/pricing/?tab=setup">
-          <h3>Proposal with setup</h3>
-          <p class="muted">We build the decor, you just propose.</p>
-          <p>{setupFrom ? <>from <strong>{setupFrom}</strong></> : 'See pricing'}</p>
-        </a>
-      </div>
-      <Todo>prices in settings.json → prices</Todo>
     </div>
   </section>
 
-  <!-- 8. Visiting NYC -->
-  <section class="strip">
-    <div class="wrap">
-      <p><strong>Visiting NYC?</strong> Plan everything remotely, we handle the place and timing.
-      {outOfTownPost ? <a href={outOfTownPost} class="link-arrow">Planning a NYC proposal from out of town</a> : <a href="#book" class="link-arrow">Plan my proposal</a>}</p>
-    </div>
-  </section>
-
-  <!-- 9. Team -->
-  <section class="section">
-    <div class="wrap">
-      <h2>Who will be hiding</h2>
-      <div class="grid">
-        {team.map((m) => (
-          <figure class="member">
-            {m.image && <Photo src={m.image} alt={m.image_alt || m.name} sizes="(min-width: 48rem) 33vw, 100vw" />}
-            <figcaption><h3>{m.name}</h3><p class="muted">{m.role}</p>{m.bio && <p>{m.bio}</p>}</figcaption>
-          </figure>
+  <!-- Where to propose -->
+  <section id="where" class="bg-mist">
+    <div class="container sec">
+      <div class="sec-head">
+        <div class="sec-intro"><h2 class="h2-home">{where.title}</h2><p class="muted sub">{where.lead}</p></div>
+        <a href="/locations/" class="link-strong more">{where.all_link}</a>
+      </div>
+      <h3 class="label">{where.by_area}</h3>
+      <div class="areas">
+        {bigArea && <AreaTile area={bigArea} big class="t-big" />}
+        {otherAreas.map((a) => <AreaTile area={a} />)}
+      </div>
+      <h3 class="label label-ideas">{where.by_idea}</h3>
+      <div class="ideas">
+        {ideas.map((i) => (
+          <a href={i.href || '/locations/'} class="idea">
+            <Icon name={i.icon} size={32} stroke="var(--pine)" />
+            <span class="idea-name">{i.name}</span>
+            <span class="idea-note">{i.note}</span>
+          </a>
         ))}
       </div>
-      <Todo>team photos and bios, second photographer (settings.json → team)</Todo>
+      <div class="cta-band"><CtaBand /></div>
     </div>
   </section>
 
-  <!-- 10. FAQ -->
-  <Faq items={SITE.faq} title="Proposal photography questions" />
-  {SITE.faq.length === 0 && <div class="wrap"><Todo>global FAQ, 6–8 questions (settings.json → faq)</Todo></div>}
-
-  <!-- 11. Form -->
-  <BookForm />
-
-  <!-- 12. SEO text (visible, 150–250 words) -->
-  <section class="section">
-    <div class="wrap narrow seo">
-      <h2>Why hire a proposal photographer</h2>
-      <Todo>homepage SEO text, 150–250 words, visible (not collapsed)</Todo>
+  <!-- Stories -->
+  <section id="stories" class="bg-pine">
+    <div class="container sec">
+      <div class="sec-head">
+        {quote && (
+          <figure class="quote">
+            <blockquote>“{quote.data.text}”</blockquote>
+            <figcaption><span class="stars">★★★★★</span> {quote.data.name} on Google</figcaption>
+          </figure>
+        )}
+        <a href="/stories/" class="link-strong">{stories.all_link}</a>
+      </div>
+      <div class="st-grid">
+        <button type="button" class="video" data-video-open>
+          <Photo img={stories.video} sizes="(min-width: 1024px) 780px, 100vw" />
+          <span class="play"><span class="play-dot"><Icon name="play" size={12} stroke="var(--white)" /></span>{stories.video_label}</span>
+        </button>
+        <a href={stories.side_href} class="side">
+          <Photo img={stories.side_image} sizes="(min-width: 1024px) 380px, 50vw" />
+          <span>{stories.side_title}</span>
+        </a>
+      </div>
     </div>
   </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="container pk-sec">
+    <PricingBlock
+      title={pricing.title}
+      lead={pricing.lead}
+      included={pricing.included}
+      mostChosen={pricing.most_chosen}
+      cta={pricing.cta}
+      extrasTitle={pricing.extras_title}
+      extrasLead={pricing.extras_lead}
+      extrasNone={pricing.extras_none}
+    />
+    <div class="pk-notes">
+      <p>{pricing.rain_note}</p>
+      <p><button type="button" class="link-btn small" data-plan>{pricing.idea_link}</button> · <a href="/pricing/" class="link-strong">{pricing.compare_link}</a></p>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="bg-mist">
+    <div class="container sec sec-80">
+      <div class="sec-head">
+        <div class="sec-intro narrow"><h2 class="h2-home">{page.reviews.title}</h2><p class="muted sub-14">{page.reviews.lead}</p></div>
+        <a href={settings.google_reviews_url || '#'} class="link-strong">{page.reviews.all_link}</a>
+      </div>
+      <div class="rev-list snap-row">{cards.map((r) => <ReviewCard review={r} />)}</div>
+    </div>
+  </section>
+
+  <!-- From message to booked date -->
+  <section id="next" class="bg-pine">
+    <div class="container sec next">
+      <div class="next-head"><h2 class="h2-home">{next.title}</h2><a href="#plan" data-plan class="btn btn-light">{next.cta}</a></div>
+      <ul class="steps">
+        {next.steps.map((s) => <li><p class="when">{s.when}</p><p class="step-title">{s.title}</p><p class="step-text">{s.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- From afar / for someone else -->
+  <section id="for-you" class="container sec for-you">
+    <h2 class="h2-home">{for_you.title}</h2>
+    <div class="fy-grid">
+      {for_you.cards.map((c) => (
+        <a href={c.href} class="fy-card"><span class="fy-title">{c.title}</span><span class="muted">{c.text}</span><span class="fy-link">{c.link}</span></a>
+      ))}
+    </div>
+  </section>
+
+  <!-- Team + FAQ -->
+  <section id="faq">
+    <div class="container sec faq-wrap">
+      <div class="team">
+        <h2 class="h2-faq">{team.title}</h2>
+        <p class="muted">{team.text}</p>
+        {teamQuote && <p class="team-quote">“{teamQuote.data.text}” <span class="muted">{teamQuote.data.name}</span></p>}
+      </div>
+      <div class="faq-col"><Faq items={faq.items} title={faq.title} titleClass="h2-faq" /></div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-pine">
+    <div class="container sec final">
+      <div class="final-copy"><p class="kicker">{final.kicker}</p><h2 class="final-title">{final.title}</h2></div>
+      <a href="#plan" data-plan class="btn btn-light">{final.cta}</a>
+    </div>
+  </section>
+
+  <!-- Reaction video (plays on click, no autoplay) -->
+  <dialog class="video-dialog" aria-label={hero.video_cta}>
+    <form method="dialog"><button class="vd-close" aria-label="Close">×</button></form>
+    {stories.video_url
+      ? <video src={stories.video_url} controls playsinline preload="none"></video>
+      : <div class="vd-empty"><span class="ph">VSL / reaction video goes here</span></div>}
+  </dialog>
 </BaseLayout>
 
 <style>
-  .hero { padding-block: 2rem var(--space); }
-  .hero-grid { display: grid; gap: 2rem; align-items: center; }
-  @media (min-width: 56rem) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 3rem; } }
-  .hero-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .counter { font-size: 1.1rem; }
-  .counter strong { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; color: var(--accent); }
-  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; counter-reset: s; }
-  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
-  .steps li { counter-increment: s; border-top: 1px solid var(--ink); padding-top: 1rem; }
-  .steps li::before { content: '0' counter(s); font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
-  .hidden-list { padding-left: 1.1rem; max-width: 42rem; }
-  .hidden-list li { margin-bottom: 0.6rem; }
-  .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
-  .offer { display: block; border: 1px solid var(--ink); padding: 1.75rem; text-decoration: none; }
-  .offer strong { font-family: var(--serif); font-size: 1.8rem; }
-  .strip { background: var(--ink); color: var(--paper); padding-block: 1.5rem; }
-  .strip p { margin: 0; }
-  .strip a:hover { color: var(--paper); }
-  .member { margin: 0; }
-  .member :global(img) { aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 0.75rem; }
-  .member h3 { margin: 0; }
+  /* Hero */
+  .hero-wrap { padding-top: 40px; padding-bottom: 96px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px 72px; align-items: end; }
+  .hero-copy { display: flex; flex-direction: column; gap: 28px; padding-bottom: 8px; }
+  .hero-lead { max-width: 470px; font-size: 22px; line-height: 1.5; color: var(--mut); }
+  .ticks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .ticks li { display: flex; gap: 12px; }
+  .ticks :global(svg) { margin-top: 4px; }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
+  .link-btn { padding: 0; border: 0; background: none; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+  .link-btn.small { font-size: var(--small); text-underline-offset: 3px; }
+  .from { font-size: var(--small); color: var(--mut); }
+  .from a { color: var(--mut); }
+  .hero-img { position: relative; align-self: stretch; min-height: 600px; }
+  .hero-img :global(.img-main) { position: absolute; top: 0; right: 0; width: 78%; height: 88%; object-fit: cover; }
+  .hero-img :global(.img-small) { position: absolute; left: 0; bottom: 0; width: 42%; aspect-ratio: 4 / 5; object-fit: cover; border: 8px solid var(--white); }
+
+  /* Sections */
+  .sec { padding-top: 104px; padding-bottom: 104px; }
+  .sec-80 { padding-top: 80px; padding-bottom: 80px; }
+  .sec-head { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; }
+  .sec-intro { max-width: 680px; }
+  .sec-intro.narrow { max-width: 640px; }
+  .sub { margin-top: 16px; }
+  .sub-14 { margin-top: 14px; }
+  .more { font-size: 18px; }
+  .label { margin: 48px 0 16px; font-size: var(--body); font-weight: 600; font-family: var(--sans); }
+  .label-ideas { margin-top: 56px; }
+
+  /* Areas grid */
+  .areas { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; grid-template-rows: 230px 230px; gap: 14px; }
+  .areas :global(.t-big) { grid-row: span 2; }
+  /* Ideas */
+  .ideas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+  .idea { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); text-decoration: none; }
+  .idea:hover { border-color: var(--pine); }
+  .idea-name { font-family: var(--serif); font-size: 24px; line-height: 1.15; color: var(--ink); }
+  .idea-note { font-size: var(--small); line-height: 1.5; color: var(--mut); }
+  .cta-band { margin-top: 32px; }
+
+  /* Stories band */
+  .quote { margin: 0; flex: 1 1 560px; max-width: 820px; }
+  .quote blockquote { margin: 0; font-family: var(--serif); font-size: clamp(32px, 3.6vw, 48px); line-height: 1.15; }
+  .quote figcaption { margin-top: 16px; font-size: 17px; color: var(--lg); }
+  .stars { color: var(--brass-soft); }
+  .st-grid { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .video { position: relative; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--white); }
+  .video :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-card); }
+  .play { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; background: var(--white); color: var(--pine); border-radius: var(--r-btn); font-size: 17px; font-weight: 600; }
+  .play-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--pine); display: inline-flex; align-items: center; justify-content: center; }
+  .side { text-decoration: none; display: flex; flex-direction: column; gap: 12px; font-size: var(--body); font-weight: 600; }
+  .side :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+
+  /* Pricing */
+  .pk-sec { padding-top: 72px; padding-bottom: 64px; }
+  .pk-notes { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--small); color: var(--mut); }
+
+  /* Reviews */
+  .rev-list { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  /* Next steps */
+  .next { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px 80px; }
+  .next-head { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .steps { margin: 0; padding: 0; list-style: none; }
+  .steps li { padding: 22px 0; border-bottom: 1px solid var(--line-on-dark); }
+  .when { font-size: var(--small); color: var(--brass-soft); }
+  .step-title { margin-top: 4px; font-size: 22px; font-weight: 600; }
+  .step-text { margin-top: 4px; color: var(--lg); }
+
+  /* For you */
+  .for-you { padding-top: 96px; padding-bottom: 96px; }
+  .fy-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+  .fy-card { text-decoration: none; border: 1px solid var(--line); border-radius: var(--r-band); padding: 32px; display: flex; flex-direction: column; gap: 10px; }
+  .fy-card:hover { border-color: var(--pine); }
+  .fy-title { font-family: var(--serif); font-size: 32px; line-height: 1.15; }
+  .fy-link { font-weight: 600; text-decoration: underline; margin-top: 8px; }
+
+  /* Team + FAQ */
+  .faq-wrap { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
+  .team { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
+  .faq-col { flex: 1 1 520px; min-width: 0; }
+  :global(.h2-faq) { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; }
+  .team-quote { font-size: 17px; }
+
+  /* Final */
+  .final { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; justify-content: space-between; }
+  .final-copy { flex: 1 1 520px; }
+  .kicker { margin-bottom: 12px; font-size: 17px; color: var(--brass-soft); }
+  .final-title { font-size: clamp(40px, 5.4vw, 72px); line-height: 1; }
+
+  /* Video dialog */
+  .video-dialog { border: 0; padding: 0; background: transparent; width: min(960px, 92vw); }
+  .video-dialog::backdrop { background: var(--overlay); }
+  .video-dialog video, .vd-empty { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: var(--r-card); display: flex; align-items: center; justify-content: center; }
+  .vd-close { display: block; margin-left: auto; background: none; border: 0; color: var(--white); font-size: 36px; cursor: pointer; }
+
+  /* Tablet */
+  @media (max-width: 1023px) {
+    .areas { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: 200px; }
+    .areas :global(.t-big) { grid-column: 1 / -1; grid-row: auto; min-height: 320px; }
+    .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sec { padding-top: 80px; padding-bottom: 80px; }
+    .rev-list { display: flex; }
+  }
+  /* Phone */
+  @media (max-width: 767px) {
+    .hero-wrap { grid-template-columns: minmax(0, 1fr); padding: 0 0 48px; gap: 24px; }
+    .hero-copy { padding: 0 var(--gutter); }
+    :global(.h1-home) { font-size: 48px; }
+    .hero-img { order: -1; min-height: 0; height: auto; }
+    .hero-img :global(.img-main) { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; }
+    .hero-img :global(.img-small) { display: none; }
+    .btn { width: 100%; }
+    .sec, .sec-80, .for-you, .faq-wrap, .final { padding-top: 64px; padding-bottom: 64px; }
+    .areas { grid-auto-rows: 170px; }
+    .areas :global(.t-big) { min-height: 260px; }
+    .ideas { grid-template-columns: 1fr; }
+    .idea { flex-direction: row; align-items: center; flex-wrap: wrap; }
+    .idea-note { flex-basis: 100%; }
+    .st-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    .st-grid > :first-child { grid-column: 1 / -1; }
+    .side { font-size: 15px; }
+    .next { grid-template-columns: 1fr; }
+    .rev-list { flex-direction: column; display: flex; overflow: visible; }
+    .rev-list > :global(*) { flex: none; }
+  }
 </style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('.video-dialog');
+  document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', () => dlg?.showModal()));
+  dlg?.addEventListener('close', () => dlg.querySelector('video')?.pause());
+  dlg?.addEventListener('click', (e) => e.target === dlg && dlg.close());
+</script>

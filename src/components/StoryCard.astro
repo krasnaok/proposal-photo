@@ -1,24 +1,41 @@
 ---
-// Story card: image, names, location, 1-line teaser. data-tags powers the hub filter.
+// Story card: text on photo with --card-overlay, all text white (SPEC 4.8, 7):
+// month (white 75%), couple names (serif), place (white).
+// Owner: stories pages. Other pages only import it.
 import Photo from './Photo.astro';
-import { storyUrl, type Story, type Spot } from '../lib/content';
+import { storyUrl, monthYear, type Story } from '../lib/content';
 
-interface Props { story: Story; spot?: Spot }
-const { story, spot } = Astro.props;
+interface Props {
+  story: Story;
+  /** Spot/place label (resolve the spot name in the page). */
+  place?: string;
+  /** CSS aspect-ratio of the card, e.g. "4 / 5" (default) or "16 / 10". */
+  ratio?: string;
+  sizes?: string;
+  class?: string;
+}
+const { story, place, ratio = '4 / 5', sizes = '(min-width: 1024px) 380px, 80vw', class: className } = Astro.props;
 const d = story.data;
 ---
 
-<article class="card" data-story data-tags={d.tags.join(' ')}>
-  <a href={storyUrl(story)} class="media"><Photo src={d.hero_image} alt={d.hero_alt} sizes="(min-width: 48rem) 33vw, 100vw" /></a>
-  {spot && <p class="eyebrow">{spot.data.name}</p>}
-  <h3><a href={storyUrl(story)}>{d.names}</a></h3>
-  <p class="muted">{d.teaser}</p>
-</article>
+<a href={storyUrl(story)} class:list={['story-card', className]} style={`aspect-ratio: ${ratio}`}>
+  <Photo img={d.cover} alt="" sizes={sizes} />
+  <span class="shade" aria-hidden="true"></span>
+  <span class="text">
+    <span class="month">{monthYear(d.date)}</span>
+    <span class="names">{d.couple}</span>
+    {(place ?? d.spot_label) && <span class="place">{place ?? d.spot_label}</span>}
+  </span>
+</a>
 
 <style>
-  .card h3 { margin: 0.25rem 0 0.35rem; }
-  .card h3 a { text-decoration: none; }
-  .media { display: block; aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 0.85rem; background: var(--paper-2); }
-  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .eyebrow { margin: 0; }
+  .story-card { position: relative; display: block; overflow: hidden; border-radius: var(--r-card); color: var(--white); text-decoration: none; min-width: 0; }
+  .story-card:hover { color: var(--white); }
+  .story-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+  .story-card:hover :global(img) { transform: scale(1.03); }
+  .shade { position: absolute; inset: auto 0 0 0; height: var(--card-overlay-height); background: var(--card-overlay); }
+  .text { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 2px; }
+  .month { font-size: var(--caption); color: rgb(255 255 255 / 0.75); }
+  .names { font-family: var(--serif); font-size: 26px; line-height: 1.15; }
+  .place { font-size: 15px; }
 </style>

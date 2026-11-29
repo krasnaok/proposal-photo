@@ -1,28 +1,25 @@
 ---
-// Breadcrumbs: Home › Locations › Central Park › Bow Bridge
-// BreadcrumbList markup is added to <head> by BaseLayout (from the same list).
+// Breadcrumbs on every inner page: "Home / …" (SPEC 4.7). BreadcrumbList markup is added
+// by BaseLayout from the same list.
 import type { Crumb } from '../lib/schema';
-
-interface Props {
-  crumbs: Crumb[];
-}
-const { crumbs } = Astro.props;
+interface Props { crumbs: Crumb[]; class?: string }
+const { crumbs, class: className } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumb" class="breadcrumbs wrap">
+<nav aria-label="Breadcrumb" class:list={['crumbs', className]}>
   <ol>
-    {
-      crumbs.map((c, i) => {
-        const last = i === crumbs.length - 1;
-        return <li>{last || !c.href ? <span aria-current={last ? 'page' : undefined}>{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>;
-      })
-    }
+    {crumbs.map((c, i) => {
+      const last = i === crumbs.length - 1;
+      return <li>{last || !c.href ? <span aria-current={last ? 'page' : undefined}>{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>;
+    })}
   </ol>
 </nav>
 
 <style>
-  .breadcrumbs { padding-block: 1rem 0; font-size: 0.85rem; color: var(--ink-2); }
-  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
-  li + li::before { content: '›'; margin-right: 0.5rem; }
-  a { text-decoration: none; }
+  .crumbs { font-size: var(--small); color: var(--mut); }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  li + li::before { content: '/'; margin-right: 8px; color: var(--mut); }
+  a { color: var(--mut); text-decoration: none; }
+  a:hover { color: var(--pine); text-decoration: underline; }
+  [aria-current='page'] { color: var(--ink); }
 </style>

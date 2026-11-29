@@ -54,6 +54,7 @@ export default function indexing() {
         const prod = isProduction();
         await writeFile(new URL('_headers', dir), headersFile(prod));
         await writeFile(new URL('robots.txt', dir), prod ? productionRobots(site) : DRAFT_ROBOTS);
+        if (prod) await failOnPlaceholders(dir);
         const { removed, images } = await tuneSitemaps(dir, prod);
         logger.info(prod ? 'Production build: indexing ALLOWED' : 'Draft build: indexing DISALLOWED (noindex)');
         logger.info(`Sitemap: ${images} images added${prod ? `, ${removed.length} noindex pages removed` : ''}`);
@@ -99,4 +100,18 @@ async function tuneSitemaps(dir, prod) {
     await writeFile(url, xml);
   }
   return { removed, images };
+}
+
+// SPEC 7: the live site must not ship draft placeholders (.ph, yellow highlight).
+async function failOnPlaceholders(dir) {
+  const left = [];
+  async function walk(url) {
+    for (const e of await readdir(url, { withFileTypes: true })) {
+      const u = new URL(e.name + (e.isDirectory() ? '/' : ''), url);
+      if (e.isDirectory()) await walk(u);
+      else if (e.name.endsWith('.html') && /class="(?:[^"]*\s)?ph(?:\s[^"]*)?"/.test(await readFile(u, 'utf8'))) left.push(u.pathname.replace(dir.pathname, '/'));
+    }
+  }
+  await walk(dir);
+  if (left.length) throw new Error(`Draft placeholders (.ph) are still on ${left.length} page(s): ${left.join(', ')}. Replace them with real content before publishing.`);
 }

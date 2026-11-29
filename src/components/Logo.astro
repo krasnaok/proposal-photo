@@ -1,0 +1,22 @@
+---
+// Logo: ring icon + "proposal.photo". variant="light" on the pine mobile menu.
+import { settings } from '../lib/data';
+interface Props { variant?: 'dark' | 'light' }
+const { variant = 'dark' } = Astro.props;
+---
+
+<a href="/" class:list={['logo', variant]} aria-label={`${settings.brand} home`}>
+  <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke-width="2.4">
+    <circle cx="16" cy="19" r="9" />
+    <path d="M16 4l4 5h-8z" class="gem" />
+  </svg>
+  {settings.brand}
+</a>
+
+<style>
+  .logo { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 24px; color: var(--ink); white-space: nowrap; }
+  .logo svg { stroke: var(--pine); }
+  .gem { fill: var(--brass); stroke: none; }
+  .light { color: var(--white); }
+  .light svg { stroke: var(--white); }
+</style>

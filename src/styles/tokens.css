@@ -1,0 +1,73 @@
+/* proposal.photo — design tokens (handoff/design/tokens.css, draft v1).
+   The ONLY place for raw colors, fonts and sizes. Components use var(--…). */
+:root {
+  color-scheme: light; /* light-only site: otherwise iOS/macOS dark mode paints form fields black */
+
+  /* Colors */
+  --pine: #0f3b2e;   /* primary: buttons, accents, dark bands, active chips */
+  --mist: #eef2ef;   /* light section background */
+  --brass: #b8893b;  /* single accent: form progress, review stars, focus */
+  --line: #d5ddd8;   /* borders, dividers */
+  --ink: #14201b;    /* body text */
+  --mut: #4a5a53;    /* secondary text */
+  --lg: #dce8e1;     /* light text on pine */
+  --white: #ffffff;
+  --ph: #fff3b0;     /* DRAFT ONLY: .ph placeholder highlight */
+
+  /* Derived colors used in the approved mockups */
+  --brass-soft: #d9b776;        /* brass on pine (labels, stars on dark) */
+  --tile-sub: #e3eee8;          /* subtitle on area tiles */
+  --highlight: #efdfbf;         /* marker under highlighted review phrases */
+  --check-border: #8a9a93;      /* unchecked checkbox / switch */
+  --placeholder: #7a8a83;
+  --line-on-dark: rgb(255 255 255 / 0.18);
+  --border-on-dark: rgb(255 255 255 / 0.35);
+  --overlay: rgb(20 19 17 / 0.6);  /* modal backdrop */
+  --shadow-modal: 0 24px 48px -24px rgb(15 59 46 / 0.45);
+  --ring-brass: 0 0 0 4px rgb(184 137 59 / 0.14);
+  --error: #b3261e;                /* form error text and borders */
+
+  /* Card overlay ("text on photo": stories, area tiles) */
+  --card-overlay: linear-gradient(to top, rgba(28,30,21,.98), rgba(28,30,21,.72) 35%, rgba(28,30,21,.30) 70%, rgba(28,30,21,0));
+  --card-overlay-height: 65%;
+
+  /* Fonts (self-hosted, see BaseLayout) */
+  --serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+
+  /* Type scale */
+  --h1-home: clamp(52px, 6.2vw, 90px);
+  --h1-page: clamp(44px, 5vw, 72px);
+  --h1-post: clamp(40px, 4.4vw, 64px);
+  --h2: clamp(30px, 3vw, 40px);
+  --h2-home: clamp(40px, 4.6vw, 64px);
+  --h2-post: 34px;
+  --body: 19px;
+  --small: 16px;
+  --caption: 14px;
+  --wordmark: min(12.5vw, 200px);
+
+  /* Grid */
+  --container: 1200px;
+  --gutter: 24px;
+  --article: 680px;
+  --gap-photo: 10px;
+  --header-h: 73px;
+
+  /* Radii */
+  --r-btn: 6px;
+  --r-card: 10px;
+  --r-tile: 12px;
+  --r-band: 16px;
+  --r-pill: 999px;
+
+  /* Controls */
+  --btn-h: 52px;
+  --btn-h-sm: 44px;
+  --chip-h: 48px;
+  --input-h: 54px;
+}
+/* Breakpoints: phone ≤767, tablet 768–1023, desktop ≥1024 */
+@media (max-width: 767px) {
+  :root { --gutter: 20px; }
+}

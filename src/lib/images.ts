@@ -5,8 +5,12 @@ export const VARIANT_WIDTHS = [800];
 const manifest = images as Record<string, { width: number; height: number }>;
 
 export const dims = (src: string) => manifest[src];
+export const isPortrait = (src: string) => {
+  const d = manifest[src];
+  return d ? d.height > d.width : false;
+};
 
-/** srcset with the 800 px copy (photo.w800.webp) and the full image. */
+/** srcset: 800 px copy + the full image (max 1600 px). */
 export function srcset(src: string): string | undefined {
   const d = manifest[src];
   if (!d) return undefined;

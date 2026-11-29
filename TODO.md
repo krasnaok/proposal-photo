@@ -1,122 +1,110 @@
-# Project TODO (per the spec, section 14)
+# Project TODO
 
 Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
+How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
-## Phase 0. Preparation
-- [x] Ask the owner the questions from section 2 — answers received 2026-11-28 (see below)
-- [~] Get the design and materials — *the design and page names are in progress; meanwhile we're doing the technical part*
-- [x] Make a list of missing data (`TODO-DATA`) — see below
-- [x] Check that Node.js, Git, and Claude Code are installed on the computer
-  - Node.js updated to v26.13.1 (LTS); Astro 7 requires ≥ 22.23.4
-  - Git 2.53.0 is installed; commit author in the project: `krasnaok` + GitHub no-reply email (personal email is not exposed)
-  - GitHub CLI is installed, signed in to the `krasnaok` GitHub account
-  - Claude Code: runs through the Claude app (desktop)
-- [x] Accounts: GitHub (`krasnaok`) and Cloudflare — created
-- [~] Find out who the domain registrar is and how to get DNS access — *the domain currently points to another site; access will come later (needed by phase 7)*
+## ▶ Now / Next
+_Updated 2026-11-29._
 
-## Phase 1. Project skeleton ✅
-- [x] Create an Astro 7 project, set up the folder structure (sitemap; URLs switched to a trailing `/` by the structure spec)
-- [x] Create a GitHub repository (private `krasnaok/proposal-photo`), branches `main` and `draft`
-  - The repository was made **public** (owner's decision); `main` is protected: changes only via Pull request, no deletion or history rewriting
-- [x] Connect Cloudflare: production from `main`, draft from `draft`
-  - Production: https://proposal-photo.krasnaok.workers.dev (until the domain is moved)
-  - Draft: https://draft-proposal-photo.krasnaok.workers.dev
-  - Chose **Workers (static assets)**: Cloudflare recommends it over Pages for new projects; free for static sites
-- [x] Enable `noindex` for the draft and previews, check the headers — verified on Cloudflare 2026-11-28 (draft: header + meta + robots.txt; `*.workers.dev` is always noindex)
-- [x] Write a "How to publish" guide for the owner — `docs/how-to-publish.md`
-- [x] Show the empty skeleton on the draft URL and get approval — approved 2026-11-28
+**Now**
+- Form go-live: set the variables in Cloudflare (`INQUIRY_TO`, `INQUIRY_FROM`) and connect the Telegram bot ([guide](docs/how-to-telegram-inquiries.md))
+- Owner approval of the Phase 1 skeleton on the draft URL
 
-## Structure spec — Phase 1 skeleton (docs/site-structure-spec.md, received 2026-11-28)
-The structure spec replaces the old page list. Its phases: 1 skeleton → 2 content via Claude → 3 CRM/filters/image sitemap → 4 admin after launch.
-- [x] Theme (temporary, until the design): Cormorant Garamond + Instrument Sans, self-hosted; header/footer; mobile first
-- [x] Shared components: spot/story/article cards, form block, breadcrumbs, FAQ accordion + schema, gallery (6 + "show more", lightbox), quick facts, honest-truth callout, setup badge, price card, reviews, tag filters, author box
-- [x] Unique pages: Home, Pricing (tabs, canonical /pricing/), Setups, About, Thank you (noindex, `generate_lead` event), Privacy, Terms
-- [x] Collections `locations` (area = `{area}/index.md`, spot = `{area}/{spot}.md`), `stories`, `blog` with Zod schemas; `src/content/settings.json` (prices, counters, reviews, FAQs, contacts, team)
-- [x] Templates: Locations hub (client-side filters), Area (comparison table), Spot, Stories hub (tag filter), Story, Blog hub, Category, Article — with demo entries (`draft: true`, gray placeholder photos in `public/images/demo/`, draft site only)
-- [x] SEO: titles ≤60 (content titles ≤43 + suffix), descriptions ≤160, breadcrumbs, sitemap + image sitemap, noindex pages removed from the production sitemap, schema (ProfessionalService on Home/About, FAQPage, BreadcrumbList, Article + author, Place + geo, ImageObject), spot quality gate (noindex until short answer, ≥6 photos, ≥300 words, no demo text)
-- [x] URLs with a trailing slash (`/pricing/`), srcset (800 px copies), hero preload, lazy images
-- [x] Form #book: 2 steps, stable field keys, UTM + page URL, spam trap → Worker `/api/inquiry` → D1 copy + email via Cloudflare Email Service → `/thank-you/` (tested locally: D1 saving, simulated email)
-- [ ] Form go-live in Cloudflare:
-  1. ~~D1 database~~ — done 2026-11-29: `proposal-photo-inquiries` (Eastern North America); the Worker creates the table on first inquiry. View: Cloudflare → Storage & databases → D1 → proposal-photo-inquiries → Explore Data
-  2. Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
-  3. *After the domain moves to Cloudflare:* Email Service → Email Sending → onboard proposal.photo; verify the INQUIRY_TO address (owner clicks the link in the confirmation email). Until then inquiries are only saved to D1
-  4. Send a test inquiry
-- [x] Owner approval of Phase 1 on the draft URL — approved 2026-11-29
-- Delete before launch: demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
+**Next**
+- Phase 2 (design) — as soon as the design is ready
+- Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
-## Phase 2. Design system and templates
-- [ ] Move colors, fonts, and spacing into shared settings
-- [ ] Build the shared elements: header, footer, navigation, buttons, cards
-- [ ] Build the templates: home, service, location, article, portfolio, contact, 404
-- [ ] Check the mobile and desktop versions, show the owner, make revisions
-
-## Phase 3. Content and images
-- [x] Write the image-to-WebP conversion script (section 6) — `npm run images`: images-src/ → public/images/, 1600 px, quality 78, Latin file names, no EXIF/GPS; dimensions in src/data/images.json; `Photo` component (width/height, lazy, priority for LCP)
-  - *Show the owner the file sizes on their real photos and adjust the quality if needed*
-- [ ] Add the first pages and 3-5 test articles
-- [ ] Move content over from the old site (if any)
-- [ ] Replace every `TODO-DATA` with real data from the owner
-
-## Phase 4. SEO and AI visibility
-- [~] Meta tags, canonical, Open Graph on all templates — *the basics are in BaseLayout (title/description with length checks, clean canonical, OG, Twitter Card); hook up to the templates in phase 2*
-- [~] Schema.org markup (section 7), check in Rich Results Test — *functions are ready (src/lib/schema.ts): business, Person, WebSite, Service, BlogPosting, FAQPage, BreadcrumbList; business data in src/config/site.ts = TODO-DATA; check after content is added*
-- [x] `sitemap.xml`, `robots.txt`, AI crawler settings
-- [~] Breadcrumbs, internal linking, FAQ blocks — *breadcrumbs are ready (component + markup); internal linking and FAQ come with the templates*
-- [~] Redirects file from the old Tilda URLs — *the public/_redirects template is ready; waiting for the list of old URLs*
-- [x] Bilingual setup and `hreflang` — not needed, the site is English-only
-
-## Phase 5. Features
-- [x] Admin panel — **removed 2026-11-28** per the new structure spec (`proposal_photo_site_spec.md`): no admin before launch, content is added as files via Claude. Admin is Phase 4 of that spec (after launch). Photo auto-optimization (GitHub Actions) stays.
-  - Owner can delete later: GitHub OAuth App "proposal.photo admin" and the Cloudflare secrets `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`
-- [ ] Inquiry form (section 10), check delivery
-- [ ] Map (section 11) — *postponed by the owner*
-- [ ] Analytics and goals (section 13) — *postponed by the owner*
-
-## Phase 6. Quality check
-- [ ] Lighthouse and PageSpeed on mobile: targets from section 7
-- [ ] Check all links and images (none broken), 404 pages, and redirects
-- [ ] Count the files in the build and the headroom left under the hosting limit
-- [ ] Check accessibility and test on real devices
-- [ ] Check that production has no `noindex` and the draft does
-- [ ] Make a list of all issues for the owner and fix them
-
-## Phase 7. Launch
-- [ ] Get an explicit "yes" from the owner to go live
-- [ ] Connect the main domain to Cloudflare (step by step; the owner changes the DNS)
-- [ ] Enable HTTPS, check `www` and non-`www`, redirect to one version
-- [ ] Publish `main`, check that the site works
-- [ ] Verify the site in Google Search Console, submit `sitemap.xml`
-- [ ] Don't turn off the old Tilda site until we're sure the redirects and the new site work
-
-## Phase 8. After launch
-- [ ] Give the owner the guides: how to publish, how to add an article, how to request a change
-- [ ] After 1-2 weeks, check indexing, Search Console errors, and speed
-- [ ] Draft a plan for the first content tasks (articles, locations, FAQ)
+**Waiting on the owner:** design, TODO-DATA list, domain/DNS access, Telegram bot token.
 
 ---
 
-## Owner's answers (phase 0, 2026-11-28)
-- Site: **proposal.photo** (proposal photography). No shared design with other sites is needed.
-- Site language: **English only** (no `/en/`, no `hreflang`).
-- Design: in progress. The page list is roughly as in section 5 of the spec; the names will be different.
-- Order of work: all the technical part first, then building the pages from the design.
-- Domain: currently points to another site; we'll move it once we have access.
-- Map and analytics: later.
-- Cloudflare: account created, `proposal-photo` project connected.
-- Main goal: the site as a **lead generator**.
-- AI crawlers: both search and training crawlers are allowed (confirmed by the owner).
+## Phases
+One numbering for the whole project. The structure spec ([docs/site-structure-spec.md](docs/site-structure-spec.md), section 0) has its own phases 1–4; they map to ours like this: spec 1 → our 1, spec 2 → our 3, spec 3 → Backlog, spec 4 → our 7.
 
-## TODO-DATA (what's missing)
+### 1. Foundation and skeleton ✅ (almost)
+- [x] Owner's questions answered (2026-11-28), TODO-DATA list made
+- [x] Tools: Node.js, Git, GitHub CLI, Claude Code; accounts GitHub (`krasnaok`) and Cloudflare
+- [x] Astro 7 project, GitHub repo `krasnaok/proposal-photo` (public, `main` protected), branches `main` / `draft`
+- [x] Cloudflare Workers: production from `main`, draft from `draft`; `noindex` on the draft and previews (verified)
+- [x] Owner guides: [how to publish](docs/how-to-publish.md), [how to upload photos](docs/how-to-upload-photos.md)
+- [x] Image pipeline: `npm run images` + GitHub Action (WebP, 1600 px + 800 px copy, no EXIF/GPS)
+- [x] Skeleton per the structure spec: temporary theme, shared components, unique pages, collections `locations` / `stories` / `blog`, all templates with demo entries
+- [x] SEO base: titles/descriptions with length checks, canonical, OG, breadcrumbs, sitemap + image sitemap, schema, spot quality gate, `robots.txt`, AI crawlers allowed
+- [x] Form #book → Worker `/api/inquiry` → D1 copy + email (tested locally)
+- [x] D1 database `proposal-photo-inquiries` connected (2026-11-29)
+- [x] Telegram copy of every inquiry — code done 2026-11-29, tested with mocks
+- [ ] Form go-live in Cloudflare:
+  1. [ ] Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
+  2. [ ] Telegram: bot + `TELEGRAM_BOT_TOKEN` (secret) + `TELEGRAM_CHAT_ID` — [guide](docs/how-to-telegram-inquiries.md). Works before the domain moves
+  3. [ ] *After the domain moves:* Email Service → onboard proposal.photo; owner verifies the `INQUIRY_TO` address. Until then email is not sent (D1 + Telegram only)
+  4. [ ] Test inquiry on the draft: D1 row + Telegram message (+ email after step 3)
+- [ ] Owner approval of the skeleton on the draft URL
+
+### 2. Design
+- [~] Get the design (desktop + mobile), fonts, logo — *in progress on the owner's side*
+- [ ] Move colors, fonts and spacing into shared settings (`src/styles/global.css`)
+- [ ] Restyle the shared elements and all templates to the design
+- [ ] Check mobile and desktop, show the owner, revise
+
+### 3. Content
+- [ ] Replace every `TODO-DATA` with real data (`src/content/settings.json`)
+- [ ] Areas, spots, stories, articles — added as files via Claude
+- [ ] Move content from the old site (if any); collect old URLs for `public/_redirects`
+- [ ] Show the owner photo file sizes on real photos, adjust quality if needed
+- [ ] Delete demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
+
+### 4. SEO check
+- [ ] Rich Results Test on every template with real content
+- [ ] Internal linking and FAQ blocks on real pages
+- [ ] Redirects from the old URLs
+
+### 5. Quality check
+- [ ] Lighthouse / PageSpeed on mobile (targets: TZ-site.md section 7)
+- [ ] No broken links or images (`node scripts/check-links.mjs`), 404 page, redirects
+- [ ] File count vs. the hosting limit
+- [ ] Accessibility, real devices
+- [ ] Production has no `noindex`, draft has it
+- [ ] Issue list for the owner, fixes
+
+### 6. Launch
+- [ ] Explicit "yes" from the owner
+- [ ] Domain to Cloudflare (owner changes DNS, step by step); HTTPS, one version of `www`
+- [ ] Publish `main`, check the site and a real inquiry
+- [ ] Google Search Console, submit `sitemap.xml`
+- [ ] Keep the old site until redirects and the new site are confirmed
+
+### 7. After launch
+- [ ] Guides: publish, add an article, request a change
+- [ ] After 1–2 weeks: indexing, Search Console errors, speed
+- [ ] First content plan (articles, locations, FAQ)
+- [ ] Admin panel (git-based CMS on top of the same files) — spec phase 4
+
+---
+
+## Backlog (ideas for later)
+Not in the current work. Picked up after the main phases, or when the owner says so.
+New ideas go here with a date and one line on why.
+
+| Idea | Added | Notes |
+|---|---|---|
+| Map of locations | 2026-11-28 | Postponed by the owner (TZ-site.md section 11) |
+| Analytics and goals | 2026-11-28 | Postponed by the owner (section 13); the `generate_lead` event on /thank-you/ is ready |
+| CRM integration (Studio Ninja or other) | 2026-11-28 | Spec phase 3; form field keys are already stable for mapping |
+| Location filters refinement | 2026-11-28 | Spec phase 3 |
+| Image sitemap tuning | 2026-11-28 | Spec phase 3 |
+| Admin panel | 2026-11-28 | After launch only (phase 7) |
+| Simple inquiry viewer (list of D1 inquiries) | 2026-11-29 | For now: Cloudflare → D1 → Explore Data |
+
+---
+
+## TODO-DATA (what's missing from the owner)
 1. Design (desktop + mobile), fonts, logo
 2. Final list of pages and their names/URLs
 3. Services and prices (or "on request")
 4. Copy: about, FAQ, reviews (real ones only)
-5. Contacts: email, phone, Telegram/WhatsApp, social media, address or shooting areas
-6. Where inquiries should go: email / Telegram / CRM
+5. Contacts: email, phone, WhatsApp, social media, shooting areas
+6. ~~Where inquiries go~~ — email + Telegram (2026-11-29); business inbox address still needed
 7. Domain registrar and DNS access
-8. Content from the old site to move over and a list of old URLs for redirects
-9. Whether Google Business, Search Console, and Analytics are set up
-
-## Blockers
-- ~~2026-11-28: GitHub account flagged~~ — restored 2026-11-29, `gh` signed in again, commits pushed.
-- *(history)* **2026-11-28: GitHub account `krasnaok` flagged** — profile and repo return 404 to others, Cloudflare can't see the repo (production build of PR #3 failed), `gh` CLI token invalidated. Owner enabled 2FA and contacted GitHub Support. After restore: `gh auth login`, push the local `draft` commits, re-run the Cloudflare builds.
+8. Content from the old site and a list of old URLs for redirects
+9. Whether Google Business, Search Console and Analytics are set up
+10. Telegram bot token and chat (see the [guide](docs/how-to-telegram-inquiries.md))

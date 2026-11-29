@@ -1,68 +1,60 @@
 ---
-// Base layout for every page: meta tags, canonical, Open Graph, Twitter Card,
-// Schema.org (JSON-LD), header/footer, breadcrumbs, noindex for the draft.
-import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/cormorant-garamond/600.css';
-import '@fontsource/cormorant-garamond/500-italic.css';
-import '@fontsource-variable/instrument-sans/wght.css';
+// Base layout for every page: meta, canonical, Open Graph, JSON-LD, light-only,
+// header, mobile menu, footer, form modal, sticky mobile bar.
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/schibsted-grotesk/wght.css';
 import '../styles/global.css';
 import { isProduction } from '../lib/env.mjs';
-import { SITE } from '../config/site';
-import { dims, srcset } from '../lib/images';
+import { settings } from '../lib/data';
+import { dims } from '../lib/images';
 import Header from '../components/Header.astro';
+import MobileMenu from '../components/MobileMenu.astro';
 import Footer from '../components/Footer.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { abs, businessSchema, personSchema, websiteSchema, breadcrumbSchema, graph, type Crumb } from '../lib/schema';
+import PlanModal from '../components/PlanModal.astro';
+import MobileBar from '../components/MobileBar.astro';
+import { abs, websiteSchema, businessSchema, breadcrumbSchema, graph, type Crumb } from '../lib/schema';
 
 interface Props {
-  /** Page title; " | proposal.photo" is appended. Up to 60 characters in total. */
+  /** <title>, up to 60 characters (SPEC 8). Used as-is. */
   title: string;
-  /** true — don't append the suffix (homepage). */
-  titleRaw?: boolean;
-  /** Up to 160 characters. */
+  /** 150–160 characters. */
   description: string;
-  /** Social preview image (also preloaded as the hero when `preload` is set). */
+  /** og:image path (ideally 1200×630). */
   image?: string;
-  imageAlt?: string;
-  /** Preload this image: the hero (LCP). */
-  preload?: string;
   type?: 'website' | 'article';
-  publishedTime?: Date;
-  modifiedTime?: Date;
-  /** First crumb is Home. Visible breadcrumbs + BreadcrumbList markup. */
-  breadcrumbs?: Crumb[];
-  /** Extra markup nodes: Article, FAQPage, Place... */
+  /** BreadcrumbList markup (the visible crumbs are rendered by the page). */
+  crumbs?: Crumb[];
   schema?: (Record<string, unknown> | null | undefined)[];
-  /** Full ProfessionalService markup (spec 7: Home and About). */
+  /** Full Organization + LocalBusiness markup (home). */
   business?: boolean;
   noindex?: boolean;
+  /** Header button override (on /thanks/: "Real stories"). */
+  headerCta?: { label: string; href: string };
+  /** Spot preselected in the form (spot pages). */
+  formSpot?: string;
+  /** Hide the sticky mobile bar (e.g. on /thanks/ and 404). */
+  mobileBar?: boolean;
+  /** Label of the sticky mobile bar button. */
+  mobileBarLabel?: string;
+  /** Preload the hero image (LCP). */
+  preload?: string;
 }
 
 const {
-  title, titleRaw = false, description, image, imageAlt, preload, type = 'website',
-  publishedTime, modifiedTime, breadcrumbs, schema = [], business = false, noindex = false,
+  title, description, image, type = 'website', crumbs, schema = [], business = false, noindex = false,
+  headerCta, formSpot, mobileBar = true, mobileBarLabel, preload,
 } = Astro.props;
 
-const fullTitle = titleRaw ? title : `${title} | ${SITE.titleSuffix}`;
 const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
 const canonical = abs(path);
-const robotsMeta = !isProduction() || noindex ? 'noindex, nofollow' : null;
+const robots = !isProduction() || noindex ? 'noindex, nofollow' : null;
+if (title.length > 60) console.warn(`[SEO] ${path}: title is ${title.length} characters (max 60): "${title}"`);
+if (description.length < 120 || description.length > 160) console.warn(`[SEO] ${path}: description is ${description.length} characters (aim for 150–160)`);
 
-// Build-time SEO hints (spec, section 7)
-if (fullTitle.length > 60) console.warn(`[SEO] ${path}: title is longer than 60 characters (${fullTitle.length}): "${fullTitle}"`);
-if (description.length > 160) console.warn(`[SEO] ${path}: description is longer than 160 characters (${description.length})`);
-
-const ogImagePath = image ?? SITE.defaultOgImage;
-const ogImage = ogImagePath ? abs(ogImagePath) : null;
-const ogDims = ogImagePath ? dims(ogImagePath) : undefined;
-
-const jsonLd = graph([
-  websiteSchema(),
-  businessSchema(business),
-  business ? personSchema() : null,
-  breadcrumbs?.length ? breadcrumbSchema(breadcrumbs, path) : null,
-  ...schema,
-]);
+const ogPath = image ?? '/images/draft/pier-proposal-skyline.webp';
+const og = dims(ogPath);
+const jsonLd = graph([websiteSchema(), businessSchema(business), crumbs?.length ? breadcrumbSchema(crumbs, path) : null, ...schema]);
 ---
 
 <!doctype html>
@@ -70,37 +62,33 @@ const jsonLd = graph([
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
+    <meta name="color-scheme" content="light only" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {robotsMeta && <meta name="robots" content={robotsMeta} />}
+    {robots && <meta name="robots" content={robots} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {preload && <link rel="preload" as="image" href={preload} imagesrcset={srcset(preload)} imagesizes="100vw" fetchpriority="high" />}
-
+    {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:site_name" content={settings.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="en_US" />
-    {ogImage && <meta property="og:image" content={ogImage} />}
-    {ogDims && <meta property="og:image:width" content={String(ogDims.width)} />}
-    {ogDims && <meta property="og:image:height" content={String(ogDims.height)} />}
-    {ogImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
-    {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
-    {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
-    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
-    {SITE.twitterHandle && <meta name="twitter:site" content={SITE.twitterHandle} />}
-
+    <meta property="og:image" content={abs(ogPath)} />
+    {og && <meta property="og:image:width" content={String(og.width)} />}
+    {og && <meta property="og:image:height" content={String(og.height)} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a href="#main" class="visually-hidden">Skip to content</a>
-    <Header />
-    {breadcrumbs && breadcrumbs.length > 1 && <Breadcrumbs crumbs={breadcrumbs} />}
+    <Header cta={headerCta} />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    {mobileBar && <MobileBar label={mobileBarLabel} />}
+    <MobileMenu />
+    <PlanModal spot={formSpot} />
   </body>
 </html>

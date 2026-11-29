@@ -1,35 +1,28 @@
 ---
-// FAQ accordion. Add faqSchema(items) to the page's markup — only when this block is shown.
+// FAQ accordion on <details>/<summary> (SPEC 4.10). Add faqSchema(items) to the page
+// schema whenever this block is shown.
 interface Props {
-  items: { question: string; answer: string; link?: string }[];
+  items: { q: string; a: string }[];
   title?: string;
+  /** Heading level/size class for the title. */
+  titleClass?: string;
 }
-const { items, title = 'Questions' } = Astro.props;
+const { items, title, titleClass = 'h2' } = Astro.props;
 ---
 
-{
-  items.length > 0 && (
-    <section class="section faq" aria-labelledby="faq-title">
-      <div class="wrap narrow">
-        <h2 id="faq-title">{title}</h2>
-        {items.map((q) => (
-          <details>
-            <summary><h3>{q.question}</h3></summary>
-            <p>{q.answer}</p>
-            {q.link && <p><a href={q.link} class="link-arrow">Read more</a></p>}
-          </details>
-        ))}
-      </div>
-    </section>
-  )
-}
+<div class="faq">
+  {title && <h2 class={titleClass}>{title}</h2>}
+  {items.map((i) => (
+    <details>
+      <summary>{i.q}</summary>
+      <p set:html={i.a} />
+    </details>
+  ))}
+</div>
 
 <style>
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; list-style: none; padding: 1.1rem 2rem 1.1rem 0; position: relative; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: '+'; position: absolute; right: 0; top: 1rem; font-size: 1.5rem; line-height: 1; color: var(--accent); }
-  details[open] summary::after { content: '−'; }
-  summary h3 { margin: 0; font-size: 1.3rem; }
-  details p { color: var(--ink-2); }
+  h2 { margin-bottom: 8px; }
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+  summary { font-size: var(--body); font-weight: 600; cursor: pointer; }
+  details p { margin: 10px 0 0; color: var(--mut); }
 </style>

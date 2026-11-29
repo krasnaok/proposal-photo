@@ -1,0 +1,50 @@
+{
+  "title": "Plan my proposal",
+  "step1": {
+    "question": "Do you know where you want to propose?",
+    "know": { "title": "Yes, I have a spot", "sub": "We’ll plan the timing and the hiding place" },
+    "help": { "title": "Not yet, help me choose", "sub": "We’ll send 2–3 spots that fit you" },
+    "other_chip": "Somewhere else",
+    "other_label": "Which spot?",
+    "other_placeholder": "e.g. our first-date café",
+    "next": "Next: the date"
+  },
+  "step2": {
+    "date_label": "Preferred date",
+    "not_sure": "Not sure yet",
+    "idea_label": "Your idea or wishes",
+    "idea_optional": "(optional)",
+    "idea_placeholder": "Anything we should know: the story, flowers, a surprise for after",
+    "spot_line_known": "Spot: {spot}. We’ll check the light and the crowds for your date.",
+    "spot_line_help": "We’ll suggest spots that work best on your date.",
+    "next": "Next: about you"
+  },
+  "step3": {
+    "title": "A little about you",
+    "hint": "(one tap each)",
+    "groups": [
+      { "key": "visiting", "q": "Are you in New York?", "options": ["I live here", "Visiting"] },
+      { "key": "booking_for", "q": "Who is proposing?", "options": ["Me", "Someone I’m booking for"] },
+      { "key": "privacy", "q": "How private should it be?", "options": ["As quiet as possible", "A few people are fine"] },
+      { "key": "budget", "q": "Budget", "options": ["Under $500", "$500–1,000", "$1,000+", "Not sure"] }
+    ],
+    "next": "Next: where to reply"
+  },
+  "step4": {
+    "title": "Where should we send your plan?",
+    "first_name": "First name",
+    "phone": "Phone",
+    "phone_placeholder": "In case we need to reach you fast",
+    "email": "Email",
+    "email_placeholder": "For your plan and photo board",
+    "submit": "Plan my proposal"
+  },
+  "back": "Back",
+  "errors": {
+    "first_name": "Please add your first name so we know how to address you.",
+    "phone": "Please add a phone number, digits only is fine (e.g. 347 357 8018).",
+    "email": "Please check your email: it should look like name@example.com.",
+    "spot": "Pick a spot, or choose “Somewhere else”.",
+    "send": "We couldn’t send your request. Please try again, or email us at {email}."
+  }
+}

@@ -1,0 +1,7 @@
+[
+  { "id": "rooftops", "name": "Rooftops & sky decks", "note": "Top of the Rock, Edge, Summit and private roofs", "icon": "rooftop", "href": "" },
+  { "id": "sunset", "name": "Sunset & golden hour", "note": "Where the light is best in the last hour of the day", "icon": "sunset", "href": "" },
+  { "id": "winter", "name": "Winter & holidays", "note": "The tree, the rink and Central Park in snow", "icon": "snow", "href": "" },
+  { "id": "spring", "name": "Spring blossoms", "note": "Cherry trees and gardens, April to early May", "icon": "blossom", "href": "" },
+  { "id": "rain", "name": "Rain-proof", "note": "Covered arches, museums and indoor decks", "icon": "umbrella", "href": "" }
+]

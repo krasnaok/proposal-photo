@@ -19,3 +19,6 @@ node_modules/
 
 # source photos (keep the originals yourself; only WebP goes into the project)
 images-src/
+
+# Design handoff package (source material, not deployed)
+handoff/

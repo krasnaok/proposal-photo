@@ -1,0 +1,76 @@
+---
+// Full-screen pine mobile menu, variant B (SPEC 4.2). Close: ✕ or Esc; the page doesn't scroll
+// while it's open. "Plan my proposal" closes the menu and opens the form.
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { nav, settings, fill, money, fromPrice } from '../lib/data';
+const instagram = settings.socials.find((s) => s.icon === 'instagram');
+---
+
+<div id="mobile-menu" class="mm" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="top">
+    <Logo variant="light" />
+    <button type="button" class="close" aria-label="Close menu" data-menu-close><Icon name="close" stroke="var(--white)" width={2} /></button>
+  </div>
+  <nav aria-label="Main">
+    <ul>
+      {nav.main.map((l) => (
+        <li><a href={l.href}><span class="label">{l.label}</span><span class="sub">{fill(l.sub, { from: money(fromPrice) })}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+  <div class="areas">
+    <p class="areas-title">Popular areas</p>
+    <div class="chips">{nav.popular_areas.map((a) => <a href={a.href}>{a.label}</a>)}</div>
+  </div>
+  <div class="bottom">
+    <button type="button" class="plan" data-plan data-menu-close>Plan my proposal</button>
+    <p class="secret">{settings.secret_line}</p>
+    <div class="contacts">
+      <a href={`tel:${settings.phone_e164}`}>{settings.phone}</a>
+      <a href={`mailto:${settings.email}`}>Email</a>
+      {instagram && <a href={instagram.url || '#'}>Instagram</a>}
+    </div>
+  </div>
+</div>
+
+<style>
+  .mm { position: fixed; inset: 0; z-index: 60; background: var(--pine); color: var(--white); overflow-y: auto; display: flex; flex-direction: column; font-size: var(--body); }
+  .mm[hidden] { display: none; }
+  .top { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line-on-dark); }
+  .close { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-on-dark); border-radius: var(--r-btn); background: transparent; cursor: pointer; }
+  nav { padding: 8px 20px 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  li { border-bottom: 1px solid var(--line-on-dark); }
+  li a { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 0; text-decoration: none; color: var(--white); }
+  .label { font-family: var(--serif); font-size: 36px; line-height: 1.1; }
+  .sub { font-size: var(--caption); color: var(--lg); text-align: right; }
+  .areas { padding: 24px 20px 0; }
+  .areas-title { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--lg); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-on-dark); border-radius: var(--r-pill); color: var(--white); text-decoration: none; font-size: 15px; }
+  .bottom { margin-top: auto; padding: 28px 20px 24px; }
+  .plan { width: 100%; height: 56px; border: 0; border-radius: var(--r-btn); background: var(--white); color: var(--pine); font: 600 18px/1 var(--sans); cursor: pointer; }
+  .secret { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--lg); }
+  .contacts { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-on-dark); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: var(--small); }
+  .contacts a { color: var(--white); }
+</style>
+
+<script>
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.querySelector<HTMLButtonElement>('[data-menu-open]');
+  const setOpen = (open: boolean) => {
+    menu.hidden = !open;
+    document.body.classList.toggle('no-scroll', open);
+    openBtn?.setAttribute('aria-expanded', String(open));
+    if (open) menu.querySelector<HTMLElement>('[data-menu-close]')?.focus();
+    else openBtn?.focus({ preventScroll: true });
+  };
+  openBtn?.addEventListener('click', () => setOpen(true));
+  menu.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+  });
+  // Close when resized to desktop
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && !menu.hidden && setOpen(false));
+</script>

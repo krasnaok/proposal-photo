@@ -1,0 +1,110 @@
+# proposal.photo — Knowledge Base
+
+The one place to understand the project: what it is, how it works, where things live, and why.
+Keep it current: when something changes, update the matching section here and add a line to the Decision log.
+Progress and plans live in [TODO.md](../TODO.md), not here.
+
+## 1. What the site is
+- **proposal.photo** — NYC secret proposal photography + proposal setups. Goal: lead generation; every page drives to one action, the inquiry form ("Plan my proposal").
+- English only (no `/en/`, no `hreflang`).
+- Owner is not a developer; content is added as files via Claude. No admin panel before launch.
+- Specs: [TZ-site.md](../TZ-site.md) (process, in Russian), [site-structure-spec.md](site-structure-spec.md) (pages, content model, SEO — the main spec for the build).
+
+## 2. Stack and environments
+| | |
+|---|---|
+| Framework | Astro 7, static output |
+| Hosting | Cloudflare Workers with static assets (not Pages) |
+| Repo | github.com/krasnaok/proposal-photo (public) |
+| Live | `main` → https://proposal-photo.krasnaok.workers.dev (proposal.photo after the domain move) |
+| Draft | `draft` → https://draft-proposal-photo.krasnaok.workers.dev (noindex) |
+| Node | ≥ 22.23.4 (see `.nvmrc`) |
+
+- All work goes to `draft`. `main` is protected: changes only via Pull request from `draft`.
+- Production vs. draft is decided in `src/lib/env.mjs`: only a Cloudflare build of `main` is production. Everything else (and every `*.workers.dev` URL) is noindex.
+- `integrations/indexing.mjs` writes `robots.txt` and `_headers` after the build.
+
+## 3. Where things live
+| What | Where |
+|---|---|
+| Business data (prices, contacts, reviews, FAQ, team, counters) | `src/content/settings.json` → validated in `src/config/site.ts` |
+| Locations (area / spot) | `src/content/locations/{area}/index.md`, `{area}/{spot}.md` |
+| Stories | `src/content/stories/*.md` |
+| Blog | `src/content/blog/*.md` |
+| Content schemas (required fields, tags, categories) | `src/content.config.ts` |
+| Content helpers (URLs, related items, spot quality gate) | `src/lib/content.ts` |
+| Schema.org markup | `src/lib/schema.ts` |
+| Pages / templates | `src/pages/` |
+| Shared components | `src/components/` |
+| Layout (meta, OG, canonical) | `src/layouts/BaseLayout.astro` |
+| Styles (temporary theme) | `src/styles/global.css` |
+| Photos | `public/images/` (WebP), sizes in `src/data/images.json` |
+| Redirects from old URLs | `public/_redirects` |
+| Inquiry form backend | `worker/index.js` |
+| Inquiry DB schema | `migrations/0001_inquiries.sql` |
+| Hosting config | `wrangler.jsonc` |
+| Scripts | `scripts/` (images, link check, demo images) |
+| GitHub Action (photo optimization) | `.github/workflows/optimize-images.yml` |
+
+## 4. How things work
+
+### Content
+- One file per entry with frontmatter; the build fails on a missing required field.
+- `draft: true` → the entry appears only on the draft site, never on live.
+- Empty value in `settings.json` (`""` / `null`) = "not provided yet" (TODO-DATA): the block that needs it is hidden. Never invent business facts.
+- Spot quality gate: a spot is `noindex` until it has a short answer, ≥ 6 photos, ≥ 300 words and no demo text.
+
+### Photos
+- `npm run images`: `images-src/` → `public/images/` as WebP, 1600 px long side + 800 px copy, quality 78, Latin names, no EXIF/GPS.
+- The GitHub Action does the same automatically for photos pushed to `draft`.
+- Owner guide: [how-to-upload-photos.md](how-to-upload-photos.md).
+
+### Inquiry form
+Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inquiry` (Worker) → three independent channels → redirect to `/thank-you/`.
+
+| Channel | What | Needs |
+|---|---|---|
+| D1 database | Copy of every inquiry | binding `DB` (connected) |
+| Email | Cloudflare Email Service, reply-to = client | binding `EMAIL` + vars `INQUIRY_TO`, `INQUIRY_FROM` + domain on Cloudflare |
+| Telegram | Copy via bot to one or more chats | secret `TELEGRAM_BOT_TOKEN` + var `TELEGRAM_CHAT_ID` ([guide](how-to-telegram-inquiries.md)) |
+
+- If a channel isn't configured or fails, the others still work. The visitor sees an error only if nothing was delivered.
+- Spam trap: hidden `website` field → fake success, nothing stored.
+- Field keys are stable (for a future CRM) — don't rename them.
+- View inquiries: Cloudflare → Storage & databases → D1 → proposal-photo-inquiries → Explore Data.
+- Worker logs: Cloudflare → Workers → proposal-photo → Observability.
+
+### Publishing
+- Push to `draft` → Cloudflare rebuilds the draft. Pull request `draft` → `main` → live. Owner guide: [how-to-publish.md](how-to-publish.md).
+
+## 5. Accounts and secrets
+- GitHub: `krasnaok`. Commits use the GitHub no-reply email.
+- Cloudflare: owner's account, Worker `proposal-photo`.
+- Secrets are never in the repo. In Cloudflare: Workers → proposal-photo → Settings → Variables and Secrets. Locally: `.dev.vars` (git-ignored).
+- `keep_vars: true` in `wrangler.jsonc`: dashboard variables survive deploys.
+- Leftovers the owner can delete: GitHub OAuth App "proposal.photo admin", Cloudflare secrets `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` (from the removed admin).
+
+## 6. Gotchas
+- Wrangler `previews` don't inherit bindings: D1 / email are repeated in the `previews` block. Add any new binding in both places.
+- URLs always end with `/` (`/pricing/`).
+- Titles: content titles ≤ 43 chars (the suffix is added), full ≤ 60; descriptions ≤ 160.
+- The Telegram bot token is part of the API URL — never log the URL.
+- Email can't be sent until proposal.photo is onboarded in Cloudflare Email Service (needs the domain on Cloudflare).
+
+## 7. Decision log
+Newest first. One line: date — decision — why.
+
+- 2026-11-29 — Telegram copy of every inquiry via a bot — owner wants instant notifications; works before the domain move, unlike email.
+- 2026-11-29 — One phase numbering in TODO.md + Backlog table + this knowledge base — two phase lists were confusing.
+- 2026-11-29 — D1 database for inquiry copies; the Worker creates the table on first use — nothing is lost if email fails.
+- 2026-11-29 — Cloudflare Email Service instead of Resend — one fewer outside service, free for verified addresses.
+- 2026-11-28 — Decap admin and OAuth Worker removed — new structure spec: no admin before launch, content via Claude.
+- 2026-11-28 — Structure spec (`site-structure-spec.md`) replaces the old page list; URLs with trailing `/`.
+- 2026-11-28 — Photos: 1600 px long side — owner's decision.
+- 2026-11-28 — Repo made public, `main` protected — owner's decision.
+- 2026-11-28 — Cloudflare Workers (static assets) instead of Pages — Cloudflare's recommendation for new projects, free for static.
+- 2026-11-28 — English only; AI crawlers (search and training) allowed; map and analytics postponed — owner's answers.
+- 2026-11-28 — Order: technical part first, then pages from the design — owner's decision.
+
+## 8. Incidents
+- 2026-11-28 → 2026-11-29 — GitHub account `krasnaok` flagged (repo 404 for others, Cloudflare builds failed). Restored after support; `gh auth login`, pushed commits, re-ran builds.

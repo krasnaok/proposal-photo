@@ -1,85 +1,93 @@
-/* Base theme (structure spec, section 8). Temporary until the design is ready:
-   editorial serif headings, readable sans body, photos carry the page.
-   No Inter/Roboto/Arial, no gradients, glow, glass or big rounded icon cards. */
-
-:root {
-  --paper: #f6f2ec;
-  --paper-2: #ece5db;
-  --ink: #1d1a17;
-  --ink-2: #5a524a;
-  --line: #d8cfc3;
-  --accent: #8c3b2a; /* brick */
-  --accent-ink: #fff8f2;
-  --ok: #3f5a3c;
-
-  --serif: 'Cormorant Garamond', 'Iowan Old Style', Georgia, serif;
-  --sans: 'Instrument Sans Variable', 'Avenir Next', 'Segoe UI', sans-serif;
-
-  --wrap: 72rem;
-  --gutter: 1rem;
-  --space: clamp(3rem, 8vw, 6rem);
-  --radius: 2px;
-}
-@media (min-width: 48rem) {
-  :root { --gutter: 2rem; }
-}
+/* Base styles shared by every page. Values come from tokens.css only. */
+@import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+html { -webkit-text-size-adjust: 100%; accent-color: var(--pine); caret-color: var(--pine); scroll-padding-top: 88px; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
-  font: 400 1.0625rem/1.65 var(--sans);
-  overflow-x: hidden;
+  font-family: var(--sans);
+  font-size: var(--body);
+  line-height: 1.6;
+  overflow-x: clip;
 }
+body.no-scroll { overflow: hidden; }
+::selection { background: var(--pine); color: var(--white); }
 img { max-width: 100%; height: auto; display: block; }
-a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { color: var(--accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+a { color: var(--ink); text-underline-offset: 3px; }
+a:hover { color: var(--pine); }
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+h1, h2, h3 { font-weight: 400; margin: 0; }
+h1, h2 { font-family: var(--serif); }
+p { margin: 0; }
+button { font-family: inherit; }
 
-h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0 0 0.5em; letter-spacing: -0.01em; text-wrap: balance; }
-h1 { font-size: clamp(2.5rem, 7vw, 4.75rem); }
-h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
-h3 { font-size: clamp(1.35rem, 2.5vw, 1.65rem); }
-p { margin: 0 0 1em; }
-.lede { font-size: 1.2rem; color: var(--ink-2); max-width: 40rem; }
-.eyebrow { font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 0.75rem; }
-.muted { color: var(--ink-2); }
-.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
-.narrow { max-width: 44rem; }
-.section { padding-block: var(--space); }
-.section + .section { border-top: 1px solid var(--line); }
-.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 2rem; margin-bottom: 2rem; }
-.section-head h2 { margin: 0; }
-
-.grid { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
-
-.btn {
-  display: inline-block; padding: 0.85rem 1.5rem; border: 1px solid var(--ink); border-radius: var(--radius);
-  background: var(--ink); color: var(--paper); font: 500 0.95rem/1 var(--sans); letter-spacing: 0.02em;
-  text-decoration: none; cursor: pointer;
+/* Form controls stay light in OS dark mode */
+input, textarea, select { background-color: var(--white); color: var(--ink); font-family: inherit; }
+input::placeholder, textarea::placeholder { color: var(--placeholder); }
+input[type='checkbox'] {
+  -webkit-appearance: none; appearance: none; flex: none; margin: 0; width: 20px; height: 20px;
+  border: 1.5px solid var(--check-border); border-radius: 4px; background: var(--white) center / 14px 14px no-repeat;
+  cursor: pointer; vertical-align: middle;
 }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn--ghost { background: transparent; color: var(--ink); }
-.btn--ghost:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-.link-arrow { font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; }
-.link-arrow::after { content: ' →'; }
+input[type='checkbox']:checked {
+  background-color: var(--pine); border-color: var(--pine);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+input[type='date'] { height: var(--input-h); -webkit-appearance: none; appearance: none; text-align: left; }
 
-.badge { display: inline-block; padding: 0.2rem 0.55rem; border: 1px solid var(--line); font-size: 0.75rem; letter-spacing: 0.04em; background: var(--paper); }
-.badge--accent { border-color: var(--accent); color: var(--accent); }
+/* Layout helpers */
+.container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.bg-mist { background: var(--mist); }
+.bg-pine { background: var(--pine); color: var(--white); }
+.bg-pine a { color: var(--white); }
+.muted { color: var(--mut); }
 
-/* Long-form text (Markdown bodies) */
-.prose { max-width: 42rem; }
-.prose h2 { margin-top: 2em; font-size: clamp(1.6rem, 3.5vw, 2.25rem); }
-.prose h3 { margin-top: 1.5em; }
-.prose img { margin-block: 1.5rem; }
-.prose ul, .prose ol { padding-left: 1.25rem; }
-.prose li { margin-bottom: 0.35em; }
-.prose blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); font-family: var(--serif); font-size: 1.4rem; }
+/* Headings */
+.h1-home { font-size: var(--h1-home); line-height: 0.98; }
+.h1-page { font-size: var(--h1-page); line-height: 1.04; }
+.h1-post { font-size: var(--h1-post); line-height: 1.05; }
+.h2 { font-size: var(--h2); line-height: 1.1; }
+.h2-home { font-size: var(--h2-home); line-height: 1.08; }
+.h2-post { font-size: var(--h2-post); line-height: 1.15; }
 
-/* Draft-only notice for TODO-DATA blocks */
-.todo { border: 1px dashed var(--accent); color: var(--accent); padding: 0.75rem 1rem; font-size: 0.875rem; margin-block: 1rem; }
+/* Buttons (SPEC 4.5) */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: var(--btn-h); padding: 0 26px; border-radius: var(--r-btn);
+  font: 600 17px/1.2 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn-primary { background: var(--pine); color: var(--white); }
+.btn-primary:hover { color: var(--white); filter: brightness(1.15); }
+.btn-secondary { background: var(--white); color: var(--ink); border-color: var(--line); }
+.btn-secondary:hover { border-color: var(--pine); }
+.btn-light { background: var(--white); color: var(--pine); }
+.btn-light:hover { color: var(--pine); }
+.btn-ghost-light { background: transparent; color: var(--white); border-color: rgb(255 255 255 / 0.6); }
+.btn-sm { min-height: var(--btn-h-sm); padding: 0 20px; font-size: 16px; }
+.btn-block { width: 100%; }
+.link-strong { font-weight: 600; text-underline-offset: 4px; }
+
+/* Chips (SPEC 4.6) */
+.chip {
+  display: inline-flex; align-items: center; min-height: var(--chip-h); padding: 0 20px; border-radius: var(--r-pill);
+  border: 1px solid var(--line); background: var(--white); color: var(--ink); font: 500 16px/1.2 var(--sans);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+}
+.chip[aria-pressed='true'], .chip[aria-current='page'], .chip.is-active { background: var(--pine); border-color: var(--pine); color: var(--white); }
+
+/* DRAFT placeholders: real text/numbers/photos will replace these (SPEC 7).
+   A production build fails if any .ph is left (integrations/indexing.mjs). */
+.ph { background: var(--ph); border-radius: 3px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Horizontal ribbons on phones: native scroll-snap (SPEC 5) */
+@media (max-width: 1023px) {
+  .snap-row { display: flex !important; flex-wrap: nowrap !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .snap-row > * { scroll-snap-align: start; flex: 0 0 46%; min-width: 0; }
+}
+@media (max-width: 767px) {
+  .snap-row > * { flex-basis: 80%; }
+}

@@ -117,17 +117,24 @@ async function email(env, data, meta) {
   });
 }
 
-// Telegram message limit is 4096 characters; long "idea" texts are cut, the full copy is in D1 and the email.
-const TG_LIMIT = 4000;
+// Telegram message limit is 4096 characters. Long values are shortened; the full copy is in D1 and the email.
+const TG_LIMIT = 3800;
+const TG_FIELD_MAX = 1200;
 
 async function telegram(env, data, meta) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return false;
   const name = `${data.first_name} ${data.last_name}`.trim();
   const rows = [...FIELDS.map((k) => [k, data[k]]), ['received_at', meta.received_at], ['country', meta.country]].filter(([, v]) => v);
-  let text = `<b>New inquiry: ${esc(name)}</b>\n\n${rows.map(([k, v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join('\n')}`;
-  if (text.length > TG_LIMIT) text = `${text.slice(0, TG_LIMIT)}… (cut, full text in the email)`;
-  // Cutting could break an HTML tag or entity; send as plain text in that case
-  const plain = text.length >= TG_LIMIT;
+  let text = `<b>New inquiry: ${esc(name)}</b>\n`;
+  for (const [k, v] of rows) {
+    const value = v.length > TG_FIELD_MAX ? `${v.slice(0, TG_FIELD_MAX)}…` : v;
+    const line = `\n<b>${esc(k)}:</b> ${esc(value)}`;
+    if (text.length + line.length > TG_LIMIT) {
+      text += '\n\n… more in the email';
+      break;
+    }
+    text += line;
+  }
 
   const chats = env.TELEGRAM_CHAT_ID.split(',').map((s) => s.trim()).filter(Boolean);
   const sent = await Promise.allSettled(
@@ -135,19 +142,14 @@ async function telegram(env, data, meta) {
       const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          chat_id,
-          text: plain ? text.replace(/<\/?b>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (m, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]) : text,
-          ...(plain ? {} : { parse_mode: 'HTML' }),
-          link_preview_options: { is_disabled: true },
-        }),
+        body: JSON.stringify({ chat_id, text, parse_mode: 'HTML', link_preview_options: { is_disabled: true } }),
       });
       // The token is part of the URL: never log the URL, only Telegram's answer
       if (!res.ok) throw new Error(`Telegram ${res.status} for chat ${chat_id}: ${(await res.text()).slice(0, 200)}`);
     }),
   );
   const failed = sent.filter((r) => r.status === 'rejected');
-  if (failed.length === sent.length) throw new Error(failed.map((r) => r.reason?.message).join('; '));
+  if (failed.length === sent.length) throw new Error(failed.map((r) => r.reason?.message).join('; ') || 'Telegram: no chat id');
   for (const r of failed) console.error('inquiry:', r.reason?.message);
   return true;
 }

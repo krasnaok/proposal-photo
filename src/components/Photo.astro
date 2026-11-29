@@ -1,43 +1,42 @@
 ---
-// An image from public/images/ (ready-made WebP files from `npm run images`).
-// Width/height come from src/data/images.json (no layout shift); srcset adds the 800 px copy.
-//
-//   <Photo src="/images/..." alt="..." />
-//   <Photo src="..." alt="..." priority />   ← the hero image (LCP): not lazy, high priority
+// Image from public/images/ (WebP from `npm run images`): width/height from the manifest
+// (no layout shift), srcset 800 + full, lazy except above the fold (SPEC 8).
+//   <Photo img={{ src, alt, position }} sizes="50vw" />
+//   <Photo img={...} eager />   ← first screen
 import { dims, srcset } from '../lib/images';
 import { isProduction } from '../lib/env.mjs';
+import type { Image } from '../content/schemas/common';
 
 interface Props {
-  src: string;
-  /** Required. Use an empty string only for decorative images. */
-  alt: string;
-  priority?: boolean;
-  /** How wide the image is on screen, e.g. "(min-width: 48rem) 50vw, 100vw". */
+  img: Image;
+  /** Overrides img.alt (e.g. "" for decorative tiles where the text is next to it). */
+  alt?: string;
+  eager?: boolean;
   sizes?: string;
   class?: string;
+  style?: string;
 }
-
-const { src, alt, priority = false, sizes = '100vw', class: className } = Astro.props;
-const d = dims(src);
-
+const { img, alt, eager = false, sizes = '100vw', class: className, style } = Astro.props;
+const d = dims(img.src);
 if (!d) {
-  const msg = `Photo: ${src} is missing from src/data/images.json — run npm run images.`;
+  const msg = `Photo: ${img.src} is missing from src/data/images.json — run npm run images.`;
   if (isProduction()) throw new Error(msg);
   console.warn(msg);
 }
-if (alt === undefined || alt === null) throw new Error(`Photo: ${src} has no alt.`);
-const set = srcset(src);
+const set = srcset(img.src);
+const pos = img.position ? `object-position: ${img.position};` : '';
 ---
 
 <img
-  src={src}
+  src={img.src}
   srcset={set}
   sizes={set ? sizes : undefined}
-  alt={alt}
+  alt={alt ?? img.alt}
   width={d?.width}
   height={d?.height}
-  loading={priority ? 'eager' : 'lazy'}
-  fetchpriority={priority ? 'high' : undefined}
-  decoding={priority ? 'sync' : 'async'}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : undefined}
+  decoding={eager ? 'sync' : 'async'}
   class={className}
+  style={`${pos}${style ?? ''}` || undefined}
 />

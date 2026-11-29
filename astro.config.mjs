@@ -11,7 +11,7 @@ export default defineConfig({
   integrations: [
     // Utility pages are excluded from the sitemap. Pages with noindex
     // (unfinished spots, etc.) are removed from it by integrations/indexing.mjs.
-    sitemap({ filter: (page) => !/\/(404|thank-you)\/?$/.test(page) }),
+    sitemap({ filter: (page) => !/\/(404|thanks)\/?$/.test(page) }),
     indexing(),
   ],
 });

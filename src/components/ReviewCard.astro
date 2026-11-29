@@ -1,0 +1,32 @@
+---
+// Review card (SPEC 4.12): photo, brass stars, quote with highlighted phrases, name + place, source.
+import Photo from './Photo.astro';
+import type { Review } from '../lib/content';
+
+interface Props { review: Review }
+const r = Astro.props.review.data;
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+let html = esc(r.text);
+for (const h of r.highlights) html = html.replace(esc(h), `<strong>${esc(h)}</strong>`);
+---
+
+<figure class="review">
+  {r.photo && <Photo img={r.photo} alt="" sizes="(min-width: 1024px) 380px, 80vw" class="photo" />}
+  <span class="stars" role="img" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(r.rating)}</span>
+  <blockquote set:html={`“${html}”`} />
+  <figcaption>
+    <span class="name">{r.name}</span>
+    <span class="meta">{[r.place, r.source].filter(Boolean).join(' · ')}</span>
+  </figcaption>
+</figure>
+
+<style>
+  .review { margin: 0; border: 1px solid var(--line); border-radius: var(--r-band); overflow: hidden; padding: 0 28px 28px; display: flex; flex-direction: column; gap: 16px; background: var(--white); min-width: 0; }
+  .review :global(.photo) { width: calc(100% + 56px); max-width: none; margin: 0 -28px 4px; aspect-ratio: 4 / 3; object-fit: cover; }
+  .stars { color: var(--brass); font-size: 22px; letter-spacing: 2px; }
+  blockquote { margin: 0; font-size: var(--body); line-height: 1.55; flex: 1; }
+  blockquote :global(strong) { font-weight: 600; background: linear-gradient(transparent 58%, var(--highlight) 58%); }
+  figcaption { display: flex; flex-direction: column; gap: 2px; padding-top: 16px; border-top: 1px solid var(--mist); }
+  .name { font-weight: 600; }
+  .meta { font-size: var(--small); color: var(--mut); }
+</style>

@@ -1,7 +1,0 @@
----
-// Badge: "Setup available" / "Photo only"
-interface Props { allowed: boolean }
-const { allowed } = Astro.props;
----
-
-<span class:list={['badge', { 'badge--accent': allowed }]}>{allowed ? 'Setup available' : 'Photo only'}</span>

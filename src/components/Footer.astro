@@ -1,61 +1,62 @@
 ---
-// Footer (spec, section 1): hubs, top 5 areas, Pricing, Setups, About, contacts,
-// socials, privacy/terms. No individual spot links.
-import { SITE } from '../config/site';
-import { getAreas, locationUrl } from '../lib/content';
-
-const areas = (await getAreas()).slice(0, 5);
+// Footer (SPEC 4.3): tagline + 3 link columns, contacts, huge wordmark, copyright.
+import Icon from './Icon.astro';
+import { nav, settings, addressLine } from '../lib/data';
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
-  <div class="wrap cols">
-    <div>
-      <p class="logo">Proposal<span>.</span>Photo</p>
-      <p class="muted">Secret proposal photography and proposal setups in New York City.</p>
-      <a href="#book" class="link-arrow">Plan my proposal</a>
+  <div class="wrap">
+    <div class="cols">
+      <p class="tagline">{settings.tagline.split(', ').map((p, i, a) => <>{p}{i < a.length - 1 && <>,<br /></>}</>)}</p>
+      {nav.footer.map((c) => (
+        <div class="col">
+          <span class="col-title">{c.title}</span>
+          {c.links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </div>
+      ))}
     </div>
-    <nav aria-label="Locations">
-      <p class="eyebrow">Locations</p>
-      <ul>
-        <li><a href="/locations/">All proposal locations</a></li>
-        {areas.map((a) => <li><a href={locationUrl(a)}>{a.data.name} proposals</a></li>)}
-      </ul>
-    </nav>
-    <nav aria-label="Site">
-      <p class="eyebrow">Proposal.Photo</p>
-      <ul>
-        <li><a href="/stories/">Proposal stories</a></li>
-        <li><a href="/setups/">Proposal setups</a></li>
-        <li><a href="/pricing/">Pricing</a></li>
-        <li><a href="/blog/">Blog</a></li>
-        <li><a href="/about/">About</a></li>
-      </ul>
-    </nav>
-    <div>
-      <p class="eyebrow">Contact</p>
-      <ul>
-        {SITE.email && <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>}
-        {SITE.phone && <li><a href={`tel:${SITE.phone.replace(/[^+\d]/g, '')}`}>{SITE.phone}</a></li>}
-        {SITE.whatsapp && <li><a href={`https://wa.me/${SITE.whatsapp.replace(/\D/g, '')}`} rel="noopener">WhatsApp</a></li>}
-        {SITE.sameAs.map((u) => <li><a href={u} rel="noopener me">{new URL(u).hostname.replace(/^www\./, '')}</a></li>)}
-      </ul>
+    <div class="contact">
+      <div class="group">
+        <p class="group-title">Contact</p>
+        <a href={`mailto:${settings.email}`}><Icon name="mail" /><span>{settings.email}</span></a>
+        <a href={`tel:${settings.phone_e164}`}><Icon name="phone" /><span>{settings.phone}</span></a>
+      </div>
+      <div class="group">
+        <p class="group-title">Follow us</p>
+        {settings.socials.map((s) => <a href={s.url || '#'} rel="me noopener"><Icon name={s.icon} /><span>{s.name}</span></a>)}
+      </div>
+      <div class="group">
+        <p class="group-title">Address</p>
+        <a href={settings.maps_url} rel="noopener"><Icon name="pin" /><span>{addressLine}</span></a>
+      </div>
     </div>
-  </div>
-  <div class="wrap legal">
-    <span>© {year} {SITE.name}</span>
-    <a href="/privacy/">Privacy</a>
-    <a href="/terms/">Terms</a>
+    <p class="wordmark" aria-hidden="true">{settings.brand}</p>
+    <div class="legal">
+      <span>{settings.brand} by {settings.legal_name}, {settings.address.city}. {settings.phone}, {settings.email}</span>
+      <span>© {year}</span>
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--line); background: var(--paper-2); padding-block: 3rem 1.5rem; font-size: 0.95rem; }
-  .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
-  .logo { font-family: var(--serif); font-size: 1.5rem; font-weight: 600; margin-bottom: 0.5rem; }
-  .logo span { color: var(--accent); }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li { margin-bottom: 0.4rem; }
-  a { text-decoration: none; }
-  .legal { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--ink-2); }
+  .site-footer { background: var(--white); font-size: var(--small); color: var(--mut); }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 72px 32px 32px; }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px; }
+  .tagline { font-family: var(--serif); font-size: 24px; line-height: 1.2; color: var(--ink); }
+  .col { display: flex; flex-direction: column; gap: 8px; }
+  .col-title { font-size: 17px; font-weight: 600; color: var(--ink); }
+  .col a { text-decoration: none; color: var(--mut); }
+  .col a:hover { color: var(--pine); }
+  .contact { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .group { display: flex; flex-direction: column; gap: 14px; }
+  .group-title { margin: 0 0 4px; font-family: var(--serif); font-size: 24px; color: var(--ink); }
+  .group a { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 17px; }
+  .wordmark { margin: 80px 0 0; font-family: var(--serif); font-weight: 300; font-size: var(--wordmark); line-height: 0.9; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: var(--caption); }
+  @media (max-width: 767px) {
+    .wrap { padding: 56px 20px 24px; }
+    .contact { grid-template-columns: 1fr; }
+    .wordmark { font-size: 11.5vw; margin-top: 56px; }
+  }
 </style>

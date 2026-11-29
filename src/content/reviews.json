@@ -1,0 +1,18 @@
+[
+  { "id": "kristina-n", "name": "Kristina N", "place": "Wagner Cove, Central Park", "order": 1,
+    "text": "My fiance proposed to me at Wagner Cove in Central Park, and the surprise and photos came out amazing! Our photographer Eugene made us feel so comfortable and captured everything beautifully. So happy we have these memories!",
+    "highlights": ["the surprise and photos came out amazing", "made us feel so comfortable"],
+    "photo": { "src": "/images/draft/bethesda-terrace-proposal.webp", "alt": "" } },
+  { "id": "ana-mun", "name": "Ana Mun", "place": "Cop Cot, Central Park", "order": 2,
+    "text": "I had my surprise proposal at Cop Cot in Central Park. Honestly, I never imagined that my fiance would propose to me in New York, in the city where we first met and holds so many special memories for us. Jessica did an amazing job, capturing my genuine emotions (I cry a lot), she was friendly, caring and patient. We got a gooood shots for our family album.",
+    "highlights": ["capturing my genuine emotions", "friendly, caring and patient"],
+    "photo": { "src": "/images/draft/couple-skyline-view.webp", "alt": "" } },
+  { "id": "tony", "name": "Tony", "place": "New York", "order": 3,
+    "text": "We really enjoyed working with Eugene Krasnoak on our proposal photoshoot. He is a true professional and was very accommodating and friendly throughout the entire process. His pictures are truly beautiful and look very natural and warm. Thank you Eugene!!!!!!",
+    "highlights": ["a true professional", "very natural and warm"],
+    "photo": { "src": "/images/draft/pier-proposal-skyline.webp", "alt": "" } },
+  { "id": "russel-c", "name": "Russel C.", "place": "", "order": 10, "quote": true,
+    "text": "The entire process was extremely easy and allowed me to focus on having fun." },
+  { "id": "ryan-r", "name": "Ryan R.", "place": "", "order": 11,
+    "text": "Eugene did a wonderful job capturing my engagement proposal." }
+]

@@ -1,0 +1,10 @@
+[
+  { "id": "skyline", "label": "Skyline view" },
+  { "id": "water", "label": "By the water" },
+  { "id": "park", "label": "Park & greenery" },
+  { "id": "quiet", "label": "Quiet" },
+  { "id": "sunset", "label": "Sunset light" },
+  { "id": "rain", "label": "Rain-proof" },
+  { "id": "deck", "label": "Observation deck" },
+  { "id": "winter", "label": "Winter" }
+]
