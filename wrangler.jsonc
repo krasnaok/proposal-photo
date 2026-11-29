@@ -24,7 +24,14 @@
   "send_email": [{ "name": "EMAIL" }],
   // Copy of every inquiry (Cloudflare D1). The table is created by the Worker on first use.
   "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "102da239-f6e3-445e-81ec-4e0ab5b4cd4c", "migrations_dir": "migrations" }],
-  // Required for `wrangler preview`: branch drafts (draft, etc.) get
-  // a stable URL <branch>-proposal-photo.krasnaok.workers.dev
-  "previews": {}
+  // Worker logs in the dashboard (Workers → proposal-photo → Observability)
+  "observability": { "enabled": true },
+  // Drafts (`wrangler preview`, URL <branch>-proposal-photo.krasnaok.workers.dev).
+  // Bindings are NOT inherited by previews, so they are repeated here.
+  // Draft inquiries go to the same database (they are real copies of form submissions).
+  "previews": {
+    "observability": { "enabled": true },
+    "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "102da239-f6e3-445e-81ec-4e0ab5b4cd4c", "migrations_dir": "migrations" }],
+    "send_email": [{ "name": "EMAIL" }]
+  }
 }
