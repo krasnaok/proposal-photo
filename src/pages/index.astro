@@ -31,7 +31,7 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
         <p class="hero-lead">{hero.lead}</p>
         <ul class="ticks">{hero.points.map((pt) => <li><Icon name="check" size={20} stroke="var(--pine)" width={2.4} />{pt}</li>)}</ul>
         <div class="hero-ctas">
-          <a href="#plan" data-plan class="btn btn-primary">{hero.cta}</a>
+          <a href="#plan" data-plan class="btn btn-primary pill">{hero.cta}</a>
           <button type="button" class="link-btn" data-video-open>{hero.video_cta}</button>
         </div>
         <p class="from">{fill(hero.from_note, { from: money(fromPrice) })} <a href="#reviews">{hero.reviews_link}</a></p>
@@ -126,7 +126,7 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
   <!-- From message to booked date -->
   <section id="next" class="bg-pine">
     <div class="container sec next">
-      <div class="next-head"><h2 class="h2-home">{next.title}</h2><a href="#plan" data-plan class="btn btn-light">{next.cta}</a></div>
+      <div class="next-head"><h2 class="h2-home">{next.title}</h2><a href="#plan" data-plan class="btn btn-light pill">{next.cta}</a></div>
       <ul class="steps">
         {next.steps.map((s) => <li><p class="when">{s.when}</p><p class="step-title">{s.title}</p><p class="step-text">{s.text}</p></li>)}
       </ul>
@@ -278,22 +278,19 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
   }
   /* Phone */
   @media (max-width: 767px) {
-    .hero-wrap { grid-template-columns: minmax(0, 1fr); padding: 0 0 48px; gap: 24px; }
-    .hero-copy { padding: 0 var(--gutter); }
-    :global(.h1-home) { font-size: 48px; }
-    .hero-img { order: -1; min-height: 0; height: auto; }
-    .hero-img :global(.img-main) { position: static; width: 100%; height: auto; aspect-ratio: 4 / 3; }
-    .hero-img :global(.img-small) { display: none; }
-    .btn { width: 100%; }
+    .hero-wrap { grid-template-columns: minmax(0, 1fr); padding-top: 16px; padding-bottom: 64px; gap: 28px; }
+    .hero-copy { padding: 0; gap: 20px; }
+    :global(.h1-home) { font-size: 40px; }
+    .hero-img { order: -1; min-height: 0; height: 360px; }
+    .pill { font-size: 14px; }
     .sec, .sec-80, .for-you, .faq-wrap, .final { padding-top: 64px; padding-bottom: 64px; }
+    .sec.next { padding-top: 72px; padding-bottom: 72px; }
     .areas { grid-auto-rows: 170px; }
     .areas :global(.t-big) { min-height: 260px; }
     .ideas { grid-template-columns: 1fr; }
     .idea { flex-direction: row; align-items: center; flex-wrap: wrap; }
     .idea-note { flex-basis: 100%; }
-    .st-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-    .st-grid > :first-child { grid-column: 1 / -1; }
-    .side { font-size: 15px; }
+    .st-grid { grid-template-columns: minmax(0, 1fr); }
     .next { grid-template-columns: 1fr; }
     .rev-list { flex-direction: column; display: flex; overflow: visible; }
     .rev-list > :global(*) { flex: none; }

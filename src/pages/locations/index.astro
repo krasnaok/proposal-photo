@@ -102,11 +102,9 @@ const firstTile = withSpots[0]?.area;
   }
   @media (max-width: 767px) {
     .top-in, .list { padding-top: 56px; padding-bottom: 56px; }
-    .top-in { padding-top: 28px; }
     .tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
     .tiles > :global(*) { flex: 0 0 62%; scroll-snap-align: start; }
     .sgrid { grid-template-columns: minmax(0, 1fr); }
     .cta { padding-top: 56px; padding-bottom: 56px; }
-    .cta .btn { width: 100%; }
   }
 </style>

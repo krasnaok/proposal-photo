@@ -346,7 +346,7 @@ const placeSchema = clean({
   .sp { margin-top: 12px; }
   .decor { margin-top: 8px; }
   .pill { display: inline-block; font-size: 14px; font-weight: 600; line-height: 1.6; padding: 2px 10px; border-radius: var(--r-pill); background: var(--mist); }
-  .ps-body :global(a) { font-weight: 600; color: var(--ink); }
+  .ps-body :global(a:not(.btn)) { font-weight: 600; color: var(--ink); }
   .cost-acts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
 
   .rain { margin-top: 24px; background: var(--mist); border-radius: var(--r-tile); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: stretch; }
@@ -380,7 +380,7 @@ const placeSchema = clean({
     .hc { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); min-height: 520px; }
   }
   @media (max-width: 767px) {
-    .spot { padding-bottom: 56px; }
+    .spot { padding-top: 56px; padding-bottom: 56px; }
     .hc { grid-template-columns: minmax(0, 1fr); min-height: 0; }
     .hc-img { aspect-ratio: 16 / 10; }
     .hcp { padding: 24px 20px; }

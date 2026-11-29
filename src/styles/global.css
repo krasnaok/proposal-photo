@@ -42,7 +42,7 @@ input[type='date'] { height: var(--input-h); -webkit-appearance: none; appearanc
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .bg-mist { background: var(--mist); }
 .bg-pine { background: var(--pine); color: var(--white); }
-.bg-pine a { color: var(--white); }
+.bg-pine a:not(.btn) { color: var(--white); }
 .muted { color: var(--mut); }
 
 /* Headings */

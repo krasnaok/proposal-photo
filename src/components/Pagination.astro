@@ -23,7 +23,9 @@ for (let n = 1; n <= total; n++) {
 
 <style>
   .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; }
-  .num, .step { display: inline-flex; align-items: center; justify-content: center; min-width: var(--chip-h); height: var(--chip-h); padding: 0 14px; border: 1px solid var(--line); border-radius: var(--r-btn); text-decoration: none; font-weight: 600; font-size: var(--small); }
+  .num, .step { display: inline-flex; align-items: center; justify-content: center; height: var(--chip-h); border-radius: var(--r-btn); text-decoration: none; font-weight: 600; font-size: var(--body); color: var(--ink); }
+  .num { min-width: var(--chip-h); padding: 0 6px; background: var(--white); border: 1px solid var(--line); }
+  .step { padding: 0 16px; }
   .on { background: var(--pine); border-color: var(--pine); color: var(--white); }
   .on:hover { color: var(--white); }
   .gap { padding: 0 4px; color: var(--mut); }

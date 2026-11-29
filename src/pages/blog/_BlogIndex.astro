@@ -94,6 +94,7 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
     .sgrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
+    .top { padding-top: 56px; }
     .qchips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
     .qchip { flex: 0 0 auto; white-space: nowrap; }
     .sgrid4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
