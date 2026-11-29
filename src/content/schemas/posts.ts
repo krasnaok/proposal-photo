@@ -1,14 +1,61 @@
-// Post (SPEC 6). URL: /blog/<slug>/. Markdown body = text blocks.
+// Post (SPEC 6). URL: /blog/<slug>/.
+// The article body is a list of blocks in the frontmatter (`blocks`), the same shape the
+// future admin will store (docs/article-photo-rules.md): text / photos / faq / cta.
+// The Markdown body under the frontmatter is not used.
 import { z } from 'astro/zod';
 import { reference } from 'astro:content';
 import { image, faq, seo, draft } from './common';
 
+/** Text section. `h2` is the section heading (a question, as people search it),
+ *  `toc` its short name in "In this guide", `id` the anchor. `md` is light Markdown:
+ *  paragraphs, ### subheadings, - / 1. lists, [links](/url/), **bold**, *italic*, [[placeholder]]. */
+const textBlock = z.object({
+  type: z.literal('text'),
+  h2: z.string().optional(),
+  toc: z.string().optional(),
+  id: z.string().optional(),
+  md: z.string().default(''),
+});
+
+/** 1–3 photos in one row (layout chosen by code, see PhotoRow.astro). Width/height come
+ *  from src/data/images.json, so authors only add src + alt. */
+const photosBlock = z.object({
+  type: z.literal('photos'),
+  items: z.array(image).min(1).max(3),
+  caption: z.string().optional(),
+});
+
+/** The post's `faq` list, shown here with an H2 (FAQPage markup is added automatically). */
+const faqBlock = z.object({ type: z.literal('faq'), title: z.string().optional(), toc: z.string().optional() });
+
+/** "Want us to plan it with you?" box. Copy comes from src/content/pages/blog.json unless overridden. */
+const ctaBlock = z.object({
+  type: z.literal('cta'),
+  title: z.string().optional(),
+  text: z.string().optional(),
+  image: image.optional(),
+});
+
+export const postBlock = z.discriminatedUnion('type', [textBlock, photosBlock, faqBlock, ctaBlock]);
+export type PostBlock = z.infer<typeof postBlock>;
+
 export const postSchema = z.object({
   title: z.string(),
-  category: z.string(), // planning, location-guides, ...
+  /** Short name for the breadcrumbs (defaults to the title). */
+  crumb: z.string().optional(),
+  /** Category id from src/content/pages/blog.json → categories. */
+  category: z.string(),
   author: reference('authors'),
   cover: image,
+  /** Lead under the H1 and the card excerpt. */
   excerpt: z.string().optional(),
+  /** "Short answer" box at the top of the article. */
+  short_answer: z.string().optional(),
+  blocks: z.array(postBlock).default([]),
+  /** Read time override in minutes; otherwise counted from the text. */
+  read_minutes: z.number().optional(),
+  /** Small draft note under the article (e.g. "[[Sample article text]]"). */
+  note: z.string().optional(),
   published_at: z.coerce.date(),
   updated_at: z.coerce.date().optional(),
   /** Show "Updated …" instead of "Published …" (SPEC 8). */

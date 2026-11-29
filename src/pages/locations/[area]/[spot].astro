@@ -1,0 +1,408 @@
+---
+// Spot guide (handoff static/spot.html). Generated for every spot with `page: true`.
+// Data: src/content/spots/<slug>.md; copy: src/content/pages/locations.json (spot).
+// Schema: TouristAttraction/Park + FAQPage + BreadcrumbList (SPEC 8).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Photo from '../../../components/Photo.astro';
+import SpotCard from '../../../components/SpotCard.astro';
+import StoryCard from '../../../components/StoryCard.astro';
+import Faq from '../../../components/Faq.astro';
+import Lightbox from '../../../components/Lightbox.astro';
+import SpotPlanForm from '../../../components/SpotPlanForm.astro';
+import { getSpots, getStories, spotHref, spotUrl, areaUrl, type Spot } from '../../../lib/content';
+import { fill, rich, money, fromPrice, packagesIn, packagesData, settings } from '../../../lib/data';
+import { faqSchema, abs, clean } from '../../../lib/schema';
+import { page, richLinks, pickSpots, allAreas, allSpots } from '../_shared';
+
+export async function getStaticPaths() {
+  return (await getSpots()).filter((s) => s.data.page).map((spot) => ({ params: { area: spot.data.area.id, spot: spot.id }, props: { spot } }));
+}
+
+interface Props { spot: Spot }
+const spotsAll = await allSpots();
+const { spot } = Astro.props;
+const d = spot.data;
+const area = (await allAreas()).find((a) => a.id === d.area.id);
+const areaName = area?.data.name ?? '';
+const t = page.spot;
+const cheapest = packagesIn(packagesData.tabs[0].id).find((p) => p.price === fromPrice);
+const vars = { spot: d.name, area: areaName, from: money(fromPrice), duration: cheapest?.duration ?? cheapest?.name ?? '', secret: settings.secret_line };
+const title = d.seo.title || fill(t.seo_title, vars);
+const description = d.seo.description || fill(t.seo_description, vars);
+const path = spotUrl(spot);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: page.crumb, href: '/locations/' },
+  { name: areaName, href: areaUrl(d.area.id) },
+  { name: d.name, href: path },
+];
+
+const rain = d.rain_plan ? spotsAll.find((s) => s.id === d.rain_plan!.id) : undefined;
+const rainImg = d.rain_image ?? rain?.data.cover;
+const facts = [
+  { k: t.facts.best_time, v: d.best_time },
+  { k: t.facts.crowds, v: d.crowds_summary },
+  { k: t.facts.season, v: d.season },
+  { k: t.facts.rain, v: d.rain_short ?? rain?.data.name },
+].filter((f) => f.v);
+const shown = d.photos.slice(0, 3);
+const more = d.photos.length - shown.length;
+const stories = (await getStories()).filter((s) => s.data.spot?.id === spot.id).slice(0, 3);
+const nearby = pickSpots(spotsAll, d.nearby).slice(0, 4);
+const faqItems = d.faq.map((i) => ({ q: i.q, a: rich(i.a) }));
+const mapsQuery = d.maps_query ?? d.address ?? `${d.name} ${areaName} New York`;
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+const toc = [
+  d.seasons.length && { id: 'time', label: t.toc.time },
+  d.surprise && { id: 'surprise', label: t.toc.surprise },
+  d.cost && { id: 'cost', label: t.toc.cost },
+  rain && { id: 'rain', label: t.toc.rain },
+  d.getting_there && { id: 'getting', label: t.toc.getting },
+].filter(Boolean) as { id: string; label: string }[];
+const formOptions = [
+  { label: fill(t.form.spot_here, vars), value: d.name },
+  { label: fill(t.form.spot_area, vars), value: fill(t.form.spot_area, vars) },
+  { label: t.form.spot_help, value: '', help: true },
+];
+
+const placeSchema = clean({
+  '@type': ['TouristAttraction', 'Park'],
+  '@id': abs(`${path}#place`),
+  name: d.name,
+  description: d.tagline ?? d.note,
+  url: abs(path),
+  image: d.cover ? abs(d.cover.src) : null,
+  address: d.address,
+  geo: d.coords ? { '@type': 'GeoCoordinates', latitude: d.coords.lat, longitude: d.coords.lng } : null,
+  containedInPlace: area ? { '@type': 'Place', name: areaName, url: abs(areaUrl(area.id)) } : null,
+  hasMap: mapsUrl,
+});
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  image={d.cover?.src}
+  preload={d.cover?.src}
+  crumbs={crumbs}
+  schema={[placeSchema, faqSchema(d.faq.map((i) => ({ q: i.q, a: i.a.replace(/\[\[|\]\]/g, '') })))]}
+  formSpot={d.name}
+  mobileBarLabel={t.mobile_bar}
+  headerCta={{ label: t.plan_here, href: '#plan-here' }}
+>
+  <div class="container spot">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <!-- Hero -->
+    <div class="hc">
+      <div class="hc-img">{d.cover && <Photo img={d.cover} eager sizes="(min-width: 1024px) 700px, 100vw" />}</div>
+      <div class="hcp">
+        <p class="eyebrow">{fill(t.eyebrow, vars)}</p>
+        <h1>{d.name}</h1>
+        {(d.tagline ?? d.note) && <p class="tagline" set:html={rich((d.tagline ?? d.note)!)} />}
+        {d.badges.length > 0 && <ul class="badges">{d.badges.map((b) => <li>{b}</li>)}</ul>}
+        {facts.length > 0 && (
+          <dl class="hfacts">{facts.map((f) => <div><dt>{f.k}</dt><dd set:html={rich(f.v!)} /></div>)}</dl>
+        )}
+        <a href="#plan-here" class="btn btn-primary hc-cta">{t.plan_here}</a>
+      </div>
+    </div>
+    {d.cover_note && <p class="draft-note" set:html={rich(d.cover_note)} />}
+
+    <div class="guide">
+      <div class="lead-col">
+        {d.answer && <p class="answer" set:html={rich(d.answer)} />}
+        {toc.length > 0 && (
+          <nav aria-label={t.on_page} class="onpage">{toc.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}</nav>
+        )}
+      </div>
+
+      {d.seasons.length > 0 && (
+        <section id="time" class="seas-sec">
+          <div class="seas">
+            <div>
+              <h2 class="h2s">{fill(t.seasons_title, vars)}</h2>
+              {d.seasons_intro && <p class="muted seas-intro" set:html={rich(d.seasons_intro)} />}
+            </div>
+            <dl class="s4">
+              {d.seasons.map((s) => (
+                <div><dt>{s.name} <span>{s.months}</span></dt><dd set:html={rich(s.text)} /></div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
+      {d.honest && (
+        <section class="honest-sec">
+          <div class="honest"><p class="honest-k">{t.honest_label}</p><p set:html={rich(d.honest)} /></div>
+        </section>
+      )}
+
+      {d.photos.length > 0 && (
+        <section class="gal-sec">
+          <div class="row-head">
+            <h2 class="h2s">{fill(t.gallery_title, vars)}</h2>
+            {d.photos.length > 3 && <button type="button" class="link-btn" data-gallery-all>{fill(t.gallery_all, { n: String(d.photos.length) })}</button>}
+          </div>
+          <div class="gal">
+            {d.photos.map((p, i) => (
+              <a
+                href={p.src}
+                data-lightbox="spot"
+                data-alt={p.alt}
+                class:list={['g', { off: i >= 3, mid: i === 1 }]}
+                aria-label={fill(t.gallery_open, { i: String(i + 1), alt: p.alt })}
+              >
+                {i < 3 && <Photo img={p} sizes="(min-width: 1024px) 380px, 50vw" />}
+                {i === 2 && more > 0 && <span class="g-more">{fill(t.gallery_more, { n: String(more) })}</span>}
+              </a>
+            ))}
+          </div>
+          {d.photos_note && <p class="draft-note" set:html={rich(d.photos_note)} />}
+        </section>
+      )}
+
+      {(d.surprise || d.cost) && (
+        <div class="pair">
+          <div>
+            {d.surprise && (
+              <section id="surprise" class="ps">
+                <h2 class="h2p">{t.surprise_title}</h2>
+                <div class="ps-body">
+                  <p set:html={rich(d.surprise.intro)} />
+                  {d.surprise.ideas.length > 0 && (
+                    <ul class="ideas">{d.surprise.ideas.map((x) => <li><strong>{x.title}</strong> <span set:html={rich(x.text)} /></li>)}</ul>
+                  )}
+                  <p class="sp">{settings.secret_line}</p>
+                </div>
+              </section>
+            )}
+          </div>
+          <div>
+            {d.cost && (
+              <section id="cost" class="ps">
+                <h2 class="h2p">{t.cost_title}</h2>
+                <div class="ps-body">
+                  <p set:html={rich(fill(d.cost, vars))} />
+                  <div class="cost-acts">
+                    <a href="#plan-here" class="btn btn-primary">{t.plan_here}</a>
+                    <a href="/pricing/" class="strong">{t.cost_link}</a>
+                  </div>
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
+      )}
+
+      {rain && (
+        <section id="rain" class="rain">
+          {rainImg && <Photo img={rainImg} sizes="(min-width: 1024px) 400px, 100vw" />}
+          <div class="rain-copy">
+            <p class="rain-k">{t.rain_label}</p>
+            <h2 class="h2p">{fill(t.rain_title, { rain: rain.data.name })}</h2>
+            {d.rain_text && <p class="rain-text" set:html={rich(d.rain_text)} />}
+            <a href={spotHref(rain)} class="strong rain-link">{fill(t.rain_link, { rain: rain.data.name })}</a>
+          </div>
+        </section>
+      )}
+
+      {(d.permits_decor || d.getting_there) && (
+        <div class="pair pair-2">
+          <div>
+            {d.permits_decor && (
+              <section id="rules" class="ps">
+                <h2 class="h2p">{t.permits_title}</h2>
+                <div class="ps-body">
+                  <p><strong>{t.permit_label}</strong> <span set:html={richLinks(d.permits_decor.permit)} /></p>
+                  <p class="decor">
+                    <strong>{t.decor_label}</strong>{' '}
+                    {d.permits_decor.decor_badge && <span class="pill">{d.permits_decor.decor_badge}</span>}{' '}
+                    <span set:html={richLinks(d.permits_decor.decor)} />
+                  </p>
+                </div>
+              </section>
+            )}
+          </div>
+          <div>
+            {d.getting_there && (
+              <section id="getting" class="ps">
+                <h2 class="h2p">{t.getting_title}</h2>
+                <div class="ps-body">
+                  <p><span set:html={richLinks(d.getting_there)} /> <a href={mapsUrl} class="strong" rel="noopener" target="_blank">{t.maps_link}</a></p>
+                  <p class="sp">{t.visiting}</p>
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+
+    {stories.length > 0 && (
+      <section class="stband">
+        <div class="row-head">
+          <h2 class="h2s">{fill(t.stories_title, vars)}</h2>
+          <a href="/stories/" class="strong">{t.stories_all}</a>
+        </div>
+        <div class="pgrid">{stories.map((s) => <StoryCard story={s} sizes="(min-width: 1024px) 360px, 90vw" />)}</div>
+      </section>
+    )}
+
+    {faqItems.length > 0 && (
+      <section class="faq-sec">
+        <Faq items={faqItems} title={fill(t.faq_title, vars)} titleClass="h2s" />
+      </section>
+    )}
+
+    {nearby.length > 0 && (
+      <section class="near-sec">
+        <div class="row-head">
+          <h2 class="h2s">{t.nearby_title}</h2>
+          <a href={areaUrl(d.area.id)} class="strong">{fill(t.nearby_all, vars)}</a>
+        </div>
+        <div class="pgrid near">
+          {nearby.map((s) => <SpotCard spot={s} variant="mini" areaName={areaName} />)}
+        </div>
+      </section>
+    )}
+
+    <section id="plan-here" class="formband">
+      <div class="fgrid">
+        <div>
+          <h2 class="fb-title">{fill(t.form.title, vars)}</h2>
+          <p class="fb-text">{t.form.text}</p>
+          <p class="fb-note">{fill(t.form.note, vars)}</p>
+        </div>
+        <SpotPlanForm labels={t.form} options={formOptions} />
+      </div>
+    </section>
+  </div>
+  <Lightbox />
+</BaseLayout>
+
+<style>
+  .spot { padding-top: 28px; padding-bottom: 96px; }
+  .spot > :global(.crumbs) { font-size: 15px; }
+  .strong { font-weight: 600; color: var(--ink); }
+  .draft-note { margin-top: 8px; font-size: 14px; color: var(--mut); }
+
+  /* Hero */
+  .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; min-height: 560px; }
+  .hc-img { position: relative; min-height: 0; border-radius: var(--r-tile); overflow: hidden; background: var(--mist); }
+  .hc-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hcp { background: var(--mist); border-radius: var(--r-tile); padding: 36px 36px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .eyebrow { font-size: 15px; color: var(--mut); }
+  h1 { font-size: clamp(48px, 5vw, 72px); line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
+  .tagline { font-size: 17px; color: var(--mut); }
+  .badges { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+  .badges li { font-size: 15px; line-height: 1.4; padding: 6px 12px; border-radius: var(--r-pill); background: var(--white); }
+  .hfacts { margin: auto 0 0; padding-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  .hfacts > div { padding: 14px 0; border-top: 1px solid var(--line); }
+  .hfacts dt { font-size: 14px; font-weight: 600; }
+  .hfacts dd { margin: 2px 0 0; font-size: 16px; line-height: 1.5; color: var(--mut); }
+
+  /* Guide */
+  .guide { font-size: 19px; line-height: 1.7; }
+  .lead-col { max-width: 760px; }
+  .answer { margin-top: 56px; font-family: var(--serif); font-size: clamp(24px, 2.2vw, 30px); line-height: 1.35; }
+  .onpage { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 16px; padding: 24px 0 8px; }
+  .onpage a { color: var(--mut); }
+  .h2s { font-size: var(--h2); line-height: 1.12; }
+  .h2p { font-size: 32px; line-height: 1.15; }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .row-head .strong { font-size: 17px; }
+
+  .seas-sec { padding-top: 56px; }
+  .seas { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; align-items: start; }
+  .seas-intro { margin-top: 12px; }
+  .s4 { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
+  .s4 > div { padding: 18px 0; border-top: 1px solid var(--line); }
+  .s4 dt { font-family: var(--serif); font-size: 26px; line-height: 1.2; }
+  .s4 dt span { font-family: var(--sans); font-size: 15px; color: var(--mut); }
+  .s4 dd { margin: 6px 0 0; font-size: 17px; line-height: 1.6; color: var(--mut); }
+
+  .honest-sec { padding-top: 40px; }
+  .honest { border-left: 4px solid var(--brass); background: color-mix(in srgb, var(--brass) 9%, var(--white)); border-radius: 0 var(--r-tile) var(--r-tile) 0; padding: 24px 32px; display: grid; grid-template-columns: 200px minmax(0, 680px); gap: 8px 32px; align-items: baseline; }
+  .honest-k { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--brass) 55%, var(--ink)); }
+
+  .gal-sec { padding-top: 64px; }
+  .link-btn { padding: 0; border: 0; background: none; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
+  .gal { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .g { position: relative; display: block; aspect-ratio: 2 / 3; border-radius: var(--r-card); overflow: hidden; background: var(--mist); cursor: zoom-in; }
+  .g.mid { margin-top: 64px; }
+  .g.off { display: none; }
+  .g :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .g-more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ink) 55%, transparent); color: var(--white); font-size: 20px; font-weight: 600; }
+
+  .pair { margin-top: 40px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; }
+  .pair-2 { margin-top: 24px; }
+  .ps { padding: 36px 0; border-top: 1px solid var(--line); }
+  .ps-body { margin-top: 12px; }
+  .ideas { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 8px; }
+  .ideas strong, .ps strong { font-weight: 600; }
+  .sp { margin-top: 12px; }
+  .decor { margin-top: 8px; }
+  .pill { display: inline-block; font-size: 14px; font-weight: 600; line-height: 1.6; padding: 2px 10px; border-radius: var(--r-pill); background: var(--mist); }
+  .ps-body :global(a) { font-weight: 600; color: var(--ink); }
+  .cost-acts { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; }
+
+  .rain { margin-top: 24px; background: var(--mist); border-radius: var(--r-tile); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: stretch; }
+  .rain :global(img) { width: 100%; height: 100%; min-height: 260px; object-fit: cover; }
+  .rain-copy { padding: 32px 40px; align-self: center; }
+  .rain-k { font-size: 15px; font-weight: 600; color: var(--mut); }
+  .rain .h2p { margin-top: 6px; }
+  .rain-text { margin-top: 12px; max-width: 560px; }
+  .rain-link { display: inline-block; margin-top: 12px; }
+
+  .stband { margin-top: 88px; padding: 40px; background: var(--mist); border-radius: var(--r-band); }
+  .pgrid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .pgrid.near { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .faq-sec { padding-top: 88px; max-width: 860px; }
+  .faq-sec :global(summary) { font-size: 19px; }
+  .faq-sec :global(.faq) { display: block; }
+  .near-sec { padding-top: 88px; }
+
+  .formband { margin-top: 96px; background: var(--pine); color: var(--white); border-radius: var(--r-band); padding: 48px; }
+  .fgrid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 56px; align-items: start; }
+  .fb-title { font-size: clamp(34px, 3.4vw, 48px); line-height: 1.08; }
+  .fb-text { margin-top: 14px; color: var(--lg); }
+  .fb-note { margin-top: 16px; font-size: 16px; color: var(--lg); }
+
+  @media (max-width: 1023px) {
+    .seas, .pair, .fgrid { grid-template-columns: minmax(0, 1fr); }
+    .pgrid, .pgrid.near { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rain { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hc { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); min-height: 520px; }
+  }
+  @media (max-width: 767px) {
+    .spot { padding-bottom: 56px; }
+    .hc { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hc-img { aspect-ratio: 16 / 10; }
+    .hcp { padding: 24px 20px; }
+    .hc-cta { width: 100%; }
+    .onpage { display: none; }
+    .s4 { grid-template-columns: minmax(0, 1fr); }
+    .honest { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+    .gal { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g.mid { margin-top: 0; }
+    .g:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+    .rain { grid-template-columns: minmax(0, 1fr); }
+    .rain :global(img) { min-height: 0; aspect-ratio: 16 / 10; }
+    .rain-copy { padding: 20px; }
+    .stband { padding: 24px 16px; }
+    .pgrid { grid-template-columns: minmax(0, 1fr); }
+    .pgrid.near { grid-template-columns: 1fr 1fr; }
+    .formband { padding: 24px 16px; }
+  }
+</style>
+
+<script>
+  document.querySelector('[data-gallery-all]')?.addEventListener('click', () => {
+    document.querySelector<HTMLAnchorElement>('a[data-lightbox="spot"]')?.click();
+  });
+</script>

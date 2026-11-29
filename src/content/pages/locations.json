@@ -1,0 +1,106 @@
+{
+  "seo": {
+    "title": "Where to propose in New York · proposal.photo",
+    "description": "Proposal spots in New York with a guide for each: the best time, how busy it gets, where to stand and what to do if it rains. Filter by area and vibe."
+  },
+  "crumb": "Locations",
+  "title": "Where to propose in New York",
+  "lead": "Every spot has its own guide: the best time, how busy it gets, where to stand and what to do if it rains.",
+  "count_one": "1 spot",
+  "count_many": "{n} spots",
+  "all_title": "All spots",
+  "filters": {
+    "area_label": "Area",
+    "area_all": "All areas",
+    "vibe_label": "Vibe",
+    "vibe_all": "All",
+    "vibe_group_hub": "Filter by vibe",
+    "clear": "Clear filters",
+    "empty": "No spots match these filters yet. Try another vibe, or let us pick for you.",
+    "vibes": [
+      { "id": "iconic", "label": "Iconic New York" },
+      { "id": "quiet", "label": "Just the two of us" },
+      { "id": "water", "label": "By the water" },
+      { "id": "rooftop", "label": "Rooftops" },
+      { "id": "rain", "label": "Rain-proof" },
+      { "id": "winter", "label": "Winter" },
+      { "id": "spring", "label": "Spring" }
+    ]
+  },
+  "card": { "plan": "Plan here", "see": "See the spot" },
+  "list_note": "[[Spot list and photos are a sample. Verify the list and tags]]",
+  "cta": {
+    "title": "Not sure where yet?",
+    "text": "Tell us your date and what you both love. We’ll send 2–3 spots that fit, free.",
+    "button": "Help me choose a spot"
+  },
+
+  "hub": {
+    "eyebrow": "{region} · Area guide",
+    "eyebrow_no_region": "Area guide",
+    "most_chosen": "Most chosen here",
+    "all_link": "All {count} in {area} ↓",
+    "all_title": "All spots in {area}",
+    "facts_title": "Good to know about {area}",
+    "seo_title": "{area} proposal spots · proposal.photo",
+    "seo_description": "Where to propose in {area}: the best spots, the quietest times, rain plans and tips for each one. A hidden photographer and a plan, from {from}.",
+    "help": {
+      "title": "Not sure which spot fits?",
+      "text": "Tell us your date. We’ll pick the quietest one for it. Packages from {from}.",
+      "button": "Help me choose"
+    }
+  },
+
+  "spot": {
+    "eyebrow": "{area} · Proposal spot guide",
+    "plan_here": "Plan a proposal here",
+    "mobile_bar": "Plan a proposal",
+    "facts": { "best_time": "Best time", "crowds": "Crowds", "season": "Season", "rain": "Rain plan" },
+    "on_page": "On this page",
+    "toc": { "time": "By season", "surprise": "Surprise", "cost": "Cost", "rain": "Rain", "getting": "Getting there" },
+    "seasons_title": "{spot} by season",
+    "honest_label": "The honest truth",
+    "gallery_title": "Proposals at {spot}",
+    "gallery_all": "See all {n} photos",
+    "gallery_more": "+{n} photos",
+    "gallery_open": "Open photo {i}: {alt}",
+    "surprise_title": "Keeping it a surprise",
+    "cost_title": "What it costs here",
+    "cost_link": "See all packages",
+    "rain_label": "Rain plan",
+    "rain_title": "If it rains: {rain}",
+    "rain_link": "See {rain}",
+    "permits_title": "Permits and decor",
+    "permit_label": "Permit:",
+    "decor_label": "Decor:",
+    "getting_title": "Getting there",
+    "maps_link": "Open in Google Maps",
+    "visiting": "Visiting New York? We plan everything by message before you land.",
+    "stories_title": "Stories from {spot}",
+    "stories_all": "All stories",
+    "faq_title": "{spot} questions",
+    "nearby_title": "Nearby and similar",
+    "nearby_all": "All {area} spots",
+    "seo_title": "{spot} proposal · proposal.photo",
+    "seo_description": "Proposing at {spot} in {area}: the best time to go, how busy it gets, a rain plan and how to keep it a surprise. A hidden photographer, from {from}.",
+    "form": {
+      "title": "Plan your proposal at {spot}",
+      "text": "Tell us your date. We’ll check the light and the crowds and reply with a plan, usually the same day.",
+      "note": "From {from} · {secret}",
+      "spot_label": "Spot",
+      "spot_here": "{spot}, {area}",
+      "spot_area": "Somewhere else in {area}",
+      "spot_help": "Help me choose",
+      "date_label": "Date",
+      "date_placeholder": "e.g. May 14, or not sure yet",
+      "first_name": "First name",
+      "phone": "Phone",
+      "phone_placeholder": "In case we need to reach you fast",
+      "email": "Email",
+      "idea_label": "Anything we should know?",
+      "idea_optional": "(optional)",
+      "submit": "Send my request",
+      "sending": "Sending…"
+    }
+  }
+}

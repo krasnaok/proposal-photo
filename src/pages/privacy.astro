@@ -1,0 +1,11 @@
+---
+// Privacy Policy (handoff static/privacy.html). Copy: src/content/pages/privacy.json.
+// "Texts and WhatsApp" → "Texts and calls", no WhatsApp (SPEC 10.1).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import page from '../content/pages/privacy.json';
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={[{ name: 'Home', href: '/' }, { name: page.title }]}>
+  <LegalPage page={page} />
+</BaseLayout>

@@ -1,8 +1,9 @@
 ---
 name: "Brooklyn Heights Promenade"
 area: "brooklyn"
-vibes: ["skyline", "quiet"]
+vibes: ["iconic", "quiet"]
 page: false
+listed: false
 form_chip: false
-order: 4
+order: 21
 ---

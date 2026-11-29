@@ -1,0 +1,45 @@
+---
+// Photo block in an article (docs/article-photo-rules.md, implemented one to one):
+//   1 horizontal → full width of the block;
+//   1 vertical   → centered, width (block − 10px) / 2 = same height as two verticals in a row;
+//   2–3 photos   → one row on every screen, equal widths, 10px gap, aligned to the top;
+//   never cropped (aspect ratio from the file); phones: the block runs to 10px from the screen edges.
+import Photo from './Photo.astro';
+import { isPortrait } from '../lib/images';
+import { rich } from '../lib/data';
+import type { Image } from '../content/schemas/common';
+
+interface Props { items: Image[]; caption?: string }
+const { caption } = Astro.props;
+const items = Astro.props.items.slice(0, 3);
+const single = items.length === 1;
+const vertical = single && isPortrait(items[0].src);
+const sizes = single
+  ? vertical
+    ? '(max-width: 767px) 50vw, 335px'
+    : '(max-width: 767px) 100vw, 680px'
+  : items.length === 2
+    ? '(max-width: 767px) 50vw, 335px'
+    : '(max-width: 767px) 33vw, 220px';
+// Never cropped: drop the focal point (object-position only matters when cropping).
+const img = (p: Image) => ({ src: p.src, alt: p.alt });
+---
+
+<figure class:list={['pf', { v: vertical }]}>
+  {single ? <Photo img={img(items[0])} sizes={sizes} /> : <div class="row">{items.map((p) => <Photo img={img(p)} sizes={sizes} />)}</div>}
+  {caption && <figcaption set:html={rich(caption)} />}
+</figure>
+
+<style>
+  .pf { width: 100%; margin: 40px 0; }
+  .pf :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+  .pf.v :global(img) { width: calc((100% - var(--gap-photo)) / 2); margin: 0 auto; }
+  .row { display: flex; gap: var(--gap-photo); align-items: flex-start; }
+  .row :global(img) { flex: 1 1 0; min-width: 0; width: 0; }
+  figcaption { margin: 10px 0 0; font-size: 15px; line-height: 1.5; color: var(--mut); }
+
+  @media (max-width: 767px) {
+    .pf.pf { width: calc(100vw - 2 * var(--gap-photo)); margin-left: 50%; transform: translateX(-50%); }
+    figcaption { padding: 0 var(--gap-photo); }
+  }
+</style>

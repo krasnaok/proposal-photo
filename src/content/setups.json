@@ -1,0 +1,25 @@
+{
+  "setups": [
+    {
+      "id": "simple",
+      "package": "setup-simple",
+      "decor": [],
+      "locations": [],
+      "photos": [{ "src": "/images/draft/flower-arch-setup-kiss.webp", "alt": "A flower arch setup with the couple kissing after the yes" }]
+    },
+    {
+      "id": "signature",
+      "package": "setup-signature",
+      "decor": [],
+      "locations": [],
+      "photos": [{ "src": "/images/draft/couple-skyline-view.webp", "alt": "A couple on a terrace with the Manhattan skyline behind" }]
+    },
+    {
+      "id": "private-rooftop",
+      "package": "setup-rooftop",
+      "decor": [],
+      "locations": [],
+      "photos": [{ "src": "/images/draft/couple-night-city-lights.webp", "alt": "A couple on a rooftop with the city lights at night" }]
+    }
+  ]
+}

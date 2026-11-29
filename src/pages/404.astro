@@ -1,0 +1,58 @@
+---
+// 404 (handoff static/404.html). Astro serves this with a real 404 status.
+// Copy: src/content/pages/404.json. The mockup's WhatsApp button is replaced by
+// "Plan my proposal" (SPEC 10.1: no WhatsApp, we answer by email).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import page from '../content/pages/404.json';
+import { settings } from '../lib/data';
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} noindex canonical={false}>
+  <section class="bg-mist">
+    <div class="container band">
+      <div class="e4">
+        <div>
+          <h1 class="title">{page.title}</h1>
+          <p class="text">{page.text}</p>
+          <div class="actions">
+            <a href="#plan" data-plan class="btn btn-primary">{page.cta}</a>
+            <a href={`mailto:${settings.email}`} class="link-strong">{settings.email}</a>
+          </div>
+          <nav aria-label={page.links_label} class="links">
+            {page.links.map((l) => <a href={l.href}>{l.label}</a>)}
+          </nav>
+        </div>
+        <p class="e4n" aria-label="404">
+          <span aria-hidden="true">4</span><svg class="ring" viewBox="0 0 100 150" aria-hidden="true">
+            <path class="gem" d="M50 6 L64 22 L50 42 L36 22 Z"></path>
+            <path class="facets" d="M36 22 L64 22 M50 6 L44 22 L50 42 L56 22 Z"></path>
+            <path class="prong" d="M42 44 L50 52 L58 44"></path>
+            <circle class="band-ring" cx="50" cy="98" r="40"></circle>
+          </svg><span aria-hidden="true">4</span>
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .band { padding-top: 80px; padding-bottom: 112px; }
+  .e4 { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px 64px; align-items: center; }
+  .title { font-size: var(--h1-page); line-height: 1.04; max-width: 620px; text-wrap: balance; }
+  .text { margin-top: 20px; font-size: 20px; line-height: 1.6; color: var(--mut); max-width: 540px; }
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .links { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); max-width: 540px; display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 17px; }
+  .e4n { font-family: var(--serif); font-weight: 400; font-size: clamp(120px, 18vw, 280px); line-height: 1; color: var(--pine); display: flex; align-items: flex-end; justify-content: flex-end; }
+  .ring { height: 1em; width: auto; margin: 0 0.02em; transform: translateY(-0.1em); }
+  .gem { fill: var(--brass); }
+  .facets { fill: none; stroke: var(--white); stroke-opacity: 0.55; stroke-width: 1.5; }
+  .prong { fill: none; stroke: var(--pine); stroke-width: 4; stroke-linejoin: round; }
+  .band-ring { fill: none; stroke: var(--pine); stroke-width: 11; }
+  @media (max-width: 1023px) {
+    .e4 { grid-template-columns: minmax(0, 1fr); }
+    .e4n { order: -1; justify-content: flex-start; }
+  }
+  @media (max-width: 767px) {
+    .band { padding-top: 56px; padding-bottom: 56px; }
+  }
+</style>

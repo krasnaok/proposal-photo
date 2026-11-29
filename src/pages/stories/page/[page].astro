@@ -1,0 +1,13 @@
+---
+// /stories/page/N/ — next pages of the stories list (page 1 is /stories/).
+import StoryListPage from '../../../components/StoryListPage.astro';
+import { listProps, pageCount } from '../_list';
+
+export async function getStaticPaths() {
+  const total = await pageCount();
+  return Array.from({ length: total - 1 }, (_, i) => ({ params: { page: String(i + 2) } }));
+}
+const props = await listProps({ pageNo: Number(Astro.params.page) });
+---
+
+<StoryListPage {...props} />

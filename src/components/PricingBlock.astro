@@ -22,7 +22,7 @@ interface Props {
 const p = Astro.props;
 const Title = p.as ?? 'h2';
 const tabs = packagesData.tabs;
-const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tabId)!.price_prefix}${money(n)}`;
+const prefixOf = (tabId: string) => tabs.find((t) => t.id === tabId)!.price_prefix;
 ---
 
 <div class="pk" data-pk data-tab={tabs[0].id}>
@@ -37,6 +37,7 @@ const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tab
           <button type="button" role="tab" aria-selected={String(i === 0)} data-pk-tab={t.id}>{t.label}<span>{t.sub}</span></button>
         ))}
       </div>
+      {tabs.map((t, i) => <p class="seg-note" data-pk-note={t.id} hidden={i !== 0 || !t.note}>{t.note}</p>)}
     </div>
   </div>
 
@@ -47,9 +48,9 @@ const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tab
       <div class="tab" data-pk-panel={t.id} hidden={ti !== 0}>
         <div class="cards">
           {pkgs.map((pk) => (
-            <div class:list={['card', { pop: pk.popular }]} data-pk-card data-base={pk.price} data-video={pk.video} data-prefix={t.price_prefix} data-label={`${t.label} · ${pk.name}`}>
+            <div class:list={['card', { pop: pk.popular }]} data-pk-card data-base={pk.price} data-video={pk.video} data-label={`${t.label} · ${pk.name}`}>
               <div class="card-top"><p class="name">{pk.name}</p>{pk.popular && <span class="badge">{p.mostChosen}</span>}</div>
-              <p class="price"><span data-pk-price>{priceText(t.id, pk.price)}</span></p>
+              <p class="price">{t.price_prefix && <span class="pre">{t.price_prefix}</span>}<span data-pk-price>{money(pk.price)}</span></p>
               <p class="adds muted" data-pk-adds hidden></p>
               <p class="incl-title">{p.included}</p>
               <ul>{pk.includes.map((i) => <li><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /><span set:html={rich(i)} /></li>)}</ul>
@@ -58,10 +59,11 @@ const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tab
           ))}
         </div>
         <div class="mob">
-          <div role="radiogroup" aria-label={t.group} class="tiers">
+          <p class="group-label" id={`pk-group-${t.id}`}>{t.group}</p>
+          <div role="radiogroup" aria-labelledby={`pk-group-${t.id}`} class="tiers">
             {pkgs.map((pk, i) => (
               <button type="button" role="radio" aria-checked={String(i === popular)} data-pk-tier={i} class:list={{ pop: pk.popular }}>
-                <span class="tier-name">{pk.name}</span><span class="tier-price" data-pk-tier-price data-base={pk.price} data-video={pk.video} data-prefix={t.price_prefix}>{priceText(t.id, pk.price)}</span>
+                <span class="tier-name">{pk.name}</span><span class="tier-price" data-pk-tier-price data-base={pk.price} data-video={pk.video} data-prefix={prefixOf(t.id) ? `${prefixOf(t.id)} ` : ''}>{prefixOf(t.id) ? `${prefixOf(t.id)} ` : ''}{money(pk.price)}</span>
                 {pk.popular && <span class="tier-badge">{p.mostChosen}</span>}
               </button>
             ))}
@@ -104,6 +106,11 @@ const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tab
   .seg button[aria-selected='true'] { background: var(--pine); color: var(--white); }
   .seg button[aria-selected='true'] span { color: var(--lg); }
   .tab[hidden] { display: none; }
+  .seg-note { margin-top: 8px; min-height: 24px; font-size: 15px; color: var(--mut); }
+  .seg-note[hidden] { display: block; visibility: hidden; }
+  .pre { margin-right: 8px; font-family: var(--sans); font-size: var(--small); color: var(--mut); }
+  .price { display: flex; align-items: baseline; }
+  .group-label { margin-bottom: 8px; font-size: 15px; font-weight: 600; }
   .cards { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .card { border: 1px solid var(--line); border-radius: var(--r-band); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
   .card.pop { border: 2px solid var(--brass); padding: 23px; box-shadow: var(--ring-brass); }
@@ -170,7 +177,7 @@ const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tab
       const active = on();
       root.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
         const base = Number(card.dataset.base), video = Number(card.dataset.video), add = extraSum(video);
-        card.querySelector('[data-pk-price]')!.textContent = `${card.dataset.prefix}${money(base + add)}`;
+        card.querySelector('[data-pk-price]')!.textContent = money(base + add);
         const adds = card.querySelector<HTMLElement>('[data-pk-adds]')!;
         adds.hidden = !active.length;
         adds.textContent = active.length ? `incl. ${active.map((s) => s.dataset.short).join(', ')} (+${money(add)})` : '';
@@ -205,6 +212,7 @@ const priceText = (tabId: string, n: number) => `${tabs.find((t) => t.id === tab
       root.dataset.tab = id;
       root.querySelectorAll<HTMLElement>('[data-pk-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pkTab === id)));
       root.querySelectorAll<HTMLElement>('[data-pk-panel]').forEach((p) => (p.hidden = p.dataset.pkPanel !== id));
+      root.querySelectorAll<HTMLElement>('[data-pk-note]').forEach((n) => (n.hidden = n.dataset.pkNote !== id || !n.textContent));
       render();
     }
     root.querySelectorAll<HTMLElement>('[data-pk-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.pkTab!)));

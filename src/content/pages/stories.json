@@ -1,0 +1,81 @@
+{
+  "index": {
+    "seo": {
+      "title": "Real proposal stories in NYC | proposal.photo",
+      "description": "Real proposal stories from New York: how couples planned a secret proposal, where they said yes and how the moment looked. Photographed by proposal.photo."
+    },
+    "crumb": "Stories",
+    "title": "Real proposal stories",
+    "lead": "How couples planned it, where they said yes and how the moment looked. Every story here is one we photographed in New York.",
+    "filters_label": "Filter stories",
+    "all_label": "All",
+    "draft_note": "[[Sample cards: real couples, spots and dates come from your stories]]",
+    "page_title": "Real proposal stories, page {page} | proposal.photo",
+    "per_page": 9
+  },
+  "filters": [
+    {
+      "id": "central-park",
+      "label": "Central Park",
+      "title": "Central Park proposal stories",
+      "lead": "Real proposals we photographed in Central Park: Bow Bridge, Bethesda Terrace, Wagner Cove and quieter corners of the park.",
+      "seo": {
+        "title": "Central Park proposal stories | proposal.photo",
+        "description": "Real Central Park proposal stories: how couples planned a secret proposal at Bow Bridge, Bethesda Terrace and Wagner Cove, and how the moment looked."
+      }
+    },
+    {
+      "id": "brooklyn",
+      "label": "Brooklyn",
+      "title": "Brooklyn proposal stories",
+      "lead": "Real proposals we photographed in Brooklyn, from DUMBO to the Promenade, with the Manhattan skyline across the water.",
+      "seo": {
+        "title": "Brooklyn proposal stories | proposal.photo",
+        "description": "Real Brooklyn proposal stories: how couples planned a secret proposal in DUMBO and on the Promenade, where they said yes and how the moment looked."
+      }
+    },
+    {
+      "id": "rooftops",
+      "label": "Rooftops",
+      "title": "Rooftop proposal stories",
+      "lead": "Real proposals on private rooftops and observation decks in New York, with the city all around.",
+      "seo": {
+        "title": "Rooftop proposal stories in NYC | proposal.photo",
+        "description": "Real rooftop proposal stories from New York: private roofs and observation decks, how couples kept it a secret and how the moment looked."
+      }
+    },
+    {
+      "id": "with-a-setup",
+      "label": "With a setup",
+      "title": "Proposal stories with a setup",
+      "lead": "Real proposals with flowers, candles or a flower arch that we set up before the couple arrived.",
+      "seo": {
+        "title": "Proposal stories with a setup in NYC | proposal.photo",
+        "description": "Real New York proposal stories with a setup: flower arches, candles and decor we prepared before the couple arrived, and how the moment looked."
+      }
+    }
+  ],
+  "story": {
+    "crumb": "Stories",
+    "seo_title": "{couple} · proposal.photo",
+    "seo_description": "{couple}: a secret proposal at {place}, photographed by proposal.photo. How they planned it, kept it a surprise and how the moment looked.",
+    "default_title": "A proposal at {place}",
+    "toc_title": "In this story",
+    "photos_count": "{count} photos",
+    "see_all": "See all {count} photos",
+    "gallery_title": "All photos",
+    "place_label": "Spot guide",
+    "place_link": "See the spot guide",
+    "place_link_short": "{place} guide",
+    "plan_title": "Planning a proposal in New York?",
+    "plan_text": "Tell us your date. We’ll plan it with you, from the spot to the signal.",
+    "plan_cta": "Plan my proposal",
+    "more_title": "More stories",
+    "all_link": "All stories"
+  },
+  "help": {
+    "title": "Not sure where yet?",
+    "text": "Tell us your date and what you both love. We’ll send 2–3 spots that fit, free.",
+    "button": "Help me choose a spot"
+  }
+}

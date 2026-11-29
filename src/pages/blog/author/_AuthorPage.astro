@@ -1,0 +1,122 @@
+---
+// Author page (handoff static/author.html): portrait, job, facts, profiles (rel="me"), bio,
+// all the author's guides with numbered pages. Markup: ProfilePage + Person.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Photo from '../../../components/Photo.astro';
+import ArticleGrid from '../../../components/ArticleGrid.astro';
+import ArticleHelpBand from '../../../components/ArticleHelpBand.astro';
+import { authorUrl, type Author } from '../../../lib/content';
+import { fill, rich } from '../../../lib/data';
+import { personSchema, abs } from '../../../lib/schema';
+import { blogCopy, postsByAuthor, pageCount, pageSlice, markdown } from '../_blog';
+
+interface Props { author: Author; current: number }
+const { author, current } = Astro.props;
+const a = author.data;
+const copy = blogCopy.author;
+const url = authorUrl(author.id);
+const vars = { name: a.name, job_title: a.job_title.replace(/\[\[|\]\]/g, '') };
+
+const posts = await postsByAuthor(author.id);
+const total = pageCount(posts.length);
+const facts = [...a.facts, { value: String(posts.length), label: copy.guides_written }];
+
+// Visible crumbs include "Authors" (no index page yet); markup crumbs skip it.
+const crumbs = [{ name: 'Home', href: '/' }, { name: blogCopy.crumb, href: '/blog/' }, { name: a.name, href: current > 1 ? url : undefined }, ...(current > 1 ? [{ name: String(current) }] : [])];
+const shownCrumbs = [crumbs[0], crumbs[1], { name: copy.crumb_authors }, ...crumbs.slice(2)];
+
+const person = personSchema({
+  name: a.name,
+  jobTitle: vars.job_title,
+  image: a.portrait?.src,
+  url,
+  description: a.headline || undefined,
+  sameAs: [...a.profiles.map((p) => p.url), ...a.same_as].filter(Boolean),
+});
+const profilePage = { '@type': 'ProfilePage', '@id': abs(`${url}#profile`), url: abs(url), mainEntity: { '@id': abs(`${url}#person`) } };
+const title = fill(copy.seo_title, { ...vars, name: current > 1 ? `${a.name}, page ${current}` : a.name });
+---
+
+<BaseLayout title={title} description={fill(copy.seo_description, vars)} image={a.portrait?.src} crumbs={crumbs} schema={[profilePage, person]}>
+  <section class="bg-mist hero">
+    <div class="container top">
+      <Breadcrumbs crumbs={shownCrumbs} />
+      <header class="ah">
+        <div>
+          <p class="eyebrow">{copy.eyebrow}</p>
+          <h1 class="h1-page">{a.name}</h1>
+          {a.headline && <p class="headline" set:html={rich(a.headline)} />}
+          <dl class="afacts">
+            {facts.map((f) => <div class="af"><dt>{f.label}</dt><dd set:html={rich(f.value)} /></div>)}
+          </dl>
+          <div class="actions">
+            <a href="#plan" data-plan class="btn btn-primary">{copy.cta}</a>
+            {a.profiles.map((p) => <a href={p.url || '#'} rel="me" class="link-strong">{p.label}</a>)}
+          </div>
+        </div>
+        {a.portrait
+          ? <Photo img={a.portrait} eager sizes="300px" class="aimg" />
+          : <div class="aimg aimg-ph"><span set:html={rich(copy.portrait_placeholder)} /></div>}
+      </header>
+    </div>
+  </section>
+
+  <section>
+    <div class="container about">
+      <div class="two">
+        <h2 class="h2">{fill(copy.about, vars)}</h2>
+        <div class="bio" set:html={markdown(a.long_bio)} />
+      </div>
+    </div>
+  </section>
+
+  <section id="latest">
+    <div class="container guides">
+      <div class="guides-in">
+        <h2 class="h2">{fill(copy.guides, vars)}</h2>
+        <ArticleGrid posts={pageSlice(posts, current)} current={current} total={total} base={url} />
+      </div>
+    </div>
+  </section>
+
+  <ArticleHelpBand />
+</BaseLayout>
+
+<style>
+  .hero { border-bottom: 1px solid var(--line); }
+  .top { padding-top: 28px; padding-bottom: 56px; }
+  .ah { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 80px; align-items: center; }
+  .eyebrow { font-size: var(--small); color: var(--mut); }
+  .h1-page { margin-top: 6px; line-height: 1.02; }
+  .headline { margin-top: 12px; font-size: 21px; line-height: 1.5; }
+  .afacts { margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 16px 0; }
+  .af { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--line); }
+  .af:last-child { border-right: 0; }
+  dt { font-size: 15px; color: var(--mut); }
+  dd { margin: 4px 0 0; font-weight: 600; }
+  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  .ah :global(.aimg) { box-sizing: border-box; width: 300px; height: 300px; border-radius: 50%; object-fit: cover; }
+  .aimg-ph { background: var(--line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+
+  .about { padding-top: 72px; padding-bottom: 40px; }
+  .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+  .bio { max-width: var(--article); font-size: var(--body); line-height: 1.7; }
+  .bio :global(p + p) { margin-top: 1em; }
+
+  .guides { padding-bottom: 96px; }
+  .guides-in { border-top: 1px solid var(--line); padding-top: 56px; }
+
+  @media (max-width: 1023px) {
+    .ah { grid-template-columns: minmax(0, 1fr); margin-top: 24px; }
+    .ah :global(.aimg) { order: -1; width: 140px; height: 140px; }
+    .two { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .ah :global(.aimg) { width: 120px; height: 120px; }
+    .afacts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .af { border: 0; margin: 0; padding: 0; }
+    .about { padding-top: 56px; }
+    .guides { padding-bottom: 64px; }
+  }
+</style>

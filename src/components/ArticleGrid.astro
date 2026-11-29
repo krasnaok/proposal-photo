@@ -1,0 +1,50 @@
+---
+// Grid of article cards (4 → 3 → 2 columns, a list on phones) with the "Not sure where yet?"
+// tile after the 6th card and 1-2-3 … Next pagination. Used on /blog/ and author pages.
+import ArticleCard from './ArticleCard.astro';
+import Pagination from './Pagination.astro';
+import type { Post } from '../lib/content';
+import { blogCopy } from '../pages/blog/_blog';
+
+interface Props {
+  posts: Post[];
+  current: number;
+  total: number;
+  /** Pagination base, e.g. "/blog/" (page N = base + "page/N/"). */
+  base: string;
+}
+const { posts, current, total, base } = Astro.props;
+const { help, grid } = blogCopy;
+---
+
+<div class="bgrid">
+  {posts.map((p, i) => (
+    <>
+      {i === grid.cta_after && (
+        <aside class="bcta">
+          <p class="bcta-title">{help.title}</p>
+          <p class="bcta-text">{help.text}</p>
+          <a href="#plan" data-plan="help" class="btn btn-light bcta-btn">{help.button}</a>
+        </aside>
+      )}
+      <ArticleCard post={p} listOnPhone />
+    </>
+  ))}
+</div>
+{total > 1 && <div class="pages"><Pagination current={current} total={total} base={base} /></div>}
+
+<style>
+  .bgrid { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+  .bcta { aspect-ratio: 4 / 5; background: var(--pine); color: var(--white); border-radius: var(--r-card); padding: 28px 24px; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; min-width: 0; }
+  .bcta-title { font-family: var(--serif); font-size: 30px; line-height: 1.1; }
+  .bcta-text { font-size: var(--small); line-height: 1.5; color: var(--lg); }
+  .bcta-btn { margin-top: 8px; min-height: 48px; padding: 0 16px; font-size: var(--small); white-space: normal; text-align: center; }
+  .pages { margin-top: 48px; }
+
+  @media (max-width: 1279px) { .bgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1023px) { .bgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 767px) {
+    .bgrid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .bcta { aspect-ratio: auto; margin: 16px 0; }
+  }
+</style>

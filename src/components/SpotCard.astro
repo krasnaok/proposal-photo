@@ -1,6 +1,10 @@
 ---
 // Spot card: text under photo — area, name, short note (SPEC 4.8). Radius 12 (--r-tile).
 // Owner: locations pages. Other pages only import it.
+//   default: photo 3/2, area, serif name, note; with `planLabel` also "Plan here" (opens the form
+//            with this spot) + "See the spot" (`seeLabel`).
+//   mini:    "Nearby and similar" — photo 4/3 (radius 10), bold name, note.
+// Extra attributes (e.g. data-area / data-vibes for the filters) go on the <article>.
 import Photo from './Photo.astro';
 import { spotHref, type Spot } from '../lib/content';
 
@@ -10,24 +14,60 @@ interface Props {
   areaName?: string;
   ratio?: string;
   sizes?: string;
+  variant?: 'default' | 'mini';
+  planLabel?: string;
+  seeLabel?: string;
+  [attr: string]: unknown;
 }
-const { spot, areaName, ratio = '4 / 3', sizes = '(min-width: 1024px) 380px, 80vw' } = Astro.props;
+const {
+  spot, areaName, ratio, sizes = '(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw',
+  variant = 'default', planLabel, seeLabel, ...attrs
+} = Astro.props;
 const d = spot.data;
+const href = spotHref(spot);
+const mini = variant === 'mini';
+const r = ratio ?? (mini ? '4 / 3' : '3 / 2');
 ---
 
-<article class="spot-card">
-  {d.cover && <a href={spotHref(spot)} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt="" sizes={sizes} style={`aspect-ratio: ${ratio}`} /></a>}
-  {areaName && <p class="meta">{areaName}</p>}
-  <h3><a href={spotHref(spot)}>{d.name}</a></h3>
-  {d.note && <p class="note">{d.note}</p>}
-</article>
+{mini ? (
+  <a href={href} class="spot-mini" {...attrs}>
+    {d.cover && <Photo img={d.cover} alt={areaName ? `${d.name}, ${areaName}` : d.name} sizes="(min-width: 1024px) 280px, 45vw" style={`aspect-ratio: ${r}`} />}
+    <span class="m-name">{d.name}</span>
+    {d.note && <span class="m-note">{d.note}</span>}
+  </a>
+) : (
+  <article class="spot-card" {...attrs}>
+    {d.cover && <a href={href} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt={d.name} sizes={sizes} style={`aspect-ratio: ${r}`} /></a>}
+    <div class="body">
+      {areaName && <p class="meta">{areaName}</p>}
+      <h3><a href={href}>{d.name}</a></h3>
+      {d.note && <p class="note">{d.note}</p>}
+      {planLabel && (
+        <div class="acts">
+          <a href="#plan" class="btn btn-primary btn-sm plan" data-plan data-plan-spot={d.name}>{planLabel}</a>
+          {seeLabel && <a href={href} class="see">{seeLabel}</a>}
+        </div>
+      )}
+    </div>
+  </article>
+)}
 
 <style>
-  .spot-card { min-width: 0; }
+  .spot-card { min-width: 0; display: flex; flex-direction: column; }
+  .spot-card[hidden] { display: none; }
   .img { display: block; }
   .img :global(img) { width: 100%; object-fit: cover; border-radius: var(--r-tile); }
-  .meta { margin-top: 12px; font-size: 15px; color: var(--mut); }
-  h3 { margin-top: 4px; font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+  .body { padding-top: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .meta { font-size: 15px; color: var(--mut); }
+  h3 { font-family: var(--serif); font-size: 28px; line-height: 1.15; }
   h3 a { text-decoration: none; }
-  .note { margin-top: 4px; font-size: var(--small); color: var(--mut); }
+  .note { font-size: 17px; line-height: 1.55; color: var(--mut); }
+  .acts { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .plan { padding: 0 18px; }
+  .see { font-size: 16px; font-weight: 600; }
+
+  .spot-mini { display: block; min-width: 0; text-decoration: none; }
+  .spot-mini :global(img) { width: 100%; object-fit: cover; border-radius: var(--r-card); }
+  .m-name { display: block; margin-top: 10px; font-size: 17px; font-weight: 600; line-height: 1.4; }
+  .m-note { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--mut); }
 </style>

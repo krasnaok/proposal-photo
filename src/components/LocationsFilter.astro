@@ -1,0 +1,74 @@
+---
+// Area / Vibe filter chips for spot lists (SPEC 5): filter without reload, state in the URL query
+// (?area=brooklyn&vibe=water). The canonical stays the clean page URL (BaseLayout), so filter
+// URLs are not indexed separately.
+// Markup contract inside the same [data-spot-filter] wrapper:
+//   items  [data-spot-item][data-area][data-vibes="a b"]
+//   count  [data-spot-count][data-one][data-many]  ("{n}" in data-many)
+//   empty  [data-filter-empty]   clear  [data-filter-clear]
+interface Group { key: 'area' | 'vibe'; label?: string; ariaLabel: string; allLabel: string; options: { id: string; label: string }[] }
+interface Props { groups: Group[] }
+const { groups } = Astro.props;
+---
+
+<div class:list={['filt', { two: groups.length > 1 }]}>
+  {groups.map((g) => (
+    <div class="grp">
+      {g.label && <p class="glabel">{g.label}</p>}
+      <div role="group" aria-label={g.ariaLabel} class="chips">
+        <button type="button" class="chip" aria-pressed="true" data-f={g.key} data-v="all">{g.allLabel}</button>
+        {g.options.map((o) => <button type="button" class="chip" aria-pressed="false" data-f={g.key} data-v={o.id}>{o.label}</button>)}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .filt { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px 48px; }
+  .filt.two { margin-top: 24px; grid-template-columns: repeat(2, minmax(0, auto)); justify-content: start; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .glabel { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 0 16px; font-weight: 400; }
+  .chip[aria-pressed='true'] { font-weight: 600; }
+  @media (max-width: 1023px) {
+    .filt.two { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-spot-filter]').forEach((root) => {
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-f]')];
+    const items = [...root.querySelectorAll<HTMLElement>('[data-spot-item]')];
+    const count = root.querySelector<HTMLElement>('[data-spot-count]');
+    const empty = root.querySelector<HTMLElement>('[data-filter-empty]');
+    const clear = root.querySelector<HTMLElement>('[data-filter-clear]');
+    const keys = [...new Set(chips.map((c) => c.dataset.f!))];
+    const valid = (k: string, v: string | null) => !!v && chips.some((c) => c.dataset.f === k && c.dataset.v === v);
+    const state: Record<string, string> = {};
+    const params = new URLSearchParams(location.search);
+    for (const k of keys) state[k] = valid(k, params.get(k)) ? params.get(k)! : 'all';
+
+    const apply = (writeUrl: boolean) => {
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(state[c.dataset.f!] === c.dataset.v)));
+      let n = 0;
+      for (const it of items) {
+        const vibes = (it.dataset.vibes ?? '').split(' ');
+        const areaOk = (state.area ?? 'all') === 'all' || it.dataset.area === state.area;
+        const vibeOk = (state.vibe ?? 'all') === 'all' || vibes.includes(state.vibe);
+        const ok = areaOk && vibeOk;
+        it.hidden = !ok;
+        if (ok) n++;
+      }
+      if (count) count.textContent = n === 1 ? count.dataset.one! : count.dataset.many!.replace('{n}', String(n));
+      if (empty) empty.hidden = n > 0;
+      if (writeUrl) {
+        const url = new URL(location.href);
+        for (const k of keys) state[k] === 'all' ? url.searchParams.delete(k) : url.searchParams.set(k, state[k]);
+        history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+      }
+    };
+    chips.forEach((c) => c.addEventListener('click', () => { state[c.dataset.f!] = c.dataset.v!; apply(true); }));
+    clear?.addEventListener('click', () => { for (const k of keys) state[k] = 'all'; apply(true); });
+    apply(false);
+  });
+</script>

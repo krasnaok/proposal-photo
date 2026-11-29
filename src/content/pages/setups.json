@@ -1,0 +1,69 @@
+{
+  "seo": {
+    "title": "Proposal setups · proposal.photo",
+    "description": "Proposal setups in New York: flowers, candles and signs set up before you arrive and cleared after, with a hidden photographer. See setups, prices and spots."
+  },
+  "breadcrumb": "Setups",
+  "hero": {
+    "title": "Proposal setups in New York",
+    "lead": "Flowers, candles and signs, set up before you arrive and cleared after. You just bring the ring.",
+    "cta": "Plan a setup",
+    "from_note": "Setups from {from}, photographer included",
+    "image": { "src": "/images/draft/flower-arch-setup-kiss.webp", "alt": "A flower arch proposal setup with the Manhattan skyline behind" }
+  },
+  "tiers": {
+    "title": "Choose a setup",
+    "note": "The final price depends on the place. We confirm it in your plan.",
+    "most_chosen": "Most chosen",
+    "price_prefix": "from",
+    "cta": "Plan this setup"
+  },
+  "elements": {
+    "title": "What a setup can include",
+    "items": [
+      { "title": "Flowers", "text": "Arches, aisles of petals or a single big arrangement." },
+      { "title": "Candles", "text": "Real or LED, depending on the place and the wind." },
+      { "title": "Signs and letters", "text": "“Marry me” letters, neon or a custom sign." },
+      { "title": "Picnic or lounge", "text": "Rugs, cushions and a low table for after the yes." }
+    ],
+    "extras_note": "Want something extra? Add a bouquet, champagne or a musician on the {link}.",
+    "extras_link": "pricing page"
+  },
+  "steps": {
+    "title": "How a setup day works",
+    "highlight": 3,
+    "items": [
+      { "title": "We set up", "text": "Our team arrives before you and builds the setup. [[how long before]]" },
+      { "title": "You arrive", "text": "Your partner sees it for the first time. The photographer is already in place." },
+      { "title": "The moment", "text": "You kneel, they say yes, we capture it." },
+      { "title": "We clear it", "text": "Portraits, then we pack everything away. You just leave." }
+    ]
+  },
+  "allowed": {
+    "title": "Where setups are allowed",
+    "lead": "Not every spot allows decor. These do.",
+    "all_link": "See all spots",
+    "label": "Setup available",
+    "items": [
+      { "title": "Private rooftops", "text": "Manhattan and Brooklyn", "href": "/locations/", "image": { "src": "/images/draft/couple-skyline-view.webp", "alt": "A couple on a rooftop terrace above Manhattan" } },
+      { "title": "Gardens", "text": "Brooklyn Botanic Garden, Conservatory Garden", "href": "/locations/", "image": { "src": "/images/draft/spring-blossoms-embrace.webp", "alt": "A couple embracing under spring blossoms" } },
+      { "title": "Waterfront", "text": "Piers and parks by the river", "href": "/locations/", "image": { "src": "/images/draft/sunset-proposal-hudson.webp", "alt": "A proposal at sunset by the Hudson River" } }
+    ]
+  },
+  "faq": {
+    "title": "Setup questions",
+    "items": [
+      { "q": "Do I need a permit for a setup?", "a": "Often yes in public parks. Private rooftops and gardens usually don’t need one. We tell you what your spot needs. [[Who applies and who pays]]" },
+      { "q": "What if it rains or it’s windy?", "a": "We move to a covered spot or a new date. Candles switch to LED when it’s windy." },
+      { "q": "Can I choose the colors and flowers?", "a": "Yes. Tell us your partner’s favorite flowers and colors and we design around them." },
+      { "q": "How early should I book a setup?", "a": "[[Your answer: how far ahead]]" },
+      { "q": "Can we keep the flowers?", "a": "Yes, the bouquet and loose flowers are yours to take home. [[Confirm]]" }
+    ],
+    "note": "[[Setup photos, decor lists per setup and permit rules come from you]]"
+  },
+  "cta": {
+    "title": "Not sure where yet?",
+    "text": "Tell us your date and what you both love. We’ll send 2–3 spots that fit, free.",
+    "button": "Help me choose a spot"
+  }
+}

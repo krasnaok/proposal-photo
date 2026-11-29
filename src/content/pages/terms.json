@@ -1,0 +1,53 @@
+{
+  "seo": {
+    "title": "Terms of Service · proposal.photo",
+    "description": "The terms for booking a proposal session with proposal.photo in New York: deposits, payment, weather and rescheduling, cancellations, permits and your photos."
+  },
+  "title": "Terms of Service",
+  "lead": "The rules for booking and working with us: payment, weather, cancellations and your photos.",
+  "updated_label": "Last updated:",
+  "updated": "[[Last updated date]]",
+  "toc_title": "On this page",
+  "sections": [
+    { "id": "about", "title": "About these terms", "blocks": [
+      { "p": "These terms apply when you use proposal.photo or book a session with {legal} (“we”, “us”). By sending a request or booking, you agree to them. If something in your booking confirmation differs from these terms, the confirmation applies." }
+    ] },
+    { "id": "services", "title": "Our services", "blocks": [
+      { "p": "We plan and photograph marriage proposals and related sessions in New York and nearby areas. Services can include help choosing a spot and time, a hidden photographer, video, a decorated setup and portraits after the proposal. What’s included in your session is listed in your booking confirmation." }
+    ] },
+    { "id": "booking", "title": "Booking and payment", "blocks": [
+      { "p": "Your date is held once you confirm and pay the deposit. [[Deposit amount or percent, when the balance is due, accepted payment methods]] Prices on the site start “from” and the final price depends on the spot, date and options you choose." }
+    ] },
+    { "id": "changes", "title": "Rescheduling and weather", "blocks": [
+      { "p": "If the weather makes the plan unsafe or impossible, we’ll help you move to a covered spot or a new date at no extra cost. [[Your rules: how much notice, how many reschedules]]" }
+    ] },
+    { "id": "cancel", "title": "Cancellations", "blocks": [
+      { "p": "[[Your cancellation policy: refundable or not, deadlines, what happens to the deposit]]" },
+      { "p": "If we have to cancel for reasons on our side, we will offer a new date or a full refund of what you paid." }
+    ] },
+    { "id": "day", "title": "On the day", "blocks": [
+      { "p": "We will do our best to stay hidden and capture the moment, but we can’t control everything: crowds, weather, your partner’s timing or a change of plans on the day. Please follow the plan we agree on and keep us updated by message if anything changes." }
+    ] },
+    { "id": "permits", "title": "Locations and permits", "blocks": [
+      { "p": "Some places need a permit or don’t allow decor, tripods or large groups. We’ll tell you what we know when we plan the spot. Permit fees are not included unless your confirmation says so. [[Who applies for permits and who pays]]" }
+    ] },
+    { "id": "photos", "title": "Your photos", "blocks": [
+      { "p": "We own the copyright in the photos and video we create. You get a personal license to download, print and share them, including on social media. Please don’t sell them or use them in ads without our written permission." },
+      { "p": "We may show some photos in our portfolio, on social media and on this site. If you’d rather we didn’t, tell us before or after the session and we’ll keep your gallery private." }
+    ] },
+    { "id": "delivery", "title": "Delivery", "blocks": [
+      { "p": "We send your photos by an online gallery. [[Sneak peek and full gallery delivery times]] Please download your files: we keep galleries online for a limited time. [[How long galleries stay online]]" }
+    ] },
+    { "id": "liability", "title": "Limits of liability", "blocks": [
+      { "p": "To the extent the law allows, our total liability for any session is limited to the amount you paid for it. We are not responsible for indirect losses, such as travel or venue costs, if a session can’t go ahead." }
+    ] },
+    { "id": "law", "title": "Governing law", "blocks": [
+      { "p": "These terms are governed by the laws of the State of New York. Any dispute will be handled by the courts of New York County, New York." }
+    ] },
+    { "id": "contact", "title": "Contact", "blocks": [
+      { "p": "{legal}\n{address}\n{email}" }
+    ] }
+  ],
+  "legal_name": "[[Legal company name]]",
+  "note": "[[Draft written for proposal.photo. Have a lawyer review it before launch]]"
+}

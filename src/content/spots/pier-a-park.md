@@ -1,8 +1,9 @@
 ---
 name: "Pier A Park"
 area: "new-jersey"
-vibes: ["water", "skyline", "park"]
+vibes: ["water", "iconic"]
 page: false
+listed: false
 form_chip: false
-order: 2
+order: 28
 ---

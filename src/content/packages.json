@@ -1,20 +1,111 @@
 {
   "tabs": [
-    { "id": "secret", "label": "Photo only", "sub": "Any location", "group": "How long we stay", "price_prefix": "" },
-    { "id": "setup", "label": "Photo + setup", "sub": "Decor-friendly locations", "group": "Setup", "price_prefix": "from " }
+    {
+      "id": "secret",
+      "label": "Photo only",
+      "sub": "Any location",
+      "group": "How long we stay",
+      "price_prefix": "",
+      "note": ""
+    },
+    {
+      "id": "setup",
+      "label": "Photo + setup",
+      "sub": "Decor-friendly locations",
+      "group": "Setup",
+      "price_prefix": "from",
+      "note": "Prices depend on the location. We confirm yours in the plan."
+    }
   ],
   "packages": [
-    { "id": "secret-30", "tab": "secret", "name": "30 min", "duration": "30 min", "price": 100, "video": 55, "popular": false,
-      "includes": ["Spot ideas and a step-by-step plan", "Hidden photographer", "30 minutes, 1 location", "15 edited photos"] },
-    { "id": "secret-60", "tab": "secret", "name": "1 hour", "duration": "1 hour", "price": 200, "video": 110, "popular": true,
-      "includes": ["Spot ideas and a step-by-step plan", "Hidden photographer", "60 minutes, 1–2 locations", "30 edited photos"] },
-    { "id": "secret-90", "tab": "secret", "name": "1.5 hours", "duration": "1.5 hours", "price": 300, "video": 180, "popular": false,
-      "includes": ["Spot ideas and a step-by-step plan", "Hidden photographer", "90 minutes, several locations", "60 edited photos", "A consultation before the day"] },
-    { "id": "setup-simple", "tab": "setup", "name": "Simple", "price": 1111, "video": 110, "popular": false,
-      "includes": ["Setup & cleanup", "Hidden photographer", "[[decor in Simple]]", "[[photo time · edited photos]]"] },
-    { "id": "setup-signature", "tab": "setup", "name": "Signature", "price": 2222, "video": 110, "popular": true,
-      "includes": ["Setup & cleanup", "Hidden photographer", "[[decor in Signature]]", "[[photo time · edited photos]]"] },
-    { "id": "setup-rooftop", "tab": "setup", "name": "Private Rooftop", "price": 3333, "video": 110, "popular": false,
-      "includes": ["Private rooftop", "Setup & cleanup", "Hidden photographer", "[[decor in Private Rooftop]]", "[[photo time · edited photos]]"] }
+    {
+      "id": "secret-30",
+      "tab": "secret",
+      "name": "30 min",
+      "duration": "30 min",
+      "price": 100,
+      "video": 55,
+      "popular": false,
+      "includes": [
+        "Spot ideas and a step-by-step plan",
+        "Hidden photographer",
+        "30 minutes, 1 location",
+        "15 edited photos"
+      ]
+    },
+    {
+      "id": "secret-60",
+      "tab": "secret",
+      "name": "1 hour",
+      "duration": "1 hour",
+      "price": 200,
+      "video": 110,
+      "popular": true,
+      "includes": [
+        "Spot ideas and a step-by-step plan",
+        "Hidden photographer",
+        "60 minutes, 1–2 locations",
+        "30 edited photos"
+      ]
+    },
+    {
+      "id": "secret-90",
+      "tab": "secret",
+      "name": "1.5 hours",
+      "duration": "1.5 hours",
+      "price": 300,
+      "video": 180,
+      "popular": false,
+      "includes": [
+        "Spot ideas and a step-by-step plan",
+        "Hidden photographer",
+        "90 minutes, several locations",
+        "60 edited photos",
+        "A consultation before the day"
+      ]
+    },
+    {
+      "id": "setup-simple",
+      "tab": "setup",
+      "name": "Simple",
+      "price": 1111,
+      "video": 110,
+      "popular": false,
+      "includes": [
+        "Setup & cleanup",
+        "Hidden photographer",
+        "[[decor in Simple]]",
+        "[[photo time · edited photos]]"
+      ]
+    },
+    {
+      "id": "setup-signature",
+      "tab": "setup",
+      "name": "Signature",
+      "price": 2222,
+      "video": 110,
+      "popular": true,
+      "includes": [
+        "Setup & cleanup",
+        "Hidden photographer",
+        "[[decor in Signature]]",
+        "[[photo time · edited photos]]"
+      ]
+    },
+    {
+      "id": "setup-rooftop",
+      "tab": "setup",
+      "name": "Private Rooftop",
+      "price": 3333,
+      "video": 110,
+      "popular": false,
+      "includes": [
+        "Private rooftop",
+        "Setup & cleanup",
+        "Hidden photographer",
+        "[[decor in Private Rooftop]]",
+        "[[photo time · edited photos]]"
+      ]
+    }
   ]
 }

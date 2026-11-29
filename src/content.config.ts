@@ -1,5 +1,8 @@
 // Content collections (SPEC section 6). Each model's fields live in src/content/schemas/.
 // Adding a file creates its page and cards everywhere — no template edits needed.
+// NOTE: the dev server caches parsed content keyed on THIS file. After changing a schema in
+// ./content/schemas/, bump SCHEMA_VERSION so `npm run dev` re-reads everything.
+export const SCHEMA_VERSION = 2;
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { areaSchema } from './content/schemas/areas';

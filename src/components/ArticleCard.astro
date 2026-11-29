@@ -1,8 +1,11 @@
 ---
 // Article card: text under photo — meta (category, read time), title (SPEC 4.8).
 // Owner: blog pages. Other pages only import it.
+//   <ArticleCard post={p} />                  stacked card (Keep reading, /thanks/)
+//   <ArticleCard post={p} listOnPhone />      in the blog grid: thumbnail row on phones
 import Photo from './Photo.astro';
 import { postUrl, type Post } from '../lib/content';
+import { cardMeta } from '../pages/blog/_blog';
 
 interface Props {
   post: Post;
@@ -11,18 +14,20 @@ interface Props {
   showExcerpt?: boolean;
   ratio?: string;
   sizes?: string;
+  /** Phones (≤767): 96px thumbnail left, text right, divider below (blog grids). */
+  listOnPhone?: boolean;
 }
-const { post, meta, showExcerpt = false, ratio = '4 / 5', sizes = '(min-width: 1024px) 280px, 80vw' } = Astro.props;
+const { post, meta, showExcerpt = false, ratio = '4 / 5', sizes = '(min-width: 1280px) 282px, (min-width: 768px) 33vw, 100vw', listOnPhone = false } = Astro.props;
 const d = post.data;
-const minutes = Math.max(1, Math.round((post.body ?? '').split(/\s+/).length / 220));
-const categoryName = d.category.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 ---
 
-<article class="article-card">
-  <a href={postUrl(post)} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt="" sizes={sizes} style={`aspect-ratio: ${ratio}`} /></a>
-  <p class="meta">{meta ?? `${categoryName}, ${minutes} min read`}</p>
-  <h3><a href={postUrl(post)}>{d.title}</a></h3>
-  {showExcerpt && d.excerpt && <p class="excerpt">{d.excerpt}</p>}
+<article class:list={['article-card', { 'list-phone': listOnPhone }]}>
+  <a href={postUrl(post)} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt="" sizes={listOnPhone ? `(max-width: 767px) 96px, ${sizes}` : sizes} style={`aspect-ratio: ${ratio}`} /></a>
+  <div class="txt">
+    <p class="meta">{meta ?? cardMeta(post)}</p>
+    <h3><a href={postUrl(post)}>{d.title}</a></h3>
+    {showExcerpt && d.excerpt && <p class="excerpt">{d.excerpt}</p>}
+  </div>
 </article>
 
 <style>
@@ -33,4 +38,11 @@ const categoryName = d.category.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpp
   h3 { margin-top: 4px; font-family: var(--serif); font-size: 23px; line-height: 1.2; }
   h3 a { text-decoration: none; }
   .excerpt { margin-top: 6px; font-size: var(--small); color: var(--mut); }
+
+  @media (max-width: 767px) {
+    .list-phone { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .list-phone .img :global(img) { aspect-ratio: 4 / 5 !important; }
+    .list-phone .meta { margin-top: 0; }
+    .list-phone h3 { font-size: 20px; }
+  }
 </style>

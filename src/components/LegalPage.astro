@@ -1,0 +1,86 @@
+---
+// Legal page body (Privacy, Terms): mist header with H1, lead and "Last updated",
+// sticky "On this page" list + sections. Copy: src/content/pages/{privacy,terms}.json.
+// Inline markup in the data: **bold**, [text](/href), {legal} {email} {address},
+// "\n" = line break, [[draft]] = .ph placeholder.
+import Breadcrumbs from './Breadcrumbs.astro';
+import { rich, settings, addressLine } from '../lib/data';
+
+type Block = { p?: string; ul?: string[] };
+interface Props {
+  page: {
+    title: string;
+    lead: string;
+    updated_label: string;
+    updated: string;
+    toc_title: string;
+    legal_name: string;
+    note?: string;
+    sections: { id: string; title: string; blocks: Block[] }[];
+  };
+}
+const { page } = Astro.props;
+
+function inline(s: string): string {
+  let html = rich(s)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
+    .replace(/\n/g, '<br>');
+  const email = `<a href="mailto:${settings.email}">${settings.email}</a>`;
+  html = html.replace(/\{email\}/g, email).replace(/\{address\}/g, rich(addressLine)).replace(/\{legal\}/g, rich(page.legal_name));
+  return html;
+}
+---
+
+<section class="head bg-mist">
+  <div class="container head-in">
+    <Breadcrumbs crumbs={[{ name: 'Home', href: '/' }, { name: page.title }]} />
+    <h1 class="title">{page.title}</h1>
+    <p class="lead">{page.lead}</p>
+    <p class="updated">{page.updated_label} <span set:html={rich(page.updated)} /></p>
+  </div>
+</section>
+<div class="container art">
+  <aside class="toc">
+    <p class="toc-title">{page.toc_title}</p>
+    <ol>{page.sections.map((s) => <li><a href={`#${s.id}`}>{s.title}</a></li>)}</ol>
+  </aside>
+  <div class="legal">
+    {page.sections.map((s) => (
+      <section id={s.id}>
+        <h2>{s.title}</h2>
+        {s.blocks.map((b) => (b.ul ? <ul>{b.ul.map((li) => <li set:html={inline(li)} />)}</ul> : <p set:html={inline(b.p ?? '')} />))}
+      </section>
+    ))}
+    {page.note && <p class="note" set:html={rich(page.note)} />}
+  </div>
+</div>
+
+<style>
+  .head { border-bottom: 1px solid var(--line); }
+  .head-in { padding-top: 28px; padding-bottom: 48px; }
+  .title { margin-top: 28px; font-size: var(--h1-page); line-height: 1.04; }
+  .lead { margin-top: 14px; font-size: 20px; color: var(--mut); max-width: var(--article); }
+  .updated { margin-top: 18px; font-size: var(--small); color: var(--mut); }
+  .art { padding-top: 16px; padding-bottom: 96px; display: grid; grid-template-columns: 220px minmax(0, 680px); gap: 72px; }
+  .toc { position: sticky; top: 104px; align-self: start; padding-top: 40px; }
+  .toc-title { margin-bottom: 10px; font-size: 15px; font-weight: 600; }
+  .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: var(--small); border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 6px 0 6px 14px; color: var(--mut); text-decoration: none; }
+  .toc a:hover { color: var(--pine); }
+  .legal { font-size: 18px; line-height: 1.7; min-width: 0; }
+  .legal section { scroll-margin-top: 96px; padding-top: 40px; }
+  .legal h2 { font-size: 30px; line-height: 1.2; }
+  .legal p { margin-top: 12px; }
+  .legal ul { margin: 12px 0 0; padding-left: 22px; }
+  .legal li { margin: 4px 0; }
+  .legal :global(strong) { font-weight: 600; }
+  .legal p.note { margin-top: 40px; font-size: var(--caption); }
+  @media (max-width: 1023px) {
+    .art { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toc { display: none; }
+  }
+  @media (max-width: 767px) {
+    .art { padding-bottom: 56px; }
+  }
+</style>

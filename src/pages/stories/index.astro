@@ -1,0 +1,9 @@
+---
+// /stories/ — "Real proposal stories" (handoff static/stories.html). Copy: src/content/pages/stories.json.
+import StoryListPage from '../../components/StoryListPage.astro';
+import { listProps } from './_list';
+
+const props = await listProps({});
+---
+
+<StoryListPage {...props} />

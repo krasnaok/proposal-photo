@@ -1,0 +1,280 @@
+---
+// /stories/<slug>/ — a couple's story (handoff static/story.html): hero, interview sections,
+// "All photos" gallery (docs/article-photo-rules.md), More stories. Copy: story file + pages/stories.json.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Photo from '../../components/Photo.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import StoryHelpBand from '../../components/StoryHelpBand.astro';
+import { rich, fill } from '../../lib/data';
+import { isPortrait, dims } from '../../lib/images';
+import { storyUrl, type Story } from '../../lib/content';
+import { articleSchema } from '../../lib/schema';
+import { loadStories, page, md, plain, galleryRows, type Filter } from './_lib';
+import type { StoryBlock } from '../../content/schemas/stories';
+
+export async function getStaticPaths() {
+  const { stories } = await loadStories();
+  return stories.map((s) => ({ params: { slug: s.id }, props: { id: s.id } }));
+}
+
+const { stories, placeOf, spotOf, spotHref } = await loadStories();
+const story = stories.find((s) => s.id === Astro.props.id) as Story;
+const d = story.data;
+const t = page.story;
+const place = placeOf(story) ?? '';
+const spot = spotOf(story);
+const couple = plain(d.couple);
+const [first, ...rest] = d.couple.split(' & ');
+
+// Spot card: story `place` fields win, else the spot entry.
+const card = {
+  name: d.place.name ?? spot?.data.name ?? place,
+  text: d.place.text ?? spot?.data.note,
+  image: d.place.image ?? spot?.data.cover ?? d.cover,
+  href: d.place.href ?? (spot ? spotHref(spot) : '/locations/'),
+  link: d.place.link ?? fill(t.place_link_short, { place: (spot?.data.name ?? place).split(',')[0] }),
+};
+
+// Sections: data sections, or the simple interview as one section.
+const sections: { id: string; title: string; toc?: string; blocks: StoryBlock[] }[] = d.sections.length
+  ? d.sections
+  : d.interview.length
+    ? [{ id: 'interview', title: '', blocks: d.interview.map((i) => ({ type: 'qa' as const, ...i })) }]
+    : [];
+const rows = galleryRows(d.photos);
+const count = String(d.photos.length);
+const toc = [
+  ...sections.filter((s) => s.title).map((s) => ({ id: s.id, label: plain(s.toc ?? s.title) })),
+  ...(rows.length ? [{ id: 'gallery', label: t.gallery_title }] : []),
+];
+const more = stories.filter((s) => s.id !== story.id).slice(0, 3);
+
+const title = d.title ?? fill(t.default_title, { place });
+const seoTitle = d.seo.title ?? plain(fill(t.seo_title, { couple }));
+const seoDesc = d.seo.description ?? plain(fill(t.seo_description, { couple, place }));
+const crumbs = [{ name: 'Home', href: '/' }, { name: t.crumb, href: '/stories/' }, { name: couple }];
+const schema = articleSchema({ headline: plain(title), description: seoDesc, path: storyUrl(story), image: d.cover.src, datePublished: d.date });
+const portrait = (p: { src: string }) => isPortrait(p.src);
+/** Width/height: flex-grow by aspect ratio keeps every frame in a row the same height, uncropped. */
+const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.width / x.height).toFixed(4) : '1'; };
+---
+
+<BaseLayout title={seoTitle} description={seoDesc} image={d.cover.src} type="article" crumbs={crumbs} schema={[schema]} preload={d.cover.src}>
+  <article>
+    {d.note && <div class="container note"><p set:html={rich(d.note)} /></div>}
+
+    <div class="hero">
+      <div class="hero-img"><Photo img={d.cover} eager sizes="(min-width: 1024px) 42vw, 100vw" /></div>
+      <div class="hero-text">
+        <Breadcrumbs crumbs={crumbs} />
+        <div>
+          <p class="names" set:html={rest.length ? `${rich(first)}<br />&amp; ${rich(rest.join(' & '))}` : rich(d.couple)} />
+          <h1 class="title" set:html={rich(title)} />
+          {d.teaser && <p class="teaser" set:html={rich(d.teaser)} />}
+          <div class="meta">
+            {d.meta && <span class="muted" set:html={md(d.meta)} />}
+            <span class="meta-links">
+              <a href={card.href}>{card.link}</a>
+              {rows.length > 0 && <a href="#gallery">{fill(t.see_all, { count })}</a>}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container art">
+      <aside class="toc">
+        {toc.length > 0 && (
+          <>
+            <p class="toc-title">{t.toc_title}</p>
+            <ol>{toc.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}</ol>
+          </>
+        )}
+        {d.photos.length > 0 && <p class="toc-count">{fill(t.photos_count, { count })}</p>}
+      </aside>
+
+      <div class="prose">
+        {d.lede && <p class="lede" set:html={rich(d.lede)} />}
+
+        {sections.map((s) => (
+          <>
+            {s.title && <h2 id={s.id} set:html={rich(s.title)} />}
+            {s.blocks.map((b) => {
+              if (b.type === 'qa') return (
+                <>
+                  <h3 set:html={rich(b.q)} />
+                  <p class="ans">{b.who && <span class="who" set:html={rich(b.who)} />}<Fragment set:html={md(b.a)} /></p>
+                </>
+              );
+              if (b.type === 'text') return <p set:html={md(b.text)} />;
+              if (b.type === 'quote') return (
+                <blockquote>
+                  <p class="q-text" set:html={rich(`“${b.text}”`)} />
+                  {b.who && <p class="q-who" set:html={rich(b.who)} />}
+                </blockquote>
+              );
+              if (b.type === 'place') return (
+                <a href={card.href} class="place">
+                  <Photo img={card.image} alt="" sizes="120px" />
+                  <span>
+                    <span class="pl-label">{t.place_label}</span>
+                    <span class="pl-name" set:html={rich(card.name)} />
+                    {card.text && <span class="pl-text" set:html={md(card.text)} />}
+                    <span class="pl-link">{t.place_link}</span>
+                  </span>
+                </a>
+              );
+              // Photos block: 1 horizontal = full width, 1 vertical = centered half, 2–3 = one row.
+              const one = b.items.length === 1;
+              return (
+                <figure class:list={['pf', { v: one && portrait(b.items[0]) }]}>
+                  <div class="row">
+                    {b.items.map((p) => (
+                      <a href={p.src} data-lightbox="story-inline" data-alt={p.alt}>
+                        <Photo img={p} sizes={one ? '(min-width: 1024px) 680px, 100vw' : '(min-width: 1024px) 340px, 50vw'} />
+                      </a>
+                    ))}
+                  </div>
+                  {b.caption && <figcaption set:html={rich(b.caption)} />}
+                </figure>
+              );
+            })}
+          </>
+        ))}
+
+        {rows.length > 0 && (
+          <>
+            <h2 id="gallery">{t.gallery_title}</h2>
+            <div class="gallery">
+              {rows.map((r) => (
+                <div class="g-row">
+                  {r.map((p) => (
+                    <a href={p.src} data-lightbox="story" data-alt={p.alt} style={`flex-grow: ${ratio(p)}`}>
+                      <Photo img={p} sizes={r.length === 3 ? '(min-width: 1024px) 230px, 33vw' : '(min-width: 1024px) 340px, 50vw'} />
+                    </a>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        <div class="splan">
+          <div>
+            <p class="sp-title">{t.plan_title}</p>
+            <p class="sp-text">{t.plan_text}</p>
+          </div>
+          <a href="#plan" data-plan data-plan-spot={spot?.data.name} class="btn btn-primary">{t.plan_cta}</a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="bg-mist">
+      <div class="container more">
+        <div class="more-head">
+          <h2 class="h2">{t.more_title}</h2>
+          <a href="/stories/" class="link-strong">{t.all_link}</a>
+        </div>
+        <div class="more-grid">
+          {more.map((s) => <StoryCard story={s} place={placeOf(s)} ratio="2 / 3" size="lg" sizes="(min-width: 1024px) 380px, 62vw" />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <StoryHelpBand {...page.help} />
+  <Lightbox />
+</BaseLayout>
+
+<style>
+  .note { padding-top: 16px; font-size: 14px; }
+
+  /* Hero */
+  .hero { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); min-height: 760px; background: var(--mist); border-block: 1px solid var(--line); }
+  .hero-img { position: relative; }
+  .hero-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero-text { padding: 32px max(24px, calc((100vw - var(--container)) / 2)) 64px 72px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
+  .names { font-family: var(--serif); font-size: clamp(72px, 10vw, 156px); line-height: 0.9; color: var(--pine); }
+  .title { margin-top: 28px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.2; }
+  .teaser { margin-top: 14px; font-size: 19px; color: var(--mut); max-width: 560px; }
+  .meta { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 17px; }
+  .meta-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+
+  /* Article grid */
+  .art { padding-top: 56px; padding-bottom: 72px; display: grid; grid-template-columns: 220px minmax(0, var(--article)); gap: 72px; }
+  .toc { position: sticky; top: 104px; align-self: start; }
+  .toc-title { margin-bottom: 10px; font-size: 15px; font-weight: 600; }
+  .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--small); border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 6px 0 6px 14px; color: var(--mut); text-decoration: none; }
+  .toc a:hover { color: var(--pine); }
+  .toc-count { margin-top: 28px; font-size: 15px; color: var(--mut); }
+
+  .prose { font-size: var(--body); line-height: 1.7; min-width: 0; }
+  .prose p { margin-top: 14px; }
+  .prose .lede { margin: 0; font-family: var(--serif); font-size: 26px; line-height: 1.5; }
+  .prose h2 { margin-top: 64px; font-size: var(--h2-post); line-height: 1.12; scroll-margin-top: 96px; }
+  .prose h3 { margin-top: 40px; font-family: var(--serif); font-size: 28px; line-height: 1.25; color: var(--pine); }
+  .prose .ans { margin-top: 10px; }
+  .who { display: block; font-size: 15px; font-weight: 600; color: var(--brass); margin-bottom: 2px; }
+
+  /* Photo blocks (article-photo-rules.md) */
+  .pf { width: 100%; margin: 36px 0; }
+  .pf :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+  .pf .row { display: flex; gap: var(--gap-photo); align-items: flex-start; }
+  .pf .row > a { flex: 1 1 0; min-width: 0; }
+  .pf.v .row { justify-content: center; }
+  .pf.v .row > a { flex: none; width: calc((100% - var(--gap-photo)) / 2); }
+  .pf figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--mut); }
+
+  /* Spot card + quote */
+  .place { margin-top: 20px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-tile); text-decoration: none; }
+  .place:hover { border-color: var(--pine); }
+  .place :global(img) { width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r-btn); }
+  .place > span > span { display: block; }
+  .pl-label { font-size: 15px; color: var(--mut); line-height: 1.5; }
+  .pl-name { margin-top: 2px; font-family: var(--serif); font-size: 26px; line-height: 1.25; }
+  .pl-text { margin-top: 6px; font-size: var(--small); color: var(--mut); line-height: 1.5; }
+  .pl-link { margin-top: 8px; font-size: var(--small); font-weight: 600; text-decoration: underline; }
+  blockquote { margin: 56px 0 0; padding: 0 0 0 22px; border-left: 3px solid var(--brass); }
+  .prose .q-text { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.4; }
+  .prose .q-who { margin-top: 12px; font-size: var(--small); color: var(--mut); }
+
+  /* All photos: rows of 2 or 3 of one orientation, 10px gap both ways, equal height per row */
+  .gallery { margin-top: 24px; display: flex; flex-direction: column; gap: var(--gap-photo); }
+  .g-row { display: flex; gap: var(--gap-photo); }
+  .g-row > a { flex-basis: 0; min-width: 0; }
+  .g-row :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+
+  .splan { margin-top: 40px; padding: 28px; background: var(--mist); border-radius: var(--r-tile); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: center; }
+  .prose .sp-title { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.2; }
+  .prose .sp-text { margin-top: 8px; font-size: 17px; line-height: 1.5; color: var(--mut); }
+
+  /* More stories */
+  .more { padding-top: 72px; padding-bottom: 72px; }
+  .more-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .more-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+
+  @media (max-width: 1023px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-img { aspect-ratio: 4 / 5; }
+    .hero-text { padding: 28px 24px 40px; }
+    .art { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toc { display: none; }
+  }
+  @media (max-width: 767px) {
+    .hero-img { aspect-ratio: 1 / 1; }
+    .hero-text { padding: 28px var(--gutter) 40px; }
+    .art { padding-top: 40px; padding-bottom: 56px; }
+    .prose .lede { font-size: 22px; }
+    .pf, .gallery { width: calc(100vw - 20px); margin-left: 50%; transform: translateX(-50%); }
+    .splan { grid-template-columns: minmax(0, 1fr); }
+    .splan .btn { width: 100%; }
+    .more { padding-top: 56px; padding-bottom: 56px; }
+    .more-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+    .more-grid > :global(*) { flex: 0 0 62%; scroll-snap-align: start; }
+  }
+</style>

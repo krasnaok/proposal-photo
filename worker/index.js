@@ -7,7 +7,7 @@
 //      sending to a verified address in our Cloudflare account);
 //   3. copied to Telegram via a bot (optional: only if TELEGRAM_BOT_TOKEN and
 //      TELEGRAM_CHAT_ID are set);
-//   4. answered with a redirect to /thank-you/.
+//   4. answered with JSON {ok:true} (the form then opens /thanks/) or, without JS, a redirect to /thanks/.
 // The channels are independent: if one fails, the others still work. Only if every
 // channel fails does the visitor see an error page with a contact link.
 //
@@ -24,13 +24,16 @@
 // Locally (`wrangler dev`) emails are not sent: they are printed to the console.
 // Telegram works locally if both values are in .dev.vars.
 
-// Stable field keys (spec, section 5) — mapped to a CRM later. Don't rename.
+// Stable field keys (the 4-step form, src/components/PlanModal.astro) — mapped to a CRM later.
 const FIELDS = [
-  'first_name', 'last_name', 'email', 'phone', 'contact_pref', 'proposal_date', 'location',
-  'visiting', 'need_location_help', 'booking_for_other', 'privacy', 'package', 'extras', 'idea',
-  'source', 'page_url', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+  'first_name', 'phone', 'email',
+  'intent', 'spot', 'spot_other', 'date', 'date_unsure', 'idea',
+  'visiting', 'booking_for', 'privacy', 'budget', 'package', 'extras',
+  'page_url', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
 ];
 const REQUIRED = ['first_name', 'email', 'phone'];
+/** Anything filled in faster than this is a bot (SPEC 5: time check). */
+const MIN_FILL_MS = 3000;
 const MAX_LEN = 3000;
 
 export default {
@@ -56,8 +59,12 @@ async function inquiry(request, env, ctx, url) {
     return errorPage('We could not read the form. Please try again.', 400);
   }
 
-  // Spam trap filled in -> pretend success, store nothing
-  if ((form.get('website') || '').toString().trim()) return redirect(url, '/thank-you/');
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const ok = () => (wantsJson ? json({ ok: true }) : redirect(url, '/thanks/'));
+
+  // Spam: trap field filled in, or the form was filled in too fast -> pretend success, store nothing
+  const elapsed = Number(form.get('elapsed_ms') || 0);
+  if ((form.get('company') || '').toString().trim() || (elapsed > 0 && elapsed < MIN_FILL_MS)) return ok();
 
   const data = {};
   for (const key of FIELDS) {
@@ -66,7 +73,8 @@ async function inquiry(request, env, ctx, url) {
   }
   const missing = REQUIRED.filter((k) => !data[k]);
   if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-    return errorPage('Please fill in your name, a valid email and phone, then send the form again.', 400);
+    const message = 'Please fill in your first name, a valid email and phone, then send the form again.';
+    return wantsJson ? json({ ok: false, error: message, fields: missing }, 400) : errorPage(message, 400);
   }
 
   const meta = {
@@ -81,9 +89,10 @@ async function inquiry(request, env, ctx, url) {
   // telegram() resolves to false when it's not configured: that doesn't count as delivered
   const delivered = results.some((r) => r.status === 'fulfilled' && r.value !== false);
   if (!delivered) {
-    return errorPage('Sorry — something went wrong on our side and your request was not sent. Please email us directly.', 500);
+    const message = 'Sorry — something went wrong on our side and your request was not sent. Please email us directly.';
+    return wantsJson ? json({ ok: false, error: message }, 500) : errorPage(message, 500);
   }
-  return redirect(url, '/thank-you/');
+  return ok();
 }
 
 async function save(env, data, meta) {
@@ -94,13 +103,14 @@ async function save(env, data, meta) {
     env.DB.prepare('CREATE INDEX IF NOT EXISTS inquiries_received_at ON inquiries (received_at)'),
   ]);
   await env.DB.prepare('INSERT INTO inquiries (received_at, email, name, data, country) VALUES (?, ?, ?, ?, ?)')
-    .bind(meta.received_at, data.email, `${data.first_name} ${data.last_name}`.trim(), JSON.stringify({ ...data, ...meta }), meta.country)
+    .bind(meta.received_at, data.email, data.first_name, JSON.stringify({ ...data, ...meta }), meta.country)
     .run();
 }
 
 async function email(env, data, meta) {
   if (!env.EMAIL || !env.INQUIRY_TO || !env.INQUIRY_FROM) throw new Error('Email is not configured (EMAIL binding / INQUIRY_TO / INQUIRY_FROM)');
-  const name = `${data.first_name} ${data.last_name}`.trim();
+  const name = data.first_name;
+  const where = data.spot === 'Somewhere else' ? data.spot_other : data.spot;
   const rows = [...FIELDS.map((k) => [k, data[k]]), ['received_at', meta.received_at], ['country', meta.country]].filter(([, v]) => v);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
   const html = `<table cellpadding="6" style="border-collapse:collapse;font:14px sans-serif">${rows
@@ -111,7 +121,7 @@ async function email(env, data, meta) {
     from: { email: env.INQUIRY_FROM, name: 'Proposal.Photo website' },
     to: env.INQUIRY_TO.split(',').map((s) => s.trim()).filter(Boolean),
     replyTo: data.email, // "Reply" in the inbox answers the client directly
-    subject: `New inquiry: ${name}${data.proposal_date ? ` · ${data.proposal_date}` : ''}${data.location ? ` · ${data.location}` : ''}`,
+    subject: `New inquiry: ${name}${data.date ? ` · ${data.date}` : ''}${where ? ` · ${where}` : data.intent === 'help' ? ' · help me choose' : ''}`,
     text,
     html,
   });
@@ -123,7 +133,8 @@ const TG_FIELD_MAX = 1200;
 
 async function telegram(env, data, meta) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return false;
-  const name = `${data.first_name} ${data.last_name}`.trim();
+  const name = data.first_name;
+  const where = data.spot === 'Somewhere else' ? data.spot_other : data.spot;
   const rows = [...FIELDS.map((k) => [k, data[k]]), ['received_at', meta.received_at], ['country', meta.country]].filter(([, v]) => v);
   let text = `<b>New inquiry: ${esc(name)}</b>\n`;
   for (const [k, v] of rows) {
@@ -155,6 +166,10 @@ async function telegram(env, data, meta) {
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+function json(body, status = 200) {
+  return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+}
 
 function redirect(url, path) {
   return new Response(null, { status: 303, headers: { Location: new URL(path, url.origin).href, 'Cache-Control': 'no-store' } });

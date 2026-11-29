@@ -1,8 +1,9 @@
 ---
 name: "Exchange Place"
 area: "new-jersey"
-vibes: ["water", "skyline", "sunset"]
+vibes: ["water", "iconic"]
 page: false
+listed: false
 form_chip: false
-order: 4
+order: 29
 ---

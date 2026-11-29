@@ -1,8 +1,9 @@
 ---
 name: "Empire State Building"
-area: "rooftops-and-decks"
-vibes: ["deck", "skyline"]
+area: "manhattan"
+vibes: ["rooftop", "iconic"]
 page: false
+listed: false
 form_chip: false
-order: 4
+order: 23
 ---

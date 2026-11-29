@@ -1,0 +1,17 @@
+{
+  "name": "Eugene",
+  "job_title": "[[photographer, Kaple Photo & Video]]",
+  "headline": "Proposal photographer and planner in New York. Founder of Kaple Photo & Video.",
+  "short_bio": "[[2 lines: who you are and how many proposals you have photographed and planned]]",
+  "long_bio": "[[A short bio, 120–200 words: your experience, the kinds of proposals you plan, where your work has been featured, and why couples trust you with the moment.]]",
+  "facts": [
+    { "label": "Photographing since", "value": "[[year]]" },
+    { "label": "Proposals photographed", "value": "[[real number]]" }
+  ],
+  "profiles": [
+    { "label": "Instagram", "url": "" },
+    { "label": "Kaple Photo & Video", "url": "" }
+  ],
+  "same_as": []
+}
+

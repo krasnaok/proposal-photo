@@ -1,0 +1,70 @@
+// Blog helpers: categories, read time, dates, light Markdown → HTML for post blocks.
+// (Underscore file: not a route.)
+import page from '../../content/pages/blog.json';
+import { getPosts, type Post } from '../../lib/content';
+import { fill } from '../../lib/data';
+
+export const blogCopy = page;
+export const categories = page.categories;
+export const category = (id: string) => categories.find((c) => c.id === id);
+export const categoryName = (id: string) => category(id)?.name ?? id.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+
+/** Category pages don't exist yet: links go to /blog/ (SPEC 3). */
+export const categoryHref = (_id: string) => '/blog/';
+
+const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+export function readMinutes(post: Post): number {
+  const d = post.data;
+  if (d.read_minutes) return d.read_minutes;
+  let n = words(post.body ?? '') + words(d.short_answer ?? '');
+  for (const b of d.blocks) if (b.type === 'text') n += words(`${b.h2 ?? ''} ${b.md}`);
+  for (const f of d.faq) n += words(`${f.q} ${f.a}`);
+  return Math.max(1, Math.round(n / 220));
+}
+
+export const cardMeta = (post: Post) =>
+  fill(page.grid.meta, { category: categoryName(post.data.category), minutes: String(readMinutes(post)) });
+
+/** "28 Nov 2026" */
+export const shortDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+
+/** Posts split into pages (page 1 = first `per_page`). */
+export const PER_PAGE = page.grid.per_page;
+export const pageCount = (n: number) => Math.max(1, Math.ceil(n / PER_PAGE));
+export const pageSlice = <T>(list: T[], p: number) => list.slice((p - 1) * PER_PAGE, p * PER_PAGE);
+
+export const postsByAuthor = async (authorId: string) => (await getPosts()).filter((p) => p.data.author.id === authorId);
+
+// ---------- Light Markdown (post text blocks, FAQ answers, bios) ----------
+
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+/** Inline: [[placeholder]], [link](url), **bold**, *italic*. Text is escaped first. */
+export function inline(s: string): string {
+  return esc(s)
+    .replace(/\[\[(.+?)\]\]/g, '<span class="ph">$1</span>')
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
+      const ext = /^https?:\/\//.test(href);
+      return `<a href="${href}"${ext ? ' rel="noopener"' : ''}>${t}</a>`;
+    })
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>');
+}
+
+/** Blocks separated by blank lines: paragraphs, ### h3, "- " and "1. " lists. */
+export function markdown(md: string): string {
+  return md
+    .trim()
+    .split(/\n\s*\n/)
+    .filter((b) => b.trim())
+    .map((b) => {
+      const t = b.trim();
+      if (t.startsWith('### ')) return `<h3>${inline(t.slice(4))}</h3>`;
+      const lines = t.split('\n').map((l) => l.trim());
+      if (lines.every((l) => /^[-*] /.test(l))) return `<ul>${lines.map((l) => `<li>${inline(l.slice(2))}</li>`).join('')}</ul>`;
+      if (lines.every((l) => /^\d+\. /.test(l))) return `<ol>${lines.map((l) => `<li>${inline(l.replace(/^\d+\. /, ''))}</li>`).join('')}</ol>`;
+      return `<p>${inline(lines.join(' '))}</p>`;
+    })
+    .join('\n');
+}

@@ -1,0 +1,68 @@
+{
+  "seo": {
+    "title": "Privacy Policy · proposal.photo",
+    "description": "How proposal.photo collects, uses and protects your information when you visit the site or send a proposal request, and how to ask us to change or delete it."
+  },
+  "title": "Privacy Policy",
+  "lead": "What we collect when you visit or contact us, how we use it and how to ask us to change or delete it.",
+  "updated_label": "Last updated:",
+  "updated": "[[Last updated date]]",
+  "toc_title": "On this page",
+  "sections": [
+    { "id": "who", "title": "Who we are", "blocks": [
+      { "p": "proposal.photo is run by {legal}, a photography and video studio in New York (“we”, “us”). This policy explains what we collect when you use proposal.photo or contact us, why we collect it and what you can ask us to do with it." },
+      { "p": "Questions about this policy: {email}." }
+    ] },
+    { "id": "collect", "title": "What we collect", "blocks": [
+      { "p": "**What you give us.** When you send a request or message us, we collect your first name, phone number, email address and the details you choose to share about your plans, such as the date, the spot and your ideas. We never ask for your partner’s contact details." },
+      { "p": "**What your device sends.** Like most websites, we collect basic technical data: pages visited, approximate location by city, device and browser type, and how you arrived on the site. We use cookies and similar tools for this (see Cookies below)." },
+      { "p": "**Photos and video.** If you book a session, we create photos and video of you and your partner. How we use them is covered in our [Terms of Service](/terms/)." }
+    ] },
+    { "id": "use", "title": "How we use it", "blocks": [
+      { "ul": [
+        "To answer your request and plan your proposal with you.",
+        "To text, call or email you about your request. Shh. Your secret is safe with us.",
+        "To send your photos and video after the session.",
+        "To understand which pages help people and improve the site.",
+        "To measure our ads, so we know which ones bring requests."
+      ] },
+      { "p": "We do not sell your personal information." }
+    ] },
+    { "id": "messages", "title": "Texts and calls", "blocks": [
+      { "p": "When you send a request with your phone number, you agree that we can contact you about that request by text message or phone. Message and data rates may apply. We don’t send marketing texts. If you want us to stop, reply STOP or tell us in any message." }
+    ] },
+    { "id": "share", "title": "Who we share it with", "blocks": [
+      { "p": "We share your information only with services that help us run the studio, and only what they need:" },
+      { "ul": [
+        "website hosting and form tools;",
+        "messaging and email services;",
+        "analytics and advertising tools, such as Google and Meta;",
+        "the photographer or planner assigned to your session."
+      ] },
+      { "p": "We may also share information if the law requires it. [[List the exact tools you use: hosting, CRM, analytics, ads]]" }
+    ] },
+    { "id": "cookies", "title": "Cookies", "blocks": [
+      { "p": "We use cookies to keep the site working, to count visits and to measure our ads. You can block or delete cookies in your browser settings. The site will still work, but some measurements will not." }
+    ] },
+    { "id": "keep", "title": "How long we keep it", "blocks": [
+      { "p": "We keep request details for as long as we need them to plan and deliver your session, and for our business records after that. [[Retention period, e.g. 3 years]] You can ask us to delete your information sooner (see Your choices)." }
+    ] },
+    { "id": "rights", "title": "Your choices", "blocks": [
+      { "p": "You can ask us to show you the information we hold about you, correct it or delete it. Write to us and we’ll reply within 30 days. Depending on where you live, for example in California, you may have additional rights under local law, and we will honor them." }
+    ] },
+    { "id": "kids", "title": "Children", "blocks": [
+      { "p": "Our services are for adults. We don’t knowingly collect information from anyone under 18." }
+    ] },
+    { "id": "security", "title": "Security", "blocks": [
+      { "p": "We use reasonable measures to protect your information. No website or service can be fully secure, so please don’t send sensitive data like payment card numbers by message." }
+    ] },
+    { "id": "changes", "title": "Changes to this policy", "blocks": [
+      { "p": "If we change this policy, we’ll update the date at the top of this page. Big changes will also be noted on the site." }
+    ] },
+    { "id": "contact", "title": "Contact", "blocks": [
+      { "p": "{legal}\n{address}\n{email}" }
+    ] }
+  ],
+  "legal_name": "[[Legal company name]]",
+  "note": "[[Draft written for proposal.photo. Have a lawyer review it before launch]]"
+}

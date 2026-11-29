@@ -1,0 +1,184 @@
+---
+// Setups (handoff static/setups.html, published as is — SPEC 10.3): hero, setup tiers,
+// what a setup can include, how the day works, where setups are allowed, FAQ, CTA band.
+// Copy: src/content/pages/setups.json. Setups: src/content/setups.json (src/lib/setups.ts);
+// names and prices come from the linked setup packages in packages.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import PricingFaq from '../components/PricingFaq.astro';
+import PricingCtaBand from '../components/PricingCtaBand.astro';
+import page from '../content/pages/setups.json';
+import { packagesData, money, fill, rich } from '../lib/data';
+import { setups, setupFromPrice } from '../lib/setups';
+import { faqSchema } from '../lib/schema';
+
+const { hero, tiers, elements, steps, allowed, faq, cta } = page;
+const crumbs = [{ name: 'Home', href: '/' }, { name: page.breadcrumb }];
+const setupTab = packagesData.tabs.find((t) => t.id === 'setup');
+const [fromStart, fromEnd = ''] = hero.from_note.split('{from}');
+const [extraStart, extraEnd = ''] = elements.extras_note.split('{link}');
+const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} image={hero.image.src} preload={hero.image.src} crumbs={crumbs} schema={[faqSchema(faqHtml)]}>
+  <!-- Hero -->
+  <div class="container hero">
+    <Breadcrumbs crumbs={crumbs} />
+    <header class="su-h">
+      <div class="su-card">
+        <div>
+          <h1 class="title">{hero.title}</h1>
+          <p class="lead">{hero.lead}</p>
+        </div>
+        <div class="su-cta">
+          <a href="#plan" data-plan class="btn btn-primary">{hero.cta}</a>
+          <p class="from">{fromStart}<strong>{money(setupFromPrice)}</strong>{fromEnd}</p>
+        </div>
+      </div>
+      <div class="su-img"><Photo img={hero.image} eager sizes="(min-width: 1024px) 490px, 100vw" /></div>
+    </header>
+  </div>
+
+  <!-- Setup tiers -->
+  <section class="container band">
+    <div class="row-head">
+      <h2 class="h2">{tiers.title}</h2>
+      <p class="muted">{tiers.note}</p>
+    </div>
+    <div class="su3">
+      {setups.map((s) => (
+        <article class="sut">
+          <Photo img={s.photos[0]} sizes="(min-width: 1024px) 380px, 100vw" class="sut-img" />
+          <div class="sut-head">
+            <h3>{s.name}</h3>
+            {s.popular && <span class="pop">{tiers.most_chosen}</span>}
+          </div>
+          <p class="price">{tiers.price_prefix} <strong>{money(s.price)}</strong></p>
+          <ul>
+            {[...s.pkg.includes, ...s.decor].map((i) => <li><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /><span set:html={rich(i)} /></li>)}
+          </ul>
+          <span class="grow"></span>
+          <a href="#plan" data-plan data-plan-package={`${setupTab?.label ?? ''} · ${s.name}`} class:list={['btn', 'btn-block', s.popular ? 'btn-primary' : 'btn-secondary']}>{tiers.cta}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- What a setup can include -->
+  <section class="container band">
+    <div class="two">
+      <h2 class="h2">{elements.title}</h2>
+      <div class="el">
+        {elements.items.map((e) => <div><p class="item-title">{e.title}</p><p class="item-text" set:html={rich(e.text)} /></div>)}
+      </div>
+    </div>
+    <p class="extras-note">{extraStart}<a href="/pricing/">{elements.extras_link}</a>{extraEnd}</p>
+  </section>
+
+  <!-- How a setup day works -->
+  <section class="container band">
+    <h2 class="h2">{steps.title}</h2>
+    <ol class="st4">
+      {steps.items.map((s, i) => (
+        <li>
+          <span class:list={['num', { hl: i + 1 === steps.highlight }]}>{i + 1}</span>
+          <p class="item-title">{s.title}</p>
+          <p class="item-text" set:html={rich(s.text)} />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- Where setups are allowed -->
+  <section class="bg-mist allowed">
+    <div class="container band-mist">
+      <div class="two">
+        <div>
+          <h2 class="h2">{allowed.title}</h2>
+          <p class="allowed-lead">{allowed.lead} <a href="/locations/">{allowed.all_link}</a></p>
+        </div>
+        <div class="sp3">
+          {allowed.items.map((a) => (
+            <a href={a.href} class="sp">
+              <Photo img={a.image} alt="" sizes="(min-width: 1024px) 230px, 100vw" />
+              <span class="sp-label">{allowed.label}</span>
+              <span class="sp-title">{a.title}</span>
+              <span class="sp-text">{a.text}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PricingFaq title={faq.title} items={faq.items} note={faq.note} />
+  <PricingCtaBand title={cta.title} text={cta.text} button={cta.button} />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { padding-top: 28px; }
+  .su-h { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
+  .su-card { background: var(--mist); border: 1px solid var(--line); border-radius: var(--r-tile); padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .title { font-size: var(--h1-page); line-height: 1.02; }
+  .lead { margin-top: 18px; font-size: 21px; color: var(--mut); max-width: 560px; }
+  .su-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .from { font-size: 18px; color: var(--mut); }
+  .from strong { color: var(--ink); }
+  .su-img { position: relative; min-height: 560px; border-radius: var(--r-tile); overflow: hidden; }
+  .su-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* Bands */
+  .band { padding-top: 88px; padding-bottom: 24px; }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+  /* Tiers */
+  .su3 { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .sut { display: flex; flex-direction: column; min-width: 0; }
+  .sut :global(.sut-img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-tile); }
+  .sut-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 20px; }
+  .sut h3 { font-family: var(--serif); font-size: 32px; line-height: 1.1; }
+  .pop { font-size: 15px; font-weight: 600; color: var(--brass); }
+  .price { margin-top: 6px; font-size: 18px; color: var(--mut); }
+  .price strong { color: var(--ink); font-size: 22px; }
+  .sut ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 17px; }
+  .sut li { display: flex; gap: 10px; }
+  .sut li :global(svg) { flex: none; margin-top: 5px; }
+  .grow { flex: 1; min-height: 24px; }
+  /* Elements and steps */
+  .el { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 48px; }
+  .item-title { font-family: var(--serif); font-size: 26px; line-height: 1.3; }
+  .item-text { margin-top: 8px; font-size: 18px; color: var(--mut); }
+  .extras-note { margin-top: 28px; font-size: 17px; color: var(--mut); }
+  .st4 { margin: 32px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 40px; }
+  .num { display: block; font-family: var(--serif); font-size: 72px; line-height: 0.8; color: var(--line); }
+  .num.hl { color: var(--brass); }
+  .st4 .item-title { margin-top: 16px; }
+  /* Allowed */
+  .allowed { margin-top: 88px; }
+  .band-mist { padding-top: 72px; padding-bottom: 72px; }
+  .allowed-lead { margin-top: 12px; font-size: 18px; color: var(--mut); }
+  .sp3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .sp { display: block; text-decoration: none; min-width: 0; }
+  .sp :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+  .sp-label { display: block; margin-top: 14px; font-size: 15px; font-weight: 600; color: var(--pine); }
+  .sp-title { display: block; margin-top: 4px; font-family: var(--serif); font-size: 24px; line-height: 1.3; color: var(--ink); }
+  .sp-text { display: block; margin-top: 4px; font-size: var(--small); color: var(--mut); }
+  @media (max-width: 1023px) {
+    .su-h, .two { grid-template-columns: minmax(0, 1fr); }
+    .su-img { min-height: 0; aspect-ratio: 4 / 5; order: -1; }
+    .su-card { padding: 28px 24px; }
+    .su3, .sp3 { grid-template-columns: minmax(0, 1fr); }
+    .st4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sut :global(.sut-img) { max-width: 420px; }
+  }
+  @media (max-width: 767px) {
+    .el, .st4 { grid-template-columns: minmax(0, 1fr); }
+    .su-img { aspect-ratio: 1 / 1; }
+    .band { padding-top: 56px; padding-bottom: 0; }
+    .allowed { margin-top: 56px; }
+    .band-mist { padding-top: 56px; padding-bottom: 56px; }
+    .su-cta .btn { width: 100%; }
+  }
+</style>

@@ -1,8 +1,9 @@
 ---
 name: "Hamilton Park"
 area: "new-jersey"
-vibes: ["skyline", "quiet", "sunset"]
+vibes: ["iconic", "quiet"]
 page: false
+listed: false
 form_chip: false
-order: 1
+order: 27
 ---

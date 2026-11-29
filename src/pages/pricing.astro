@@ -1,0 +1,148 @@
+---
+// Pricing (handoff static/pricing.html): packages + extras switcher (shared PricingBlock,
+// ?tab=setup opens the setup tab; canonical stays /pricing/), what's in every package,
+// what changes the price, reviews, FAQ (FAQPage), "Not sure where yet?" band.
+// Copy: src/content/pages/pricing.json. Prices only from packages.json / extras.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Icon from '../components/Icon.astro';
+import PricingBlock from '../components/PricingBlock.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import PricingFaq from '../components/PricingFaq.astro';
+import PricingCtaBand from '../components/PricingCtaBand.astro';
+import page from '../content/pages/pricing.json';
+import { money, fromPrice, rich, settings } from '../lib/data';
+import { getReviews } from '../lib/content';
+import { faqSchema } from '../lib/schema';
+
+const { hero, packages: pk, included, factors, reviews, faq, cta } = page;
+const cards = (await getReviews()).filter((r) => r.data.photo).slice(0, 3);
+const crumbs = [{ name: 'Home', href: '/' }, { name: page.breadcrumb }];
+const [leadStart, leadEnd = ''] = hero.lead.split('{from}');
+const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} schema={[faqSchema(faqHtml)]}>
+  <!-- Hero -->
+  <section class="hero bg-mist">
+    <div class="container hero-in">
+      <Breadcrumbs crumbs={crumbs} />
+      <div class="hero-grid">
+        <div>
+          <h1 class="h1-page">{hero.title}</h1>
+          <p class="lead">{leadStart}<strong>{money(fromPrice)}</strong>{leadEnd}</p>
+        </div>
+        <ul class="ticks">
+          {hero.points.map((pt) => <li><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /><span>{pt}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages + extras -->
+  <section id="pricing" class="container pk-sec">
+    <PricingBlock
+      title={pk.title}
+      lead=""
+      titleClass="h2 pk-h2"
+      included={pk.included}
+      mostChosen={pk.most_chosen}
+      cta={pk.cta}
+      extrasTitle={pk.extras_title}
+      extrasLead={pk.extras_lead}
+      extrasNone={pk.extras_none}
+    />
+    <div class="pk-notes">
+      <p>{pk.rain_note}</p>
+      <p><button type="button" class="link-btn" data-plan>{pk.idea_link}</button></p>
+    </div>
+  </section>
+
+  <!-- In every package -->
+  <section class="container band">
+    <div class="two">
+      <h2 class="h2">{included.title}</h2>
+      <ul class="incl">
+        {included.items.map((i) => (
+          <li>
+            <span><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /></span>
+            <div><p class="incl-title">{i.title}</p><p class="incl-text" set:html={rich(i.text)} /></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- What changes the price -->
+  <section class="container band">
+    <h2 class="h2">{factors.title}</h2>
+    <div class="fact3">
+      {factors.items.map((f) => <div><p class="fact-title">{f.title}</p><p class="fact-text" set:html={rich(f.text)} /></div>)}
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  {cards.length > 0 && (
+    <section id="reviews" class="bg-mist">
+      <div class="container rev-sec">
+        <div class="rev-head">
+          <div class="rev-intro"><h2 class="h2">{reviews.title}</h2><p class="muted rev-lead">{reviews.lead}</p></div>
+          <a href={settings.google_reviews_url || '#'} class="link-strong">{reviews.all_link}</a>
+        </div>
+        <div class="rev-list snap-row">{cards.map((r) => <ReviewCard review={r} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <PricingFaq title={faq.title} items={faq.items} />
+  <PricingCtaBand title={cta.title} text={cta.text} button={cta.button} />
+</BaseLayout>
+
+<style>
+  /* Hero */
+  .hero { border-bottom: 1px solid var(--line); }
+  .hero-in { padding-top: 28px; padding-bottom: 56px; }
+  .hero-grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; }
+  .lead { margin-top: 18px; font-size: 21px; color: var(--mut); max-width: 600px; }
+  .lead strong { color: var(--ink); }
+  .ticks { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; font-size: 18px; }
+  .ticks li { display: flex; gap: 12px; }
+  .ticks :global(svg) { flex: none; margin-top: 5px; }
+  /* Packages */
+  .pk-sec { padding-top: 72px; padding-bottom: 64px; }
+  .pk-sec :global(.pk-h2) { margin-top: 14px; }
+  .pk-sec :global(.lead:empty) { display: none; }
+  .pk-notes { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--small); color: var(--mut); }
+  .link-btn { padding: 0; border: 0; background: none; cursor: pointer; font-size: var(--small); color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  /* Bands */
+  .band { padding-top: 88px; padding-bottom: 24px; }
+  .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+  .incl { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; }
+  .incl li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; }
+  .incl :global(svg) { margin-top: 5px; }
+  .incl-title { font-weight: 600; }
+  .incl-text { margin-top: 4px; font-size: 17px; color: var(--mut); }
+  .fact3 { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 56px; }
+  .fact-title { font-family: var(--serif); font-size: 28px; line-height: 1.2; }
+  .fact-text { margin-top: 10px; font-size: 18px; line-height: 1.6; color: var(--mut); }
+  /* Reviews */
+  #reviews { margin-top: 88px; }
+  .rev-sec { padding-top: 80px; padding-bottom: 80px; }
+  .rev-head { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
+  .rev-intro { max-width: 640px; }
+  .rev-intro .h2 { line-height: 1.08; }
+  .rev-lead { margin-top: 14px; }
+  .rev-list { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 1023px) {
+    .hero-grid, .two, .fact3 { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 767px) {
+    .pk-sec { padding-top: 64px; padding-bottom: 64px; }
+    .band { padding-top: 56px; padding-bottom: 0; }
+    .incl { grid-template-columns: minmax(0, 1fr); }
+    .rev-list { flex-direction: column; overflow: visible; }
+    .rev-list > :global(*) { flex: none; }
+    #reviews { margin-top: 56px; }
+    .rev-sec { padding-top: 64px; padding-bottom: 64px; }
+  }
+</style>

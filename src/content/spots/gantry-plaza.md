@@ -1,8 +1,9 @@
 ---
 name: "Gantry Plaza State Park"
 area: "queens"
-vibes: ["water", "skyline", "quiet", "sunset"]
+vibes: ["water", "iconic", "quiet"]
 page: false
+listed: false
 form_chip: false
-order: 1
+order: 26
 ---

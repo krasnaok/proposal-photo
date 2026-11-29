@@ -1,0 +1,200 @@
+---
+// Thank you (handoff static/thanks.html), noindex. Header button "Real stories" → /stories/,
+// no sticky mobile bar. The form saves {first_name, email, spot} in sessionStorage "lead"
+// (PlanModal); the script below fills the name and email and shows the guide for the chosen
+// spot first (posts list their `spots`; fallback: the newest post). VSL plays on click only.
+// Copy: src/content/pages/thanks.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import StoryCard from '../components/StoryCard.astro';
+import page from '../content/pages/thanks.json';
+import { fill, rich, settings } from '../lib/data';
+import { getPosts, getStories, getSpots, type Post } from '../lib/content';
+
+const { hero, next, articles, stories } = page;
+const [posts, allStories, spots] = await Promise.all([getPosts(), getStories(), getSpots()]);
+const spotName = new Map(spots.map((s) => [s.id, s.data.name]));
+
+// Articles: slot 1 = guide for the chosen spot (picked in the browser), default = newest post.
+// Slots 2–3 = fixed posts from thanks.json, else the next newest posts.
+const fallback = posts[0];
+const spotPosts = posts
+  .map((p) => ({ post: p, names: p.data.spots.map((r) => spotName.get(r.id)).filter((n): n is string => !!n) }))
+  .filter((x) => x.names.length)
+  .sort((a, b) => a.names.length - b.names.length); // the most specific guide wins
+const used = new Set(fallback ? [fallback.id] : []);
+const fixed: { post: Post; label?: string }[] = [];
+for (const f of articles.fixed) {
+  let post = f.post ? posts.find((p) => p.id === f.post && !used.has(p.id)) : undefined;
+  const label = post ? f.label : undefined;
+  post ??= posts.find((p) => !used.has(p.id));
+  if (!post) break;
+  used.add(post.id);
+  fixed.push({ post, label });
+}
+const storyCards = allStories.slice(0, 4);
+
+const reply = settings.reply_time || hero.reply_fallback;
+const leadEmail = rich(fill(hero.lead_email, { email: '\u0001', reply: '\u0002' }))
+  .replace('\u0001', '<strong data-lead-email></strong>')
+  .replace('\u0002', rich(reply));
+const leadNoEmail = rich(fill(hero.lead_no_email, { reply: '\u0002' })).replace('\u0002', rich(reply));
+const spam = rich(fill(hero.spam_note, { email: '\u0001' })).replace('\u0001', `<a href="mailto:${settings.email}">${settings.email}</a>`);
+const nextHtml = rich(next.text).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
+const deposit = settings.deposit_terms || next.deposit_fallback;
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} noindex headerCta={page.header_cta} mobileBar={false}>
+  <!-- Thank you + VSL -->
+  <section class="hero bg-mist">
+    <div class="container hero-in">
+      <div class="t-head">
+        <span class="t-icon"><Icon name="check" size={28} stroke="var(--white)" width={2.4} /></span>
+        <h1 class="h1-page">{hero.title_start}<span data-lead-name-wrap hidden>, <span data-lead-name></span></span>.<br />{hero.title_end}</h1>
+      </div>
+      <p class="lead">
+        <span data-lead-with-email hidden set:html={leadEmail} /><span data-lead-no-email set:html={leadNoEmail} /> {hero.secret}
+      </p>
+      <div class="vsl" data-vsl={hero.video_url || undefined}>
+        <Photo img={hero.video_poster} sizes="(min-width: 1024px) 880px, 100vw" class="vsl-poster" />
+        <button type="button" class="vsl-play" aria-label={hero.video_label} data-vsl-play><Icon name="play" size={30} stroke="var(--pine)" /></button>
+        {!hero.video_url && <span class="vsl-ph" set:html={rich(hero.video_placeholder)} />}
+      </div>
+      <p class="vsl-note">{hero.video_note}</p>
+      <p class="spam" set:html={spam} />
+    </div>
+  </section>
+
+  <!-- What happens next -->
+  <section class="container next">
+    <p class="kicker">{next.kicker}</p>
+    <p class="next-text" set:html={nextHtml} />
+    <p class="deposit" set:html={rich(deposit)} />
+  </section>
+
+  <!-- Read before we talk -->
+  {fallback && (
+    <section class="container band">
+      <div class="row-head"><h2 class="h2">{articles.title}</h2><a href="/blog/" class="link-strong">{articles.all_link}</a></div>
+      <div class="sgrid">
+        <div class="slot">
+          <div data-first-default><ArticleCard post={fallback} /></div>
+          {spotPosts.map((x) => (
+            <div data-first-for={JSON.stringify(x.names)} hidden><ArticleCard post={x.post} meta={articles.spot_label} /></div>
+          ))}
+        </div>
+        {fixed.map((f) => <div class="slot"><ArticleCard post={f.post} meta={f.label} /></div>)}
+      </div>
+      {articles.note && <p class="note" set:html={rich(articles.note)} />}
+    </section>
+  )}
+
+  <!-- Real stories -->
+  {storyCards.length > 0 && (
+    <section class="container band band-last">
+      <div class="row-head"><h2 class="h2">{stories.title}</h2><a href="/stories/" class="link-strong">{stories.all_link}</a></div>
+      <div class="sgrid4">
+        {storyCards.map((s) => <StoryCard story={s} ratio="2 / 3" place={s.data.spot ? spotName.get(s.data.spot.id) : undefined} sizes="(min-width: 1024px) 285px, 62vw" />)}
+      </div>
+    </section>
+  )}
+</BaseLayout>
+
+<script>
+  type Lead = { first_name?: string; email?: string; spot?: string };
+  let lead: Lead = {};
+  try { lead = JSON.parse(sessionStorage.getItem('lead') || '{}') || {}; } catch {}
+
+  const name = (lead.first_name || '').trim();
+  if (name) {
+    document.querySelector<HTMLElement>('[data-lead-name]')!.textContent = name;
+    document.querySelector<HTMLElement>('[data-lead-name-wrap]')!.hidden = false;
+  }
+  const email = (lead.email || '').trim();
+  if (email) {
+    document.querySelector<HTMLElement>('[data-lead-email]')!.textContent = email;
+    document.querySelector<HTMLElement>('[data-lead-with-email]')!.hidden = false;
+    document.querySelector<HTMLElement>('[data-lead-no-email]')!.hidden = true;
+  }
+
+  // First guide: the one about the chosen spot, if any.
+  const spot = (lead.spot || '').trim().toLowerCase();
+  if (spot) {
+    const match = [...document.querySelectorAll<HTMLElement>('[data-first-for]')].find((el) =>
+      (JSON.parse(el.dataset.firstFor || '[]') as string[]).some((n) => n.toLowerCase() === spot),
+    );
+    if (match) {
+      match.hidden = false;
+      document.querySelector<HTMLElement>('[data-first-default]')!.hidden = true;
+    }
+  }
+
+  // VSL: player on click, no autoplay before that.
+  const vsl = document.querySelector<HTMLElement>('.vsl');
+  const play = vsl?.querySelector<HTMLButtonElement>('[data-vsl-play]');
+  play?.addEventListener('click', () => {
+    const src = vsl!.dataset.vsl;
+    if (!src) return;
+    const video = document.createElement('video');
+    video.src = src;
+    video.controls = true;
+    video.playsInline = true;
+    video.className = 'vsl-video';
+    vsl!.replaceChildren(video);
+    video.play().catch(() => {});
+  });
+</script>
+
+<style>
+  /* Hero */
+  .hero { border-bottom: 1px solid var(--line); }
+  .hero-in { padding-top: 64px; padding-bottom: 72px; text-align: center; }
+  .t-head { display: flex; justify-content: center; align-items: center; gap: 20px; }
+  .t-icon { flex: none; width: 64px; height: 64px; border-radius: 50%; background: var(--pine); display: flex; align-items: center; justify-content: center; }
+  .t-head h1 { text-align: left; }
+  [hidden] { display: none; }
+  .lead { margin: 24px auto 0; font-size: 23px; line-height: 1.5; color: var(--mut); max-width: 680px; }
+  .lead :global(strong) { color: var(--ink); font-weight: 600; }
+  .vsl { margin: 40px auto 0; max-width: 880px; position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-tile); overflow: hidden; background: var(--ink); }
+  .vsl :global(.vsl-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+  .vsl :global(.vsl-video) { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--ink); }
+  .vsl-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 88px; height: 88px; border-radius: 50%; border: 0; background: var(--white); cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .vsl-ph { position: absolute; left: 20px; bottom: 20px; }
+  .vsl-note { margin: 18px auto 0; font-size: 20px; color: var(--mut); max-width: 680px; }
+  .spam { margin: 32px auto 0; padding-top: 20px; border-top: 1px solid var(--line); max-width: 680px; font-size: 18px; line-height: 1.6; color: var(--mut); }
+  .spam :global(a) { color: var(--ink); font-weight: 600; }
+  /* What happens next */
+  .next { padding-top: 88px; padding-bottom: 40px; }
+  .kicker { font-size: 18px; font-weight: 600; color: var(--mut); }
+  .next-text { margin-top: 20px; font-family: var(--serif); font-size: clamp(30px, 3.6vw, 52px); line-height: 1.3; max-width: 1100px; }
+  .next-text :global(.hl) { color: var(--pine); border-bottom: 3px solid var(--brass); }
+  .deposit { margin-top: 24px; font-size: 18px; color: var(--mut); }
+  /* Articles and stories */
+  .band { padding-top: 72px; padding-bottom: 24px; }
+  .band-last { padding-bottom: 96px; }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sgrid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+  .slot { min-width: 0; }
+  .slot :global(h3) { font-size: 24px; }
+  .note { margin-top: 16px; font-size: var(--caption); }
+  .sgrid4 { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .sgrid4 :global(.names) { font-size: clamp(20px, 2vw, 26px); line-height: 1.1; }
+  @media (max-width: 1023px) {
+    .sgrid, .sgrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .hero-in { padding-top: 56px; padding-bottom: 56px; }
+    .t-head { justify-content: flex-start; align-items: flex-start; gap: 14px; }
+    .t-icon { width: 40px; height: 40px; margin-top: 4px; }
+    .t-icon :global(svg) { width: 20px; height: 20px; }
+    .lead, .vsl-note, .spam { text-align: left; margin-left: 0; }
+    .next { padding-top: 56px; padding-bottom: 0; }
+    .band { padding-top: 56px; padding-bottom: 0; }
+    .band-last { padding-bottom: 56px; }
+    .sgrid { grid-template-columns: minmax(0, 1fr); }
+    .sgrid4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
+    .sgrid4 > :global(*) { flex: 0 0 62%; scroll-snap-align: start; }
+  }
+</style>

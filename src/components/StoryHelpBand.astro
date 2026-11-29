@@ -1,0 +1,26 @@
+---
+// Full-width "Not sure where yet?" band at the end of the stories pages (SPEC 4.9).
+// The button opens the form straight in "help me choose" mode.
+interface Props { title: string; text: string; button: string }
+const { title, text, button } = Astro.props;
+---
+
+<section class="bg-pine">
+  <div class="container band">
+    <div class="copy">
+      <h2 class="title">{title}</h2>
+      <p class="text">{text}</p>
+    </div>
+    <a href="#plan" data-plan="help" class="btn btn-light">{button}</a>
+  </div>
+</section>
+
+<style>
+  .band { padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px; }
+  .copy { max-width: 640px; }
+  .title { font-size: clamp(34px, 3.6vw, 48px); line-height: 1.1; }
+  .text { margin-top: 12px; color: var(--lg); }
+  @media (max-width: 767px) {
+    .band { padding-top: 56px; padding-bottom: 56px; }
+  }
+</style>

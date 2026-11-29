@@ -29,6 +29,8 @@ interface Props {
   /** Full Organization + LocalBusiness markup (home). */
   business?: boolean;
   noindex?: boolean;
+  /** false = no canonical/og:url (404). */
+  canonical?: boolean;
   /** Header button override (on /thanks/: "Real stories"). */
   headerCta?: { label: string; href: string };
   /** Spot preselected in the form (spot pages). */
@@ -42,7 +44,7 @@ interface Props {
 }
 
 const {
-  title, description, image, type = 'website', crumbs, schema = [], business = false, noindex = false,
+  title, description, image, type = 'website', crumbs, schema = [], business = false, noindex = false, canonical: withCanonical = true,
   headerCta, formSpot, mobileBar = true, mobileBarLabel, preload,
 } = Astro.props;
 
@@ -65,7 +67,7 @@ const jsonLd = graph([websiteSchema(), businessSchema(business), crumbs?.length 
     <meta name="color-scheme" content="light only" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {withCanonical && <link rel="canonical" href={canonical} />}
     {robots && <meta name="robots" content={robots} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
     {preload && <link rel="preload" as="image" href={preload} fetchpriority="high" />}
@@ -73,7 +75,7 @@ const jsonLd = graph([websiteSchema(), businessSchema(business), crumbs?.length 
     <meta property="og:site_name" content={settings.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {withCanonical && <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={abs(ogPath)} />
     {og && <meta property="og:image:width" content={String(og.width)} />}
     {og && <meta property="og:image:height" content={String(og.height)} />}

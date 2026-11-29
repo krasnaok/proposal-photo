@@ -1,0 +1,21 @@
+---
+// /blog/author/<slug>/page/<n>/ — pages 2…N of the author's guides.
+import type { GetStaticPaths } from 'astro';
+import AuthorPage from '../../_AuthorPage.astro';
+import { getAuthors, type Author } from '../../../../../lib/content';
+import { postsByAuthor, pageCount } from '../../../_blog';
+
+export const getStaticPaths = (async () => {
+  const paths = [];
+  for (const author of await getAuthors()) {
+    const total = pageCount((await postsByAuthor(author.id)).length);
+    for (let n = 2; n <= total; n++) paths.push({ params: { slug: author.id, page: String(n) }, props: { author, current: n } });
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+interface Props { author: Author; current: number }
+const { author, current } = Astro.props;
+---
+
+<AuthorPage author={author} current={current} />

@@ -1,0 +1,169 @@
+---
+// Area hub (handoff static/area-hub.html): mosaic + intro, all spots in the area with a Vibe
+// filter (SPEC 5), "Good to know", help band. Generated for every area with `hub: true`.
+// Copy: src/content/pages/locations.json (hub), area data: src/content/areas/<slug>.md.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Photo from '../../../components/Photo.astro';
+import Icon from '../../../components/Icon.astro';
+import SpotCard from '../../../components/SpotCard.astro';
+import LocationsFilter from '../../../components/LocationsFilter.astro';
+import { getAreas, spotHref, areaUrl, type Area } from '../../../lib/content';
+import { fill, rich, money, fromPrice } from '../../../lib/data';
+import { faqSchema } from '../../../lib/schema';
+import Faq from '../../../components/Faq.astro';
+import { page, spotCount, pickSpots, allSpots } from '../_shared';
+
+export async function getStaticPaths() {
+  return (await getAreas()).filter((a) => a.data.hub).map((area) => ({ params: { area: area.id }, props: { area } }));
+}
+
+interface Props { area: Area }
+const { area } = Astro.props;
+const d = area.data;
+const spotsAll = await allSpots();
+const spots = spotsAll.filter((s) => s.data.area.id === area.id && s.data.listed);
+const mosaic = pickSpots(spotsAll, d.mosaic).filter((s) => s.data.cover).slice(0, 3);
+const mostChosen = pickSpots(spotsAll, d.most_chosen);
+const h = page.hub;
+const vars = { area: d.name, region: d.region ?? '', from: money(fromPrice), count: spotCount(spots.length) };
+const title = d.seo.title || fill(h.seo_title, vars);
+const description = d.seo.description || fill(h.seo_description, vars);
+const crumbs = [{ name: 'Home', href: '/' }, { name: page.crumb, href: '/locations/' }, { name: d.name, href: areaUrl(area.id) }];
+const vibeOptions = page.filters.vibes;
+const faqItems = d.faq.map((i) => ({ q: i.q, a: rich(i.a) }));
+---
+
+<BaseLayout title={title} description={description} image={(mosaic[0]?.data.cover ?? d.cover).src} preload={(mosaic[0]?.data.cover ?? d.cover).src} crumbs={crumbs} schema={[faqSchema(d.faq.map((i) => ({ q: i.q, a: i.a.replace(/\[\[|\]\]/g, '') })))]}>
+  <div class="container hub-wrap">
+    <Breadcrumbs crumbs={crumbs} />
+
+    <div class="hc">
+      <div class:list={['mos', `n${Math.max(mosaic.length, 1)}`]}>
+        {mosaic.length ? mosaic.map((s, i) => (
+          <a href={spotHref(s)} class="m">
+            <Photo img={s.data.cover!} alt="" eager={i === 0} sizes={i === 0 ? '(min-width: 1024px) 460px, 66vw' : '(min-width: 1024px) 230px, 33vw'} />
+            <span class="m-label">{s.data.name}</span>
+          </a>
+        )) : (
+          <span class="m"><Photo img={d.cover} eager sizes="(min-width: 1024px) 700px, 100vw" /></span>
+        )}
+      </div>
+      <div class="hcp">
+        <p class="eyebrow">{d.region ? fill(h.eyebrow, vars) : h.eyebrow_no_region}</p>
+        <h1>{d.name}</h1>
+        {d.intro && <p class="intro" set:html={rich(d.intro)} />}
+        {mostChosen.length > 0 && (
+          <>
+            <p class="plist plist-t">{h.most_chosen}</p>
+            <ul class="plist">
+              {mostChosen.map((s) => <li><a href={spotHref(s)}>{s.data.name}<Icon name="arrow-right" size={18} width={2} /></a></li>)}
+            </ul>
+          </>
+        )}
+        <a href="#all-spots" class="all-link">{fill(h.all_link, vars)}</a>
+      </div>
+    </div>
+    {d.mosaic_note && <p class="draft-note" set:html={rich(d.mosaic_note)} />}
+
+    <div data-spot-filter>
+      <div class="list-head">
+        <h2 id="all-spots" class="list-title">{fill(h.all_title, vars)}</h2>
+        <p class="count muted" aria-live="polite" data-spot-count data-one={page.count_one} data-many={page.count_many}>{spotCount(spots.length)}</p>
+      </div>
+      <div class="chips-row">
+        <LocationsFilter groups={[{ key: 'vibe', ariaLabel: page.filters.vibe_group_hub, allLabel: page.filters.vibe_all, options: vibeOptions }]} />
+      </div>
+      <div class="sgrid">
+        {spots.map((s) => (
+          <SpotCard
+            spot={s}
+            areaName={d.name}
+            planLabel={page.card.plan}
+            seeLabel={page.card.see}
+            data-spot-item
+            data-area={area.id}
+            data-vibes={s.data.vibes.join(' ')}
+          />
+        ))}
+      </div>
+      <p class="empty muted" data-filter-empty hidden>{page.filters.empty}</p>
+    </div>
+
+    {d.facts.length > 0 && (
+      <section class="facts-sec">
+        <h2 class="facts-title">{fill(h.facts_title, vars)}</h2>
+        <dl class="facts">
+          {d.facts.map((f) => <div><dt>{f.title}</dt><dd set:html={rich(f.text)} /></div>)}
+        </dl>
+      </section>
+    )}
+
+    {faqItems.length > 0 && <section class="faq-sec"><Faq items={faqItems} /></section>}
+
+    <section class="help">
+      <div>
+        <p class="help-title">{h.help.title}</p>
+        <p class="help-text">{fill(h.help.text, vars)}</p>
+      </div>
+      <a href="#plan" data-plan="help" class="btn btn-primary">{h.help.button}</a>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .hub-wrap { padding-top: 28px; padding-bottom: 96px; }
+  .hub-wrap > :global(.crumbs) { font-size: 15px; }
+  .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; min-height: 520px; }
+  .mos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; }
+  .mos.n1 { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .mos.n2 { grid-template-rows: minmax(0, 1fr); }
+  .m { position: relative; display: block; min-height: 0; overflow: hidden; border-radius: var(--r-tile); text-decoration: none; }
+  .mos.n3 .m:first-child { grid-row: 1 / 3; }
+  .m :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .m-label { position: absolute; left: 12px; bottom: 12px; font-size: 14px; font-weight: 600; line-height: 1.4; background: color-mix(in srgb, var(--white) 94%, transparent); color: var(--ink); padding: 4px 10px; border-radius: var(--r-pill); }
+  .hcp { background: var(--mist); border-radius: var(--r-tile); padding: 36px 36px 28px; display: flex; flex-direction: column; gap: 14px; }
+  .eyebrow { font-size: 15px; color: var(--mut); }
+  h1 { font-size: clamp(52px, 5.6vw, 80px); line-height: 0.96; letter-spacing: -0.01em; }
+  .intro { font-size: 17px; color: var(--mut); }
+  .plist-t { margin-top: 10px; font-size: 14px; font-weight: 600; }
+  ul.plist { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+  ul.plist a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 17px; }
+  ul.plist a:hover { color: var(--pine); }
+  .all-link { font-size: 16px; font-weight: 600; }
+  .draft-note { margin-top: 8px; font-size: 14px; color: var(--mut); }
+
+  .list-head { margin-top: 56px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+  .list-title { font-size: clamp(32px, 3.2vw, 40px); line-height: 1.1; }
+  .count { font-size: 16px; }
+  .chips-row { margin-top: 16px; }
+  .sgrid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .empty { margin-top: 24px; }
+
+  .facts-sec { margin-top: 72px; padding-top: 40px; border-top: 1px solid var(--line); }
+  .facts-title { font-size: 32px; line-height: 1.2; }
+  .facts { margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+  .facts > div { padding: 14px 0; border-top: 1px solid var(--line); }
+  dt { font-size: 15px; font-weight: 600; }
+  dd { margin: 4px 0 0; font-size: 17px; color: var(--mut); }
+  .faq-sec { margin-top: 56px; max-width: 860px; }
+
+  .help { margin-top: 56px; padding: 28px 32px; background: var(--mist); border-radius: var(--r-tile); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; }
+  .help-title { font-family: var(--serif); font-size: 28px; line-height: 1.2; }
+  .help-text { margin-top: 6px; color: var(--mut); }
+
+  @media (max-width: 1023px) {
+    .hc { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .mos { aspect-ratio: 4 / 3; }
+    .facts { grid-template-columns: minmax(0, 1fr); }
+    .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .hub-wrap { padding-bottom: 56px; }
+    .plist { display: none; }
+    .hcp { padding: 24px 20px; }
+    .sgrid { grid-template-columns: minmax(0, 1fr); }
+    .help { padding: 24px 20px; }
+    .help .btn { width: 100%; }
+  }
+</style>

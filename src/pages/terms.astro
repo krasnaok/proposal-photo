@@ -1,0 +1,10 @@
+---
+// Terms of Service (handoff static/terms.html). Copy: src/content/pages/terms.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import page from '../content/pages/terms.json';
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={[{ name: 'Home', href: '/' }, { name: page.title }]}>
+  <LegalPage page={page} />
+</BaseLayout>

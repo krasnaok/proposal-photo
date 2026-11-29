@@ -1,0 +1,15 @@
+---
+// /stories/<filter>/ — one page per filter that has stories (SPEC 5: filters are links, for SEO).
+// Filters live in src/content/pages/stories.json; a story matches by tag, spot or the spot's area.
+import StoryListPage from '../../components/StoryListPage.astro';
+import { listProps } from './_list';
+import { loadStories } from './_lib';
+
+export async function getStaticPaths() {
+  const { filters } = await loadStories();
+  return filters.filter((f) => f.stories.length).map((f) => ({ params: { filter: f.id } }));
+}
+const props = await listProps({ filterId: Astro.params.filter });
+---
+
+<StoryListPage {...props} />

@@ -1,8 +1,9 @@
 ---
 name: "The Rink at Rockefeller Center"
 area: "manhattan"
-vibes: ["winter"]
+vibes: ["winter", "iconic"]
 page: false
+listed: false
 form_chip: false
-order: 2
+order: 25
 ---

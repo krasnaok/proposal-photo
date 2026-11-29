@@ -1,8 +1,9 @@
 ---
 name: "Little Island"
 area: "manhattan"
-vibes: ["water", "park", "sunset"]
+vibes: ["water"]
 page: false
+listed: false
 form_chip: false
-order: 1
+order: 24
 ---

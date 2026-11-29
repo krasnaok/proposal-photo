@@ -41,7 +41,7 @@ const pkgSchema = z.object({
 export type Package = z.infer<typeof pkgSchema>;
 export const packagesData = z
   .object({
-    tabs: z.array(z.object({ id: z.string(), label: z.string(), sub: z.string(), group: z.string(), price_prefix: z.string() })),
+    tabs: z.array(z.object({ id: z.string(), label: z.string(), sub: z.string(), group: z.string(), price_prefix: z.string(), note: z.string().default('') })),
     packages: z.array(pkgSchema),
   })
   .parse(packagesRaw);

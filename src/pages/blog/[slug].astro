@@ -1,0 +1,240 @@
+---
+// Article (handoff static/blog-post.html, SEO template in docs/article-photo-rules.md).
+// Body = frontmatter `blocks`: text / photos / faq / cta. Copy: src/content/pages/blog.json → post.
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Photo from '../../components/Photo.astro';
+import PhotoRow from '../../components/PhotoRow.astro';
+import PostFaq from '../../components/PostFaq.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
+import { getPosts, postUrl, authorUrl, type Post } from '../../lib/content';
+import { rich } from '../../lib/data';
+import { articleSchema, faqSchema } from '../../lib/schema';
+import { blogCopy, category, categoryName, categoryHref, readMinutes, shortDate, isoDate, markdown, inline } from './_blog';
+
+export const getStaticPaths = (async () => (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))) satisfies GetStaticPaths;
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+const copy = blogCopy.post;
+const author = await getEntry(d.author);
+if (!author) throw new Error(`Post ${post.id}: author "${d.author.id}" not found`);
+const aUrl = authorUrl(author.id);
+const cat = category(d.category);
+
+// One visible date: "Updated …" only after a significant update (SPEC 8).
+const updated = d.significant_update && d.updated_at;
+const shownDate = updated ? d.updated_at! : d.published_at;
+
+// Table of contents from the H2s.
+const faqBlock = d.blocks.find((b) => b.type === 'faq');
+const showFaq = !!faqBlock && d.faq.length > 0;
+const toc = d.blocks.flatMap((b) => {
+  if (b.type === 'text' && b.h2 && b.id) return [{ id: b.id, label: b.toc ?? b.h2 }];
+  if (b.type === 'faq' && showFaq) return [{ id: 'faq', label: b.toc ?? copy.faq_toc }];
+  return [];
+});
+
+// Keep reading: 3 posts of the same category, then the newest others.
+const others = (await getPosts()).filter((p) => p.id !== post.id);
+const more = [...others.filter((p) => p.data.category === d.category), ...others.filter((p) => p.data.category !== d.category)].slice(0, 3);
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: blogCopy.crumb, href: '/blog/' },
+  { name: categoryName(d.category), href: categoryHref(d.category) },
+  { name: d.crumb ?? d.title },
+];
+const title = d.seo.title ?? `${d.title}${copy.seo_suffix}`;
+const description = d.seo.description ?? d.excerpt ?? d.title;
+// FAQ markup: Markdown → plain text (links and [[ ]] removed).
+const plain = (s: string) => inline(s).replace(/<[^>]+>/g, '').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const schema = [
+  articleSchema({
+    headline: d.title,
+    description,
+    path: postUrl(post),
+    image: d.cover.src,
+    datePublished: d.published_at,
+    dateModified: d.updated_at,
+    author: { name: author.data.name, url: aUrl },
+  }),
+  showFaq ? faqSchema(d.faq.map((f) => ({ q: f.q, a: plain(f.a) }))) : null,
+];
+---
+
+<BaseLayout title={title} description={description} image={d.cover.src} type="article" crumbs={crumbs} schema={schema} preload={d.cover.src}>
+  <article>
+    <div class="container phb">
+      <Breadcrumbs crumbs={crumbs} />
+      <header class="ph2">
+        <div class="ph2p">
+          <div>
+            <p class="meta">{categoryName(d.category)}, {readMinutes(post)} min read</p>
+            <h1 class="h1-post">{d.title}</h1>
+            {d.excerpt && <p class="lead" set:html={rich(d.excerpt)} />}
+          </div>
+          <div class="byline">
+            {author.data.portrait ? <Photo img={author.data.portrait} alt="" sizes="48px" class="avatar" /> : <span class="avatar" aria-hidden="true"></span>}
+            <p>
+              <a href={aUrl} rel="author" class="aname">{author.data.name}</a>, <span set:html={rich(author.data.job_title)} /><br />
+              <span class="muted">{updated ? copy.updated : copy.published} <time datetime={isoDate(shownDate)}>{shortDate(shownDate)}</time></span>
+            </p>
+          </div>
+        </div>
+        <div class="ph2i"><Photo img={d.cover} eager sizes="(min-width: 1024px) 500px, 100vw" /></div>
+      </header>
+    </div>
+
+    <div class="container art">
+      {toc.length > 0 && (
+        <aside class="toc">
+          <p class="toc-title">{copy.toc_title}</p>
+          <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+        </aside>
+      )}
+
+      <div class="prose">
+        {d.short_answer && (
+          <div class="short">
+            <p class="short-title">{copy.short_answer}</p>
+            <p class="short-text" set:html={inline(d.short_answer)} />
+          </div>
+        )}
+        {toc.length > 0 && (
+          <details class="tocm">
+            <summary>{copy.toc_title}</summary>
+            <ol>{toc.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ol>
+          </details>
+        )}
+
+        {d.blocks.map((b) => {
+          if (b.type === 'text')
+            return (
+              <>
+                {b.h2 && <h2 id={b.id} class="h2-post">{b.h2}</h2>}
+                <Fragment set:html={markdown(b.md)} />
+              </>
+            );
+          if (b.type === 'photos') return <PhotoRow items={b.items} caption={b.caption} />;
+          if (b.type === 'faq') return showFaq && <PostFaq items={d.faq} title={b.title ?? copy.faq_title} />;
+          if (b.type === 'cta') {
+            const ctaImg = b.image ?? copy.cta.image;
+            return (
+              <div class="pcta">
+                <div>
+                  <p class="pcta-title">{b.title ?? copy.cta.title}</p>
+                  <p class="pcta-text">{b.text ?? copy.cta.text}</p>
+                  <a href="#plan" data-plan class="btn btn-primary">{copy.cta.button}</a>
+                </div>
+                <Photo img={ctaImg} alt="" sizes="140px" class="pcta-img" />
+              </div>
+            );
+          }
+        })}
+
+        <div class="abox">
+          {author.data.portrait ? <Photo img={author.data.portrait} alt="" sizes="64px" class="avatar lg" /> : <span class="avatar lg" aria-hidden="true"></span>}
+          <div>
+            <p class="abox-name">{copy.written_by} <a href={aUrl} rel="author">{author.data.name}</a></p>
+            <p class="abox-bio" set:html={rich(author.data.short_bio)} />
+          </div>
+        </div>
+        {d.note && <p class="note" set:html={rich(d.note)} />}
+      </div>
+    </div>
+  </article>
+
+  {more.length > 0 && (
+    <section class="bg-mist">
+      <div class="container more">
+        <div class="head">
+          <h2 class="h2">{copy.keep_reading}</h2>
+          <a href={categoryHref(d.category)} class="link-strong">{cat?.all_link ?? blogCopy.grid.title}</a>
+        </div>
+        <div class="sgrid">{more.map((p) => <ArticleCard post={p} sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />)}</div>
+      </div>
+    </section>
+  )}
+
+  <ArticleHelpBand />
+</BaseLayout>
+
+<style>
+  /* Header: text panel + cover */
+  .phb { padding-top: 28px; }
+  .ph2 { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
+  .ph2p { background: var(--mist); border: 1px solid var(--line); border-radius: var(--r-tile); padding: 48px 48px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .meta { font-size: var(--small); color: var(--mut); }
+  .h1-post { margin-top: 12px; line-height: 1.04; }
+  .lead { margin-top: 18px; font-size: 21px; color: var(--mut); max-width: 560px; }
+  .byline { display: flex; align-items: center; gap: 14px; font-size: var(--small); line-height: 1.4; }
+  .aname { font-weight: 600; }
+  .ph2p :global(.avatar), .abox :global(.avatar) { width: 48px; height: 48px; border-radius: 50%; background: var(--line); flex: none; object-fit: cover; }
+  .abox :global(.avatar.lg) { width: 64px; height: 64px; }
+  .ph2i { position: relative; min-height: 560px; border-radius: var(--r-tile); overflow: hidden; }
+  .ph2i :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Article column + TOC */
+  .art { padding-top: 56px; padding-bottom: 72px; display: grid; grid-template-columns: 220px minmax(0, var(--article)); gap: 72px; overflow-x: clip; }
+  .toc { position: sticky; top: 104px; align-self: start; }
+  .toc-title { margin-bottom: 10px; font-size: 15px; font-weight: 600; }
+  .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--small); border-left: 1px solid var(--line); }
+  .toc a { display: block; padding: 6px 0 6px 14px; color: var(--mut); text-decoration: none; line-height: 1.4; }
+  .toc a:hover { color: var(--pine); }
+  .tocm { display: none; margin: 28px 0 0; border: 1px solid var(--line); border-radius: var(--r-tile); padding: 0 18px; }
+  .tocm summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
+  .tocm ol { margin: 0 0 14px; padding-left: 20px; }
+
+  .prose { font-size: var(--body); line-height: 1.7; min-width: 0; }
+  .prose :global(h2) { margin: 48px 0 0; scroll-margin-top: 96px; }
+  .prose :global(h3) { margin: 32px 0 0; font-family: var(--serif); font-size: 26px; line-height: 1.2; }
+  .prose :global(p) { margin: 1em 0; }
+  .prose > :global(ul), .prose > :global(ol) { margin: 1em 0; padding-left: 1.3em; }
+  .short { padding: 24px 28px; background: var(--mist); border-radius: var(--r-tile); }
+  .prose .short-title { margin: 0; font-weight: 600; }
+  .prose .short-text { margin: 8px 0 0; }
+
+  /* In-article CTA */
+  .pcta { margin: 40px 0; display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 24px; align-items: center; padding: 24px; background: var(--mist); border-radius: var(--r-tile); }
+  .prose .pcta-title { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.15; }
+  .prose .pcta-text { margin: 8px 0 18px; font-size: 17px; color: var(--mut); line-height: 1.6; }
+  .pcta :global(.pcta-img) { width: 140px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; }
+
+  /* Author box */
+  .abox { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; gap: 16px; align-items: flex-start; }
+  .prose .abox-name { margin: 0; font-weight: 600; }
+  .prose .abox-bio { margin: 4px 0 0; font-size: 17px; color: var(--mut); line-height: 1.6; }
+  .prose .note { margin: 24px 0 0; font-size: var(--caption); }
+
+  /* Keep reading */
+  .more { padding-top: 72px; padding-bottom: 72px; }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sgrid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+  .sgrid :global(h3) { font-size: 24px; }
+
+  @media (max-width: 1023px) {
+    .ph2 { grid-template-columns: minmax(0, 1fr); }
+    .ph2i { min-height: 0; aspect-ratio: 4 / 5; order: -1; }
+    .ph2p { padding: 28px 24px; }
+    .art { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .toc { display: none; }
+    .tocm { display: block; }
+    .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .phb { padding-top: 20px; }
+    .ph2i { aspect-ratio: 1 / 1; }
+    .art { padding-top: 28px; padding-bottom: 56px; }
+    .prose { font-size: 18px; }
+    .prose :global(h2) { font-size: 30px; }
+    .pcta { grid-template-columns: minmax(0, 1fr); }
+    .pcta :global(.pcta-img) { display: none; }
+    .more { padding-top: 56px; padding-bottom: 56px; }
+    .sgrid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
