@@ -94,6 +94,8 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-11-29 — Telegram inquiries go to the owner's personal chat for now; group chats later (Backlog) — owner's decision.
+
 - 2026-11-29 — Photos cached for 7 days — they were revalidated on every visit and appeared late while scrolling.
 - 2026-11-29 — Telegram copy of every inquiry via a bot — owner wants instant notifications; works before the domain move, unlike email.
 - 2026-11-29 — One phase numbering in TODO.md + Backlog table + this knowledge base — two phase lists were confusing.

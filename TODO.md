@@ -14,7 +14,7 @@ _Updated 2026-11-29._
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
-**Waiting on the owner:** design, TODO-DATA list, domain/DNS access, Telegram bot token.
+**Waiting on the owner:** TODO-DATA list, domain/DNS access.
 
 ---
 
@@ -35,7 +35,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 - [x] Telegram copy of every inquiry — code done 2026-11-29, tested with mocks
 - [ ] Form go-live in Cloudflare:
   1. [ ] Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
-  2. [ ] Telegram: bot + `TELEGRAM_BOT_TOKEN` (secret) + `TELEGRAM_CHAT_ID` — [guide](docs/how-to-telegram-inquiries.md). Works before the domain moves
+  2. [x] Telegram: bot + `TELEGRAM_BOT_TOKEN` (secret) + `TELEGRAM_CHAT_ID` (owner's personal chat for now) set for Production and Previews — 2026-11-29
   3. [ ] *After the domain moves:* Email Service → onboard proposal.photo; owner verifies the `INQUIRY_TO` address. Until then email is not sent (D1 + Telegram only)
   4. [ ] Test inquiry on the draft: D1 row + Telegram message (+ email after step 3)
 - [ ] Owner approval of the skeleton on the draft URL
@@ -94,6 +94,7 @@ New ideas go here with a date and one line on why.
 | Image sitemap tuning | 2026-11-28 | Spec phase 3 |
 | Admin panel | 2026-11-28 | After launch only (phase 7) |
 | Simple inquiry viewer (list of D1 inquiries) | 2026-11-29 | For now: Cloudflare → D1 → Explore Data |
+| Telegram inquiries to group chats instead of the owner's DM | 2026-11-29 | Code already supports several chats: add the bot to each group, put the group ids (with the minus) into `TELEGRAM_CHAT_ID`, comma-separated |
 
 ---
 
@@ -107,4 +108,4 @@ New ideas go here with a date and one line on why.
 7. Domain registrar and DNS access
 8. Content from the old site and a list of old URLs for redirects
 9. Whether Google Business, Search Console and Analytics are set up
-10. Telegram bot token and chat (see the [guide](docs/how-to-telegram-inquiries.md))
+10. ~~Telegram bot token and chat~~ — set 2026-11-29
