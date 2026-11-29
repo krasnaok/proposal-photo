@@ -1,0 +1,204 @@
+---
+// Inquiry form #book (structure spec, section 5) — on every page.
+// Sends to /api/inquiry (worker/index.js): saved to the database + emailed, then /thank-you/.
+// Field keys are stable so they can be mapped to a CRM later — don't rename them.
+// Works without JavaScript (both steps visible); with JS it is a 2-step form.
+import { getSpots } from '../lib/content';
+import { LABELS } from '../lib/content';
+
+interface Props {
+  /** Prefilled location (spot/area name). */
+  location?: string;
+  /** Prefilled package key. */
+  package?: keyof typeof LABELS.package;
+  /** Prefilled extras, e.g. ['decor'] on Setups. */
+  extras?: string[];
+  title?: string;
+  subtitle?: string;
+}
+const {
+  location = '',
+  package: pkg = '',
+  extras = [],
+  title = 'Plan my proposal',
+  subtitle = 'Tell us a little about your plan. We reply personally.',
+} = Astro.props;
+
+const spotNames = (await getSpots()).map((s) => s.data.name);
+const packages = Object.entries(LABELS.package);
+const extraOptions = [
+  { value: 'video', label: 'Video' },
+  { value: 'decor', label: 'Decor / setup' },
+  { value: 'musician', label: 'Musician' },
+];
+---
+
+<section id="book" class="section book" aria-labelledby="book-title">
+  <div class="wrap narrow">
+    <h2 id="book-title">{title}</h2>
+    <p class="lede">{subtitle}</p>
+
+    <form action="/api/inquiry" method="post" data-book>
+      <fieldset data-step="1">
+        <legend class="eyebrow">Step 1 of 2 · Contact</legend>
+        <div class="row">
+          <label>First name*<input name="first_name" required autocomplete="given-name" maxlength="80" /></label>
+          <label>Last name<input name="last_name" autocomplete="family-name" maxlength="80" /></label>
+        </div>
+        <div class="row">
+          <label>Email*<input name="email" type="email" required autocomplete="email" maxlength="200" /></label>
+          <label>Phone*<input name="phone" type="tel" required autocomplete="tel" maxlength="40" /></label>
+        </div>
+        <fieldset class="inline">
+          <legend>Best way to reach you</legend>
+          <label><input type="radio" name="contact_pref" value="email" checked /> Email</label>
+          <label><input type="radio" name="contact_pref" value="sms" /> SMS</label>
+          <label><input type="radio" name="contact_pref" value="whatsapp" /> WhatsApp</label>
+        </fieldset>
+        <div class="row">
+          <label>Proposal date<input name="proposal_date" placeholder="e.g. June 14, or “not sure”" maxlength="80" /></label>
+          <label>Location<input name="location" list="book-spots" value={location} placeholder="Not sure yet" maxlength="120" /></label>
+        </div>
+        <datalist id="book-spots">{spotNames.map((n) => <option value={n} />)}</datalist>
+        <button type="button" class="btn next" hidden>Continue</button>
+      </fieldset>
+
+      <fieldset data-step="2">
+        <legend class="eyebrow">Step 2 of 2 · Your plan</legend>
+        <fieldset class="inline">
+          <legend>Are you from NYC or visiting?</legend>
+          <label><input type="radio" name="visiting" value="local" /> I live in NYC</label>
+          <label><input type="radio" name="visiting" value="visiting" /> Visiting</label>
+        </fieldset>
+        <fieldset class="inline">
+          <legend>Need help choosing a spot?</legend>
+          <label><input type="radio" name="need_location_help" value="yes" /> Yes</label>
+          <label><input type="radio" name="need_location_help" value="no" /> No</label>
+        </fieldset>
+        <fieldset class="inline">
+          <legend>Are you booking for someone else?</legend>
+          <label><input type="radio" name="booking_for_other" value="yes" /> Yes</label>
+          <label><input type="radio" name="booking_for_other" value="no" /> No, it's my proposal</label>
+        </fieldset>
+        <div class="row">
+          <label>How important is privacy?
+            <select name="privacy">
+              <option value="">Choose…</option>
+              <option value="very">Very — as few people as possible</option>
+              <option value="somewhat">Somewhat</option>
+              <option value="not-important">Not important</option>
+            </select>
+          </label>
+          <label>Package
+            <select name="package">
+              {packages.map(([value, label]) => <option value={value} selected={value === (pkg || 'not-sure')}>{label}</option>)}
+            </select>
+          </label>
+        </div>
+        <fieldset class="inline">
+          <legend>Extras</legend>
+          {extraOptions.map((e) => <label><input type="checkbox" name="extras" value={e.value} checked={extras.includes(e.value)} /> {e.label}</label>)}
+        </fieldset>
+        <label>Your idea<textarea name="idea" rows="4" maxlength="3000" placeholder="Anything you already have in mind"></textarea></label>
+        <label>How did you find us?
+          <select name="source">
+            <option value="">Choose…</option>
+            <option value="google">Google</option>
+            <option value="instagram">Instagram</option>
+            <option value="tiktok">TikTok</option>
+            <option value="ai-assistant">ChatGPT / AI assistant</option>
+            <option value="friend">Friend or family</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <!-- Hidden: page and campaign (filled in by the script below) -->
+      <input type="hidden" name="page_url" />
+      <input type="hidden" name="utm_source" />
+      <input type="hidden" name="utm_medium" />
+      <input type="hidden" name="utm_campaign" />
+      <input type="hidden" name="utm_term" />
+      <input type="hidden" name="utm_content" />
+      <!-- Spam trap: people don't see it, bots fill it in -->
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+
+      <p class="safe">We only contact you. The surprise stays safe.</p>
+      <button type="submit" class="btn submit">Send my request</button>
+    </form>
+  </div>
+</section>
+
+<style>
+  .book { background: var(--paper-2); }
+  form { display: grid; gap: 1.5rem; margin-top: 2rem; }
+  fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 1rem; min-width: 0; }
+  legend { padding: 0; margin-bottom: 0.5rem; }
+  .row { display: grid; gap: 1rem; }
+  @media (min-width: 40rem) { .row { grid-template-columns: 1fr 1fr; } }
+  label { display: grid; gap: 0.35rem; font-size: 0.92rem; }
+  input:not([type='radio'], [type='checkbox']), select, textarea {
+    font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 0.7rem 0.8rem; width: 100%;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--ink); outline: none; }
+  .inline { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+  .inline legend { font-size: 0.92rem; width: 100%; }
+  .inline label { display: flex; align-items: center; gap: 0.4rem; }
+  input[type='radio'], input[type='checkbox'] { accent-color: var(--accent); width: 1.1rem; height: 1.1rem; }
+  .trap { position: absolute; left: -9999px; }
+  .safe { margin: 0; font-weight: 500; }
+  .submit, .next { justify-self: start; }
+  :global(.js) form[data-book]:not(.step-2) [data-step='2'],
+  :global(.js) form[data-book]:not(.step-2) .submit,
+  :global(.js) form[data-book]:not(.step-2) .safe { display: none; }
+  :global(.js) form[data-book].step-2 .next { display: none; }
+</style>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  // First-touch UTM tags (kept for the visit)
+  const params = new URLSearchParams(location.search);
+  const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  try {
+    if (UTM.some((k) => params.get(k))) sessionStorage.setItem('utm', JSON.stringify(Object.fromEntries(UTM.map((k) => [k, params.get(k) ?? '']))));
+  } catch {}
+  let utm: Record<string, string> = {};
+  try { utm = JSON.parse(sessionStorage.getItem('utm') ?? '{}'); } catch {}
+
+  document.querySelectorAll<HTMLFormElement>('form[data-book]').forEach((form) => {
+    const set = (name: string, value: string) => {
+      const el = form.elements.namedItem(name) as HTMLInputElement | null;
+      if (el) el.value = value;
+    };
+    set('page_url', location.href);
+    for (const k of UTM) set(k, utm[k] ?? '');
+
+    // Step 1 -> step 2
+    const next = form.querySelector<HTMLButtonElement>('.next')!;
+    next.hidden = false;
+    next.addEventListener('click', () => {
+      const step1 = form.querySelectorAll<HTMLInputElement>('[data-step="1"] input');
+      for (const el of step1) if (!el.reportValidity()) return;
+      form.classList.add('step-2');
+      form.querySelector<HTMLElement>('[data-step="2"] input')?.focus();
+    });
+    form.addEventListener('submit', () => {
+      form.querySelector<HTMLButtonElement>('.submit')!.disabled = true;
+    });
+  });
+
+  // Buttons with data-package (price cards) preselect the package and extras
+  document.querySelectorAll<HTMLAnchorElement>('a[data-package]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const form = document.querySelector<HTMLFormElement>('#book form');
+      if (!form) return;
+      (form.elements.namedItem('package') as HTMLSelectElement).value = a.dataset.package!;
+      for (const extra of (a.dataset.extras ?? '').split(' ').filter(Boolean)) {
+        const box = form.querySelector<HTMLInputElement>(`input[name="extras"][value="${extra}"]`);
+        if (box) box.checked = true;
+      }
+    }),
+  );
+</script>

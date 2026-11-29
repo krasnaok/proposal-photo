@@ -1,0 +1,24 @@
+---
+import Photo from './Photo.astro';
+import { postUrl, fullDate, type Post } from '../lib/content';
+import { BLOG_CATEGORIES } from '../content.config';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+const d = post.data;
+---
+
+<article class="card">
+  {d.hero_image && <a href={postUrl(post)} class="media"><Photo src={d.hero_image} alt={d.hero_alt ?? ''} sizes="(min-width: 48rem) 33vw, 100vw" /></a>}
+  <p class="eyebrow">{BLOG_CATEGORIES[d.category]} · <time datetime={d.date.toISOString()}>{fullDate(d.date)}</time></p>
+  <h3><a href={postUrl(post)}>{d.heading}</a></h3>
+  <p class="muted">{d.description}</p>
+</article>
+
+<style>
+  .card h3 { margin: 0.25rem 0 0.35rem; }
+  .card h3 a { text-decoration: none; }
+  .media { display: block; aspect-ratio: 3 / 2; overflow: hidden; margin-bottom: 0.85rem; background: var(--paper-2); }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .eyebrow { margin: 0; }
+</style>

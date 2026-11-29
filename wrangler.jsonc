@@ -1,6 +1,6 @@
 // Cloudflare Workers hosting settings.
 // The site is static files (dist/). The Worker code (worker/index.js) runs
-// ONLY for the admin sign-in (/oauth/*); everything else is served as files.
+// ONLY for the inquiry form (/api/*); everything else is served as files.
 // Docs: https://developers.cloudflare.com/workers/static-assets/
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -14,12 +14,24 @@
     "binding": "ASSETS",
     // Unknown URL -> 404.html page with a 404 status
     "not_found_handling": "404-page",
-    // /about.html is served at /about
+    // /about/index.html is served at /about/
     "html_handling": "auto-trailing-slash",
-    // The Worker is invoked only for the admin sign-in
-    "run_worker_first": ["/oauth/*"]
+    // The Worker is invoked only for the form
+    "run_worker_first": ["/api/*"]
   },
-  // Required for `wrangler preview`: branch drafts (draft, etc.) get
-  // a stable URL <branch>-proposal-photo.krasnaok.workers.dev
-  "previews": {}
+  // Sending inquiry emails (Cloudflare Email Service). The recipient is the
+  // INQUIRY_TO variable set in the dashboard (kept out of the public repo).
+  "send_email": [{ "name": "EMAIL" }],
+  // Copy of every inquiry (Cloudflare D1). The table is created by the Worker on first use.
+  "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "102da239-f6e3-445e-81ec-4e0ab5b4cd4c", "migrations_dir": "migrations" }],
+  // Worker logs in the dashboard (Workers → proposal-photo → Observability)
+  "observability": { "enabled": true },
+  // Drafts (`wrangler preview`, URL <branch>-proposal-photo.krasnaok.workers.dev).
+  // Bindings are NOT inherited by previews, so they are repeated here.
+  // Draft inquiries go to the same database (they are real copies of form submissions).
+  "previews": {
+    "observability": { "enabled": true },
+    "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "102da239-f6e3-445e-81ec-4e0ab5b4cd4c", "migrations_dir": "migrations" }],
+    "send_email": [{ "name": "EMAIL" }]
+  }
 }

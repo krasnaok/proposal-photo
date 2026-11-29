@@ -1,0 +1,31 @@
+---
+// Price card. The button scrolls to the form and preselects the package (data-package).
+import Photo from './Photo.astro';
+import { formatPrice, type Package } from '../config/site';
+
+interface Props { pkg: Package; label: string }
+const { pkg, label } = Astro.props;
+const price = formatPrice(pkg.price);
+---
+
+<article class:list={['price', { featured: pkg.featured }]}>
+  {pkg.featured && <p class="tag">Most chosen</p>}
+  {pkg.image && <Photo src={pkg.image} alt={pkg.image_alt} sizes="(min-width: 48rem) 33vw, 100vw" />}
+  <p class="eyebrow">{label}</p>
+  <h3>{pkg.name}</h3>
+  <p class="amount">{price ? <>from <strong>{price}</strong></> : <span class="muted">Price on request</span>}</p>
+  {pkg.includes.length > 0 && <ul>{pkg.includes.map((i) => <li>{i}</li>)}</ul>}
+  <a href="#book" class="btn" data-package={pkg.package} data-extras={pkg.package === 'setup' ? 'decor' : undefined}>Plan my proposal</a>
+</article>
+
+<style>
+  .price { border: 1px solid var(--line); padding: 1.5rem; display: flex; flex-direction: column; gap: 0.25rem; background: var(--paper); position: relative; }
+  .featured { border-color: var(--ink); border-width: 2px; }
+  .tag { position: absolute; top: -0.8rem; left: 1.5rem; margin: 0; background: var(--accent); color: var(--accent-ink); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.2rem 0.6rem; }
+  .price :global(img) { aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1rem; }
+  h3 { margin: 0; }
+  .amount { font-size: 1.15rem; }
+  .amount strong { font-family: var(--serif); font-size: 2rem; font-weight: 600; }
+  ul { padding-left: 1.1rem; margin: 0 0 1.25rem; color: var(--ink-2); }
+  .btn { margin-top: auto; text-align: center; }
+</style>

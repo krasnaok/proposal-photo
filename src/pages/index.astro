@@ -1,14 +1,186 @@
 ---
+// Home (structure spec, section 3)
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import SpotCard from '../components/SpotCard.astro';
+import StoryCard from '../components/StoryCard.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import BookForm from '../components/BookForm.astro';
+import Todo from '../components/Todo.astro';
+import { SITE, fromPrice } from '../config/site';
+import { faqSchema } from '../lib/schema';
+import { getSpots, getAreas, getStories, resolveSpots, areaSlug, postLink } from '../lib/content';
+
+const areas = await getAreas();
+const spots = (await getSpots()).slice(0, 6);
+const stories = (await getStories()).slice(0, 4);
+const areaName = (id: string) => areas.find((a) => areaSlug(a) === id.split('/')[0])?.data.name;
+const storySpot = async (s: (typeof stories)[number]) => (await resolveSpots(s.data.locations))[0];
+const heroImage = stories[0]?.data.hero_image;
+const heroAlt = stories[0]?.data.hero_alt ?? '';
+const secretFrom = fromPrice(['price_secret_30', 'price_secret_60', 'price_secret_90']);
+const setupFrom = fromPrice(['price_setup_simple', 'price_setup_signature', 'price_setup_rooftop']);
+const team = SITE.team;
+const hiddenPost = await postLink('how-we-stay-hidden-during-a-surprise-proposal');
+const outOfTownPost = await postLink('planning-a-nyc-proposal-from-out-of-town');
 ---
 
 <BaseLayout
-  title="proposal.photo"
+  title="NYC Proposal Photographer · Secret Proposals"
   titleRaw
-  description="TODO-DATA: homepage description (up to 155 characters)."
+  description="Surprise proposal photographer in New York City. We help you plan the moment, stay hidden and capture it. Proposal setups available."
+  image={heroImage}
+  imageAlt={heroAlt}
+  preload={heroImage}
+  business
+  schema={[faqSchema(SITE.faq)]}
 >
-  <main>
-    <h1>proposal.photo</h1>
-    <p>Site skeleton. Design coming soon.</p>
-  </main>
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Secret proposal photography · New York City</p>
+        <h1>You propose. We stay hidden and catch every second.</h1>
+        <p class="lede">A photographer for your surprise proposal in NYC: we help you pick the spot, plan the timing and stay unnoticed until the moment.</p>
+        {SITE.proposalsCount && <p class="counter"><strong>{SITE.proposalsCount}+</strong> proposals in NYC</p>}
+        <Todo>proposals_count in settings.json (counter in the hero)</Todo>
+        <a href="#book" class="btn">Plan my proposal</a>
+      </div>
+      {heroImage && <div class="hero-photo"><Photo src={heroImage} alt={heroAlt} priority sizes="(min-width: 56rem) 50vw, 100vw" /></div>}
+    </div>
+  </section>
+
+  <!-- 2. Short reviews -->
+  <section class="section"><div class="wrap"><Reviews limit={3} /></div></section>
+
+  <!-- 3. How it works -->
+  <section class="section">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>Connect</h3><p>Tell us your idea, date and the place you have in mind — or that you have no idea yet.</p></li>
+        <li><h3>We plan</h3><p>Spot, timing, light, a cover story and a signal. You get a simple plan for the day.</p></li>
+        <li><h3>You just show up</h3><p>We are already there, hidden. You walk in, propose, and we capture all of it.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. How we stay hidden -->
+  <section class="section">
+    <div class="wrap">
+      <h2>How we stay hidden</h2>
+      <ul class="hidden-list">
+        <li><strong>We arrive early</strong> and take position before you get there.</li>
+        <li><strong>Long lens</strong> — we shoot from a distance, not from next to you.</li>
+        <li><strong>We look like tourists</strong> — no big gear bags, no staring.</li>
+        <li><strong>A clear signal</strong> so we know the moment is coming.</li>
+        <li><strong>We contact only you</strong> — never your partner.</li>
+      </ul>
+      {hiddenPost && <p><a href={hiddenPost} class="link-arrow">How we stay hidden during a surprise proposal</a></p>}
+    </div>
+  </section>
+
+  <!-- 5. Top locations -->
+  {spots.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Where to propose in NYC</h2><a href="/locations/" class="link-arrow">All proposal locations</a></div>
+        <div class="grid">{spots.map((s) => <SpotCard spot={s} areaName={areaName(s.id)} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <!-- 6. Stories -->
+  {stories.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>Real proposal stories</h2><a href="/stories/" class="link-arrow">All proposal stories</a></div>
+        <div class="grid">{stories.map(async (s) => <StoryCard story={s} spot={await storySpot(s)} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <!-- 7. Pricing -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Two ways to propose</h2>
+      <div class="grid two">
+        <a class="offer" href="/pricing/?tab=secret">
+          <h3>Secret proposal</h3>
+          <p class="muted">A hidden photographer, you plan the words.</p>
+          <p>{secretFrom ? <>from <strong>{secretFrom}</strong></> : 'See pricing'}</p>
+        </a>
+        <a class="offer" href="/pricing/?tab=setup">
+          <h3>Proposal with setup</h3>
+          <p class="muted">We build the decor, you just propose.</p>
+          <p>{setupFrom ? <>from <strong>{setupFrom}</strong></> : 'See pricing'}</p>
+        </a>
+      </div>
+      <Todo>prices in settings.json → prices</Todo>
+    </div>
+  </section>
+
+  <!-- 8. Visiting NYC -->
+  <section class="strip">
+    <div class="wrap">
+      <p><strong>Visiting NYC?</strong> Plan everything remotely, we handle the place and timing.
+      {outOfTownPost ? <a href={outOfTownPost} class="link-arrow">Planning a NYC proposal from out of town</a> : <a href="#book" class="link-arrow">Plan my proposal</a>}</p>
+    </div>
+  </section>
+
+  <!-- 9. Team -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Who will be hiding</h2>
+      <div class="grid">
+        {team.map((m) => (
+          <figure class="member">
+            {m.image && <Photo src={m.image} alt={m.image_alt || m.name} sizes="(min-width: 48rem) 33vw, 100vw" />}
+            <figcaption><h3>{m.name}</h3><p class="muted">{m.role}</p>{m.bio && <p>{m.bio}</p>}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <Todo>team photos and bios, second photographer (settings.json → team)</Todo>
+    </div>
+  </section>
+
+  <!-- 10. FAQ -->
+  <Faq items={SITE.faq} title="Proposal photography questions" />
+  {SITE.faq.length === 0 && <div class="wrap"><Todo>global FAQ, 6–8 questions (settings.json → faq)</Todo></div>}
+
+  <!-- 11. Form -->
+  <BookForm />
+
+  <!-- 12. SEO text (visible, 150–250 words) -->
+  <section class="section">
+    <div class="wrap narrow seo">
+      <h2>Why hire a proposal photographer</h2>
+      <Todo>homepage SEO text, 150–250 words, visible (not collapsed)</Todo>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .hero { padding-block: 2rem var(--space); }
+  .hero-grid { display: grid; gap: 2rem; align-items: center; }
+  @media (min-width: 56rem) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 3rem; } }
+  .hero-photo :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .counter { font-size: 1.1rem; }
+  .counter strong { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; color: var(--accent); }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; counter-reset: s; }
+  @media (min-width: 48rem) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .steps li { counter-increment: s; border-top: 1px solid var(--ink); padding-top: 1rem; }
+  .steps li::before { content: '0' counter(s); font-family: var(--serif); font-size: 1.1rem; color: var(--accent); }
+  .hidden-list { padding-left: 1.1rem; max-width: 42rem; }
+  .hidden-list li { margin-bottom: 0.6rem; }
+  .two { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  .offer { display: block; border: 1px solid var(--ink); padding: 1.75rem; text-decoration: none; }
+  .offer strong { font-family: var(--serif); font-size: 1.8rem; }
+  .strip { background: var(--ink); color: var(--paper); padding-block: 1.5rem; }
+  .strip p { margin: 0; }
+  .strip a:hover { color: var(--paper); }
+  .member { margin: 0; }
+  .member :global(img) { aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 0.75rem; }
+  .member h3 { margin: 0; }
+</style>

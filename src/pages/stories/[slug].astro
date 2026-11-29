@@ -1,0 +1,115 @@
+---
+// Story page (structure spec, section 3): /stories/{spot}-proposal-{names}/
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import Gallery from '../../components/Gallery.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import BookForm from '../../components/BookForm.astro';
+import { imageObjects } from '../../lib/schema';
+import { getStories, resolveSpots, relatedStories, locationUrl, paragraphs, LABELS, type Story } from '../../lib/content';
+
+export async function getStaticPaths() {
+  return (await getStories()).map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+const { story } = Astro.props as { story: Story };
+const d = story.data;
+const spots = await resolveSpots(d.locations);
+const related = await relatedStories(story);
+const sections = [
+  ['About the couple', d.about_couple],
+  ['The worry', d.the_worry],
+  ['The plan', d.the_plan],
+] as const;
+const videoEmbed = (() => {
+  if (!d.video_url) return null;
+  const yt = d.video_url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+  const vimeo = d.video_url.match(/vimeo\.com\/(\d+)/);
+  return vimeo ? `https://player.vimeo.com/video/${vimeo[1]}` : null;
+})();
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  image={d.hero_image}
+  imageAlt={d.hero_alt}
+  preload={d.hero_image}
+  breadcrumbs={[{ name: 'Home', href: '/' }, { name: 'Stories', href: '/stories/' }, { name: d.names }]}
+  schema={imageObjects([...d.moment, ...d.gallery], spots[0]?.data.name)}
+>
+  <section class="hero">
+    <div class="wrap">
+      <h1>{d.names}</h1>
+      <Photo src={d.hero_image} alt={d.hero_alt} priority />
+    </div>
+  </section>
+
+  <section class="section top">
+    <div class="wrap layout">
+      <aside class="summary" aria-label="Summary">
+        <dl>
+          <dt>Location</dt><dd>{spots.map((s, i) => <>{i > 0 && ', '}<a href={locationUrl(s)}>{s.data.name}</a></>)}</dd>
+          <dt>Season</dt><dd>{LABELS.season[d.season]}</dd>
+          {d.time && (<><dt>Time</dt><dd>{d.time}</dd></>)}
+          <dt>Package</dt><dd>{LABELS.package[d.package]}</dd>
+          {d.tags.length > 0 && (<><dt>Tags</dt><dd>{d.tags.map((t) => LABELS.storyTag[t]).join(', ')}</dd></>)}
+        </dl>
+      </aside>
+      <div class="prose">
+        {sections.map(([h, text]) => (<><h2>{h}</h2>{paragraphs(text).map((p) => <p>{p}</p>)}</>))}
+        <h2>The moment</h2>
+        {paragraphs(d.the_moment).map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  {d.moment.length > 0 && (
+    <section class="moment" aria-label="The moment, photo by photo">
+      <div class="wrap">
+        {d.moment.map((m) => <Photo src={m.image} alt={m.alt} sizes="(min-width: 72rem) 72rem, 100vw" />)}
+        {videoEmbed && <div class="video"><iframe src={videoEmbed} title={`${d.names} proposal video`} loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div>}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>After</h2>
+      {paragraphs(d.after).map((p) => <p>{p}</p>)}
+      {d.client_quote && <blockquote>“{d.client_quote}”</blockquote>}
+      {spots[0] && <p><a href={locationUrl(spots[0])} class="link-arrow">{spots[0].data.name} proposal guide</a></p>}
+    </div>
+  </section>
+
+  {d.gallery.length > 0 && <section class="section"><div class="wrap"><Gallery photos={d.gallery} title="More photos" /></div></section>}
+
+  {related.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <h2>More proposal stories</h2>
+        <div class="grid">{related.map(async (s) => <StoryCard story={s} spot={(await resolveSpots(s.data.locations))[0]} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <AuthorBox />
+  <BookForm title="Planning something similar?" location={spots[0]?.data.name} />
+</BaseLayout>
+
+<style>
+  .hero { padding-block: 1.5rem 0; }
+  .hero :global(img) { width: 100%; max-height: 80vh; object-fit: cover; margin-top: 1rem; }
+  .top { border-top: 0; }
+  .layout { display: grid; gap: 2rem; }
+  @media (min-width: 56rem) { .layout { grid-template-columns: 16rem minmax(0, 1fr); gap: 4rem; align-items: start; } .summary { position: sticky; top: 6rem; } }
+  .summary dl { margin: 0; display: grid; gap: 0.15rem; font-size: 0.95rem; }
+  .summary dt { color: var(--ink-2); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.75rem; }
+  .summary dd { margin: 0; }
+  .moment .wrap { display: grid; gap: 0.75rem; }
+  .moment :global(img) { width: 100%; }
+  .video { aspect-ratio: 16 / 9; }
+  .video iframe { width: 100%; height: 100%; border: 0; }
+</style>

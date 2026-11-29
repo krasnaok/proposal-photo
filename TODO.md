@@ -15,7 +15,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 - [~] Find out who the domain registrar is and how to get DNS access — *the domain currently points to another site; access will come later (needed by phase 7)*
 
 ## Phase 1. Project skeleton ✅
-- [x] Create an Astro 7 project, set up the folder structure (URLs without a trailing `/`, like on Tilda; sitemap)
+- [x] Create an Astro 7 project, set up the folder structure (sitemap; URLs switched to a trailing `/` by the structure spec)
 - [x] Create a GitHub repository (private `krasnaok/proposal-photo`), branches `main` and `draft`
   - The repository was made **public** (owner's decision); `main` is protected: changes only via Pull request, no deletion or history rewriting
 - [x] Connect Cloudflare: production from `main`, draft from `draft`
@@ -25,6 +25,24 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 - [x] Enable `noindex` for the draft and previews, check the headers — verified on Cloudflare 2026-11-28 (draft: header + meta + robots.txt; `*.workers.dev` is always noindex)
 - [x] Write a "How to publish" guide for the owner — `docs/how-to-publish.md`
 - [x] Show the empty skeleton on the draft URL and get approval — approved 2026-11-28
+
+## Structure spec — Phase 1 skeleton (docs/site-structure-spec.md, received 2026-11-28)
+The structure spec replaces the old page list. Its phases: 1 skeleton → 2 content via Claude → 3 CRM/filters/image sitemap → 4 admin after launch.
+- [x] Theme (temporary, until the design): Cormorant Garamond + Instrument Sans, self-hosted; header/footer; mobile first
+- [x] Shared components: spot/story/article cards, form block, breadcrumbs, FAQ accordion + schema, gallery (6 + "show more", lightbox), quick facts, honest-truth callout, setup badge, price card, reviews, tag filters, author box
+- [x] Unique pages: Home, Pricing (tabs, canonical /pricing/), Setups, About, Thank you (noindex, `generate_lead` event), Privacy, Terms
+- [x] Collections `locations` (area = `{area}/index.md`, spot = `{area}/{spot}.md`), `stories`, `blog` with Zod schemas; `src/content/settings.json` (prices, counters, reviews, FAQs, contacts, team)
+- [x] Templates: Locations hub (client-side filters), Area (comparison table), Spot, Stories hub (tag filter), Story, Blog hub, Category, Article — with demo entries (`draft: true`, gray placeholder photos in `public/images/demo/`, draft site only)
+- [x] SEO: titles ≤60 (content titles ≤43 + suffix), descriptions ≤160, breadcrumbs, sitemap + image sitemap, noindex pages removed from the production sitemap, schema (ProfessionalService on Home/About, FAQPage, BreadcrumbList, Article + author, Place + geo, ImageObject), spot quality gate (noindex until short answer, ≥6 photos, ≥300 words, no demo text)
+- [x] URLs with a trailing slash (`/pricing/`), srcset (800 px copies), hero preload, lazy images
+- [x] Form #book: 2 steps, stable field keys, UTM + page URL, spam trap → Worker `/api/inquiry` → D1 copy + email via Cloudflare Email Service → `/thank-you/` (tested locally: D1 saving, simulated email)
+- [ ] Form go-live in Cloudflare:
+  1. ~~D1 database~~ — done 2026-11-29: `proposal-photo-inquiries` (Eastern North America); the Worker creates the table on first inquiry. View: Cloudflare → Storage & databases → D1 → proposal-photo-inquiries → Explore Data
+  2. Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
+  3. *After the domain moves to Cloudflare:* Email Service → Email Sending → onboard proposal.photo; verify the INQUIRY_TO address (owner clicks the link in the confirmation email). Until then inquiries are only saved to D1
+  4. Send a test inquiry
+- [x] Owner approval of Phase 1 on the draft URL — approved 2026-11-29
+- Delete before launch: demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
 
 ## Phase 2. Design system and templates
 - [ ] Move colors, fonts, and spacing into shared settings
@@ -48,11 +66,8 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 - [x] Bilingual setup and `hreflang` — not needed, the site is English-only
 
 ## Phase 5. Features
-- [~] Admin panel (section 9), check: the owner adds a test article to `draft` on their own
-  - Decap CMS 3.18 at `/admin`, GitHub login via our Worker (`/oauth/*`), saves to `draft`; collections: blog, portfolio, services, locations, reviews, FAQ, site settings
-  - Photos: per-entry folders, auto-optimized to WebP by GitHub Actions (max 1600 px, min 1200 px); tested end to end on 2026-11-28
-  - Guides: `docs/how-to-add-a-post.md`, `docs/how-to-upload-photos.md`
-  - *Remaining: the owner adds a post on their own; publish PR #3 (English admin)*
+- [x] Admin panel — **removed 2026-11-28** per the new structure spec (`proposal_photo_site_spec.md`): no admin before launch, content is added as files via Claude. Admin is Phase 4 of that spec (after launch). Photo auto-optimization (GitHub Actions) stays.
+  - Owner can delete later: GitHub OAuth App "proposal.photo admin" and the Cloudflare secrets `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET`
 - [ ] Inquiry form (section 10), check delivery
 - [ ] Map (section 11) — *postponed by the owner*
 - [ ] Analytics and goals (section 13) — *postponed by the owner*
@@ -101,3 +116,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 7. Domain registrar and DNS access
 8. Content from the old site to move over and a list of old URLs for redirects
 9. Whether Google Business, Search Console, and Analytics are set up
+
+## Blockers
+- ~~2026-11-28: GitHub account flagged~~ — restored 2026-11-29, `gh` signed in again, commits pushed.
+- *(history)* **2026-11-28: GitHub account `krasnaok` flagged** — profile and repo return 404 to others, Cloudflare can't see the repo (production build of PR #3 failed), `gh` CLI token invalidated. Owner enabled 2FA and contacted GitHub Support. After restore: `gh auth login`, push the local `draft` commits, re-run the Cloudflare builds.

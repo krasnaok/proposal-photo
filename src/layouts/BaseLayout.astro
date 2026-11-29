@@ -1,67 +1,65 @@
 ---
 // Base layout for every page: meta tags, canonical, Open Graph, Twitter Card,
-// Schema.org (JSON-LD), breadcrumbs, noindex for the draft.
+// Schema.org (JSON-LD), header/footer, breadcrumbs, noindex for the draft.
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource-variable/instrument-sans/wght.css';
+import '../styles/global.css';
 import { isProduction } from '../lib/env.mjs';
 import { SITE } from '../config/site';
-import images from '../data/images.json';
+import { dims, srcset } from '../lib/images';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { abs, businessSchema, personSchema, websiteSchema, breadcrumbSchema, graph, type Crumb } from '../lib/schema';
 
 interface Props {
-  /** Page title (up to ~60 characters including the suffix). */
+  /** Page title; " | proposal.photo" is appended. Up to 60 characters in total. */
   title: string;
-  /** true — don't append " | proposal.photo" (e.g. on the homepage). */
+  /** true — don't append the suffix (homepage). */
   titleRaw?: boolean;
-  /** Description for search engines (up to ~155 characters). */
+  /** Up to 160 characters. */
   description: string;
-  /** Social preview image, path from public/images/. If omitted, the site-wide default is used. */
+  /** Social preview image (also preloaded as the hero when `preload` is set). */
   image?: string;
   imageAlt?: string;
-  /** 'article' for blog posts. */
+  /** Preload this image: the hero (LCP). */
+  preload?: string;
   type?: 'website' | 'article';
   publishedTime?: Date;
   modifiedTime?: Date;
-  /** Breadcrumbs. The first one is Home. Both the visible breadcrumbs and the markup are built from this list. */
+  /** First crumb is Home. Visible breadcrumbs + BreadcrumbList markup. */
   breadcrumbs?: Crumb[];
-  /** Additional page markup: Service, BlogPosting, FAQPage... */
-  schema?: (Record<string, unknown> | null)[];
-  /** Block the page from indexing (e.g. "Thank you", 404). */
+  /** Extra markup nodes: Article, FAQPage, Place... */
+  schema?: (Record<string, unknown> | null | undefined)[];
+  /** Full ProfessionalService markup (spec 7: Home and About). */
+  business?: boolean;
   noindex?: boolean;
 }
 
 const {
-  title,
-  titleRaw = false,
-  description,
-  image,
-  imageAlt,
-  type = 'website',
-  publishedTime,
-  modifiedTime,
-  breadcrumbs,
-  schema = [],
-  noindex = false,
+  title, titleRaw = false, description, image, imageAlt, preload, type = 'website',
+  publishedTime, modifiedTime, breadcrumbs, schema = [], business = false, noindex = false,
 } = Astro.props;
 
 const fullTitle = titleRaw ? title : `${title} | ${SITE.titleSuffix}`;
-// Clean URL without .html, index or a trailing slash: /services/engagement
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
+const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
 const canonical = abs(path);
 const robotsMeta = !isProduction() || noindex ? 'noindex, nofollow' : null;
 
-// Build-time hints: title/description length (spec, section 7)
+// Build-time SEO hints (spec, section 7)
 if (fullTitle.length > 60) console.warn(`[SEO] ${path}: title is longer than 60 characters (${fullTitle.length}): "${fullTitle}"`);
-if (description.length > 160) console.warn(`[SEO] ${path}: description is longer than 155 characters (${description.length})`);
-if (description.includes('TODO-DATA')) console.warn(`[SEO] ${path}: description is not filled in (TODO-DATA)`);
+if (description.length > 160) console.warn(`[SEO] ${path}: description is longer than 160 characters (${description.length})`);
 
 const ogImagePath = image ?? SITE.defaultOgImage;
 const ogImage = ogImagePath ? abs(ogImagePath) : null;
-const ogDims = ogImagePath ? (images as Record<string, { width: number; height: number }>)[ogImagePath] : undefined;
+const ogDims = ogImagePath ? dims(ogImagePath) : undefined;
 
 const jsonLd = graph([
   websiteSchema(),
-  businessSchema(),
-  personSchema(),
+  businessSchema(business),
+  business ? personSchema() : null,
   breadcrumbs?.length ? breadcrumbSchema(breadcrumbs, path) : null,
   ...schema,
 ]);
@@ -77,10 +75,10 @@ const jsonLd = graph([
     <link rel="canonical" href={canonical} />
     {robotsMeta && <meta name="robots" content={robotsMeta} />}
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {preload && <link rel="preload" as="image" href={preload} imagesrcset={srcset(preload)} imagesizes="100vw" fetchpriority="high" />}
 
-    <!-- Open Graph -->
     <meta property="og:type" content={type} />
-    <meta property="og:site_name" content={SITE.name ?? SITE.titleSuffix} />
+    <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -91,15 +89,18 @@ const jsonLd = graph([
     {ogImage && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
     {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
     {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
-
-    <!-- Twitter / X -->
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
     {SITE.twitterHandle && <meta name="twitter:site" content={SITE.twitterHandle} />}
 
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
+    <a href="#main" class="visually-hidden">Skip to content</a>
+    <Header />
     {breadcrumbs && breadcrumbs.length > 1 && <Breadcrumbs crumbs={breadcrumbs} />}
-    <slot />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

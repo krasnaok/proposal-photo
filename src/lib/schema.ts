@@ -17,12 +17,14 @@ export const ORG_ID = abs('/#business');
 export const PERSON_ID = abs('/#owner');
 export const WEBSITE_ID = abs('/#website');
 
-/** The business. ProfessionalService is a LocalBusiness subtype for services. */
-export function businessSchema(): Json {
+/** The business. ProfessionalService is a LocalBusiness subtype for services.
+ *  Full node on Home/About (spec 7); elsewhere a short node other markup can point to. */
+export function businessSchema(full = true): Json {
+  if (!full) return { '@type': 'ProfessionalService', '@id': ORG_ID, name: SITE.name, url: SITE.url };
   return clean({
     '@type': 'ProfessionalService',
     '@id': ORG_ID,
-    name: SITE.name ?? SITE.titleSuffix,
+    name: SITE.name,
     url: SITE.url,
     description: SITE.description,
     email: SITE.email,
@@ -30,8 +32,7 @@ export function businessSchema(): Json {
     logo: SITE.logo ? abs(SITE.logo) : null,
     image: SITE.defaultOgImage ? abs(SITE.defaultOgImage) : null,
     address: SITE.address ? { '@type': 'PostalAddress', ...SITE.address } : null,
-    areaServed: SITE.areaServed.map((name) => ({ '@type': 'Place', name })),
-    priceRange: SITE.priceRange,
+    areaServed: SITE.areaServed.map((name) => ({ '@type': 'City', name })),
     sameAs: SITE.sameAs,
     founder: SITE.owner ? { '@id': PERSON_ID } : null,
   });
@@ -45,6 +46,7 @@ export function personSchema(): Json | null {
     name: SITE.owner.name,
     jobTitle: SITE.owner.jobTitle,
     image: SITE.owner.image ? abs(SITE.owner.image) : null,
+    url: abs('/about/'),
     sameAs: SITE.owner.sameAs,
     worksFor: { '@id': ORG_ID },
   });
@@ -55,7 +57,7 @@ export function websiteSchema(): Json {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     url: SITE.url,
-    name: SITE.name ?? SITE.titleSuffix,
+    name: SITE.name,
     inLanguage: 'en',
     publisher: { '@id': ORG_ID },
   });
@@ -79,18 +81,6 @@ export function breadcrumbSchema(crumbs: Crumb[], currentPath: string): Json {
   };
 }
 
-export function serviceSchema(s: { name: string; description: string; path: string; image?: string; areaServed?: string[] }): Json {
-  return clean({
-    '@type': 'Service',
-    name: s.name,
-    description: s.description,
-    url: abs(s.path),
-    image: s.image ? abs(s.image) : null,
-    provider: { '@id': ORG_ID },
-    areaServed: (s.areaServed ?? SITE.areaServed).map((name) => ({ '@type': 'Place', name })),
-  });
-}
-
 export function articleSchema(a: {
   title: string;
   description: string;
@@ -98,10 +88,9 @@ export function articleSchema(a: {
   image?: string;
   datePublished: Date;
   dateModified?: Date;
-  authorName?: string;
 }): Json {
   return clean({
-    '@type': 'BlogPosting',
+    '@type': 'Article',
     headline: a.title,
     description: a.description,
     url: abs(a.path),
@@ -109,12 +98,38 @@ export function articleSchema(a: {
     image: a.image ? abs(a.image) : null,
     datePublished: a.datePublished.toISOString(),
     dateModified: (a.dateModified ?? a.datePublished).toISOString(),
-    author: SITE.owner && (!a.authorName || a.authorName === SITE.owner.name)
-      ? { '@id': PERSON_ID }
-      : a.authorName ? { '@type': 'Person', name: a.authorName } : null,
+    // Person node is inlined here (it is not in the page graph outside Home/About)
+    author: SITE.owner ? clean({ '@type': 'Person', '@id': PERSON_ID, name: SITE.owner.name, url: abs('/about/') }) : null,
     publisher: { '@id': ORG_ID },
     inLanguage: 'en',
   });
+}
+
+/** Spot page: Place with geo (spec 7). */
+export function placeSchema(p: { name: string; path: string; address: string; lat: number; lng: number; image?: string; mapsUrl?: string }): Json {
+  return clean({
+    '@type': 'Place',
+    name: p.name,
+    url: abs(p.path),
+    address: p.address,
+    geo: { '@type': 'GeoCoordinates', latitude: p.lat, longitude: p.lng },
+    image: p.image ? abs(p.image) : null,
+    hasMap: p.mapsUrl ?? null,
+  });
+}
+
+/** Gallery photos: ImageObject with contentLocation (spec 7). */
+export function imageObjects(photos: { image: string; alt: string }[], placeName?: string): Json[] {
+  return photos.map((p) =>
+    clean({
+      '@type': 'ImageObject',
+      contentUrl: abs(p.image),
+      description: p.alt,
+      contentLocation: placeName ? { '@type': 'Place', name: placeName } : null,
+      creator: SITE.owner ? { '@type': 'Person', name: SITE.owner.name } : null,
+      copyrightHolder: { '@id': ORG_ID },
+    }),
+  );
 }
 
 /** Only if a Q&A block is actually visible on the page. */

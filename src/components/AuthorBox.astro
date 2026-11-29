@@ -1,0 +1,25 @@
+---
+// Author box (spec 7): Eugene, photo, 1 line, link to /about/.
+import Photo from './Photo.astro';
+import Todo from './Todo.astro';
+import { SITE } from '../config/site';
+const o = SITE.owner;
+---
+
+{
+  o && (
+    <aside class="author wrap narrow" aria-label="About the author">
+      {o.image && <Photo src={o.image} alt={o.imageAlt || o.name} sizes="5rem" />}
+      <p>
+        <strong>{o.name}</strong>{o.jobTitle && <>, {o.jobTitle.toLowerCase()}</>}. {o.bio} <a href="/about/">About us</a>
+      </p>
+      {!o.bio && <Todo>author bio (1 line) and photo in settings.json → owner</Todo>}
+    </aside>
+  )
+}
+
+<style>
+  .author { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; padding-block: 2rem; border-top: 1px solid var(--line); }
+  .author :global(img) { width: 5rem; height: 5rem; object-fit: cover; border-radius: 50%; }
+  .author p { margin: 0; flex: 1; min-width: 14rem; }
+</style>
