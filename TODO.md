@@ -7,11 +7,11 @@ How the project works, where things are, and why decisions were made: [docs/know
 _Updated 2026-11-29._
 
 **Now**
-- Form go-live: set the variables in Cloudflare (`INQUIRY_TO`, `INQUIRY_FROM`) and connect the Telegram bot ([guide](docs/how-to-telegram-inquiries.md))
-- Owner approval of the Phase 1 skeleton on the draft URL
+- Owner reviews the design build page by page on the draft URL (all pages from the design handoff `handoff/proposal-photo-handoff/SPEC.md` are built, checked against the mockups at 390/1440, pushed 2026-11-29; conventions: [docs/dev-conventions.md](docs/dev-conventions.md))
+- Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
-- Phase 2 (design) — as soon as the design is ready
+- Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
 **Waiting on the owner:** design, TODO-DATA list, domain/DNS access, Telegram bot token.
