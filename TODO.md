@@ -37,7 +37,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
   1. [ ] Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
   2. [x] Telegram: bot + `TELEGRAM_BOT_TOKEN` (secret) + `TELEGRAM_CHAT_ID` (owner's personal chat for now) set for Production and Previews — 2026-11-29
   3. [ ] *After the domain moves:* Email Service → onboard proposal.photo; owner verifies the `INQUIRY_TO` address. Until then email is not sent (D1 + Telegram only)
-  4. [ ] Test inquiry on the draft: D1 row + Telegram message (+ email after step 3)
+  4. [~] Test inquiry: production → D1 + Telegram OK (2026-11-29); draft → D1 OK, Telegram not arriving (preview base config: check `TELEGRAM_CHAT_ID` is set there); email after step 3
 - [ ] Owner approval of the skeleton on the draft URL
 
 ### 2. Design
