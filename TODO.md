@@ -41,7 +41,7 @@ The structure spec replaces the old page list. Its phases: 1 skeleton → 2 cont
   2. Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
   3. *After the domain moves to Cloudflare:* Email Service → Email Sending → onboard proposal.photo; verify the INQUIRY_TO address (owner clicks the link in the confirmation email). Until then inquiries are only saved to D1
   4. Send a test inquiry
-- [ ] Owner approval of Phase 1 on the draft URL
+- [x] Owner approval of Phase 1 on the draft URL — approved 2026-11-29
 - Delete before launch: demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
 
 ## Phase 2. Design system and templates

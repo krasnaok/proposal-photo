@@ -5,9 +5,11 @@
 //   1. saved to the D1 database "proposal-photo-inquiries" (binding DB) — so nothing is lost;
 //   2. emailed to INQUIRY_TO via Cloudflare Email Service (binding EMAIL; free when
 //      sending to a verified address in our Cloudflare account);
-//   3. answered with a redirect to /thank-you/.
-// If one of the two fails, the other still works. If both fail, the visitor sees
-// an error page with a contact link.
+//   3. copied to Telegram via a bot (optional: only if TELEGRAM_BOT_TOKEN and
+//      TELEGRAM_CHAT_ID are set);
+//   4. answered with a redirect to /thank-you/.
+// The channels are independent: if one fails, the others still work. Only if every
+// channel fails does the visitor see an error page with a contact link.
 //
 // Setup in Cloudflare (once the domain is on Cloudflare):
 //   - Email Service → Email Sending → onboard proposal.photo (adds DNS records);
@@ -15,7 +17,12 @@
 //   - variables (Workers → proposal-photo → Settings → Variables), not in the public code:
 //       INQUIRY_TO   — where inquiries go (the business inbox, verified)
 //       INQUIRY_FROM — sender on proposal.photo, e.g. forms@proposal.photo
+//       TELEGRAM_CHAT_ID   — chat(s) for the copy, comma-separated (a person, group or channel id)
+//   - secret (type "Secret", never in the code):
+//       TELEGRAM_BOT_TOKEN — the bot token from @BotFather
+//   Step-by-step: docs/how-to-telegram-inquiries.md
 // Locally (`wrangler dev`) emails are not sent: they are printed to the console.
+// Telegram works locally if both values are in .dev.vars.
 
 // Stable field keys (spec, section 5) — mapped to a CRM later. Don't rename.
 const FIELDS = [
@@ -68,10 +75,12 @@ async function inquiry(request, env, ctx, url) {
     referer: request.headers.get('Referer') ?? '',
   };
 
-  const [saved, emailed] = await Promise.allSettled([save(env, data, meta), email(env, data, meta)]);
-  for (const r of [saved, emailed]) if (r.status === 'rejected') console.error('inquiry:', r.reason?.message ?? r.reason);
+  const results = await Promise.allSettled([save(env, data, meta), email(env, data, meta), telegram(env, data, meta)]);
+  for (const r of results) if (r.status === 'rejected') console.error('inquiry:', r.reason?.message ?? r.reason);
 
-  if (saved.status === 'rejected' && emailed.status === 'rejected') {
+  // telegram() resolves to false when it's not configured: that doesn't count as delivered
+  const delivered = results.some((r) => r.status === 'fulfilled' && r.value !== false);
+  if (!delivered) {
     return errorPage('Sorry — something went wrong on our side and your request was not sent. Please email us directly.', 500);
   }
   return redirect(url, '/thank-you/');
@@ -106,6 +115,41 @@ async function email(env, data, meta) {
     text,
     html,
   });
+}
+
+// Telegram message limit is 4096 characters; long "idea" texts are cut, the full copy is in D1 and the email.
+const TG_LIMIT = 4000;
+
+async function telegram(env, data, meta) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return false;
+  const name = `${data.first_name} ${data.last_name}`.trim();
+  const rows = [...FIELDS.map((k) => [k, data[k]]), ['received_at', meta.received_at], ['country', meta.country]].filter(([, v]) => v);
+  let text = `<b>New inquiry: ${esc(name)}</b>\n\n${rows.map(([k, v]) => `<b>${esc(k)}:</b> ${esc(v)}`).join('\n')}`;
+  if (text.length > TG_LIMIT) text = `${text.slice(0, TG_LIMIT)}… (cut, full text in the email)`;
+  // Cutting could break an HTML tag or entity; send as plain text in that case
+  const plain = text.length >= TG_LIMIT;
+
+  const chats = env.TELEGRAM_CHAT_ID.split(',').map((s) => s.trim()).filter(Boolean);
+  const sent = await Promise.allSettled(
+    chats.map(async (chat_id) => {
+      const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id,
+          text: plain ? text.replace(/<\/?b>/g, '').replace(/&(amp|lt|gt|quot|#39);/g, (m, e) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[e]) : text,
+          ...(plain ? {} : { parse_mode: 'HTML' }),
+          link_preview_options: { is_disabled: true },
+        }),
+      });
+      // The token is part of the URL: never log the URL, only Telegram's answer
+      if (!res.ok) throw new Error(`Telegram ${res.status} for chat ${chat_id}: ${(await res.text()).slice(0, 200)}`);
+    }),
+  );
+  const failed = sent.filter((r) => r.status === 'rejected');
+  if (failed.length === sent.length) throw new Error(failed.map((r) => r.reason?.message).join('; '));
+  for (const r of failed) console.error('inquiry:', r.reason?.message);
+  return true;
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
