@@ -22,8 +22,8 @@
   // Sending inquiry emails (Cloudflare Email Service). The recipient is the
   // INQUIRY_TO variable set in the dashboard (kept out of the public repo).
   "send_email": [{ "name": "EMAIL" }],
-  // TODO: after creating the D1 database in Cloudflare, add here:
-  // "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "<id>" }],
+  // Copy of every inquiry (Cloudflare D1). The table is created by the Worker on first use.
+  "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "102da239-f6e3-445e-81ec-4e0ab5b4cd4c", "migrations_dir": "migrations" }],
   // Required for `wrangler preview`: branch drafts (draft, etc.) get
   // a stable URL <branch>-proposal-photo.krasnaok.workers.dev
   "previews": {}

@@ -37,7 +37,7 @@ The structure spec replaces the old page list. Its phases: 1 skeleton → 2 cont
 - [x] URLs with a trailing slash (`/pricing/`), srcset (800 px copies), hero preload, lazy images
 - [x] Form #book: 2 steps, stable field keys, UTM + page URL, spam trap → Worker `/api/inquiry` → D1 copy + email via Cloudflare Email Service → `/thank-you/` (tested locally: D1 saving, simulated email)
 - [ ] Form go-live in Cloudflare:
-  1. Create D1 database `proposal-photo-inquiries`, put its id into `wrangler.jsonc` (`d1_databases`), apply `migrations/0001_inquiries.sql` — *after GitHub is back*
+  1. ~~D1 database~~ — done 2026-11-29: `proposal-photo-inquiries` (Eastern North America); the Worker creates the table on first inquiry. View: Cloudflare → Storage & databases → D1 → proposal-photo-inquiries → Explore Data
   2. Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
   3. *After the domain moves to Cloudflare:* Email Service → Email Sending → onboard proposal.photo; verify the INQUIRY_TO address (owner clicks the link in the confirmation email). Until then inquiries are only saved to D1
   4. Send a test inquiry
@@ -118,4 +118,5 @@ The structure spec replaces the old page list. Its phases: 1 skeleton → 2 cont
 9. Whether Google Business, Search Console, and Analytics are set up
 
 ## Blockers
-- **2026-11-28: GitHub account `krasnaok` flagged** — profile and repo return 404 to others, Cloudflare can't see the repo (production build of PR #3 failed), `gh` CLI token invalidated. Owner enabled 2FA and contacted GitHub Support. After restore: `gh auth login`, push the local `draft` commits, re-run the Cloudflare builds.
+- ~~2026-11-28: GitHub account flagged~~ — restored 2026-11-29, `gh` signed in again, commits pushed.
+- *(history)* **2026-11-28: GitHub account `krasnaok` flagged** — profile and repo return 404 to others, Cloudflare can't see the repo (production build of PR #3 failed), `gh` CLI token invalidated. Owner enabled 2FA and contacted GitHub Support. After restore: `gh auth login`, push the local `draft` commits, re-run the Cloudflare builds.

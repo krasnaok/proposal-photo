@@ -79,6 +79,11 @@ async function inquiry(request, env, ctx, url) {
 
 async function save(env, data, meta) {
   if (!env.DB) throw new Error('D1 binding DB is not configured');
+  // The table is created on first use (same as migrations/0001_inquiries.sql)
+  await env.DB.batch([
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS inquiries (id INTEGER PRIMARY KEY AUTOINCREMENT, received_at TEXT NOT NULL, email TEXT NOT NULL, name TEXT NOT NULL, data TEXT NOT NULL, country TEXT)'),
+    env.DB.prepare('CREATE INDEX IF NOT EXISTS inquiries_received_at ON inquiries (received_at)'),
+  ]);
   await env.DB.prepare('INSERT INTO inquiries (received_at, email, name, data, country) VALUES (?, ?, ?, ?, ?)')
     .bind(meta.received_at, data.email, `${data.first_name} ${data.last_name}`.trim(), JSON.stringify({ ...data, ...meta }), meta.country)
     .run();
