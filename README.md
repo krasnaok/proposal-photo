@@ -9,7 +9,7 @@ Everything is files in `src/content/` (validated on build, see `src/content.conf
 Photos: `npm run images` (WebP, 1600 px + 800 px copy). Internal links: `node scripts/check-links.mjs` after a build.
 
 ## Inquiry form
-`worker/index.js` handles `POST /api/inquiry`: saves to D1 (`migrations/`), emails via Resend, redirects to `/thank-you/`.
+`worker/index.js` handles `POST /api/inquiry`: saves to D1 (`migrations/`), emails via Cloudflare Email Service, redirects to `/thank-you/`.
 
 ## Branches
 - `main` — the live site (proposal.photo). Indexed.

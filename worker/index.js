@@ -3,16 +3,19 @@
 //
 // Every inquiry is:
 //   1. saved to the D1 database "proposal-photo-inquiries" (binding DB) — so nothing is lost;
-//   2. emailed to INQUIRY_TO via Resend (https://resend.com, free up to 3,000 emails/month);
+//   2. emailed to INQUIRY_TO via Cloudflare Email Service (binding EMAIL; free when
+//      sending to a verified address in our Cloudflare account);
 //   3. answered with a redirect to /thank-you/.
 // If one of the two fails, the other still works. If both fail, the visitor sees
 // an error page with a contact link.
 //
-// Settings in Cloudflare (Workers → proposal-photo → Settings → Variables and Secrets),
-// never in the code:
-//   RESEND_API_KEY (secret) — from Resend
-//   INQUIRY_TO   — where inquiries go, e.g. the business inbox
-//   INQUIRY_FROM — sender on a domain verified in Resend, e.g. "Proposal.Photo <forms@proposal.photo>"
+// Setup in Cloudflare (once the domain is on Cloudflare):
+//   - Email Service → Email Sending → onboard proposal.photo (adds DNS records);
+//   - verify the destination address (the owner clicks a link in a confirmation email);
+//   - variables (Workers → proposal-photo → Settings → Variables), not in the public code:
+//       INQUIRY_TO   — where inquiries go (the business inbox, verified)
+//       INQUIRY_FROM — sender on proposal.photo, e.g. forms@proposal.photo
+// Locally (`wrangler dev`) emails are not sent: they are printed to the console.
 
 // Stable field keys (spec, section 5) — mapped to a CRM later. Don't rename.
 const FIELDS = [
@@ -82,7 +85,7 @@ async function save(env, data, meta) {
 }
 
 async function email(env, data, meta) {
-  if (!env.RESEND_API_KEY || !env.INQUIRY_TO || !env.INQUIRY_FROM) throw new Error('Email is not configured (RESEND_API_KEY / INQUIRY_TO / INQUIRY_FROM)');
+  if (!env.EMAIL || !env.INQUIRY_TO || !env.INQUIRY_FROM) throw new Error('Email is not configured (EMAIL binding / INQUIRY_TO / INQUIRY_FROM)');
   const name = `${data.first_name} ${data.last_name}`.trim();
   const rows = [...FIELDS.map((k) => [k, data[k]]), ['received_at', meta.received_at], ['country', meta.country]].filter(([, v]) => v);
   const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
@@ -90,19 +93,14 @@ async function email(env, data, meta) {
     .map(([k, v]) => `<tr><td style="color:#666;vertical-align:top">${esc(k)}</td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`)
     .join('')}</table>`;
 
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: env.INQUIRY_FROM,
-      to: env.INQUIRY_TO.split(',').map((s) => s.trim()),
-      reply_to: data.email,
-      subject: `New inquiry: ${name}${data.proposal_date ? ` · ${data.proposal_date}` : ''}${data.location ? ` · ${data.location}` : ''}`,
-      text,
-      html,
-    }),
+  await env.EMAIL.send({
+    from: { email: env.INQUIRY_FROM, name: 'Proposal.Photo website' },
+    to: env.INQUIRY_TO.split(',').map((s) => s.trim()).filter(Boolean),
+    replyTo: data.email, // "Reply" in the inbox answers the client directly
+    subject: `New inquiry: ${name}${data.proposal_date ? ` · ${data.proposal_date}` : ''}${data.location ? ` · ${data.location}` : ''}`,
+    text,
+    html,
   });
-  if (!res.ok) throw new Error(`Resend ${res.status}: ${await res.text()}`);
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);

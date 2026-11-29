@@ -35,12 +35,12 @@ The structure spec replaces the old page list. Its phases: 1 skeleton → 2 cont
 - [x] Templates: Locations hub (client-side filters), Area (comparison table), Spot, Stories hub (tag filter), Story, Blog hub, Category, Article — with demo entries (`draft: true`, gray placeholder photos in `public/images/demo/`, draft site only)
 - [x] SEO: titles ≤60 (content titles ≤43 + suffix), descriptions ≤160, breadcrumbs, sitemap + image sitemap, noindex pages removed from the production sitemap, schema (ProfessionalService on Home/About, FAQPage, BreadcrumbList, Article + author, Place + geo, ImageObject), spot quality gate (noindex until short answer, ≥6 photos, ≥300 words, no demo text)
 - [x] URLs with a trailing slash (`/pricing/`), srcset (800 px copies), hero preload, lazy images
-- [x] Form #book: 2 steps, stable field keys, UTM + page URL, spam trap → Worker `/api/inquiry` → D1 copy + email via Resend → `/thank-you/` (tested locally with a local D1 database)
-- [ ] Form go-live in Cloudflare (needs GitHub back first):
-  1. Create D1 database `proposal-photo-inquiries`, put its id into `wrangler.jsonc` (`d1_databases`), apply `migrations/0001_inquiries.sql`
-  2. Resend account (owner signs up), verify the sending domain (DNS records), API key → Cloudflare secret `RESEND_API_KEY`
-  3. Cloudflare variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM`
-  4. Send a test inquiry on the draft site
+- [x] Form #book: 2 steps, stable field keys, UTM + page URL, spam trap → Worker `/api/inquiry` → D1 copy + email via Cloudflare Email Service → `/thank-you/` (tested locally: D1 saving, simulated email)
+- [ ] Form go-live in Cloudflare:
+  1. Create D1 database `proposal-photo-inquiries`, put its id into `wrangler.jsonc` (`d1_databases`), apply `migrations/0001_inquiries.sql` — *after GitHub is back*
+  2. Variables `INQUIRY_TO` (business inbox) and `INQUIRY_FROM` (e.g. forms@proposal.photo)
+  3. *After the domain moves to Cloudflare:* Email Service → Email Sending → onboard proposal.photo; verify the INQUIRY_TO address (owner clicks the link in the confirmation email). Until then inquiries are only saved to D1
+  4. Send a test inquiry
 - [ ] Owner approval of Phase 1 on the draft URL
 - Delete before launch: demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
 
