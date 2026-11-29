@@ -22,7 +22,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 
 - All work goes to `draft`. `main` is protected: changes only via Pull request from `draft`.
 - Production vs. draft is decided in `src/lib/env.mjs`: only a Cloudflare build of `main` is production. Everything else (and every `*.workers.dev` URL) is noindex.
-- `integrations/indexing.mjs` writes `robots.txt` and `_headers` after the build.
+- `integrations/indexing.mjs` writes `robots.txt` and `_headers` after the build. Caching: `/_astro/*` for a year (hashed names), `/images/*` for a week (rename a photo to show a replacement at once).
 
 ## 3. Where things live
 | What | Where |
@@ -94,6 +94,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-11-29 — Photos cached for 7 days — they were revalidated on every visit and appeared late while scrolling.
 - 2026-11-29 — Telegram copy of every inquiry via a bot — owner wants instant notifications; works before the domain move, unlike email.
 - 2026-11-29 — One phase numbering in TODO.md + Backlog table + this knowledge base — two phase lists were confusing.
 - 2026-11-29 — D1 database for inquiry copies; the Worker creates the table on first use — nothing is lost if email fails.

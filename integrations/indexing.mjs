@@ -22,6 +22,11 @@ ${prod ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-Options: no
 # Long-term caching for files with a hash in the name (CSS/JS from Astro)
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Photos: names have no hash, so cache for a week (a replaced photo with the
+# same name shows up within 7 days; rename the file to show it at once).
+/images/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 `;
 }
 
