@@ -86,6 +86,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 - Leftovers the owner can delete: GitHub OAuth App "proposal.photo admin", Cloudflare secrets `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` (from the removed admin).
 
 ## 6. Gotchas
+- Git push uses SSH (`git@github.com:krasnaok/proposal-photo.git`) with the Mac mini key `~/.ssh/id_ed25519` (added to GitHub 2026-11-30) — the `gh` HTTPS token kept going invalid. `gh` CLI commands (PRs) still need `gh auth login`.
 - Previews Base variables (dashboard) are copied into a preview only when that preview is created. The `draft` preview was recreated 2026-11-29 to pick up the Telegram variables. For a new variable: add it in Previews Base, then recreate the preview (`npx wrangler preview delete --name draft` + `npx wrangler preview --name draft`, owner's OK) or set it on the preview directly.
 - Wrangler `previews` don't inherit bindings: D1 / email are repeated in the `previews` block. Add any new binding in both places.
 - URLs always end with `/` (`/pricing/`).
