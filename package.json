@@ -11,7 +11,12 @@
     "build:prod": "SITE_ENV=production astro build",
     "preview": "astro build && wrangler dev",
     "astro": "astro",
-    "images": "node scripts/optimize-images.mjs"
+    "images": "node scripts/optimize-images.mjs",
+    "content:dev": "wrangler dev -c tools/content-db/wrangler.jsonc --port 8788",
+    "content:migrate": "wrangler d1 migrations apply proposal-photo-content -c tools/content-db/wrangler.jsonc",
+    "content:deploy": "wrangler d1 migrations apply proposal-photo-content --remote -c tools/content-db/wrangler.jsonc && wrangler deploy -c tools/content-db/wrangler.jsonc",
+    "content:import": "node tools/content-db/scripts/import.mjs",
+    "content:user": "node tools/content-db/scripts/user.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

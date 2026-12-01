@@ -7,7 +7,8 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 ## 1. What the site is
 - **proposal.photo** — NYC secret proposal photography + proposal setups. Goal: lead generation; every page drives to one action, the inquiry form ("Plan my proposal").
 - English only (no `/en/`, no `hreflang`).
-- Owner is not a developer; content is added as files via Claude. No admin panel before launch.
+- Owner is not a developer; content is added as files via Claude. No admin panel for the site before launch.
+- Separate internal tool: the **content DB** of past shoots (places, moods, consent) for the manager — its own Worker and D1 database, not connected to the site yet. See [tools/content-db/README.md](../tools/content-db/README.md).
 - Specs: [TZ-site.md](../TZ-site.md) (process, in Russian), [site-structure-spec.md](site-structure-spec.md) (pages, content model, SEO — the main spec for the build).
 
 ## 2. Stack and environments
@@ -45,6 +46,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 | Hosting config | `wrangler.jsonc` |
 | Scripts | `scripts/` (images, link check, demo images) |
 | GitHub Action (photo optimization) | `.github/workflows/optimize-images.yml` |
+| Content DB (internal tool: shoots, spots, districts) | `tools/content-db/` — own Worker `proposal-photo-content` + D1 `proposal-photo-content`; data files with client names in `private/content-db/` (Mac mini only) |
 | Business know-how: photographer on-site guide (arrival → shot list → wrap-up → payment) | `private/photographer-guide.md` — **Mac mini only**: `private/` is in .gitignore and has its own local git history (no remote). Never commit it to this repo. |
 
 ## 4. How things work
@@ -96,6 +98,8 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+
+- 2026-12-01 — Content DB moved from a Claude artifact into the project as a separate internal Worker + D1 (`tools/content-db/`), login/password for Eugene and the manager, not connected to the site — owner: internal work first, shoots go to the site step by step later. Deployed by hand from the Mac mini.
 
 - 2026-12-01 — Business know-how (photographer guide + example photos) kept only on the Mac mini in `private/`, not on GitHub — owner: no public access to it.
 - 2026-11-30 — Photographer on-site guide started in `docs/photographer-guide.md` (from the owner's notes); payment questions always go to the manager or Eugene — owner's process.

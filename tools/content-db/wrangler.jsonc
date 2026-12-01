@@ -1,0 +1,14 @@
+// Content DB — internal tool for the manager (shoots, spots, districts).
+// A separate Worker from the site: deploying it never touches proposal.photo.
+// Deployed by hand from the Mac mini: npm run content:deploy (see tools/content-db/README.md).
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "proposal-photo-content",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-28",
+  "workers_dev": true,
+  "preview_urls": false,
+  // Data: shoots, spots, districts, users, sessions. Not the inquiries database.
+  "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-content", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "observability": { "enabled": true }
+}

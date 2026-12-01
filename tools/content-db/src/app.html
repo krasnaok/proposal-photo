@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light only">
+<title>proposal.photo · content DB</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Internal tool: calm, dense. Three drawers (shoots, spots, districts) linked by lists.
+   Tabs on top, form on the left, list on the right; stacked on phones.
+   Ported from the content DB form that lived in a Claude artifact (2026-12-01). */
+:root{color-scheme:light;--pine:#0F3B2E;--mist:#EEF2EF;--brass:#B8893B;--line:#D5DDD8;--ink:#14201B;--mut:#4A5A53;--bg:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--mist);color:var(--ink);font:16px/1.5 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+header{background:var(--pine);color:#fff;padding:18px max(4vw,16px) 0}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
+header h1{margin:0;font:400 28px/1.1 'Newsreader',serif}
+header p{margin:4px 0 14px;color:#DCE8E1;font-size:14px}
+.me{font-size:14px;color:#DCE8E1;display:flex;gap:10px;align-items:center}
+.me button{font:inherit;font-size:14px;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{font:inherit;font-weight:600;border:0;background:transparent;color:#DCE8E1;padding:12px 16px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap}
+nav button[aria-selected=true]{background:var(--mist);color:var(--ink)}
+nav .n{font-weight:400;opacity:.75;margin-left:6px}
+main{padding:20px max(4vw,16px) 48px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h2{margin:0 0 4px;font:400 24px/1.15 'Newsreader',serif}
+.hint{margin:0 0 14px;color:var(--mut);font-size:14px}
+form{display:grid;gap:12px}
+label{display:grid;gap:5px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:16px;font-weight:400;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brass);outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags label{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:#fff}
+.tags input{width:auto;margin:0;accent-color:var(--pine)}
+.tags label:has(input:checked){background:var(--pine);color:#fff;border-color:var(--pine)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:12px 18px;cursor:pointer;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.p{background:var(--pine);border-color:var(--pine);color:#fff}
+.btn.s{padding:8px 12px;min-height:36px;font-size:14px}
+.btn.d{color:#9B2C1F}
+.btn[disabled]{opacity:.6;cursor:wait}
+.msg{font-size:14px;color:var(--mut);min-height:20px;margin:0}
+.msg.err{color:#9B2C1F}
+.meta{font-size:12px;color:var(--mut);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tools input,.tools select{width:auto;flex:1 1 160px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--mut);border-bottom:1px solid var(--line);padding:8px 10px;white-space:nowrap}
+td{border-bottom:1px solid var(--line);padding:10px;vertical-align:top}
+tr.row{cursor:pointer}tr.row:hover td{background:#F6F8F6}
+tr.sel td{background:#EAF1EC}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--mist);margin:0 4px 4px 0;white-space:nowrap}
+.st-ready{background:#DCEBDD}.st-pub{background:var(--pine);color:#fff}.st-int{background:#F4E7CF}.st-val{background:#C8372D;color:#fff}.st-decor{background:var(--brass);color:#fff}.st-check{background:#F2C94C;color:#3a2e00}.st-valx{background:#7A1712;color:#fff}
+.miss{color:#9B2C1F;font-size:12px;font-weight:600}
+td a{color:var(--pine);font-weight:600}
+.empty{color:var(--mut);padding:24px 4px;text-align:center}
+.count{color:var(--mut);font-size:14px;margin-left:auto}
+.banner{grid-column:1/-1;background:#FFF3D6;border:1px solid #E8D3A6;border-radius:10px;padding:10px 14px;font-size:14px;display:none}
+.dp{position:relative;display:grid;gap:5px;font-size:14px;font-weight:600}
+.dpw{display:flex;gap:6px}.dpw input{cursor:pointer}
+.dpb{flex:none;width:46px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer;font-size:18px}
+.cal{position:absolute;z-index:20;top:100%;left:0;margin-top:6px;width:300px;max-width:calc(100vw - 48px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 18px 40px -20px rgba(15,59,46,.45);padding:12px;font-weight:400}
+.calh{display:flex;align-items:center;gap:6px;margin-bottom:8px}.calh select{flex:1;padding:6px 8px;font-size:15px}
+.calh button,.calf button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;min-width:36px;height:36px;cursor:pointer}
+.calg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center;font-size:14px}
+.calg span{color:var(--mut);font-size:12px;padding:4px 0}
+.calg button{font:inherit;font-size:14px;border:0;background:none;border-radius:8px;height:36px;cursor:pointer;color:var(--ink)}
+.calg button:hover{background:var(--mist)}.calg button.on{background:var(--pine);color:#fff}.calg button.td{outline:1px solid var(--brass)}
+.calf{display:flex;justify-content:space-between;margin-top:8px}.calf button{padding:0 12px;font-size:14px}
+.ghint{display:block;font-size:12px;color:#5b6b63;font-weight:400;min-height:0}
+input.auto{background:#fff6dc;transition:background 1.5s}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row2{grid-template-columns:1fr}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>proposal.photo · content DB</h1>
+    <div class="me"><span id="me"></span><form method="post" action="/logout" style="display:block"><button type="submit">Sign out</button></form></div>
+  </div>
+  <p>Internal tool: shoots, spots and districts. Every change is saved right away; export to CSV any time.</p>
+  <nav role="tablist">
+    <button role="tab" data-t="proposals" aria-selected="true">Shoots<span class="n" id="n-proposals">0</span></button>
+    <button role="tab" data-t="spots" aria-selected="false">Spots<span class="n" id="n-spots">0</span></button>
+    <button role="tab" data-t="districts" aria-selected="false">Districts<span class="n" id="n-districts">0</span></button>
+  </nav>
+</header>
+<main>
+  <div class="banner" id="banner" role="status"></div>
+  <section class="card" id="formCard"></section>
+  <section class="card" id="listCard"></section>
+</main>
+<script>
+{
+const TAGS=['Iconic New York','By the water','Just the two of us','Rooftop','Rain or snow','Holiday season','Spring bloom','Sunset','Skyline view','In the park','On the beach','After dark'];
+const STATUS=[['val','Validation'],['valx','Validation X'],['check','Check'],['raw','Links only'],['int','Needs interview'],['ready','Ready to publish'],['pub','Published']];
+const CONSENT=[['ask','Not asked'],['yes','Yes, can publish'],['initials','Initials only'],['no','No']];
+const DECOR=[['unknown','Not marked'],['yes','Had decor'],['no','No decor']];
+const PERMIT=[['unknown',"Don't know"],['no','Not needed'],['yes','Needed']];
+const TODO=[['either','Missing place or mood'],['noplace','No place'],['notags','No mood']];
+const S={tab:'proposals',data:{districts:[],spots:[],proposals:[]},me:null,edit:null,q:'',f1:'',f2:'',f3:'',f4:'',loaded:false};
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=v=>/^https:\/\//i.test(String(v||'').trim())?String(v).trim():'';
+const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-');
+const byId=(c,id)=>S.data[c].find(x=>x.id===id);
+const who=p=>p.proposer&&p.partner?p.proposer+' & '+p.partner:p.proposer?p.proposer+'’s proposal':p.partner||'—';
+const placeOf=p=>p.place||byId('spots',p.spot)?.name||'';
+const $=s=>document.querySelector(s);
+const when=iso=>{if(!iso)return'';const d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-US',{month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'})};
+function banner(t){const b=$('#banner');b.textContent=t;b.style.display=t?'block':'none'}
+function say(t,err){const m=$('#msg');if(m){m.textContent=t;m.classList.toggle('err',!!err)}}
+
+/* ---------- server ---------- */
+async function api(method,path,body){
+  const r=await fetch(path,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'same-origin'});
+  if(r.status===401){location.href='/login';throw new Error('Signed out')}
+  let data={}; try{data=await r.json()}catch(e){}
+  return {status:r.status,data};
+}
+async function load(){
+  try{
+    const {status,data}=await api('GET','/api/data');
+    if(status!==200) throw new Error(data.error||'error '+status);
+    S.data={proposals:data.proposals,spots:data.spots,districts:data.districts}; S.me=data.me; S.loaded=true;
+    if(S.edit) S.edit=byId(S.tab,S.edit.id)||null;
+    $('#me').textContent=S.me?'Signed in as '+S.me.name:'';
+    banner('');
+    if(document.activeElement&&document.activeElement.closest('#f')) { renderList(); counts(); } else render();
+  }catch(e){ banner('Could not load the data: '+e.message+'. Check the connection and reload the page.'); }
+}
+
+/* ---------- forms ---------- */
+const opt=(list,val,ph)=>(ph?`<option value="">${esc(ph)}</option>`:'')+list.map(([v,l])=>`<option value="${esc(v)}"${v===val?' selected':''}>${esc(l)}</option>`).join('');
+const tagBoxes=sel=>`<div class="tags">${TAGS.map(g=>`<label><input type="checkbox" name="tags" value="${esc(g)}"${(sel||[]).includes(g)?' checked':''}>${esc(g)}</label>`).join('')}</div>`;
+const metaLine=e=>e&&e.updated_at?`<p class="meta">Last changed ${esc(when(e.updated_at))}${e.updated_by?' by '+esc(e.updated_by):''}</p>`:'';
+function formHTML(){
+  const e=S.edit||{}; const t=S.tab; const isEdit=!!S.edit;
+  if(t==='districts') return `<h2>${isEdit?'Edit district':'New district'}</h2><p class="hint">Districts are the top level: Central Park, Brooklyn, New Jersey…</p>
+  <form id="f"><label>Name<input name="name" required value="${esc(e.name)}" placeholder="Central Park"></label>
+  <label>Short intro <small>one line for the site</small><input name="intro" value="${esc(e.intro)}" placeholder="Bridges, arches and the Lake"></label>
+  <label>Cover image link <small>optional</small><input name="cover" type="url" value="${esc(e.cover)}" placeholder="https://"></label>
+  <label>Display order<input name="order" type="number" inputmode="numeric" value="${esc(e.order??'')}" placeholder="1"></label>
+  ${btns(isEdit)}${metaLine(S.edit)}</form>`;
+  if(t==='spots') return `<h2>${isEdit?'Edit spot':'New spot'}</h2><p class="hint">A specific point on the map inside a district.</p>
+  <form id="f"><label>Name<input name="name" required value="${esc(e.name)}" placeholder="Bow Bridge"></label>
+  <label>District<select name="district" required>${opt(S.data.districts.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(d=>[d.id,d.name]),e.district,'Choose a district')}</select></label>
+  <div><p style="margin:0 0 6px;font-size:14px;font-weight:600">Mood</p>${tagBoxes(e.tags)}</div>
+  <div class="row2"><label>Best time<input name="best" value="${esc(e.best)}" placeholder="Weekday mornings"></label><label>Crowds<input name="crowds" value="${esc(e.crowds)}" placeholder="Busy midday"></label></div>
+  <div class="row2"><label>Rain plan<input name="rain" value="${esc(e.rain)}" placeholder="Bethesda Terrace"></label><label>Permit<select name="permit">${opt(PERMIT,e.permit||'unknown')}</select></label></div>
+  <label>Spot photos link <small>folder or gallery</small><input name="photos" type="url" value="${esc(e.photos)}" placeholder="https://"></label>
+  <label>Notes<textarea name="notes" placeholder="Where to stand, how to get in, details">${esc(e.notes)}</textarea></label>
+  ${btns(isEdit)}${metaLine(S.edit)}</form>`;
+  const places=[...new Set([...S.data.spots.map(s=>s.name),...S.data.proposals.map(p=>p.place).filter(Boolean)])].sort((a,b)=>a.localeCompare(b));
+  return `<h2>${isEdit?'Edit shoot':'New shoot'}</h2><p class="hint">One row is one proposal. Date, place and gallery link are enough; the rest can be added later.</p>
+  <form id="f"><div class="row2"><div class="dp"><label for="dpi">Shoot date</label><div class="dpw"><input id="dpi" name="date" value="${esc(e.date)}" placeholder="Pick a date" autocomplete="off" inputmode="none" readonly><button type="button" class="dpb" id="dpb" aria-label="Open calendar" aria-expanded="false">📅</button></div><div class="cal" id="cal" hidden></div></div>
+  <label>Place <small>write it as is, we'll sort later</small><input name="place" list="placeList" value="${esc(placeOf(e))}" placeholder="Bow Bridge, Central Park" autocomplete="off"><datalist id="placeList">${places.map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist></label></div>
+  <div><p style="margin:0 0 6px;font-size:14px;font-weight:600">Mood <small style="font-weight:400;color:var(--mut)">pick any</small></p>${tagBoxes(e.tags)}</div>
+  <div class="row2"><label>Who proposed <small>if you remember</small><input name="proposer" value="${esc(e.proposer||'')}" placeholder="Daniel"></label><label>To whom <small>can be empty</small><input name="partner" value="${esc(e.partner||'')}" placeholder="Maya"></label></div>
+  <label>Gallery link <small>paste as is, extras get removed</small><input name="gallery" type="url" value="${esc(e.gallery)}" placeholder="https://krasnaok.pic-time.com/…"><span id="gHint" class="ghint"></span></label>
+  <label>Video links <small>one per line, if any</small><textarea name="videos" placeholder="https://">${esc((e.videos||[]).join('\n'))}</textarea></label>
+  <div class="row2"><label>Consent to publish<select name="consent">${opt(CONSENT,e.consent||'ask')}</select></label>
+  <label>Status<select name="status">${opt(STATUS,e.status||'raw')}</select></label></div>
+  <label>Decor at the shoot<select name="decor">${opt(DECOR,e.decor||'unknown')}</select></label>
+  <details${e.met||e.knew||e.ring||e.cover?' open':''}><summary style="cursor:pointer;font-weight:600;font-size:14px;padding:6px 0">Interview for the story</summary>
+  <div style="display:grid;gap:12px;margin-top:8px"><label>How they met<textarea name="met">${esc(e.met)}</textarea></label>
+  <label>Did the partner suspect<textarea name="knew">${esc(e.knew)}</textarea></label>
+  <label>Ring<input name="ring" value="${esc(e.ring)}"></label>
+  <label>Cover story<textarea name="cover">${esc(e.cover)}</textarea></label></div></details>
+  <label>Notes<textarea name="notes">${esc(e.notes)}</textarea></label>
+  ${btns(isEdit)}${metaLine(S.edit)}</form>`;
+}
+const btns=isEdit=>`<div class="btns"><button class="btn p" type="submit" id="save">${isEdit?'Save changes':'Add'}</button>${isEdit?'<button class="btn" type="button" id="cancel">Cancel</button><button class="btn d" type="button" id="del">Delete</button>':''}</div><p class="msg" id="msg" aria-live="polite"></p>`;
+
+/* ---------- lists ---------- */
+const missPlace=p=>!placeOf(p).trim(), missTags=p=>!(p.tags||[]).length;
+function listHTML(){
+  const t=S.tab, q=S.q.toLowerCase();
+  let rows=S.data[t].slice(), head='', body='';
+  const dName=id=>byId('districts',id)?.name||'—', sp=id=>byId('spots',id);
+  if(t==='proposals'){
+    const todo=p=>!S.f4||(S.f4==='noplace'?missPlace(p):S.f4==='notags'?missTags(p):missPlace(p)||missTags(p));
+    rows=rows.filter(p=>(!S.f2||p.status===S.f2)&&(!S.f3||(p.decor||'unknown')===S.f3)&&todo(p)&&(!q||[p.proposer,p.partner,p.place,sp(p.spot)?.name,p.notes,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
+      .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(a.proposer).localeCompare(String(b.proposer)));
+    head='<tr><th>Date</th><th>Place</th><th>Couple</th><th>Mood</th><th>Gallery</th><th>Video</th><th>Status</th></tr>';
+    body=rows.map(p=>{const s=sp(p.spot);const st=STATUS.find(x=>x[0]===p.status)||STATUS[0];const g=url(p.gallery);const vids=(p.videos||[]).map(url).filter(Boolean);
+      return `<tr class="row${S.edit?.id===p.id?' sel':''}" data-id="${esc(p.id)}"><td data-l="Date">${esc(p.date||'—')}</td><td data-l="Place">${missPlace(p)?'<span class="miss">no place</span>':esc(placeOf(p))}${s?`<br><span style="color:var(--mut)">${esc(dName(s.district))}</span>`:''}</td><td data-l="Couple">${esc(who(p))}</td><td data-l="Mood">${p.decor==='yes'?'<span class="pill st-decor">Decor</span>':''}${(p.tags||[]).map(g=>`<span class="pill">${esc(g)}</span>`).join('')}${missTags(p)?'<span class="miss">no mood</span>':''}</td><td data-l="Gallery">${g?`<a href="${esc(g)}" target="_blank" rel="noopener">Open</a>`:'—'}</td><td data-l="Video">${vids.length?vids.map((v,i)=>`<a href="${esc(v)}" target="_blank" rel="noopener">Video ${i+1}</a>`).join('<br>'):'—'}</td><td data-l="Status"><span class="pill st-${esc(st[0])}">${esc(st[1])}</span></td></tr>`}).join('');
+  } else if(t==='spots'){
+    const cnt=id=>{const n=(byId('spots',id)?.name||'').toLowerCase();return S.data.proposals.filter(p=>p.spot===id||(n&&String(p.place||'').toLowerCase().includes(n))).length};
+    rows=rows.filter(s=>(!S.f1||s.district===S.f1)&&(!q||[s.name,s.notes,(s.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))).sort((a,b)=>cnt(b.id)-cnt(a.id)||a.name.localeCompare(b.name));
+    head='<tr><th>Spot</th><th>District</th><th>Shoots</th><th>Mood</th><th>Photos</th></tr>';
+    body=rows.map(s=>{const ph=url(s.photos);return `<tr class="row${S.edit?.id===s.id?' sel':''}" data-id="${esc(s.id)}"><td data-l="Spot"><strong>${esc(s.name)}</strong></td><td data-l="District">${esc(dName(s.district))}</td><td data-l="Shoots">${cnt(s.id)}</td><td data-l="Mood">${(s.tags||[]).map(g=>`<span class="pill">${esc(g)}</span>`).join('')}</td><td data-l="Photos">${ph?`<a href="${esc(ph)}" target="_blank" rel="noopener">Open</a>`:'—'}</td></tr>`}).join('');
+  } else {
+    const sc=id=>S.data.spots.filter(s=>s.district===id).length, pc=id=>S.data.proposals.filter(p=>byId('spots',p.spot)?.district===id).length;
+    rows=rows.filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>(a.order??99)-(b.order??99)||a.name.localeCompare(b.name));
+    head='<tr><th>District</th><th>Spots</th><th>Shoots</th><th>Intro</th></tr>';
+    body=rows.map(d=>`<tr class="row${S.edit?.id===d.id?' sel':''}" data-id="${esc(d.id)}"><td data-l="District"><strong>${esc(d.name)}</strong></td><td data-l="Spots">${sc(d.id)}</td><td data-l="Shoots">${pc(d.id)}</td><td data-l="Intro">${esc(d.intro||'')}</td></tr>`).join('');
+  }
+  const P=S.data.proposals, nTodo={either:P.filter(p=>missPlace(p)||missTags(p)).length,noplace:P.filter(missPlace).length,notags:P.filter(missTags).length};
+  const filters=t==='proposals'?`<select id="f4" aria-label="To sort">${opt(TODO.map(([v,l])=>[v,l+' ('+nTodo[v]+')']),S.f4,'To sort: all')}</select><select id="f2" aria-label="Status">${opt(STATUS,S.f2,'All statuses')}</select><select id="f3" aria-label="Decor">${opt(DECOR.slice(1),S.f3,'Decor: all')}</select>`
+    :t==='spots'?`<select id="f1" aria-label="District">${opt(S.data.districts.map(d=>[d.id,d.name]),S.f1,'All districts')}</select>`:'';
+  const title={proposals:'Shoots',spots:'Spots',districts:'Districts'}[t];
+  return `<div class="tools"><h2 style="margin:0;font:400 24px 'Newsreader',serif">${title}</h2><span class="count">${rows.length} of ${S.data[t].length}</span></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search" value="${esc(S.q)}" aria-label="Search">${filters}<button class="btn s" id="csv" type="button">Download CSV</button></div>
+  <div class="scroll"><table class="stack"><thead>${head}</thead><tbody>${body||`<tr><td colspan="7" class="empty">${!S.loaded?'Loading…':S.data[t].length?'Nothing found':'Empty so far — add the first record on the left'}</td></tr>`}</tbody></table></div>
+  <p class="hint" style="margin-top:10px">Click a row to edit it.</p>`;
+}
+
+/* ---------- render & events ---------- */
+function counts(){ for(const k of ['proposals','spots','districts']) $('#n-'+k).textContent=S.data[k].length; }
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===S.tab)));
+  counts(); $('#formCard').innerHTML=formHTML(); renderList();
+}
+function renderList(){ const a=document.activeElement?.id; const pos=a==='q'?$('#q').selectionStart:null; $('#listCard').innerHTML=listHTML(); if(a&&$('#'+a)&&$('#listCard').contains($('#'+a))){ $('#'+a).focus(); if(pos!=null) $('#q').setSelectionRange(pos,pos);} }
+
+// Pic-Time link → clean link + names from the slug (rules: HANDOFF "Pic-Time: link and date").
+const KEEP_S=['hans','christos','nikos','yannis','dimitrios','kostas','andreas','marcos','matheus','vinicius','moises','tomas','nicolas','james','charles','chris','thomas','nicholas','marcus','lucas','carlos','jesus','luis','jonas','matthias','elias','tobias','douglas','dennis','francis','louis','ross','jess','silas','miles','jules','niles','wes','les','russ','gus','amos','cyrus','julius','marius','rufus','angus','phillips','reis','alexis','travis','curtis','otis','willis','ellis','morris','harris','lewis','enis','yanis','denis','boris','kris','idris','agnes','iris','doris','lois','tess','bess','tres','ines','dolores','mercedes','paris'];
+const cap=s=>s?s.split(/([\s\-'’]+)/).map(w=>/^[\s\-'’]+$/.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1).toLowerCase()).join(''):s;
+function picTime(raw){
+  let u; try{u=new URL(String(raw).trim())}catch(e){return null}
+  if(!/(^|\.)pic-time\.com$/i.test(u.hostname)) return null;
+  const m=u.pathname.match(/^\/(?:client\/|-)([^\/]+)/i); if(!m) return null;
+  const slugv=decodeURIComponent(m[1]).toLowerCase();
+  const link='https://'+u.hostname.toLowerCase()+(u.pathname.startsWith('/client/')?'/client/':'/-')+slugv;
+  let base=slugv.replace(/^x-/,'').replace(/-?proposal\d*$/,'').replace(/\d+$/,'').replace(/^-+|-+$/g,'');
+  let proposer='',partner='';
+  if(base.includes('--')||base.includes('-and-')){[proposer,partner]=base.split(/--|-and-/)}
+  else { proposer=base.split('-')[0]; if(/s$/.test(proposer)&&proposer.length>3&&!KEEP_S.includes(proposer)&&/proposal/.test(slugv)) proposer=proposer.slice(0,-1); }
+  return {x:/^x-/.test(slugv),link,proposer:cap(proposer.replace(/-/g,' ')),partner:cap((partner||'').replace(/-/g,' '))};
+}
+function readForm(f){
+  const fd=new FormData(f), o={};
+  for(const [k,v] of fd.entries()){ if(k==='tags'){(o.tags=o.tags||[]).push(v)} else o[k]=String(v).trim(); }
+  if(S.tab==='spots'||S.tab==='proposals') o.tags=o.tags||[];
+  if(S.tab==='proposals'){ const pt=picTime(o.gallery); if(pt) o.gallery=pt.link; o.proposer=cap(o.proposer||''); o.partner=cap(o.partner||''); o.videos=(o.videos||'').split(/\s*\n\s*/).map(s=>s.trim()).filter(Boolean); }
+  if(S.tab==='districts'){ o.slug=slug(o.name); o.order=o.order===''?null:Number(o.order); }
+  if(S.tab==='spots') o.slug=slug(o.name);
+  return o;
+}
+let saving=false;
+async function save(f){
+  if(saving) return; const o=readForm(f);
+  const id=S.edit?.id || (S.tab==='districts'||S.tab==='spots'? (o.slug||'x').slice(0,80)+'-'+Date.now().toString(36) : 'p-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
+  saving=true; $('#save')&&($('#save').disabled=true); say('Saving…');
+  try{
+    const {status,data}=await api('PUT',`/api/${S.tab}/${encodeURIComponent(id)}`,{record:o,expected:S.edit?.updated_at??null});
+    if(status===200){ const list=S.data[S.tab], i=list.findIndex(x=>x.id===id); if(i>=0) list[i]=data.record; else list.push(data.record); S.edit=null; render(); say('Saved'); }
+    else if(status===409&&data.error==='conflict'){ S.edit=data.current; renderList(); say(`${data.current.updated_by||'Someone'} changed this record a moment ago. Your text is still in the form — press Save again to overwrite their change, or Cancel to see theirs.`,true); }
+    else if(status===409&&data.error==='gone'){ say('This record was deleted by someone else meanwhile. Press Cancel.',true); }
+    else say('Not saved: '+(data.error||'error '+status),true);
+  }catch(e){ say('Not saved: '+e.message+'. Try again.',true); }
+  finally{ saving=false; $('#save')&&($('#save').disabled=false); }
+}
+async function del(){
+  const e=S.edit; if(!e) return;
+  if(S.tab==='districts'&&S.data.spots.some(s=>s.district===e.id)){ say('Move or delete the spots in this district first.',true); return; }
+  if(S.tab==='spots'&&S.data.proposals.some(p=>p.spot===e.id)){ say('Some shoots point to this spot. Change their spot first.',true); return; }
+  const b=$('#del'); if(b.dataset.c!=='1'){ b.dataset.c='1'; b.textContent='Really delete?'; return; }
+  try{ const {status,data}=await api('DELETE',`/api/${S.tab}/${encodeURIComponent(e.id)}`);
+    if(status!==200){ say('Not deleted: '+(data.error||'error '+status),true); return; }
+    S.data[S.tab]=S.data[S.tab].filter(x=>x.id!==e.id); S.edit=null; render(); say('Deleted');
+  }catch(err){ say('Not deleted: '+err.message,true); }
+}
+function csv(){
+  const t=S.tab, rows=S.data[t]; const cols={proposals:['date','proposer','partner','place','tags','decor','gallery','videos','consent','status','met','knew','ring','cover','notes','id','updated_at','updated_by'],spots:['name','slug','district','tags','best','crowds','rain','permit','photos','notes','id'],districts:['name','slug','intro','cover','order','id']}[t];
+  const val=(r,c)=>{let v=r[c]; if(c==='district') v=byId('districts',v)?.name; if(Array.isArray(v)) v=v.join(' | '); return '"'+String(v??'').replace(/"/g,'""')+'"';};
+  const text='\ufeff'+[cols.join(','),...rows.map(r=>cols.map(c=>val(r,c)).join(','))].join('\r\n');
+  const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
+  a.download=`${t}-${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+document.addEventListener('click',e=>{
+  const tab=e.target.closest('nav button'); if(tab){S.tab=tab.dataset.t;S.edit=null;S.q='';S.f1='';S.f2='';S.f3='';S.f4='';render();return}
+  const tr=e.target.closest('tr.row'); if(tr&&!e.target.closest('a')){S.edit=S.data[S.tab].find(x=>x.id===tr.dataset.id)||null;render();$('#formCard').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(e.target.id==='cancel'){S.edit=null;render();return}
+  if(e.target.id==='del'){del();return}
+  if(e.target.id==='csv'){csv();return}
+});
+document.addEventListener('submit',e=>{ if(e.target.id!=='f') return; e.preventDefault(); save(e.target); });
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;renderList()}
+  if(e.target.name==='gallery'){ const pt=picTime(e.target.value); if(!pt) return; const f=e.target.form; e.target.value=pt.link;
+    const fill=(n,v)=>{const i=f.elements[n]; if(i&&!i.value.trim()&&v){i.value=v; i.classList.add('auto'); setTimeout(()=>i.classList.remove('auto'),1600)}};
+    fill('proposer',pt.proposer); fill('partner',pt.partner); if(pt.x&&f.elements.status) f.elements.status.value='valx';
+    const h=$('#gHint'); if(h) h.textContent=(pt.proposer?'Link cleaned, name filled in — fix it if wrong. Enter the date yourself: it is not in the link.':'Link cleaned.')+(pt.x?' "x" in the link → status Validation X.':''); }});
+document.addEventListener('change',e=>{for(const k of ['f1','f2','f3','f4']) if(e.target.id===k){S[k]=e.target.value;renderList()}});
+
+/* ---------- date picker ---------- */
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad=n=>String(n).padStart(2,'0'); const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+let CV=null;
+function calRender(){
+  const cal=$('#cal'); if(!cal||!CV) return; const y=CV.getFullYear(), m=CV.getMonth(); const cur=$('#dpi').value, today=iso(new Date());
+  const first=(new Date(y,m,1).getDay()+6)%7, days=new Date(y,m+1,0).getDate(); const yNow=new Date().getFullYear();
+  let years=''; for(let yy=yNow+1; yy>=2012; yy--) years+=`<option value="${yy}"${yy===y?' selected':''}>${yy}</option>`;
+  let g='<span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>'+'<i></i>'.repeat(first);
+  for(let d=1; d<=days; d++){ const v=y+'-'+pad(m+1)+'-'+pad(d); g+=`<button type="button" data-d="${v}" class="${v===cur?'on':''}${v===today?' td':''}">${d}</button>`; }
+  cal.innerHTML=`<div class="calh"><button type="button" data-nav="-1" aria-label="Previous month">‹</button><select id="calm" aria-label="Month">${MON.map((n,i)=>`<option value="${i}"${i===m?' selected':''}>${n}</option>`).join('')}</select><select id="caly" aria-label="Year">${years}</select><button type="button" data-nav="1" aria-label="Next month">›</button></div><div class="calg">${g}</div><div class="calf"><button type="button" data-today="1">Today</button><button type="button" data-clear="1">Clear</button></div>`;
+}
+function calOpen(open){ const cal=$('#cal'); if(!cal) return; if(open){ const v=$('#dpi').value; CV=/^\d{4}-\d\d-\d\d$/.test(v)?new Date(v+'T12:00'):new Date(); CV.setDate(1); cal.hidden=false; calRender(); } else cal.hidden=true; $('#dpb')&&$('#dpb').setAttribute('aria-expanded',String(!!open)); }
+document.addEventListener('click',e=>{
+  const cal=$('#cal'); if(!cal) return;
+  if(e.target.closest('#dpb')||e.target.id==='dpi'){ calOpen(cal.hidden); return; }
+  if(!e.target.closest('#cal')){ if(!cal.hidden) calOpen(false); return; }
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.nav){ CV.setMonth(CV.getMonth()+ +b.dataset.nav); calRender(); }
+  else if(b.dataset.d){ $('#dpi').value=b.dataset.d; calOpen(false); }
+  else if(b.dataset.today){ $('#dpi').value=iso(new Date()); calOpen(false); }
+  else if(b.dataset.clear){ $('#dpi').value=''; calOpen(false); }
+},true);
+document.addEventListener('change',e=>{ if(e.target.id==='calm'){CV.setMonth(+e.target.value);calRender()} if(e.target.id==='caly'){CV.setFullYear(+e.target.value);calRender()} });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&$('#cal')&&!$('#cal').hidden) calOpen(false); });
+
+render(); load();
+// Pick up the other person's changes: on return to the tab and every 2 minutes (not while typing).
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden&&!S.edit) load(); });
+setInterval(()=>{ if(!document.hidden&&!S.edit&&!(document.activeElement&&document.activeElement.closest('#f'))) load(); },120000);
+}
+</script>
+</body>
+</html>

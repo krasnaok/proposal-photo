@@ -4,9 +4,10 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
 ## ▶ Now / Next
-_Updated 2026-11-30._
+_Updated 2026-12-01._
 
 **Now**
+- Content DB (internal tool, `tools/content-db/`): built and tested locally 2026-12-01; next — Cloudflare login on the Mac mini, deploy, import 93 shoots, accounts for Eugene and the manager
 - Photographer on-site guide: written 2026-11-30, owner's answers added (`private/photographer-guide.md`, Mac mini only); example photos being added as the owner sends them (profile angle done 2026-12-01)
 - Owner reviews the design build page by page on the draft URL (all pages from the design handoff `handoff/proposal-photo-handoff/SPEC.md` are built, checked against the mockups at 390/1440, pushed 2026-11-29; conventions: [docs/dev-conventions.md](docs/dev-conventions.md))
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
@@ -94,6 +95,10 @@ New ideas go here with a date and one line on why.
 | Location filters refinement | 2026-11-28 | Spec phase 3 |
 | Image sitemap tuning | 2026-11-28 | Spec phase 3 |
 | Admin panel | 2026-11-28 | After launch only (phase 7) |
+| Content DB: link shoots to spots/districts (`place` → `spot`) | 2026-12-01 | Places are free text for now |
+| Content DB: consented shoots → Locations and Stories pages | 2026-12-01 | Step by step, after places and moods are sorted |
+| Content DB: fetch the Pic-Time date automatically on paste | 2026-12-01 | Needs a server call to Pic-Time's internal endpoint (see tools/content-db/README.md) |
+| Content DB: old `-x…` slugs (no dash, e.g. `-xconnorsproposal`) → `valx` on paste | 2026-12-01 | Ambiguous with names starting with X; set by hand for now |
 | Simple inquiry viewer (list of D1 inquiries) | 2026-11-29 | For now: Cloudflare → D1 → Explore Data |
 | Telegram inquiries to group chats instead of the owner's DM | 2026-11-29 | Code already supports several chats: add the bot to each group, put the group ids (with the minus) into `TELEGRAM_CHAT_ID`, comma-separated |
 
