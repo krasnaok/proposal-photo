@@ -9,6 +9,6 @@
   "workers_dev": true,
   "preview_urls": false,
   // Data: shoots, spots, districts, users, sessions. Not the inquiries database.
-  "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-content", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-content", "database_id": "0ba08d6d-46dd-4ed2-b105-72744f2bca9e", "migrations_dir": "migrations" }],
   "observability": { "enabled": true }
 }
