@@ -22,3 +22,6 @@ images-src/
 
 # Design handoff package (source material, not deployed)
 handoff/
+
+# Business know-how (photographer guide etc.) — Mac mini only, never on GitHub
+private/

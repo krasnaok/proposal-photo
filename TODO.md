@@ -7,7 +7,7 @@ How the project works, where things are, and why decisions were made: [docs/know
 _Updated 2026-11-30._
 
 **Now**
-- Photographer on-site guide: written 2026-11-30, owner's answers added ([docs/photographer-guide.md](docs/photographer-guide.md)); example photos being added as the owner sends them (profile angle done 2026-12-01)
+- Photographer on-site guide: written 2026-11-30, owner's answers added (`private/photographer-guide.md`, Mac mini only); example photos being added as the owner sends them (profile angle done 2026-12-01)
 - Owner reviews the design build page by page on the draft URL (all pages from the design handoff `handoff/proposal-photo-handoff/SPEC.md` are built, checked against the mockups at 390/1440, pushed 2026-11-29; conventions: [docs/dev-conventions.md](docs/dev-conventions.md))
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 

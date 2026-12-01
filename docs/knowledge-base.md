@@ -45,7 +45,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 | Hosting config | `wrangler.jsonc` |
 | Scripts | `scripts/` (images, link check, demo images) |
 | GitHub Action (photo optimization) | `.github/workflows/optimize-images.yml` |
-| Business know-how: photographer on-site guide (arrival → shot list → wrap-up → payment) | `docs/photographer-guide.md` |
+| Business know-how: photographer on-site guide (arrival → shot list → wrap-up → payment) | `private/photographer-guide.md` — **Mac mini only**: `private/` is in .gitignore and has its own local git history (no remote). Never commit it to this repo. |
 
 ## 4. How things work
 
@@ -97,6 +97,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-12-01 — Business know-how (photographer guide + example photos) kept only on the Mac mini in `private/`, not on GitHub — owner: no public access to it.
 - 2026-11-30 — Photographer on-site guide started in `docs/photographer-guide.md` (from the owner's notes); payment questions always go to the manager or Eugene — owner's process.
 
 - 2026-11-29 — Telegram inquiries go to the owner's personal chat for now; group chats later (Backlog) — owner's decision.
