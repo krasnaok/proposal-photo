@@ -50,7 +50,12 @@ Status colors: `val` red, `valx` dark red, `check` yellow, `int` sand, `ready` l
 ## Pic-Time
 - Link: strip `?inviteptoken2=…&s={…}`; keep `https://krasnaok.pic-time.com/-{slug}` or `/client/{slug}` (done in the form on paste).
 - Name from the slug: `ryans-proposal` → Ryan, `jonathan--kelsey` → Jonathan & Kelsey, `x-` prefix → `valx`. Names that keep their final "s": `KEEP_S` in `src/app.html`. The gallery title is more reliable than the slug.
-- Date (not in the link): open the gallery, take `projectId` from the page HTML (`/projectId["']?\s*[:=]\s*["']?(\d+)/`), then `POST {gallery path}/services.asmx/getProjectDetails` with `{"projectId": <id>}` → `d.eventDate`. If null, use the cover date (`Month D, YYYY`) and leave a note. Internal endpoint, may change; wait ~5 s between galleries or Pic-Time shows "User Blocked".
+- Date (not in the link), most reliable: open the gallery in a browser; once it loads, the page
+  holds `_pt$.photosService[<key>].galleryMeta.raw.projectDate` (YYYY-MM-DD) and `.title`
+  (checked 2026-12-02, when `getProjectDetails` returned `eventDate: null`). Iframes of several
+  galleries trip the bot check; open them one by one with pauses. If Pic-Time shows "User Blocked",
+  stop: add the shoot as `check` with a note, never click through the check by script.
+- Older method: open the gallery, take `projectId` from the page HTML (`/projectId["']?\s*[:=]\s*["']?(\d+)/`), then `POST {gallery path}/services.asmx/getProjectDetails` with `{"projectId": <id>}` → `d.eventDate`. If null, use the cover date (`Month D, YYYY`) and leave a note. Internal endpoint, may change; wait ~5 s between galleries or Pic-Time shows "User Blocked".
 
 ## Safety
 - Sessions: random token in an HttpOnly, Secure, SameSite=Lax cookie; only its SHA-256 is stored; 30 days.
