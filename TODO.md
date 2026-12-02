@@ -13,6 +13,7 @@ _Updated 2026-12-01._
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
+- Old site migration: move the 18 old `/services/` articles to `/blog/` and fill `public/_redirects` from [docs/old-url-map.md](docs/old-url-map.md)
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
@@ -51,7 +52,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 ### 3. Content
 - [ ] Replace every `TODO-DATA` with real data (`src/content/settings.json`)
 - [ ] Areas, spots, stories, articles — added as files via Claude
-- [ ] Move content from the old site (if any); collect old URLs for `public/_redirects`
+- [~] Move content from the old site; old URLs mapped 2026-12-02 in [docs/old-url-map.md](docs/old-url-map.md) (18 articles to move to /blog/, review pages dropped). Next: full Ahrefs CSV + Search Console check, then move article texts
 - [ ] Show the owner photo file sizes on real photos, adjust quality if needed
 - [ ] Delete demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
 
