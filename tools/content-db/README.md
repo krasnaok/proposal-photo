@@ -34,7 +34,7 @@ npm run content:user -- --remote eugene "Eugene"
 
 ## Shoot record
 `id`, `date` (YYYY-MM-DD or empty), `proposer`, `partner`, `place` (free text for now), `spot`
-(spot id, later), `tags` (moods, only the 13 in `schema.js`; "Indoor" added 2026-12-02), `decor` (unknown/yes/no), `gallery`
+(spot id, later), `tags` (moods, only the 14 in `schema.js`; "Indoor" and "On the boat" added 2026-12-02), `decor` (unknown/yes/no), `gallery`
 (Pic-Time link, normalized), `videos` (links), `consent` (ask/yes/initials/no), `status`,
 `met`/`knew`/`ring`/`cover` (interview for Stories), `notes`; plus `created_at`, `updated_at`,
 `updated_by`. Name display: `proposer & partner`, or `{proposer}’s proposal`, or `—`.

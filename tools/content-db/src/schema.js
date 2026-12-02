@@ -9,6 +9,7 @@ export const MOODS = [
   'Rain or snow', 'Holiday season', 'Spring bloom', 'Sunset',
   'Skyline view', 'In the park', 'On the beach', 'After dark',
   'Indoor', // added 2026-12-02: proposals made inside (restaurant, hotel, museum…)
+  'On the boat', // added 2026-12-02: proposals on a boat or yacht
 ];
 
 export const STATUS = {
