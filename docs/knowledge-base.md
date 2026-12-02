@@ -100,6 +100,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-12-02 — Launch in two steps: v1 shows only home, pricing, privacy, terms, thanks, 404 and the blog; locations, setups and stories stay hidden until v2 ([launch-pages.md](launch-pages.md)) — owner: get a first version live sooner.
 - 2026-12-02 — Content DB: new moods "Indoor" (proposals made inside) and "On the boat" — owner's request.
 - 2026-12-01 — Content DB moved from a Claude artifact into the project as a separate internal Worker + D1 (`tools/content-db/`), login/password for Eugene and the manager, not connected to the site — owner: internal work first, shoots go to the site step by step later. Deployed by hand from the Mac mini.
 

@@ -4,7 +4,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
 ## ▶ Now / Next
-_Updated 2026-12-01._
+_Updated 2026-12-02._
 
 **Now**
 - Content DB (internal tool, `tools/content-db/`): live 2026-12-01 at https://proposal-photo-content.krasnaok.workers.dev — 93 shoots, 12 spots, 7 districts imported; accounts `eugene` and `manager` (passwords in `private/content-db/ACCOUNTS.md`, Mac mini only). Next: Eugene sorts places and moods (filter "To sort"). 2026-12-02: +155 shoots from Pic-Time links (249 total); moods "Indoor" and "On the boat" added; 9 are `check` (5 galleries offline, 4 likely duplicates)
@@ -13,6 +13,7 @@ _Updated 2026-12-01._
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
+- Launch v1 with a short page list (home, pricing, privacy, terms, thanks, blog); hide the rest until v2 — list and status: [docs/launch-pages.md](docs/launch-pages.md). Hiding not built yet
 - Old site migration: move the 18 old `/services/` articles to `/blog/` and fill `public/_redirects` from [docs/old-url-map.md](docs/old-url-map.md)
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
