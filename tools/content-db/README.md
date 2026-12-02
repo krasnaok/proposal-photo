@@ -57,6 +57,12 @@ Status colors: `val` red, `valx` dark red, `check` yellow, `int` sand, `ready` l
   stop: add the shoot as `check` with a note, never click through the check by script.
 - Newer `/client/{slug}` galleries have no `_pt$`: the page loads `…/pictures/{id path}/…/gallery.json.txt`
   (find it in `performance.getEntriesByType('resource')`); the same `projectDate` and `title` are in it.
+- Faster, no page render (checked 2026-12-02): from any gallery page on the same host, `fetch()` the
+  other gallery's HTML; it holds `projectId`, `"projectPathToken"` and `"projectStorageId"`. The JSON is at
+  `https://pictime{storageId}eus1public-pub-….a02.azurefd.net/pictures/{id[:-6]}/{id[-6:-3] no leading 0}/{id}/{token}/gallery.json.txt`
+  (host list is in the HTML). Keep ~12 s between galleries; Chrome throttles timers in background tabs, so
+  long loops stall there. Some galleries ask for name + email first: never fill that form; take the date
+  from the cover (`Month D, YYYY`) and leave a note.
 - A gallery title starting with "x" or "- " seems to mark publication limits: x → `valx`; "- " alone → `val` with a note.
 - Older method: open the gallery, take `projectId` from the page HTML (`/projectId["']?\s*[:=]\s*["']?(\d+)/`), then `POST {gallery path}/services.asmx/getProjectDetails` with `{"projectId": <id>}` → `d.eventDate`. If null, use the cover date (`Month D, YYYY`) and leave a note. Internal endpoint, may change; wait ~5 s between galleries or Pic-Time shows "User Blocked".
 
