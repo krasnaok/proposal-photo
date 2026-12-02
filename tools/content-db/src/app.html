@@ -19,6 +19,8 @@ header{background:var(--pine);color:#fff;padding:18px max(4vw,16px) 0}
 .top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between}
 header h1{margin:0;font:400 28px/1.1 'Newsreader',serif}
 header p{margin:4px 0 14px;color:#DCE8E1;font-size:14px}
+.ttl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.hlatest{font-size:14px;color:#DCE8E1;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px}.hlatest strong{color:#fff;font-weight:600}
 .me{font-size:14px;color:#DCE8E1;display:flex;gap:10px;align-items:center}
 .me button{font:inherit;font-size:14px;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:8px;padding:6px 10px;cursor:pointer}
 nav{display:flex;gap:4px;overflow-x:auto}
@@ -85,7 +87,7 @@ input.auto{background:#fff6dc;transition:background 1.5s}
 <body>
 <header>
   <div class="top">
-    <h1>proposal.photo · content DB</h1>
+    <div class="ttl"><h1>proposal.photo · content DB</h1><span class="hlatest" id="hdrLatest" title="The newest shoot date in the base" hidden></span></div>
     <div class="me"><span id="me"></span><form method="post" action="/logout" style="display:block"><button type="submit">Sign out</button></form></div>
   </div>
   <p>Internal tool: shoots, spots and districts. Every change is saved right away; export to CSV any time.</p>
@@ -209,9 +211,7 @@ function listHTML(){
   const filters=t==='proposals'?`<select id="f4" aria-label="To sort">${opt(TODO.map(([v,l])=>[v,l+' ('+nTodo[v]+')']),S.f4,'To sort: all')}</select><select id="f2" aria-label="Status">${opt(STATUS,S.f2,'All statuses')}</select><select id="f3" aria-label="Decor">${opt(DECOR.slice(1),S.f3,'Decor: all')}</select>`
     :t==='spots'?`<select id="f1" aria-label="District">${opt(S.data.districts.map(d=>[d.id,d.name]),S.f1,'All districts')}</select>`:'';
   const title={proposals:'Shoots',spots:'Spots',districts:'Districts'}[t];
-  // Latest shoot date: everything after it is a fresh shoot not in the base yet.
-  const last=t==='proposals'?P.map(p=>p.date).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d||'')).sort().pop():null;
-  const lastTxt=last?new Date(last+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+  const lastTxt=t==='proposals'?latestShoot():'', last=!!lastTxt;
   return `<div class="tools"><h2 style="margin:0;font:400 24px 'Newsreader',serif">${title}</h2>${last?`<span class="latest" title="The newest shoot date in the base">Latest shoot: <strong>${esc(lastTxt)}</strong></span>`:''}<span class="count">${rows.length} of ${S.data[t].length}</span></div>
   <div class="tools"><input id="q" type="search" placeholder="Search" value="${esc(S.q)}" aria-label="Search">${filters}<button class="btn s" id="csv" type="button">Download CSV</button></div>
   <div class="scroll"><table class="stack"><thead>${head}</thead><tbody>${body||`<tr><td colspan="7" class="empty">${!S.loaded?'Loading…':S.data[t].length?'Nothing found':'Empty so far — add the first record on the left'}</td></tr>`}</tbody></table></div>
@@ -219,7 +219,10 @@ function listHTML(){
 }
 
 /* ---------- render & events ---------- */
-function counts(){ for(const k of ['proposals','spots','districts']) $('#n-'+k).textContent=S.data[k].length; }
+// Latest shoot date: everything after it is a fresh shoot not in the base yet.
+function latestShoot(){ const d=S.data.proposals.map(p=>p.date).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d||'')).sort().pop(); return d?new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''; }
+function counts(){ for(const k of ['proposals','spots','districts']) $('#n-'+k).textContent=S.data[k].length;
+  const h=$('#hdrLatest'), l=latestShoot(); h.hidden=!l; h.innerHTML=l?`Latest shoot: <strong>${esc(l)}</strong>`:''; }
 function render(){
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===S.tab)));
   counts(); $('#formCard').innerHTML=formHTML(); renderList();
