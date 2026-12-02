@@ -41,4 +41,5 @@ BaseLayout (`src/layouts/`) renders Header, MobileMenu, Footer, PlanModal (form)
 
 ## Checks
 - `npm run build` (draft) and `node scripts/check-links.mjs`.
+- `HIDE_V2=1 npm run build` + `node scripts/check-links.mjs`: the live page set (v2 sections hidden, `src/lib/launch.mjs`) must have no broken links.
 - `SITE_ENV=production npm run build` must fail while `.ph` placeholders remain — expected during the draft.

@@ -77,6 +77,10 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 - View inquiries: Cloudflare → Storage & databases → D1 → proposal-photo-inquiries → Explore Data.
 - Worker logs: Cloudflare → Workers → proposal-photo → Observability.
 
+### Launch v1 / v2 (hidden sections)
+- Live shows only the v1 pages; `/locations/`, `/setups/`, `/stories/` are hidden on live until v2 (`V2_SECTIONS` in `src/lib/launch.mjs`). The draft shows everything.
+- Hidden on live = not built (removed in `integrations/indexing.mjs`), not in the sitemap, nav links dropped (`src/lib/data.ts`), other links unlinked to plain text. Details: [launch-pages.md](launch-pages.md).
+
 ### Publishing
 - Push to `draft` → Cloudflare rebuilds the draft. Pull request `draft` → `main` → live. Owner guide: [how-to-publish.md](how-to-publish.md).
 

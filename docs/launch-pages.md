@@ -30,6 +30,13 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 | Story filters | `/stories/brooklyn/`, `/central-park/`, `/rooftops/`, `/with-a-setup/` | built |
 | Stories | `/stories/{slug}/` | 10 stories; 1 not draft (`daniel-and-maya`), 9 `draft: true` |
 
+## How the hiding works (done 2026-12-02)
+- The list of hidden sections is `V2_SECTIONS` in `src/lib/launch.mjs`. Hidden on live (`main`) only; the draft shows everything.
+- On live: the sections are deleted from the build output and the sitemap; menu, footer and mobile-menu links to them are dropped;
+  "See all" links to them are removed; other links to them (area tiles, story cards, links in articles) become plain text, so the layout stays.
+- See the live page set locally: `HIDE_V2=1 npm run build`, then `node scripts/check-links.mjs` (must say "All internal links OK").
+- To open a section in v2: remove it from `V2_SECTIONS`.
+
 ## Not done yet (needed for v1)
-- [ ] Hide v2 pages on live: no build output, not in the sitemap, no links to them from v1 pages (menu, footer, home sections, blog posts).
+- [x] Hide v2 pages on live (2026-12-02).
 - [ ] Decide which blog posts go live in v1 (review the 22 draft posts).

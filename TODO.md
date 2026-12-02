@@ -13,7 +13,7 @@ _Updated 2026-12-02._
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
-- Launch v1 with a short page list (home, pricing, privacy, terms, thanks, blog); hide the rest until v2 — list and status: [docs/launch-pages.md](docs/launch-pages.md). Hiding not built yet
+- Launch v1 with a short page list (home, pricing, privacy, terms, thanks, blog); hide the rest until v2 — list and status: [docs/launch-pages.md](docs/launch-pages.md). Hiding built 2026-12-02 (live only); next: pick which blog posts go live
 - Old site migration: move the 18 old `/services/` articles to `/blog/` and fill `public/_redirects` from [docs/old-url-map.md](docs/old-url-map.md)
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
