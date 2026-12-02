@@ -100,6 +100,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-12-02 — Content DB: new mood "Indoor" (proposals made inside) — owner's request.
 - 2026-12-01 — Content DB moved from a Claude artifact into the project as a separate internal Worker + D1 (`tools/content-db/`), login/password for Eugene and the manager, not connected to the site — owner: internal work first, shoots go to the site step by step later. Deployed by hand from the Mac mini.
 
 - 2026-12-01 — Business know-how (photographer guide + example photos) kept only on the Mac mini in `private/`, not on GitHub — owner: no public access to it.

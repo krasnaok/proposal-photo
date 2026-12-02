@@ -8,6 +8,7 @@ export const MOODS = [
   'Iconic New York', 'By the water', 'Just the two of us', 'Rooftop',
   'Rain or snow', 'Holiday season', 'Spring bloom', 'Sunset',
   'Skyline view', 'In the park', 'On the beach', 'After dark',
+  'Indoor', // added 2026-12-02: proposals made inside (restaurant, hotel, museum…)
 ];
 
 export const STATUS = {

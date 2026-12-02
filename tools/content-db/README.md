@@ -33,7 +33,7 @@ npm run content:user -- --remote eugene "Eugene"
 
 ## Shoot record
 `id`, `date` (YYYY-MM-DD or empty), `proposer`, `partner`, `place` (free text for now), `spot`
-(spot id, later), `tags` (moods, only the 12 in `schema.js`), `decor` (unknown/yes/no), `gallery`
+(spot id, later), `tags` (moods, only the 13 in `schema.js`; "Indoor" added 2026-12-02), `decor` (unknown/yes/no), `gallery`
 (Pic-Time link, normalized), `videos` (links), `consent` (ask/yes/initials/no), `status`,
 `met`/`knew`/`ring`/`cover` (interview for Stories), `notes`; plus `created_at`, `updated_at`,
 `updated_by`. Name display: `proposer & partner`, or `{proposer}’s proposal`, or `—`.
@@ -55,6 +55,9 @@ Status colors: `val` red, `valx` dark red, `check` yellow, `int` sand, `ready` l
   (checked 2026-12-02, when `getProjectDetails` returned `eventDate: null`). Iframes of several
   galleries trip the bot check; open them one by one with pauses. If Pic-Time shows "User Blocked",
   stop: add the shoot as `check` with a note, never click through the check by script.
+- Newer `/client/{slug}` galleries have no `_pt$`: the page loads `…/pictures/{id path}/…/gallery.json.txt`
+  (find it in `performance.getEntriesByType('resource')`); the same `projectDate` and `title` are in it.
+- A gallery title starting with "x" or "- " seems to mark publication limits: x → `valx`; "- " alone → `val` with a note.
 - Older method: open the gallery, take `projectId` from the page HTML (`/projectId["']?\s*[:=]\s*["']?(\d+)/`), then `POST {gallery path}/services.asmx/getProjectDetails` with `{"projectId": <id>}` → `d.eventDate`. If null, use the cover date (`Month D, YYYY`) and leave a note. Internal endpoint, may change; wait ~5 s between galleries or Pic-Time shows "User Blocked".
 
 ## Safety
