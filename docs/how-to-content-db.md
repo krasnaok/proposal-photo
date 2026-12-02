@@ -5,7 +5,7 @@ An internal tool for the manager, separate from the site. Address:
 
 ## Daily work
 1. Open the address, sign in with your username and password.
-2. Tab **Shoots**: the filter **To sort** shows shoots without a place or mood.
+2. Tab **Shoots**: the filter **To sort** shows shoots without a place or mood. "Latest shoot" at the top is the newest shoot date in the base: galleries after it are still to add.
 3. Click a row → the form on the left opens → fill in place and mood → **Save changes**.
 4. A new shoot: fill the form at the top (when nothing is selected) → **Add**. Paste the Pic-Time link as is: it gets cleaned and the name is filled in. Enter the date yourself.
 5. **Download CSV** saves the current tab as a spreadsheet (opens in Excel / Google Sheets).

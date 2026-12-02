@@ -63,6 +63,7 @@ tr.sel td{background:#EAF1EC}
 td a{color:var(--pine);font-weight:600}
 .empty{color:var(--mut);padding:24px 4px;text-align:center}
 .count{color:var(--mut);font-size:14px;margin-left:auto}
+.latest{font-size:14px;color:var(--mut);background:var(--mist);border:1px solid var(--line);border-radius:999px;padding:3px 10px}.latest strong{color:var(--pine);font-weight:600}
 .banner{grid-column:1/-1;background:#FFF3D6;border:1px solid #E8D3A6;border-radius:10px;padding:10px 14px;font-size:14px;display:none}
 .dp{position:relative;display:grid;gap:5px;font-size:14px;font-weight:600}
 .dpw{display:flex;gap:6px}.dpw input{cursor:pointer}
@@ -208,7 +209,10 @@ function listHTML(){
   const filters=t==='proposals'?`<select id="f4" aria-label="To sort">${opt(TODO.map(([v,l])=>[v,l+' ('+nTodo[v]+')']),S.f4,'To sort: all')}</select><select id="f2" aria-label="Status">${opt(STATUS,S.f2,'All statuses')}</select><select id="f3" aria-label="Decor">${opt(DECOR.slice(1),S.f3,'Decor: all')}</select>`
     :t==='spots'?`<select id="f1" aria-label="District">${opt(S.data.districts.map(d=>[d.id,d.name]),S.f1,'All districts')}</select>`:'';
   const title={proposals:'Shoots',spots:'Spots',districts:'Districts'}[t];
-  return `<div class="tools"><h2 style="margin:0;font:400 24px 'Newsreader',serif">${title}</h2><span class="count">${rows.length} of ${S.data[t].length}</span></div>
+  // Latest shoot date: everything after it is a fresh shoot not in the base yet.
+  const last=t==='proposals'?P.map(p=>p.date).filter(d=>/^\d{4}-\d\d-\d\d$/.test(d||'')).sort().pop():null;
+  const lastTxt=last?new Date(last+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
+  return `<div class="tools"><h2 style="margin:0;font:400 24px 'Newsreader',serif">${title}</h2>${last?`<span class="latest" title="The newest shoot date in the base">Latest shoot: <strong>${esc(lastTxt)}</strong></span>`:''}<span class="count">${rows.length} of ${S.data[t].length}</span></div>
   <div class="tools"><input id="q" type="search" placeholder="Search" value="${esc(S.q)}" aria-label="Search">${filters}<button class="btn s" id="csv" type="button">Download CSV</button></div>
   <div class="scroll"><table class="stack"><thead>${head}</thead><tbody>${body||`<tr><td colspan="7" class="empty">${!S.loaded?'Loading…':S.data[t].length?'Nothing found':'Empty so far — add the first record on the left'}</td></tr>`}</tbody></table></div>
   <p class="hint" style="margin-top:10px">Click a row to edit it.</p>`;

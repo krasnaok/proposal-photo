@@ -6,6 +6,7 @@ separate Cloudflare Worker with its own D1 database; deploying it never touches 
 
 - URL: https://proposal-photo-content.krasnaok.workers.dev (noindex, sign-in required)
 - Owner guide: [docs/how-to-content-db.md](../../docs/how-to-content-db.md)
+- The Shoots header shows "Latest shoot: <date>" (max `date` in the base): newer Pic-Time galleries are the ones still to add.
 
 ## Files
 | What | Where |
