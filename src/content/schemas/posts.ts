@@ -56,6 +56,8 @@ export const postSchema = z.object({
   read_minutes: z.number().optional(),
   /** Small draft note under the article (e.g. "[[Sample article text]]"). */
   note: z.string().optional(),
+  /** Pin to the home page "Guides" row (pinned ones first, then the newest). */
+  home: z.boolean().default(false),
   published_at: z.coerce.date(),
   updated_at: z.coerce.date().optional(),
   /** Show "Updated …" instead of "Published …" (SPEC 8). */

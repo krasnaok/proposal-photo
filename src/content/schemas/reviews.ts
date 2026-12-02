@@ -14,6 +14,8 @@ export const reviewSchema = z.object({
   photo: image.optional(),
   source: z.string().default('Google review'),
   rating: z.number().min(1).max(5).default(5),
+  /** Shorter version of `text` for pull quotes (home stories band, team block). */
+  short: z.string().optional(),
   /** Short pull quote for dark bands ("The entire process was extremely easy…"). */
   quote: z.boolean().default(false),
   order: z.number().default(100),

@@ -1,4 +1,4 @@
-// Author (SPEC 6). URL: /blog/author/<slug>/.
+// Author (SPEC 6). URL: /blog/authors/<slug>/.
 import { z } from 'astro/zod';
 import { image } from './common';
 

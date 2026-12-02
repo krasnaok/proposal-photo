@@ -12,7 +12,7 @@
   ],
   "footer": [
     { "title": "Places", "links": [{ "label": "All spots", "href": "/locations/" }, { "label": "Central Park", "href": "/locations/central-park/" }] },
-    { "title": "Studio", "links": [{ "label": "Setups", "href": "/setups/" }, { "label": "Pricing", "href": "/pricing/" }, { "label": "Stories", "href": "/stories/" }, { "label": "Blog", "href": "/blog/" }] },
+    { "title": "Studio", "links": [{ "label": "Setups", "href": "/setups/" }, { "label": "Pricing", "href": "/pricing/" }, { "label": "Stories", "href": "/stories/" }, { "label": "Blog", "href": "/blog/" }, { "label": "About", "href": "/about/" }] },
     { "title": "Legal", "links": [{ "label": "Privacy Policy", "href": "/privacy/" }, { "label": "Terms of Service", "href": "/terms/" }] }
   ]
 }

@@ -1,20 +1,22 @@
 ---
-// Packages + extras switcher (home and /pricing/), SPEC 5 "Pricing":
-// Photo only / Photo + setup tabs; extras are switches added to every package price.
-// Desktop: 3 cards. ≤1023 px: tier picker + one card. Prices come from src/content/packages.json
-// and extras.json only.
+// Packages calculator V3 (home and /pricing/), SPEC update 2 §3:
+// - Photo only / Photo + setup tabs; 3 cards on desktop, tier picker + one card ≤1023 px.
+// - Clicking a card selects it (green ring, dark button). Best Seller always has the brass frame.
+// - Every card has its own "Add extras" switches. The set of extras is shared: switching one on
+//   in any card counts in all three prices and selects that card. Extra prices can differ per
+//   package (video); an extra listed in a package's `included_extras` shows on, muted, "included".
+// - Emits `pk:change` on window with the current tab's selected package (for the /pricing/ sum bar).
+// Prices come from src/content/packages.json and extras.json only.
 import Icon from './Icon.astro';
-import { packagesData, packagesIn, extras, extraLabel, money, rich } from '../lib/data';
+import { packagesData, packagesIn, extras, extraPrice, money, rich } from '../lib/data';
 
 interface Props {
   title: string;
   lead: string;
   included: string;
-  mostChosen: string;
   cta: string;
   extrasTitle: string;
-  extrasLead: string;
-  extrasNone: string;
+  includedLabel: string;
   /** Heading tag for the block title. */
   as?: 'h1' | 'h2';
   titleClass?: string;
@@ -22,14 +24,13 @@ interface Props {
 const p = Astro.props;
 const Title = p.as ?? 'h2';
 const tabs = packagesData.tabs;
-const prefixOf = (tabId: string) => tabs.find((t) => t.id === tabId)!.price_prefix;
 ---
 
 <div class="pk" data-pk data-tab={tabs[0].id}>
   <div class="head">
     <div class="intro">
       <Title class={p.titleClass ?? 'pk-title'}>{p.title}</Title>
-      <p class="muted lead">{p.lead}</p>
+      {p.lead && <p class="muted lead">{p.lead}</p>}
     </div>
     <div class="seg-wrap">
       <div role="tablist" aria-label="Package type" class="seg">
@@ -43,56 +44,48 @@ const prefixOf = (tabId: string) => tabs.find((t) => t.id === tabId)!.price_pref
 
   {tabs.map((t, ti) => {
     const pkgs = packagesIn(t.id);
-    const popular = Math.max(0, pkgs.findIndex((x) => x.popular));
+    const sel = Math.max(0, pkgs.findIndex((x) => x.popular));
+    const pre = t.price_prefix ? `${t.price_prefix} ` : '';
     return (
-      <div class="tab" data-pk-panel={t.id} hidden={ti !== 0}>
-        <div class="cards">
-          {pkgs.map((pk) => (
-            <div class:list={['card', { pop: pk.popular }]} data-pk-card data-base={pk.price} data-video={pk.video} data-label={`${t.label} · ${pk.name}`}>
-              <div class="card-top"><p class="name">{pk.name}</p>{pk.popular && <span class="badge">{p.mostChosen}</span>}</div>
-              <p class="price">{t.price_prefix && <span class="pre">{t.price_prefix}</span>}<span data-pk-price>{money(pk.price)}</span></p>
-              <p class="adds muted" data-pk-adds hidden></p>
-              <p class="incl-title">{p.included}</p>
-              <ul>{pk.includes.map((i) => <li><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /><span set:html={rich(i)} /></li>)}</ul>
-              <a href="#plan" data-plan data-plan-package={`${t.label} · ${pk.name}`} class:list={['btn', 'btn-sm', 'btn-block', pk.popular ? 'btn-primary' : 'btn-secondary']}>{p.cta}</a>
-            </div>
-          ))}
-        </div>
+      <div class="tab" data-pk-panel={t.id} data-sel={sel} hidden={ti !== 0}>
         <div class="mob">
           <p class="group-label" id={`pk-group-${t.id}`}>{t.group}</p>
           <div role="radiogroup" aria-labelledby={`pk-group-${t.id}`} class="tiers">
             {pkgs.map((pk, i) => (
-              <button type="button" role="radio" aria-checked={String(i === popular)} data-pk-tier={i} class:list={{ pop: pk.popular }}>
-                <span class="tier-name">{pk.name}</span><span class="tier-price" data-pk-tier-price data-base={pk.price} data-video={pk.video} data-prefix={prefixOf(t.id) ? `${prefixOf(t.id)} ` : ''}>{prefixOf(t.id) ? `${prefixOf(t.id)} ` : ''}{money(pk.price)}</span>
-                {pk.popular && <span class="tier-badge">{p.mostChosen}</span>}
+              <button type="button" role="radio" aria-checked={String(i === sel)} data-pk-tier={i} class:list={{ pop: pk.popular }}>
+                <span class="tier-name">{pk.name}</span><span class="tier-price" data-pk-tier-price={i} data-prefix={pre}>{pre}{money(pk.price)}</span>
               </button>
             ))}
           </div>
         </div>
+        <div class="cards">
+          {pkgs.map((pk, i) => (
+            <div class:list={['card', { pop: pk.popular, sel: i === sel }]} data-pk-card={i} data-base={pk.price} data-name={pk.name} data-label={`${t.label} · ${pk.name}`}>
+              <p class="name">{pk.name}</p>
+              <p class="price" aria-live="polite">{t.price_prefix && <span class="pre">{t.price_prefix}</span>}<span data-pk-price>{money(pk.price)}</span></p>
+              <p class="adds muted" data-pk-adds hidden></p>
+              <p class="incl-title">{p.included}</p>
+              <ul class="list">{pk.includes.map((i) => <li><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /><span set:html={rich(i)} /></li>)}</ul>
+              <div class="xbox">
+                <p class="x-title">{p.extrasTitle}</p>
+                {extras.map((e) => {
+                  const inc = pk.included_extras.includes(e.id);
+                  return (
+                    <button type="button" role="switch" aria-checked={String(inc)} aria-disabled={inc ? 'true' : undefined} class:list={['x', { inc }]} data-pk-x={e.id} data-price={extraPrice(e, pk)} data-short={e.short}>
+                      <span class="x-name">{e.name} <span class="muted">{inc ? p.includedLabel : `+${money(extraPrice(e, pk))}`}</span></span>
+                      <span class="sw" aria-hidden="true"><span class="knob"></span></span>
+                    </button>
+                  );
+                })}
+              </div>
+              <a href="#plan" data-plan data-plan-package={`${t.label} · ${pk.name}`} class:list={['btn', 'btn-sm', 'btn-block', i === sel ? 'btn-primary' : 'btn-secondary']}>{p.cta}</a>
+            </div>
+          ))}
+        </div>
       </div>
     );
   })}
-
-  <div class="extras">
-    <div>
-      <h3>{p.extrasTitle}</h3>
-      <p class="muted small">{p.extrasLead}</p>
-      <p class="total" aria-live="polite" data-pk-total><span class="muted">{p.extrasNone}</span></p>
-    </div>
-    <div class="switches">
-      {extras.map((e) => (
-        <button type="button" role="switch" aria-checked="false" data-pk-extra={e.id} data-short={e.short} data-price={e.price ?? ''} data-per-package={e.per_package ? '1' : ''}>
-          <span class="sw-text"><span class="sw-name">{e.name}</span><span class="sw-note">{e.note} · {extraLabel(e, packagesIn(tabs[0].id))}</span></span>
-          <span class="sw" aria-hidden="true"><span class="knob"></span></span>
-        </button>
-      ))}
-    </div>
-  </div>
 </div>
-
-<script is:inline define:vars={{ none: p.extrasNone }}>
-  window.__PK_NONE__ = none;
-</script>
 
 <style>
   .head { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end; }
@@ -110,118 +103,121 @@ const prefixOf = (tabId: string) => tabs.find((t) => t.id === tabId)!.price_pref
   .tab[hidden] { display: none; }
   .seg-note { margin-top: 8px; min-height: 24px; font-size: 15px; color: var(--mut); }
   .seg-note[hidden] { display: block; visibility: hidden; }
-  .pre { margin-right: 8px; font-family: var(--sans); font-size: var(--small); color: var(--mut); }
-  .price { display: flex; align-items: baseline; }
   .group-label { margin-bottom: 8px; font-size: 15px; font-weight: 600; }
+
+  /* Cards */
   .cards { margin-top: 28px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
-  .card { border: 1px solid var(--line); border-radius: var(--r-band); padding: 24px; display: flex; flex-direction: column; gap: 6px; }
-  .card.pop { border: 2px solid var(--brass); padding: 23px; box-shadow: var(--ring-brass); }
-  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .card { cursor: pointer; border: 1px solid var(--line); border-radius: var(--r-band); padding: 24px; display: flex; flex-direction: column; gap: 6px; background: var(--white); }
+  .card.sel { border: 2px solid var(--pine); padding: 23px; box-shadow: var(--ring-pine); }
+  .card.pop { border: 2px solid var(--brass); padding: 23px; }
+  .card.pop.sel { box-shadow: var(--ring-brass-sel); }
   .name { font-weight: 600; }
-  .badge, .tier-badge { font-size: var(--caption); font-weight: 600; background: var(--brass); color: var(--ink); padding: 4px 10px; border-radius: var(--r-pill); white-space: nowrap; }
-  .price { font-family: var(--serif); font-size: 48px; line-height: 1.08; }
-  .adds { font-size: 15px; }
+  .price { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); font-size: 48px; line-height: 1.08; }
+  .pre { font-family: var(--sans); font-size: var(--small); color: var(--mut); }
+  .adds { margin-top: -4px; font-size: 15px; }
   .adds[hidden] { display: none; }
   .incl-title { margin-top: 8px; font-size: 15px; font-weight: 600; }
-  ul { margin: 0 0 16px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--mut); font-size: 17px; }
-  li { display: flex; gap: 10px; }
-  li :global(svg) { margin-top: 4px; }
-  .card .btn { margin-top: auto; }
+  .list { margin: 0 0 8px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--mut); font-size: 17px; }
+  .list li { display: flex; gap: 10px; }
+  .list :global(svg) { flex: none; margin-top: 4px; }
+  /* Extras: pinned to the bottom, so the switch rows line up across the three cards */
+  .xbox { margin: auto 0 12px; border-top: 1px solid var(--line); }
+  .x-title { margin: 12px 0 4px; font-size: 15px; font-weight: 600; }
+  .x { width: 100%; display: flex; align-items: center; gap: 12px; padding: 8px 0; background: none; border: 0; color: var(--ink); cursor: pointer; text-align: left; font-size: 16px; }
+  .x-name { flex: 1; min-width: 0; }
+  .x.inc { cursor: default; }
+  .sw { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: var(--white); border: 1px solid var(--check-border); }
+  .knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--check-border); transition: left 150ms; }
+  .x[aria-checked='true'] .sw { background: var(--pine); border-color: var(--pine); }
+  .x[aria-checked='true'] .knob { left: 20px; background: var(--white); }
+  .x.inc .sw { background: var(--switch-included); border-color: var(--switch-included); }
+
+  /* ≤1023: tier picker + one card */
   .mob { display: none; margin-top: 24px; max-width: 560px; }
-  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+  .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .tiers button { position: relative; text-align: center; padding: 14px 6px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); background: var(--white); border: 1px solid var(--line); margin: 1px; }
   .tiers button[aria-checked='true'] { border: 2px solid var(--pine); margin: 0; }
   .tiers button.pop[aria-checked='true'] { border-color: var(--brass); }
   .tier-name { display: block; font-size: var(--caption); font-weight: 600; line-height: 1.25; }
   .tier-price { display: block; margin-top: 2px; font-size: var(--small); }
-  .tier-badge { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 12px; padding: 2px 8px; }
-  .extras { margin-top: 40px; background: var(--mist); border-radius: var(--r-band); padding: 32px; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 48px; align-items: start; }
-  .extras h3 { font-family: var(--serif); font-size: 32px; line-height: 1.1; }
-  .small { margin-top: 8px; font-size: var(--small); }
-  .total { margin-top: 16px; font-size: var(--small); font-weight: 600; }
-  .total :global(.muted) { font-weight: 400; }
-  .switches { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; }
-  .switches button { display: flex; align-items: center; gap: 16px; padding: 14px 0; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--ink); cursor: pointer; text-align: left; min-height: var(--btn-h-sm); }
-  .sw-text { flex: 1; min-width: 0; }
-  .sw-name { display: block; font-size: 17px; font-weight: 600; }
-  .sw-note { display: block; font-size: 15px; color: var(--mut); }
-  .sw { flex: none; position: relative; width: 44px; height: 26px; border-radius: 13px; background: var(--white); border: 1px solid var(--check-border); }
-  .knob { position: absolute; top: 2px; left: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--check-border); transition: left 150ms; }
-  [aria-checked='true'] > .sw { background: var(--pine); border-color: var(--pine); }
-  [aria-checked='true'] > .sw .knob { left: 20px; background: var(--white); }
-  /* ≤1023: tier picker + one card */
   @media (max-width: 1023px) {
     .mob { display: block; }
-    .cards { display: block; max-width: 560px; margin-top: 0; }
-    .card { display: none; }
-    .card.current { display: flex; border: 2px solid var(--pine); padding: 19px; box-shadow: none; }
-    .card.current.pop { border-color: var(--brass); }
-    .tab { display: flex; flex-direction: column-reverse; }
-    .tab[hidden] { display: none; }
-    .extras { grid-template-columns: 1fr; }
+    .cards { display: block; max-width: 560px; margin-top: 12px; }
+    .card { display: none; cursor: default; }
+    .card.sel { display: flex; padding: 19px; box-shadow: none; }
+    .card.pop.sel { box-shadow: none; }
+    .xbox { margin-top: 4px; }
   }
   @media (max-width: 767px) {
     .seg-wrap { width: 100%; }
-    .switches { grid-template-columns: 1fr; }
-    .extras { padding: 24px 20px; }
   }
 </style>
 
 <script>
   const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   document.querySelectorAll<HTMLElement>('[data-pk]').forEach((root) => {
-    const none = (window as any).__PK_NONE__ as string;
-    const switches = [...root.querySelectorAll<HTMLButtonElement>('[data-pk-extra]')];
-    const on = () => switches.filter((s) => s.getAttribute('aria-checked') === 'true');
-    const extraSum = (video: number) => on().reduce((sum, s) => sum + (s.dataset.perPackage ? video : Number(s.dataset.price)), 0);
+    const on = new Set<string>(); // extras switched on, shared by all cards and tabs
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-pk-panel]')];
+    const current = () => panels.find((p) => p.dataset.pkPanel === root.dataset.tab)!;
+
+    // Charged extras of a card: on, and not included in that package.
+    const charged = (card: HTMLElement) =>
+      [...card.querySelectorAll<HTMLElement>('[data-pk-x]')].filter((x) => on.has(x.dataset.pkX!) && !x.classList.contains('inc'));
+    const priceOf = (card: HTMLElement) => Number(card.dataset.base) + charged(card).reduce((s, x) => s + Number(x.dataset.price), 0);
 
     function render() {
-      const active = on();
-      root.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
-        const base = Number(card.dataset.base), video = Number(card.dataset.video), add = extraSum(video);
-        card.querySelector('[data-pk-price]')!.textContent = money(base + add);
-        const adds = card.querySelector<HTMLElement>('[data-pk-adds]')!;
-        adds.hidden = !active.length;
-        adds.textContent = active.length ? `incl. ${active.map((s) => s.dataset.short).join(', ')} (+${money(add)})` : '';
-        const btn = card.querySelector<HTMLElement>('[data-plan]')!;
-        btn.dataset.planExtras = active.map((s) => s.dataset.short).join(',');
+      panels.forEach((panel) => {
+        const sel = Number(panel.dataset.sel);
+        panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
+          const i = Number(card.dataset.pkCard), adds = charged(card);
+          card.classList.toggle('sel', i === sel);
+          card.querySelector('[data-pk-price]')!.textContent = money(priceOf(card));
+          const line = card.querySelector<HTMLElement>('[data-pk-adds]')!;
+          line.hidden = !adds.length;
+          line.textContent = adds.length ? `incl. ${adds.map((x) => x.dataset.short).join(', ')} · +${money(priceOf(card) - Number(card.dataset.base))}` : '';
+          card.querySelectorAll<HTMLElement>('[data-pk-x]:not(.inc)').forEach((x) => x.setAttribute('aria-checked', String(on.has(x.dataset.pkX!))));
+          const btn = card.querySelector<HTMLElement>('[data-plan]')!;
+          btn.dataset.planExtras = adds.map((x) => x.dataset.short).join(',');
+          btn.classList.toggle('btn-primary', i === sel);
+          btn.classList.toggle('btn-secondary', i !== sel);
+          const tierPrice = panel.querySelector<HTMLElement>(`[data-pk-tier-price="${i}"]`);
+          if (tierPrice) tierPrice.textContent = `${tierPrice.dataset.prefix}${money(priceOf(card))}`;
+        });
+        panel.querySelectorAll<HTMLElement>('[data-pk-tier]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.pkTier) === sel)));
       });
-      root.querySelectorAll<HTMLElement>('[data-pk-tier-price]').forEach((el) => {
-        el.textContent = `${el.dataset.prefix}${money(Number(el.dataset.base) + extraSum(Number(el.dataset.video)))}`;
-      });
-      const total = root.querySelector<HTMLElement>('[data-pk-total]')!;
-      if (!active.length) total.innerHTML = `<span class="muted">${none}</span>`;
-      else {
-        const panel = root.querySelector<HTMLElement>(`[data-pk-panel="${root.dataset.tab}"]`)!;
-        const cards = [...panel.querySelectorAll<HTMLElement>('[data-pk-card]')];
-        const mid = cards.find((c) => c.classList.contains('pop')) ?? cards[0];
-        total.textContent = `Added: ${active.map((s) => s.dataset.short).join(', ')} · +${money(extraSum(Number(mid.dataset.video)))}`;
-      }
+      const card = current().querySelector<HTMLElement>(`[data-pk-card="${current().dataset.sel}"]`)!;
+      const n = charged(card).length;
+      window.dispatchEvent(new CustomEvent('pk:change', { detail: {
+        short: card.dataset.name + (n ? ` + ${n} ${n === 1 ? 'extra' : 'extras'}` : ''),
+        total: (current().querySelector('.pre')?.textContent ? `${current().querySelector('.pre')!.textContent} ` : '') + money(priceOf(card)),
+        label: card.dataset.label,
+        extras: charged(card).map((x) => x.dataset.short).join(','),
+      } }));
     }
 
-    function pickTier(panel: HTMLElement, i: number) {
-      panel.querySelectorAll<HTMLElement>('[data-pk-tier]').forEach((b) => b.setAttribute('aria-checked', String(Number(b.dataset.pkTier) === i)));
-      panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((c, ci) => c.classList.toggle('current', ci === i));
-    }
+    const select = (panel: HTMLElement, i: number) => { panel.dataset.sel = String(i); render(); };
 
-    root.querySelectorAll<HTMLElement>('[data-pk-panel]').forEach((panel) => {
-      const checked = panel.querySelector<HTMLElement>('[data-pk-tier][aria-checked="true"]');
-      pickTier(panel, Number(checked?.dataset.pkTier ?? 0));
-      panel.querySelectorAll<HTMLElement>('[data-pk-tier]').forEach((b) => b.addEventListener('click', () => pickTier(panel, Number(b.dataset.pkTier))));
+    panels.forEach((panel) => {
+      panel.querySelectorAll<HTMLElement>('[data-pk-tier]').forEach((b) => b.addEventListener('click', () => select(panel, Number(b.dataset.pkTier))));
+      panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
+        card.addEventListener('click', (e) => {
+          const x = (e.target as HTMLElement).closest<HTMLElement>('[data-pk-x]');
+          if (x && !x.classList.contains('inc')) on.has(x.dataset.pkX!) ? on.delete(x.dataset.pkX!) : on.add(x.dataset.pkX!);
+          select(panel, Number(card.dataset.pkCard));
+        });
+      });
     });
 
     function setTab(id: string) {
       root.dataset.tab = id;
       root.querySelectorAll<HTMLElement>('[data-pk-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.pkTab === id)));
-      root.querySelectorAll<HTMLElement>('[data-pk-panel]').forEach((p) => (p.hidden = p.dataset.pkPanel !== id));
+      panels.forEach((p) => (p.hidden = p.dataset.pkPanel !== id));
       root.querySelectorAll<HTMLElement>('[data-pk-note]').forEach((n) => (n.hidden = n.dataset.pkNote !== id || !n.textContent));
       render();
     }
     root.querySelectorAll<HTMLElement>('[data-pk-tab]').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.pkTab!)));
     const fromUrl = new URLSearchParams(location.search).get('tab');
     if (fromUrl && root.querySelector(`[data-pk-tab="${fromUrl}"]`)) setTab(fromUrl);
-
-    switches.forEach((s) => s.addEventListener('click', () => { s.setAttribute('aria-checked', String(s.getAttribute('aria-checked') !== 'true')); render(); }));
-    render();
+    else render();
   });
 </script>

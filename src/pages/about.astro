@@ -1,0 +1,208 @@
+---
+// About (SPEC update 2 §1, mockup PageAbout): hero, who we are + facts (years counter),
+// founder, photographers (src/content/photographers/), how we work, contact (#contact),
+// "Not sure where yet?" band. /contact/ redirects here (public/_redirects).
+// Markup: AboutPage + Organization/LocalBusiness + Person for each photographer.
+// Copy: src/content/pages/about.json.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import Photo from '../components/Photo.astro';
+import Icon from '../components/Icon.astro';
+import PricingCtaBand from '../components/PricingCtaBand.astro';
+import page from '../content/pages/about.json';
+import { settings, addressLine, fill, rich } from '../lib/data';
+import { getPhotographers, getAuthors, authorUrl } from '../lib/content';
+import { abs, ORG_ID, personSchema } from '../lib/schema';
+import { yearsBehindCamera } from '../lib/years.mjs';
+
+const { hero, who, founder, team, how, contact, cta } = page;
+const crumbs = [{ name: 'Home', href: '/' }, { name: page.breadcrumb }];
+const years = String(yearsBehindCamera());
+const photographers = await getPhotographers();
+const lead = photographers.find((p) => p.id === 'eugene');
+const author = (await getAuthors()).find((a) => a.id === 'eugene');
+const instagram = author?.data.profiles.find((p) => p.label === 'Instagram')?.url || settings.socials.find((s) => s.name === 'Instagram')?.url || '';
+const plain = (s: string) => s.replace(/\[\[|\]\]/g, '');
+const shootsIn = (areas: string[]) => (areas.length ? ` · shoots mostly in ${areas.join(', ')}` : '');
+
+const aboutSchema = { '@type': 'AboutPage', '@id': abs('/about/#page'), url: abs('/about/'), name: page.seo.title, about: { '@id': ORG_ID }, mainEntity: { '@id': ORG_ID } };
+const people = photographers.map((p) => personSchema({
+  name: plain(p.data.name),
+  jobTitle: plain(p.data.role),
+  image: p.data.portrait?.src,
+  url: p.data.author ? authorUrl(p.data.author) : `/about/#${p.id}`,
+}));
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} business schema={[aboutSchema, ...people]}>
+  <!-- Hero -->
+  <section class="hero bg-mist">
+    <div class="container hero-in">
+      <Breadcrumbs crumbs={crumbs} />
+      <div class="hero-grid">
+        <div>
+          <h1 class="h1-page">{hero.title}</h1>
+          <p class="lead">{hero.lead}</p>
+          <div class="ctas">
+            <a href="#plan" data-plan class="btn btn-primary">{hero.cta}</a>
+            <a href="#contact" class="link-strong">{hero.contact_link}</a>
+          </div>
+        </div>
+        <div class="hero-photo"><span set:html={rich(hero.image_note)} /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who we are -->
+  <section class="container band">
+    <div class="two">
+      <h2 class="h2">{who.title}</h2>
+      <div class="who">
+        <p class="who-text" set:html={rich(who.text)} />
+        <dl class="facts">
+          {who.facts.map((f) => <div class="fact"><dt>{f.label}</dt><dd set:html={rich(fill(f.value, { years }))} /></div>)}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="container band">
+    <div class="founder">
+      {lead?.data.portrait
+        ? <Photo img={lead.data.portrait} sizes="220px" class="f-img" />
+        : <div class="f-img ph-box"><span set:html={rich(founder.portrait_note)} /></div>}
+      <div>
+        <p class="muted kicker">{founder.kicker}</p>
+        <h2 class="h2 f-name">{author?.data.name ?? 'Eugene'}</h2>
+        <p class="f-text" set:html={rich(founder.text)} />
+        <p class="f-links">
+          <a href={authorUrl('eugene')} class="link-strong">{founder.guides_link}</a>
+          <a href={instagram || '#'} rel="me noopener" class="link-strong">Instagram</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photographers -->
+  <section id="team" class="container band">
+    <div class="row-head"><h2 class="h2">{team.title}</h2><p class="muted row-lead">{team.lead}</p></div>
+    <div class="team">
+      {photographers.map((p) => (
+        <article class="tm" id={p.id}>
+          {p.data.portrait
+            ? <Photo img={p.data.portrait} sizes="(min-width: 1024px) 282px, 50vw" class="tm-img" />
+            : <div class="tm-img ph-box"><span set:html={rich(team.portrait_note)} /></div>}
+          <h3 class="tm-name" set:html={rich(p.data.name)} />
+          <p class="muted tm-role" set:html={rich(p.data.role + shootsIn(p.data.areas))} />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- How we work -->
+  <section class="container band">
+    <h2 class="h2">{how.title}</h2>
+    <div class="how">
+      {how.items.map((i) => <div class="how-item"><h3>{i.title}</h3><p class="muted">{i.text}</p></div>)}
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container band band-last">
+    <div class="row-head">
+      <h2 class="h2">{contact.title}</h2>
+      <p class="socials">{settings.socials.map((s) => <a href={s.url || '#'} rel="me noopener" class="link-strong">{s.name}</a>)}</p>
+    </div>
+    <div class="contact">
+      <div class="c-card">
+        <Icon name="mail" size={24} />
+        <p class="c-label">{contact.email_label}</p>
+        <p class="c-value"><a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+        <p class="c-note" set:html={rich(contact.email_note)} />
+      </div>
+      <div class="c-card">
+        <Icon name="phone" size={24} />
+        <p class="c-label">{contact.phone_label}</p>
+        <p class="c-value"><a href={`tel:${settings.phone_e164}`}>{settings.phone}</a></p>
+        <p class="c-note" set:html={rich(contact.phone_note)} />
+      </div>
+      <div class="c-card">
+        <Icon name="pin" size={24} />
+        <p class="c-label">{contact.studio_label}</p>
+        <p class="c-value"><a href={settings.maps_url} rel="noopener">{addressLine}</a></p>
+        <p class="c-note" set:html={rich(contact.studio_note)} />
+      </div>
+    </div>
+    <div class="ctas">
+      <a href="#plan" data-plan class="btn btn-primary">{contact.cta}</a>
+      <p class="muted">{contact.cta_note}</p>
+    </div>
+  </section>
+
+  <PricingCtaBand title={cta.title} text={cta.text} button={cta.button} />
+</BaseLayout>
+
+<style>
+  .hero { border-bottom: 1px solid var(--line); }
+  .hero-in { padding-top: 28px; padding-bottom: 64px; }
+  .hero-grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: center; }
+  .lead { margin-top: 18px; font-size: 20px; color: var(--mut); max-width: 560px; }
+  .ctas { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .ph-box { background: var(--line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; }
+  .hero-photo { aspect-ratio: 4 / 5; max-height: 460px; width: 100%; border-radius: var(--r-tile); background: var(--line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  .band { padding-top: 88px; }
+  .band-last { padding-bottom: 96px; }
+  .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+  .who { max-width: 680px; }
+  .who-text { line-height: 1.7; }
+  .facts { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 16px 0; }
+  .fact { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--line); }
+  .fact:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
+  .fact dt { font-size: 15px; color: var(--mut); }
+  .fact dd { margin: 4px 0 0; font-weight: 600; }
+  .founder { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px 56px; align-items: center; padding: 40px; background: var(--mist); border-radius: var(--r-tile); }
+  .founder :global(.f-img) { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; }
+  .kicker { font-size: var(--small); }
+  .f-name { margin-top: 6px; }
+  .f-text { margin-top: 12px; line-height: 1.6; max-width: 640px; }
+  .f-links { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .row-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; }
+  .row-lead { font-size: 17px; max-width: 460px; }
+  .team { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+  .tm { display: flex; flex-direction: column; gap: 10px; }
+  .tm :global(.tm-img) { aspect-ratio: 4 / 5; width: 100%; border-radius: var(--r-card); object-fit: cover; }
+  .tm-name { margin-top: 4px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; }
+  .tm-role { font-size: var(--small); }
+  .how { margin-top: 32px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; }
+  .how-item { border-top: 1px solid var(--line); padding-top: 20px; }
+  .how-item h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; }
+  .how-item p { margin-top: 10px; font-size: 17px; line-height: 1.6; }
+  .socials { display: flex; gap: 20px; font-size: 17px; }
+  .contact { margin-top: 32px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .c-card { display: flex; flex-direction: column; gap: 8px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-card); }
+  .c-label { margin-top: 8px; font-size: 15px; color: var(--mut); }
+  .c-value { font-weight: 600; }
+  .c-value a { text-decoration: none; }
+  .c-note { font-size: 15px; color: var(--mut); }
+  .band-last .ctas { margin-top: 32px; }
+  .band-last .ctas p { font-size: 17px; }
+  @media (max-width: 1023px) {
+    .hero-grid, .two, .contact { grid-template-columns: minmax(0, 1fr); }
+    .hero-photo { max-height: none; aspect-ratio: 16 / 10; }
+    .team, .how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .hero-in { padding-top: 16px; }
+    .hero-photo { aspect-ratio: 4 / 3; }
+    .band { padding-top: 56px; }
+    .band-last { padding-bottom: 64px; }
+    .team { gap: 28px 12px; }
+    .tm-name { font-size: 21px; }
+    .how { grid-template-columns: minmax(0, 1fr); }
+    .founder { grid-template-columns: minmax(0, 1fr); padding: 28px; }
+    .founder :global(.f-img) { width: 160px; height: 160px; }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fact { border: 0; margin: 0; padding: 0; }
+  }
+</style>

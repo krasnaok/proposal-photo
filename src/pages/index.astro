@@ -8,21 +8,29 @@ import CtaBand from '../components/CtaBand.astro';
 import PricingBlock from '../components/PricingBlock.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import Faq from '../components/Faq.astro';
+import Slider from '../components/Slider.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { yearsBehindCamera } from '../lib/years.mjs';
 import page from '../content/pages/home.json';
 import { ideas, fill, money, fromPrice, settings } from '../lib/data';
-import { getAreas, getReviews } from '../lib/content';
+import { getAreas, getReviews, getPosts } from '../lib/content';
 import { faqSchema } from '../lib/schema';
 
 const areas = (await getAreas()).filter((a) => a.data.home);
 const [bigArea, ...otherAreas] = areas;
 const reviews = await getReviews();
-const cards = reviews.filter((r) => r.data.photo).slice(0, 3);
+const cards = reviews;
+// Guides row: posts pinned to the home page first, then the newest (up to 10).
+const posts = await getPosts();
+const guides = [...posts.filter((p) => p.data.home), ...posts.filter((p) => !p.data.home)].slice(0, 10);
+const years = yearsBehindCamera();
+const reviewVars = { rating: settings.google_rating, count: String(settings.google_reviews_count) };
 const quote = reviews.find((r) => r.data.quote);
 const teamQuote = reviews.find((r) => r.id === page.team.review_id);
-const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
+const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, faq, final } = page;
 ---
 
-<BaseLayout title={page.seo.title} description={page.seo.description} image={hero.image_main.src} preload={hero.image_main.src} business schema={[faqSchema(faq.items)]}>
+<BaseLayout title={page.seo.title} description={fill(page.seo.description, { from: money(fromPrice) })} image={hero.image_main.src} preload={hero.image_main.src} business schema={[faqSchema(faq.items)]}>
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-wrap">
@@ -34,7 +42,7 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
           <a href="#plan" data-plan class="btn btn-primary pill">{hero.cta}</a>
           <button type="button" class="link-btn" data-video-open>{hero.video_cta}</button>
         </div>
-        <p class="from">{fill(hero.from_note, { from: money(fromPrice) })} <a href="#reviews">{hero.reviews_link}</a></p>
+        <p class="from">{fill(hero.from_note, { from: money(fromPrice) })} <a href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> {fill(hero.reviews_link, reviewVars)}</a></p>
       </div>
       <div class="hero-img">
         <Photo img={hero.image_main} eager sizes="(min-width: 1024px) 460px, 100vw" class="img-main" />
@@ -75,7 +83,7 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
       <div class="sec-head">
         {quote && (
           <figure class="quote">
-            <blockquote>“{quote.data.text}”</blockquote>
+            <blockquote>“{quote.data.short ?? quote.data.text}”</blockquote>
             <figcaption><span class="stars">★★★★★</span> {quote.data.name} on Google</figcaption>
           </figure>
         )}
@@ -100,11 +108,9 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
       title={pricing.title}
       lead={pricing.lead}
       included={pricing.included}
-      mostChosen={pricing.most_chosen}
       cta={pricing.cta}
       extrasTitle={pricing.extras_title}
-      extrasLead={pricing.extras_lead}
-      extrasNone={pricing.extras_none}
+      includedLabel={pricing.included_label}
     />
     <div class="pk-notes">
       <p>{pricing.rain_note}</p>
@@ -117,9 +123,9 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
     <div class="container sec sec-80">
       <div class="sec-head">
         <div class="sec-intro narrow"><h2 class="h2-home">{page.reviews.title}</h2><p class="muted sub-14">{page.reviews.lead}</p></div>
-        <a href={settings.google_reviews_url || '#'} class="link-strong">{page.reviews.all_link}</a>
+        <a href={settings.google_reviews_url || '#'} class="link-strong" target="_blank" rel="noopener">{fill(page.reviews.all_link, reviewVars)} ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
       </div>
-      <div class="rev-list snap-row">{cards.map((r) => <ReviewCard review={r} />)}</div>
+      <div class="rev-list"><Slider label={page.reviews.title} perView={3} perViewTablet={2}>{cards.map((r) => <ReviewCard review={r} />)}</Slider></div>
     </div>
   </section>
 
@@ -143,13 +149,22 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
     </div>
   </section>
 
+  <!-- Guides (newest or pinned posts) -->
+  {guides.length > 0 && (
+    <section id="guides" class="container sec guides">
+      <div class="sec-head"><h2 class="h2-home">{guidesText.title}</h2><a href="/blog/" class="link-strong">{guidesText.all_link}</a></div>
+      <div class="guides-row"><Slider label={guidesText.title} perView={4} perViewTablet={2}>{guides.map((p) => <ArticleCard post={p} />)}</Slider></div>
+    </section>
+  )}
+
   <!-- Team + FAQ -->
   <section id="faq">
     <div class="container sec faq-wrap">
       <div class="team">
         <h2 class="h2-faq">{team.title}</h2>
-        <p class="muted">{team.text}</p>
-        {teamQuote && <p class="team-quote">“{teamQuote.data.text}” <span class="muted">{teamQuote.data.name}</span></p>}
+        {team.text.map((t) => <p class="muted">{fill(t, { years: String(years) })}</p>)}
+        <p><a href={team.more_href} class="link-strong">{team.more_link}</a></p>
+        {teamQuote && <p class="team-quote">“{teamQuote.data.short ?? teamQuote.data.text}” <span class="muted">{teamQuote.data.name}</span></p>}
       </div>
       <div class="faq-col"><Faq items={faq.items} title={faq.title} titleClass="h2-faq" /></div>
     </div>
@@ -230,7 +245,10 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
   .pk-notes { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--small); color: var(--mut); }
 
   /* Reviews */
-  .rev-list { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .rev-list { margin-top: 40px; }
+  .from .stars { color: var(--brass); letter-spacing: 1px; }
+  .guides { padding-top: 0; }
+  .guides-row { margin-top: 40px; }
 
   /* Next steps */
   .next { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px 80px; }
@@ -274,7 +292,6 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
     .areas :global(.t-big) { grid-column: 1 / -1; grid-row: auto; min-height: 320px; }
     .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .sec { padding-top: 80px; padding-bottom: 80px; }
-    .rev-list { display: flex; }
   }
   /* Phone */
   @media (max-width: 767px) {
@@ -292,8 +309,6 @@ const { hero, where, stories, pricing, next, for_you, team, faq, final } = page;
     .idea-note { flex-basis: 100%; }
     .st-grid { grid-template-columns: minmax(0, 1fr); }
     .next { grid-template-columns: 1fr; }
-    .rev-list { flex-direction: column; display: flex; overflow: visible; }
-    .rev-list > :global(*) { flex: none; }
   }
 </style>
 

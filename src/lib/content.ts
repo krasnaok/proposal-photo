@@ -19,6 +19,7 @@ export const getSpots = async () => (await getCollection('spots')).filter(visibl
 export const getStories = async () => (await getCollection('stories')).filter(visible).sort((a, b) => +b.data.date - +a.data.date);
 export const getPosts = async () => (await getCollection('posts')).filter(visible).sort((a, b) => +b.data.published_at - +a.data.published_at);
 export const getAuthors = async () => getCollection('authors');
+export const getPhotographers = async () => (await getCollection('photographers')).filter(visible).sort(byOrder);
 export const getReviews = async () => (await getCollection('reviews')).sort(byOrder);
 
 // URLs (always with a trailing slash, SPEC 3)
@@ -28,7 +29,7 @@ export const spotUrl = (s: Spot) => `/locations/${s.data.area.id}/${s.id}/`;
 export const spotHref = (s: Spot) => (s.data.page ? spotUrl(s) : areaUrl(s.data.area.id));
 export const storyUrl = (s: Story) => `/stories/${s.id}/`;
 export const postUrl = (p: Post) => `/blog/${p.id}/`;
-export const authorUrl = (slug: string) => `/blog/author/${slug}/`;
+export const authorUrl = (slug: string) => `/blog/authors/${slug}/`;
 
 export const monthYear = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 export const fullDate = (d: Date) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });

@@ -1,0 +1,38 @@
+---
+// /pricing/ on phones: sticky total instead of the shared mobile bar (SPEC update 2 §3).
+// Shows the selected package + number of extras + total, and "Plan this" opens the form
+// with that package. Filled from the `pk:change` event of PricingBlock.
+import { packagesData, packagesIn, money } from '../lib/data';
+
+interface Props { cta: string }
+const first = packagesIn(packagesData.tabs[0].id);
+const start = first.find((p) => p.popular) ?? first[0];
+---
+
+<div class="sum">
+  <div class="sum-text" aria-live="polite">
+    <span class="sum-short" data-sum-short>{start.name}</span>
+    <span class="sum-total" data-sum-total>{money(start.price)}</span>
+  </div>
+  <a href="#plan" data-plan data-plan-package={`${packagesData.tabs[0].label} · ${start.name}`} class="btn btn-primary" data-sum-plan>{Astro.props.cta}</a>
+</div>
+
+<style>
+  .sum { display: none; position: sticky; bottom: 0; z-index: 3; gap: 12px; align-items: center; padding: 10px 16px; background: var(--white); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -16px rgb(15 59 46 / 0.35); }
+  .sum-text { flex: 1; min-width: 0; }
+  .sum-short { display: block; font-size: 13px; color: var(--mut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sum-total { display: block; font-family: var(--serif); font-size: 26px; line-height: 1.1; }
+  .sum .btn { flex: none; padding: 14px 22px; }
+  @media (max-width: 767px) { .sum { display: flex; } }
+</style>
+
+<script>
+  window.addEventListener('pk:change', (e) => {
+    const d = (e as CustomEvent).detail;
+    document.querySelector('[data-sum-short]')!.textContent = d.short;
+    document.querySelector('[data-sum-total]')!.textContent = d.total;
+    const btn = document.querySelector<HTMLElement>('[data-sum-plan]')!;
+    btn.dataset.planPackage = d.label;
+    btn.dataset.planExtras = d.extras;
+  });
+</script>

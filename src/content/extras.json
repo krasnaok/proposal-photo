@@ -1,6 +1,7 @@
 [
-  { "id": "video", "short": "video", "name": "Video of the moment", "note": "The yes and the first minutes after", "price": null, "per_package": true },
-  { "id": "flowers", "short": "bouquet", "name": "Bouquet of flowers", "note": "Ready for the moment", "price": 150 },
-  { "id": "champagne", "short": "champagne", "name": "Champagne", "note": "A bottle and two glasses", "price": 80 },
-  { "id": "music", "short": "musician", "name": "Musician", "note": "Violin or guitar, live", "price": 400 }
+  {"id": "video", "short": "video", "name": "Video of the moment", "note": "The yes and the first minutes after", "price": null, "per_package": true},
+  {"id": "flowers", "short": "bouquet", "name": "Bouquet of flowers", "note": "Ready for the moment", "price": 150},
+  {"id": "champagne", "short": "champagne", "name": "Champagne", "note": "A bottle and two glasses", "price": 80},
+  {"id": "music", "short": "musician", "name": "Musician", "note": "Violin or guitar, live", "price": 400},
+  {"id": "rush", "short": "24h delivery", "name": "Photos in 24 hours", "note": "Edited gallery the next day instead of 5 days", "price": 100}
 ]

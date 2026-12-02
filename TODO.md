@@ -9,11 +9,13 @@ _Updated 2026-12-02._
 **Now**
 - Content DB (internal tool, `tools/content-db/`): live 2026-12-01 at https://proposal-photo-content.krasnaok.workers.dev — 93 shoots, 12 spots, 7 districts imported; accounts `eugene` and `manager` (passwords in `private/content-db/ACCOUNTS.md`, Mac mini only). Next: Eugene sorts places and moods (filter "To sort"). 2026-12-02: +155 shoots from Pic-Time links (249 total); moods "Indoor" and "On the boat" added; 9 are `check` (5 galleries offline, 4 likely duplicates)
 - Photographer on-site guide: written 2026-11-30, owner's answers added (`private/photographer-guide.md`, Mac mini only); example photos being added as the owner sends them (profile angle done 2026-12-01)
+- Design update 2 (owner's SPEC update 2, 2026-12-02) built on the draft: new prices and calculator (home + /pricing/), /about/, home reviews/guides rows, years counter, photographer model, `/blog/authors/`. Owner to review on the draft URL
 - Owner reviews the design build page by page on the draft URL (all pages from the design handoff `handoff/proposal-photo-handoff/SPEC.md` are built, checked against the mockups at 390/1440, pushed 2026-11-29; conventions: [docs/dev-conventions.md](docs/dev-conventions.md))
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
-- Launch v1 with a short page list (home, pricing, privacy, terms, thanks, blog); hide the rest until v2 — list and status: [docs/launch-pages.md](docs/launch-pages.md). Hiding built 2026-12-02 (live only); next: pick which blog posts go live
+- Launch v1 with a short page list (home, pricing, about, privacy, terms, thanks, blog); hide the rest until v2 — list and status: [docs/launch-pages.md](docs/launch-pages.md). Hiding built 2026-12-02 (live only); next: pick which blog posts go live
+- Daily rebuild of the live site (Cloudflare deploy hook + cron) so the "behind the camera" years counter changes on January 31, and auto-update of the Google rating and review count (5.0 / 35, entered by hand in `settings.json` now; needs a Google Places API key)
 - Old site migration: move the 18 old `/services/` articles to `/blog/` and fill `public/_redirects` from [docs/old-url-map.md](docs/old-url-map.md)
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)

@@ -28,6 +28,9 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 ## 3. Where things live
 | What | Where |
 |---|---|
+| Packages and prices (single source, "From $…" is computed) / extras | `src/content/packages.json` / `src/content/extras.json` (an extra in a package's `included_extras` shows "included") |
+| Photographers (cards on /about/, later `/photographers/<slug>/`) | `src/content/photographers/*.json`; stories link to them with `photographer` |
+| "Behind the camera" years counter | `src/lib/years.mjs` (grows on January 31, New York time; computed at build) |
 | Business data (prices, contacts, reviews, FAQ, team, counters) | `src/content/settings.json` → validated in `src/config/site.ts` |
 | Locations (area / spot) | `src/content/locations/{area}/index.md`, `{area}/{spot}.md` |
 | Stories | `src/content/stories/*.md` |
@@ -104,6 +107,8 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-12-02 — Owner's SPEC update 2 applied (overrides the first design spec): packages Basic $450 / Best Seller $650 / Best Value $950, new extra "Photos in 24 hours" +$100 (included in Best Value), calculator V3 on home and /pricing/, new /about/ page, 13 reviews and a guides row on home, years counter (since 2009, +1 on January 31), photographer model. Home title kept long on purpose (SPEC §6.2, keeps the old site's keywords). Extra prices are still test values.
+- 2026-12-02 — Author pages moved to `/blog/authors/<slug>/` (plural, like `/locations/`, `/stories/`, later `/photographers/`) — owner; the old site had no author pages, so no redirects needed.
 - 2026-12-02 — Launch in two steps: v1 shows only home, pricing, privacy, terms, thanks, 404 and the blog; locations, setups and stories stay hidden until v2 ([launch-pages.md](launch-pages.md)) — owner: get a first version live sooner.
 - 2026-12-02 — Content DB: new moods "Indoor" (proposals made inside) and "On the boat" — owner's request.
 - 2026-12-01 — Content DB moved from a Claude artifact into the project as a separate internal Worker + D1 (`tools/content-db/`), login/password for Eugene and the manager, not connected to the site — owner: internal work first, shoots go to the site step by step later. Deployed by hand from the Mac mini.

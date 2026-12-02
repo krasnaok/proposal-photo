@@ -7,6 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Icon from '../components/Icon.astro';
 import PricingBlock from '../components/PricingBlock.astro';
+import PricingSumBar from '../components/PricingSumBar.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import PricingFaq from '../components/PricingFaq.astro';
 import PricingCtaBand from '../components/PricingCtaBand.astro';
@@ -22,7 +23,8 @@ const [leadStart, leadEnd = ''] = hero.lead.split('{from}');
 const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
 ---
 
-<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} schema={[faqSchema(faqHtml)]}>
+<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} schema={[faqSchema(faqHtml)]} mobileBar={false}>
+  <PricingSumBar slot="mobile-bar" cta={pk.sum_cta} />
   <!-- Hero -->
   <section class="hero bg-mist">
     <div class="container hero-in">
@@ -46,11 +48,9 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
       lead=""
       titleClass="h2 pk-h2"
       included={pk.included}
-      mostChosen={pk.most_chosen}
       cta={pk.cta}
       extrasTitle={pk.extras_title}
-      extrasLead={pk.extras_lead}
-      extrasNone={pk.extras_none}
+      includedLabel={pk.included_label}
     />
     <div class="pk-notes">
       <p>{pk.rain_note}</p>

@@ -21,6 +21,9 @@ const settingsSchema = z.object({
   maps_url: z.string(),
   socials: z.array(z.object({ name: z.string(), url: z.string(), icon: z.string() })),
   google_reviews_url: z.string(),
+  /** Google Business Profile rating and review count. Entered by hand for now (auto-update: TODO). */
+  google_rating: z.string(),
+  google_reviews_count: z.number(),
   reply_time: z.string(),
   deposit_terms: z.string(),
   secret_line: z.string(),
@@ -36,7 +39,10 @@ const pkgSchema = z.object({
   duration: z.string().optional(),
   price: z.number(),
   video: z.number(),
+  /** Brass frame (Best Seller). */
   popular: z.boolean(),
+  /** Extras that come with this package: switch shown on, muted, "included", can't be turned off. */
+  included_extras: z.array(z.string()).default([]),
   includes: z.array(z.string()),
 });
 export type Package = z.infer<typeof pkgSchema>;
@@ -54,10 +60,10 @@ export const extras = z
 export type Extra = (typeof extras)[number];
 
 export const money = (n: number) => `$${n.toLocaleString('en-US')}`;
-/** Lowest photo-only price ("From $100"). */
+/** Lowest photo-only price ("From $450"): the single source for every "from" price on the site. */
 export const fromPrice = Math.min(...packagesIn(packagesData.tabs[0].id).map((p) => p.price));
 /** Extra price for a package: video depends on the package, the rest are flat. */
-export const extraPrice = (e: Extra, p: Package) => (e.per_package ? p.video : (e.price ?? 0));
+export const extraPrice = (e: Extra, p: Package) => (p.included_extras.includes(e.id) ? 0 : e.per_package ? p.video : (e.price ?? 0));
 /** "+$150" or "from +$55" across a set of packages. */
 export function extraLabel(e: Extra, pkgs: Package[]) {
   const ps = pkgs.map((p) => extraPrice(e, p));

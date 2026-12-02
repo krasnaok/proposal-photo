@@ -19,6 +19,8 @@ export type StoryBlock = z.infer<typeof block>;
 export const storySchema = z.object({
   couple: z.string(), // "Daniel & Maya"
   spot: reference('spots').optional(),
+  /** Who photographed it (src/content/photographers/). Later: /photographers/<slug>/ lists their stories. */
+  photographer: reference('photographers').optional(),
   /** Place label on cards ("Pier 45, Hudson River"). Wins over the spot name. */
   spot_label: z.string().optional(),
   date: z.coerce.date(), // month/year shown

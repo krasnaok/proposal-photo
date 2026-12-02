@@ -1,0 +1,59 @@
+{
+  "seo": {
+    "title": "About the team · proposal.photo",
+    "description": "Meet the team behind proposal.photo: Eugene and the Kaple Photo & Video photographers. Secret proposals planned and photographed in New York since 2020."
+  },
+  "breadcrumb": "About",
+  "hero": {
+    "title": "The team behind your secret proposal",
+    "lead": "proposal.photo is the proposal studio of Kaple Photo & Video in New York. We help you pick the spot, plan the timing, stay out of sight and photograph the moment.",
+    "cta": "Plan my proposal",
+    "contact_link": "Contact us",
+    "image_note": "[[Team photo, or you with a camera in a real spot]]"
+  },
+  "who": {
+    "title": "Who we are",
+    "text": "Eugene has been a photographer since 2009, and since 2020 we’ve been planning and photographing proposals in New York. Before the day we help you choose the spot and the time and think through how to get your partner there without a hint. On the day your photographer is in place before you arrive. After the yes we guide you through a few relaxed portraits: where to stand, how to hold each other, what to do with your hands. Your edited photos arrive in 5 days, or within 24 hours for $100. [[One or two lines in your own words: why proposals, what kind of couples come to you.]]",
+    "facts": [
+      { "label": "Proposals in New York since", "value": "2020" },
+      { "label": "Behind the camera", "value": "{years} years, since 2009" },
+      { "label": "Proposals photographed", "value": "[[real number]]" }
+    ]
+  },
+  "founder": {
+    "kicker": "Founder",
+    "text": "Proposal photographer and planner in New York. Founder of Kaple Photo & Video. [[One or two lines in your own words: why proposals.]]",
+    "portrait_note": "[[Eugene’s portrait]]",
+    "guides_link": "Eugene’s guides"
+  },
+  "team": {
+    "title": "Our photographers",
+    "lead": "Every proposal on this site is credited to the photographer who shot it.",
+    "portrait_note": "[[Portrait]]"
+  },
+  "how": {
+    "title": "How we work",
+    "items": [
+      { "title": "There before you arrive", "text": "Your photographer is in position before you walk up, dressed like any other visitor with a camera." },
+      { "title": "Help choosing the spot", "text": "Not sure where yet? Tell us your date and what you both love, and we’ll send 2–3 spots that fit, free." },
+      { "title": "Help with posing", "text": "After the yes we tell you where to stand, where to look and how to move, and help you choose what to wear for the spot." },
+      { "title": "Photos in 5 days", "text": "Your edited gallery arrives in 5 days. Need it sooner? We can deliver within 24 hours for $100, and it’s included in Best Value." }
+    ]
+  },
+  "contact": {
+    "title": "Contact",
+    "email_label": "Email",
+    "email_note": "We reply by email. [[Usual reply time]]",
+    "phone_label": "Phone",
+    "phone_note": "[[Hours when calls are answered]]",
+    "studio_label": "Studio",
+    "studio_note": "[[Visits by appointment? Nearest subway?]]",
+    "cta": "Plan my proposal",
+    "cta_note": "The fastest way: tell us your date and idea, and we’ll write back with a plan."
+  },
+  "cta": {
+    "title": "Not sure where yet?",
+    "text": "Tell us your date and what you both love. We’ll send 2–3 spots that fit, free.",
+    "button": "Help me choose a spot"
+  }
+}

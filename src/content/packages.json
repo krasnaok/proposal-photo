@@ -21,47 +21,52 @@
     {
       "id": "secret-30",
       "tab": "secret",
-      "name": "30 min",
+      "name": "Basic",
       "duration": "30 min",
-      "price": 100,
+      "price": 450,
       "video": 55,
       "popular": false,
       "includes": [
         "Spot ideas and a step-by-step plan",
         "Hidden photographer",
-        "30 minutes, 1 location",
+        "Up to 30 minutes, 1 location",
         "15 edited photos"
       ]
     },
     {
       "id": "secret-60",
       "tab": "secret",
-      "name": "1 hour",
+      "name": "Best Seller",
       "duration": "1 hour",
-      "price": 200,
+      "price": 650,
       "video": 110,
       "popular": true,
       "includes": [
         "Spot ideas and a step-by-step plan",
         "Hidden photographer",
-        "60 minutes, 1–2 locations",
+        "Up to 60 minutes, 1–2 locations",
         "30 edited photos"
       ]
     },
     {
       "id": "secret-90",
       "tab": "secret",
-      "name": "1.5 hours",
+      "name": "Best Value",
       "duration": "1.5 hours",
-      "price": 300,
+      "price": 950,
       "video": 180,
       "popular": false,
       "includes": [
         "Spot ideas and a step-by-step plan",
         "Hidden photographer",
-        "90 minutes, several locations",
+        "Up to 90 minutes, several locations",
         "60 edited photos",
+        "All RAW files included",
+        "Edited photos in 24 hours",
         "A consultation before the day"
+      ],
+      "included_extras": [
+        "rush"
       ]
     },
     {

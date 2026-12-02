@@ -11,12 +11,13 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 |---|---|---|
 | Home | `/` | built, placeholders to replace |
 | Pricing | `/pricing/` | built, placeholders to replace |
+| About | `/about/` (+ `/contact/` → `/about/#contact`) | built 2026-12-02, placeholders to replace (photos, bio, photographers) |
 | Privacy | `/privacy/` | built |
 | Terms | `/terms/` | built |
 | Thanks (after the form) | `/thanks/` | built |
 | 404 | any unknown URL | built |
 | Blog index | `/blog/`, `/blog/page/N/` | built |
-| Blog author | `/blog/author/eugene/` (+ `/page/N/`) | built |
+| Blog author | `/blog/authors/eugene/` (+ `/page/N/`) | built |
 | Blog posts | `/blog/{slug}/` | 23 posts; only 1 is not draft: `how-to-plan-a-secret-proposal-nyc`. The other 22 are `draft: true` and need review before they go live |
 
 ## v2 — hidden on launch, to open later

@@ -7,36 +7,66 @@
   "hero": {
     "title": "Proposal photography pricing in New York",
     "lead": "Every package includes planning help and a secret photographer. Packages start at {from}.",
-    "points": ["Rain? Free reschedule", "Shh. Your secret is safe with us", "The price is confirmed in your plan before you pay"]
+    "points": [
+      "Rain? Free reschedule",
+      "Shh. Your secret is safe with us",
+      "The price is confirmed in your plan before you pay"
+    ]
   },
   "packages": {
     "title": "Choose your package",
     "included": "What’s included",
-    "most_chosen": "Most chosen",
     "cta": "Plan my proposal",
-    "extras_title": "Make it yours",
-    "extras_lead": "Little extras for the moment. Switch on what you like and it’s added to every package above.",
-    "extras_none": "Nothing added yet",
-    "rain_note": "Rain? Free reschedule. Shh, your secret is safe with us.",
-    "idea_link": "Not sure? Tell us your idea"
+    "extras_title": "Add extras",
+    "rain_note": "Edited photos in 5 days, or in 24 hours for $100 (included in Best Value). Rain? Free reschedule.",
+    "idea_link": "Not sure? Tell us your idea",
+    "included_label": "included",
+    "sum_cta": "Plan this"
   },
   "included": {
     "title": "In every package",
     "items": [
-      { "title": "Help choosing the spot and time", "text": "We suggest 2–3 places that fit your story, with the best hour for each." },
-      { "title": "A cover story", "text": "A simple reason for your partner to be there, dressed for photos." },
-      { "title": "A hidden photographer", "text": "We blend in nearby and wait for your signal." },
-      { "title": "A plan for the day", "text": "Where to walk, where to stop and what the signal is." },
-      { "title": "Portraits after the yes", "text": "A few relaxed photos of you both right after." },
-      { "title": "Edited photos in an online gallery", "text": "[[How many photos, delivery time]]" }
+      {
+        "title": "Help choosing the spot and time",
+        "text": "We suggest 2–3 places that fit your story, with the best hour for each."
+      },
+      {
+        "title": "A cover story",
+        "text": "A simple reason for your partner to be there, dressed for photos."
+      },
+      {
+        "title": "A hidden photographer",
+        "text": "We blend in nearby and wait for your signal."
+      },
+      {
+        "title": "A plan for the day",
+        "text": "Where to walk, where to stop and what the signal is."
+      },
+      {
+        "title": "Portraits after the yes",
+        "text": "A few relaxed photos of you both right after. We show you where to stand and how to move."
+      },
+      {
+        "title": "Edited photos in an online gallery",
+        "text": "15 to 60 photos, depending on the package. Ready in 5 days, or in 24 hours for $100 (included in Best Value, along with all RAW files)."
+      }
     ]
   },
   "factors": {
     "title": "What changes the price",
     "items": [
-      { "title": "The place", "text": "Setups need different decor, permits and time on site, so a rooftop costs more than a park bench. We confirm the exact price in your plan." },
-      { "title": "The time you need", "text": "30, 60 or 90 minutes. Longer sessions add portraits after the yes and a second location." },
-      { "title": "The extras", "text": "Video, flowers, champagne or a musician. Each is added on top and shown before you book." }
+      {
+        "title": "The place",
+        "text": "Setups need different decor, permits and time on site, so a rooftop costs more than a park bench. We confirm the exact price in your plan."
+      },
+      {
+        "title": "The time you need",
+        "text": "30, 60 or 90 minutes. Longer sessions add portraits after the yes and a second location."
+      },
+      {
+        "title": "The extras",
+        "text": "Video, flowers, champagne or a musician. Each is added on top and shown before you book."
+      }
     ]
   },
   "reviews": {
@@ -47,11 +77,26 @@
   "faq": {
     "title": "Pricing questions",
     "items": [
-      { "q": "How do I hold my date?", "a": "You confirm the plan and pay a deposit. [[Deposit amount and when the balance is due]]" },
-      { "q": "What isn’t included?", "a": "Permit fees, if your spot needs one, and travel outside New York City. [[Confirm what else is extra]]" },
-      { "q": "What if it rains?", "a": "We help you move to a covered spot or a new date at no extra cost." },
-      { "q": "Can I add video later?", "a": "Yes, until [[how many days]] before your date, if a videographer is free." },
-      { "q": "How do I pay?", "a": "[[Accepted payment methods]]" }
+      {
+        "q": "How do I hold my date?",
+        "a": "You confirm the plan and pay a deposit. [[Deposit amount and when the balance is due]]"
+      },
+      {
+        "q": "What isn’t included?",
+        "a": "Permit fees, if your spot needs one, and travel outside New York City. [[Confirm what else is extra]]"
+      },
+      {
+        "q": "What if it rains?",
+        "a": "We help you move to a covered spot or a new date at no extra cost."
+      },
+      {
+        "q": "Can I add video later?",
+        "a": "Yes, until [[how many days]] before your date, if a videographer is free."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "[[Accepted payment methods]]"
+      }
     ]
   },
   "cta": {

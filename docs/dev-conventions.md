@@ -18,7 +18,7 @@ Astro 7, static output, URLs with a trailing slash (`/pricing/`). Hosted on Clou
 
 ## Content (SPEC 6) — no copy hard-coded in templates
 - Collections (`src/content.config.ts`, fields in `src/content/schemas/*.ts`):
-  `areas/*.md`, `spots/*.md`, `stories/*.md`, `posts/*.md`, `authors/*.json`, `reviews.json`.
+  `areas/*.md`, `spots/*.md`, `stories/*.md`, `posts/*.md`, `authors/*.json`, `photographers/*.json`, `reviews.json`.
 - Single files: `settings.json`, `packages.json`, `extras.json`, `nav.json`, `form.json`, `vibes.json`, `ideas.json` (parsed in `src/lib/data.ts`).
 - Page copy: `src/content/pages/<page>.json`, imported by the page.
 - Draft placeholders: write `[[text]]` in data and render with `rich()` (`set:html`) → yellow `.ph`. Production builds fail while any `.ph` remains.
@@ -31,6 +31,7 @@ BaseLayout (`src/layouts/`) renders Header, MobileMenu, Footer, PlanModal (form)
 - Open the form: any element with `data-plan` (+ `data-plan="help"`, `data-plan-spot="Bow Bridge"`, `data-plan-package="Photo only · 1 hour"`).
   Spot pages pass `formSpot` to BaseLayout.
 - `Photo` (`img`, `eager`, `sizes`), `Icon`, `Breadcrumbs` (`crumbs`), `Faq` (`items`, `title`) + `faqSchema()`, `CtaBand`,
+  `Slider` (row with ‹ › arrows: home reviews, guides), `PricingSumBar` (/pricing/ phone total, fed by PricingBlock's `pk:change` event),
   `ReviewCard`, `Pagination` (`current`, `total`, `base`), `AreaTile`, `StoryCard`, `ArticleCard`, `SpotCard`, `Lightbox`, `PricingBlock`.
 - BaseLayout props: `title`, `description`, `image`, `crumbs` (BreadcrumbList), `schema`, `noindex`, `headerCta`, `formSpot`, `mobileBar`, `mobileBarLabel`, `preload`.
 

@@ -90,6 +90,7 @@ const jsonLd = graph([websiteSchema(), businessSchema(business), crumbs?.length 
     </main>
     <Footer />
     {mobileBar && <MobileBar label={mobileBarLabel} />}
+    <slot name="mobile-bar" />
     <MobileMenu />
     <PlanModal spot={formSpot} />
   </body>

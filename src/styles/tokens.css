@@ -19,6 +19,9 @@
   --tile-sub: #e3eee8;          /* subtitle on area tiles */
   --highlight: #efdfbf;         /* marker under highlighted review phrases */
   --check-border: #8a9a93;      /* unchecked checkbox / switch */
+  --switch-included: #8fa89c;   /* switch that is on and locked ("included") */
+  --ring-pine: 0 0 0 4px rgb(15 59 46 / 0.10);    /* selected package card */
+  --ring-brass-sel: 0 0 0 4px rgb(184 137 59 / 0.18);
   --placeholder: #7a8a83;
   --line-on-dark: rgb(255 255 255 / 0.18);
   --border-on-dark: rgb(255 255 255 / 0.35);

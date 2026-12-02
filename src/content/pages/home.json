@@ -1,18 +1,29 @@
 {
   "seo": {
-    "title": "Secret proposal photographer in New York · proposal.photo",
-    "description": "Proposal photographer and planner in New York. We find the spot, pick the time and stay out of sight until the yes. Packages from $100, no hidden fees."
+    "title": "Secret / Surprise Proposal Photographer & Videographer in New York | proposal.photo",
+    "description": "Secret proposal photographer and videographer in NYC. Planning help, spot ideas and a hidden photographer who stays out of sight until the yes. From {from}."
   },
   "hero": {
     "title": "Proposal photographer and planner in New York",
     "lead": "We find the spot, pick the time and stay out of sight. You just show up and ask.",
-    "points": ["Spot and time chosen for you", "A plan for the day, down to your signal", "Out of sight until the yes. Your secret is safe with us"],
+    "points": [
+      "Spot and time chosen for you",
+      "A plan for the day, down to your signal",
+      "Out of sight until the yes. Your secret is safe with us"
+    ],
     "cta": "Plan my proposal",
     "video_cta": "Watch a real reaction",
-    "from_note": "From {from}.",
-    "reviews_link": "Read our Google reviews",
-    "image_main": { "src": "/images/draft/pier-proposal-skyline.webp", "alt": "Man kneeling to propose on a waterfront pier with the skyline behind", "position": "center 60%" },
-    "image_small": { "src": "/images/draft/flower-arch-setup-kiss.webp", "alt": "Couple kissing after the yes by a flower setup" }
+    "from_note": "From {from} ·",
+    "reviews_link": "{rating} · {count} reviews on Google",
+    "image_main": {
+      "src": "/images/draft/pier-proposal-skyline.webp",
+      "alt": "Man kneeling to propose on a waterfront pier with the skyline behind",
+      "position": "center 60%"
+    },
+    "image_small": {
+      "src": "/images/draft/flower-arch-setup-kiss.webp",
+      "alt": "Couple kissing after the yes by a flower setup"
+    }
   },
   "where": {
     "title": "Where to propose in New York",
@@ -24,63 +35,135 @@
   "stories": {
     "all_link": "All stories",
     "video_label": "Watch the reaction",
-    "video": { "src": "/images/draft/two-men-hugging-proposal.webp", "alt": "Two men hugging and laughing right after a proposal", "position": "40% 30%" },
+    "video": {
+      "src": "/images/draft/two-men-hugging-proposal.webp",
+      "alt": "Two men hugging and laughing right after a proposal",
+      "position": "40% 30%"
+    },
     "video_url": "",
     "side_title": "A quiet yes at the museum",
     "side_href": "/stories/",
-    "side_image": { "src": "/images/draft/museum-bench-couple.webp", "alt": "Couple on a museum bench beneath a large ceiling painting" }
+    "side_image": {
+      "src": "/images/draft/museum-bench-couple.webp",
+      "alt": "Couple on a museum bench beneath a large ceiling painting"
+    }
   },
   "pricing": {
     "title": "Simple, honest pricing",
     "lead": "Every package includes planning help and a secret photographer.",
     "included": "What’s included",
-    "most_chosen": "Most chosen",
     "cta": "Plan my proposal",
-    "extras_title": "Make it yours",
-    "extras_lead": "Little extras for the moment. Switch on what you like and it’s added to every package above.",
-    "extras_none": "Nothing added yet",
-    "rain_note": "Rain? Free reschedule. Shh, your secret is safe with us.",
+    "extras_title": "Add extras",
+    "rain_note": "Edited photos in 5 days, or in 24 hours for $100 (included in Best Value). Rain? Free reschedule.",
     "idea_link": "Not sure? Tell us your idea",
-    "compare_link": "Compare everything"
+    "compare_link": "Compare everything",
+    "included_label": "included"
   },
   "reviews": {
     "title": "Couples who said yes",
     "lead": "Real reviews from couples we planned and photographed in New York.",
-    "all_link": "All reviews on Google"
+    "all_link": "See all {count} reviews on Google"
   },
   "next": {
     "title": "From your message to a booked date",
     "cta": "Plan my proposal",
     "steps": [
-      { "when": "First", "title": "A real person writes back", "text": "By email, as soon as we can. Shh, your secret is safe with us." },
-      { "when": "Next", "title": "Your mini-plan, free", "text": "2–3 spots with photos, the best time on your date and the package we’d suggest." },
-      { "when": "When you’re ready", "title": "Reserve your date", "text": "A deposit holds the date and the team." },
-      { "when": "A week before", "title": "Your full plan and photo board", "text": "Route, timing, cover story and the exact spot to kneel." }
+      {
+        "when": "First",
+        "title": "A real person writes back",
+        "text": "By email, as soon as we can. Shh, your secret is safe with us."
+      },
+      {
+        "when": "Next",
+        "title": "Your mini-plan, free",
+        "text": "2–3 spots with photos, the best time on your date and the package we’d suggest."
+      },
+      {
+        "when": "When you’re ready",
+        "title": "Reserve your date",
+        "text": "A deposit holds the date and the team."
+      },
+      {
+        "when": "A week before",
+        "title": "Your full plan and photo board",
+        "text": "Route, timing, cover story and the exact spot to kneel."
+      }
     ]
   },
   "for_you": {
     "title": "Planning it from afar, or for someone else?",
     "cards": [
-      { "title": "Coming from out of town", "text": "A video call, a pin on the map, a step-by-step plan and a direct line to us on the day. You only need to land.", "link": "How it works from afar", "href": "/blog/planning-a-nyc-proposal-from-out-of-town/" },
-      { "title": "Booking for your son, sister or friend", "text": "You organise and pay, they just propose. We keep it secret from both of them, if you want.", "link": "How a gift booking works", "href": "/blog/booking-a-proposal-for-someone-else/" }
+      {
+        "title": "Coming from out of town",
+        "text": "A video call, a pin on the map, a step-by-step plan and a direct line to us on the day. You only need to land.",
+        "link": "How it works from afar",
+        "href": "/blog/planning-a-nyc-proposal-from-out-of-town/"
+      },
+      {
+        "title": "Booking for your son, sister or friend",
+        "text": "You organise and pay, they just propose. We keep it secret from both of them, if you want.",
+        "link": "How a gift booking works",
+        "href": "/blog/booking-a-proposal-for-someone-else/"
+      }
     ]
+  },
+  "guides": {
+    "title": "Guides for planning your proposal",
+    "all_link": "All guides"
   },
   "team": {
     "title": "Who’ll be hiding with the camera",
-    "text": "Eugene and the Kaple Photo & Video team, 12+ years of experience. One team plans your day, shoots it and edits it.",
+    "text": [
+      "Eugene and the Kaple Photo & Video team. Photographing proposals in New York since 2020, and behind the camera since 2009: {years} years of being in the right place before the question.",
+      "Before the day we help you choose the spot and the time. On the day your photographer is already there, blending in like any visitor with a camera. After the yes we guide you through a few relaxed portraits: where to stand, how to hold each other, nothing stiff. Your edited photos arrive in 5 days, or within 24 hours for $100."
+    ],
+    "more_link": "More about us",
+    "more_href": "/about/",
     "review_id": "ryan-r"
   },
   "faq": {
     "title": "Before you book",
     "items": [
-      { "q": "How does the day itself work?", "a": "You follow your plan: where to walk, when to arrive and where to stop. We’re already there, hidden, and wait for your signal." },
-      { "q": "What’s the signal?", "a": "A small gesture you agree with us in advance. It tells us you’re about to kneel, so we never miss the moment." },
-      { "q": "What if my partner suspects something?", "a": "Your plan includes a cover story that fits the spot, like a walk or brunch nearby. We stay out of sight. Shh, your secret is safe with us." },
-      { "q": "Do I need to pick a spot first?", "a": "No. Choosing it together is part of every package." },
-      { "q": "How do I get my partner there without them guessing?", "a": "Your plan includes a cover story that fits the spot, like a walk or a brunch nearby." },
-      { "q": "What if it rains?", "a": "You can move the date. We confirm the terms with you when you book." },
-      { "q": "We don’t live in New York. Does that work?", "a": "Yes. About one in five couples we plan for fly in. We plan everything by call and message." },
-      { "q": "How far ahead should I book?", "a": "As early as you can. Weekends near Valentine’s Day go first." }
+      {
+        "q": "How does the day itself work?",
+        "a": "You follow your plan: where to walk, when to arrive and where to stop. We’re already there, hidden, and wait for your signal."
+      },
+      {
+        "q": "What’s the signal?",
+        "a": "A small gesture you agree with us in advance. It tells us you’re about to kneel, so we never miss the moment."
+      },
+      {
+        "q": "What if my partner suspects something?",
+        "a": "Your plan includes a cover story that fits the spot, like a walk or brunch nearby. We stay out of sight. Shh, your secret is safe with us."
+      },
+      {
+        "q": "Do I need to pick a spot first?",
+        "a": "No. Choosing it together is part of every package."
+      },
+      {
+        "q": "How do I get my partner there without them guessing?",
+        "a": "Your plan includes a cover story that fits the spot, like a walk or a brunch nearby."
+      },
+      {
+        "q": "Will you help us pose after the yes?",
+        "a": "Yes. Most people aren’t used to being photographed, so we tell you where to stand, where to look and how to move. You can also ask us what to wear so it suits the spot and the season."
+      },
+      {
+        "q": "When do we get the photos?",
+        "a": "Edited photos arrive in 5 days. Need them sooner? We can deliver within 24 hours for $100, and it’s included in Best Value."
+      },
+      {
+        "q": "What if it rains?",
+        "a": "You can move the date. We confirm the terms with you when you book."
+      },
+      {
+        "q": "We don’t live in New York. Does that work?",
+        "a": "Yes. About one in five couples we plan for fly in. We plan everything by call and message."
+      },
+      {
+        "q": "How far ahead should I book?",
+        "a": "As early as you can. Weekends near Valentine’s Day go first."
+      }
     ]
   },
   "final": {

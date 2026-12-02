@@ -5,14 +5,34 @@
   "phone": "+1 (347) 357-8018",
   "phone_e164": "+13473578018",
   "email": "proposalphoto@gmail.com",
-  "address": { "street": "21 E 61 St", "city": "New York", "region": "NY", "postal": "10065", "country": "US" },
+  "address": {
+    "street": "21 E 61 St",
+    "city": "New York",
+    "region": "NY",
+    "postal": "10065",
+    "country": "US"
+  },
   "maps_url": "https://maps.google.com/?q=21+E+61+St,+New+York,+NY+10065",
   "socials": [
-    { "name": "Instagram", "url": "", "icon": "instagram" },
-    { "name": "TikTok", "url": "", "icon": "tiktok" },
-    { "name": "YouTube", "url": "", "icon": "youtube" }
+    {
+      "name": "Instagram",
+      "url": "",
+      "icon": "instagram"
+    },
+    {
+      "name": "TikTok",
+      "url": "",
+      "icon": "tiktok"
+    },
+    {
+      "name": "YouTube",
+      "url": "",
+      "icon": "youtube"
+    }
   ],
-  "google_reviews_url": "",
+  "google_reviews_url": "https://www.google.com/maps/place/?q=place_id:ChIJ_blNf91MNE4RilQ11S1raSo",
+  "google_rating": "5.0",
+  "google_reviews_count": 35,
   "reply_time": "",
   "deposit_terms": "",
   "secret_line": "Shh. Your secret is safe with us.",
