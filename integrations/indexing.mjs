@@ -1,7 +1,8 @@
 // After the build, writes robots.txt and _headers to dist/
 // depending on the environment (production or draft). See src/lib/env.mjs.
-import { writeFile, readFile, readdir } from 'node:fs/promises';
+import { writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import { isProduction } from '../src/lib/env.mjs';
+import { hideV2, isHiddenHref, V2_SECTIONS } from '../src/lib/launch.mjs';
 
 // Headers. Each URL pattern must appear only ONCE in the file
 // (a repeated rule for the same URL overrides the previous one).
@@ -57,6 +58,12 @@ export default function indexing() {
       },
       'astro:build:done': async ({ dir, logger }) => {
         const prod = isProduction();
+        // v1 launch: v2 sections are not shipped on live (src/lib/launch.mjs).
+        if (hideV2()) {
+          for (const s of V2_SECTIONS) await rm(new URL(`.${s}`, dir), { recursive: true, force: true });
+          const n = await unlinkHidden(dir);
+          logger.info(`v1 launch: hidden sections removed: ${V2_SECTIONS.join(', ')}; ${n} link(s) to them unlinked`);
+        }
         await writeFile(new URL('_headers', dir), headersFile(prod));
         await writeFile(new URL('robots.txt', dir), prod ? productionRobots(site) : DRAFT_ROBOTS);
         if (prod) await failOnPlaceholders(dir);
@@ -86,6 +93,7 @@ async function tuneSitemaps(dir, prod) {
       const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
       if (!loc) continue;
       const pathname = new URL(loc).pathname;
+      if (isHiddenHref(pathname)) continue;
       let html = '';
       try {
         html = await readFile(new URL(`.${pathname}${pathname.endsWith('/') ? 'index.html' : ''}`, dir), 'utf8');
@@ -119,4 +127,30 @@ async function failOnPlaceholders(dir) {
   }
   await walk(dir);
   if (left.length) throw new Error(`Draft placeholders (.ph) are still on ${left.length} page(s): ${left.join(', ')}. Replace them with real content before publishing.`);
+}
+
+// v1 launch: pages still link into hidden sections from content (area tiles, story cards,
+// links inside articles). "See all" links (.link-strong) are dropped; any other link
+// becomes a <span> with the same classes, so the layout stays and nothing points to a 404.
+async function unlinkHidden(dir) {
+  let count = 0;
+  const anchor = /<a\b([^>]*?)\shref="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/g;
+  async function walk(url) {
+    for (const e of await readdir(url, { withFileTypes: true })) {
+      const u = new URL(e.name + (e.isDirectory() ? '/' : ''), url);
+      if (e.isDirectory()) { await walk(u); continue; }
+      if (!e.name.endsWith('.html')) continue;
+      const html = await readFile(u, 'utf8');
+      const out = html.replace(anchor, (m, before, href, after, inner) => {
+        if (!isHiddenHref(href)) return m;
+        count++;
+        const attrs = `${before}${after}`;
+        if (/class="[^"]*\blink-strong\b/.test(attrs)) return '';
+        return `<span${attrs.replace(/\s(?:aria-current|target|rel|data-[\w-]+)(?:="[^"]*")?/g, '')}>${inner}</span>`;
+      });
+      if (out !== html) await writeFile(u, out);
+    }
+  }
+  await walk(dir);
+  return count;
 }

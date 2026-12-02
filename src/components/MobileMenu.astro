@@ -19,10 +19,12 @@ const instagram = settings.socials.find((s) => s.icon === 'instagram');
       ))}
     </ul>
   </nav>
-  <div class="areas">
-    <p class="areas-title">Popular areas</p>
-    <div class="chips">{nav.popular_areas.map((a) => <a href={a.href}>{a.label}</a>)}</div>
-  </div>
+  {nav.popular_areas.length > 0 && (
+    <div class="areas">
+      <p class="areas-title">Popular areas</p>
+      <div class="chips">{nav.popular_areas.map((a) => <a href={a.href}>{a.label}</a>)}</div>
+    </div>
+  )}
   <div class="bottom">
     <button type="button" class="plan" data-plan data-menu-close>Plan my proposal</button>
     <p class="secret">{settings.secret_line}</p>

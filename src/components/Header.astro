@@ -5,9 +5,11 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { nav, settings } from '../lib/data';
+import { isHiddenHref } from '../lib/launch.mjs';
 
 interface Props { cta?: { label: string; href: string } }
-const { cta } = Astro.props;
+// A cta into a section hidden on this build falls back to "Plan my proposal".
+const cta = isHiddenHref(Astro.props.cta?.href) ? undefined : Astro.props.cta;
 const path = Astro.url.pathname;
 ---
 

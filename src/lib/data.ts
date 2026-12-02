@@ -5,6 +5,7 @@ import settingsRaw from '../content/settings.json';
 import packagesRaw from '../content/packages.json';
 import extrasRaw from '../content/extras.json';
 import navRaw from '../content/nav.json';
+import { isHiddenHref } from './launch.mjs';
 import formRaw from '../content/form.json';
 import vibesRaw from '../content/vibes.json';
 import ideasRaw from '../content/ideas.json';
@@ -71,6 +72,12 @@ export const nav = z
     footer: z.array(z.object({ title: z.string(), links: z.array(link) })),
   })
   .parse(navRaw);
+// v1 launch: drop links into sections hidden on this build (src/lib/launch.mjs).
+nav.main = nav.main.filter((l) => !isHiddenHref(l.href));
+nav.popular_areas = nav.popular_areas.filter((l) => !isHiddenHref(l.href));
+nav.footer = nav.footer
+  .map((c) => ({ ...c, links: c.links.filter((l) => !isHiddenHref(l.href)) }))
+  .filter((c) => c.links.length > 0);
 
 export const formText = formRaw;
 export const vibes = z.array(z.object({ id: z.string(), label: z.string() })).parse(vibesRaw);
