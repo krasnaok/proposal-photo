@@ -103,6 +103,7 @@ New ideas go here with a date and one line on why.
 | Content DB: old `-x…` slugs (no dash, e.g. `-xconnorsproposal`) → `valx` on paste | 2026-12-01 | Ambiguous with names starting with X; set by hand for now |
 | Simple inquiry viewer (list of D1 inquiries) | 2026-11-29 | For now: Cloudflare → D1 → Explore Data |
 | Telegram inquiries to group chats instead of the owner's DM | 2026-11-29 | Code already supports several chats: add the bot to each group, put the group ids (with the minus) into `TELEGRAM_CHAT_ID`, comma-separated |
+| Shoot page for the photographer: a separate page per shoot for the photographer who shoots it | 2026-12-02 | Owner's idea; details (what the page shows, who opens it, access) to agree before starting. Not public: client data |
 
 ---
 
