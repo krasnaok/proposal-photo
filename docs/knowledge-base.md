@@ -120,7 +120,7 @@ Newest first. One line: date — decision — why.
 - 2026-11-28 — Cloudflare Workers (static assets) instead of Pages — Cloudflare's recommendation for new projects, free for static.
 - 2026-11-28 — English only; AI crawlers (search and training) allowed; map and analytics postponed — owner's answers.
 - 2026-11-28 — Order: technical part first, then pages from the design — owner's decision.
+- 2026-12-02 — Old site migration: keep `/` and `/blog/`; old `/services/` articles move to `/blog/{short-slug}/`; `/review*` and Cyrillic pages are dropped with 301 to `/stories/`. Map: `docs/old-url-map.md`.
 
 ## 8. Incidents
 - 2026-11-28 → 2026-11-29 — GitHub account `krasnaok` flagged (repo 404 for others, Cloudflare builds failed). Restored after support; `gh auth login`, pushed commits, re-ran builds.
-- 2026-12-02 — Old site migration: keep `/` and `/blog/`; old `/services/` articles move to `/blog/{short-slug}/`; `/review*` and Cyrillic pages are dropped with 301 to `/stories/`. Map: `docs/old-url-map.md`.
