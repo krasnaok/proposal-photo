@@ -20,6 +20,18 @@ _Updated 2026-12-03._
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
+**Blog topics by priority** (from Search Console, 16 months; queries and numbers in [docs/blog-ideas.md](docs/blog-ideas.md))
+1. [ ] Proposal planner in NYC: what they do and do you need one (~1,950 impressions, pos. ~50)
+2. [ ] Surprise proposal in Brooklyn: DUMBO, Brooklyn Bridge Park and more (~700, main query pos. 13)
+3. [ ] Proposing in Central Park: the best spots and ideas (~550)
+4. [ ] How to hire a photographer for your proposal (~1,250; refresh the old "How to find a proposal photographer" post)
+5. [ ] Winter proposal in NYC: where to propose and what to plan (~290; seasonal, publish before mid-December)
+6. [ ] Proposal videographer: photo, video or both? (~300, pos. 17)
+7. [ ] Planning a NYC proposal from out of town (~150)
+8. [ ] How much does a proposal photographer cost in NYC? (small volume, buyers; pin to home)
+9. [ ] How to propose at Edge, Hudson Yards (~66)
+10. [ ] Proposal ideas in NYC (~90; refresh the old "Unique proposal ideas" post)
+
 **Waiting on the owner:** TODO-DATA list, domain/DNS access.
 
 ---
@@ -93,7 +105,6 @@ New ideas go here with a date and one line on why.
 
 | Idea | Added | Notes |
 |---|---|---|
-| New blog posts from Search Console demand (10 topics, priority order) | 2026-12-03 | [docs/blog-ideas.md](docs/blog-ideas.md); top: proposal planner NYC, Brooklyn, Central Park, hiring a photographer |
 | Map of locations | 2026-11-28 | Postponed by the owner (TZ-site.md section 11) |
 | Analytics and goals | 2026-11-28 | Postponed by the owner (section 13); the `generate_lead` event on /thank-you/ is ready |
 | CRM integration (Studio Ninja or other) | 2026-11-28 | Spec phase 3; form field keys are already stable for mapping |
