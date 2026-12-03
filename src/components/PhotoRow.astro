@@ -2,7 +2,7 @@
 // Photo block in an article (docs/article-photo-rules.md, implemented one to one):
 //   1 horizontal → full width of the block;
 //   1 vertical   → centered, width (block − 10px) / 2 = same height as two verticals in a row;
-//   2–3 photos   → one row on every screen, equal widths, 10px gap, aligned to the top;
+//   2 photos     → one row on every screen (never 3, owner 2026-12-03), equal widths, 10px gap, aligned to the top;
 //   never cropped (aspect ratio from the file); phones: the block runs to 10px from the screen edges.
 import Photo from './Photo.astro';
 import { isPortrait } from '../lib/images';
@@ -11,7 +11,7 @@ import type { Image } from '../content/schemas/common';
 
 interface Props { items: Image[]; caption?: string }
 const { caption } = Astro.props;
-const items = Astro.props.items.slice(0, 3);
+const items = Astro.props.items.slice(0, 2);
 const single = items.length === 1;
 const vertical = single && isPortrait(items[0].src);
 const sizes = single

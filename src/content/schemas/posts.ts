@@ -17,11 +17,11 @@ const textBlock = z.object({
   md: z.string().default(''),
 });
 
-/** 1–3 photos in one row (layout chosen by code, see PhotoRow.astro). Width/height come
+/** 1–2 photos in one row (layout chosen by code, see PhotoRow.astro). Width/height come
  *  from src/data/images.json, so authors only add src + alt. */
 const photosBlock = z.object({
   type: z.literal('photos'),
-  items: z.array(image).min(1).max(3),
+  items: z.array(image).min(1).max(2), // never 3 in a row (owner 2026-12-03)
   caption: z.string().optional(),
 });
 
