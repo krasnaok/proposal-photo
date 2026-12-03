@@ -96,7 +96,7 @@ const schema = [
         </aside>
       )}
 
-      <div class="prose">
+      <div class:list={['prose', { 'no-toc': toc.length === 0 }]}>
         {d.short_answer && (
           <div class="short">
             <p class="short-title">{copy.short_answer}</p>
@@ -189,6 +189,8 @@ const schema = [
   .tocm summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
   .tocm ol { margin: 0 0 14px; padding-left: 20px; }
 
+  /* No headings → no TOC: keep the text in the article column, not in the 220px TOC column */
+  .prose.no-toc { grid-column: 2; }
   .prose { font-size: var(--body); line-height: 1.7; min-width: 0; }
   .prose :global(h2) { margin: 48px 0 0; scroll-margin-top: 96px; }
   .prose :global(h3) { margin: 32px 0 0; font-family: var(--serif); font-size: 26px; line-height: 1.2; }
@@ -221,6 +223,7 @@ const schema = [
     .ph2i { min-height: 0; aspect-ratio: 4 / 5; }
     .ph2p { padding: 28px 24px; }
     .art { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .prose.no-toc { grid-column: 1; }
     .toc { display: none; }
     .tocm { display: block; }
     .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
