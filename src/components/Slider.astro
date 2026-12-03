@@ -1,20 +1,15 @@
 ---
-// Horizontal row with ‹ › arrows (home reviews and guides, SPEC update 2 §5).
+// Horizontal row of cards (home reviews and guides, SPEC update 2 §5).
 // Desktop shows `perView` cards, tablet `perViewTablet`, phone 1 with the edge of the next.
-// Arrows scroll by one card; on phones the row is swiped (arrows hidden).
-//   <Slider label="Reviews" perView={3} perViewTablet={2}>…cards…</Slider>
-import Icon from './Icon.astro';
+// The ‹ › buttons live in the section header (<SliderArrows for={id}>) and scroll by one card.
+//   <Slider id="reviews-row" label="Reviews" perView={3} perViewTablet={2}>…cards…</Slider>
 
-interface Props { label: string; perView?: number; perViewTablet?: number; gap?: number }
-const { label, perView = 3, perViewTablet = 2, gap = 16 } = Astro.props;
+interface Props { id: string; label: string; perView?: number; perViewTablet?: number; gap?: number }
+const { id, label, perView = 3, perViewTablet = 2, gap = 16 } = Astro.props;
 ---
 
 <div class="slider" data-slider style={`--pv: ${perView}; --pvt: ${perViewTablet}; --gap: ${gap}px`}>
-  <div class="track" role="region" aria-label={label} tabindex="0" data-slider-track><slot /></div>
-  <div class="arrows">
-    <button type="button" class="arrow" aria-label="Previous" data-slider-prev><Icon name="arrow-left" size={20} width={2} /></button>
-    <button type="button" class="arrow" aria-label="Next" data-slider-next><Icon name="arrow-right" size={20} width={2} /></button>
-  </div>
+  <div class="track" id={id} role="region" aria-label={label} tabindex="0" data-slider-track><slot /></div>
 </div>
 
 <style>
@@ -22,23 +17,20 @@ const { label, perView = 3, perViewTablet = 2, gap = 16 } = Astro.props;
   .track { display: flex; gap: var(--gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth; }
   .track::-webkit-scrollbar { display: none; }
   .track > :global(*) { flex: 0 0 calc((100% - (var(--pv) - 1) * var(--gap)) / var(--pv)); min-width: 0; scroll-snap-align: start; }
-  .arrows { margin-top: 24px; display: flex; gap: 8px; justify-content: flex-end; }
-  .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-  .arrow:disabled { opacity: 0.4; cursor: default; }
   @media (max-width: 1023px) {
     .track > :global(*) { flex-basis: calc((100% - (var(--pvt) - 1) * var(--gap)) / var(--pvt)); }
   }
   @media (max-width: 767px) {
     .track > :global(*) { flex-basis: 85%; }
-    .arrows { display: none; }
   }
 </style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
     const track = root.querySelector<HTMLElement>('[data-slider-track]')!;
-    const prev = root.querySelector<HTMLButtonElement>('[data-slider-prev]')!;
-    const next = root.querySelector<HTMLButtonElement>('[data-slider-next]')!;
+    const prev = document.querySelector<HTMLButtonElement>(`[data-slider-prev="${track.id}"]`);
+    const next = document.querySelector<HTMLButtonElement>(`[data-slider-next="${track.id}"]`);
+    if (!prev || !next) return;
     const step = () => {
       const first = track.firstElementChild as HTMLElement | null;
       return first ? first.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '0') : track.clientWidth;

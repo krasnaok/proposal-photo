@@ -8,6 +8,7 @@ import CtaBand from '../components/CtaBand.astro';
 import PricingBlock from '../components/PricingBlock.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import Faq from '../components/Faq.astro';
+import SliderArrows from '../components/SliderArrows.astro';
 import Slider from '../components/Slider.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { yearsBehindCamera } from '../lib/years.mjs';
@@ -126,9 +127,12 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     <div class="container sec sec-80">
       <div class="sec-head">
         <div class="sec-intro narrow"><h2 class="h2-home">{page.reviews.title}</h2><p class="muted sub-14">{page.reviews.lead}</p></div>
-        <a href={settings.google_reviews_url || '#'} class="link-strong" target="_blank" rel="noopener">{fill(page.reviews.all_link, reviewVars)} ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
+        <div class="head-links">
+          <a href={settings.google_reviews_url || '#'} class="link-strong" target="_blank" rel="noopener">{fill(page.reviews.all_link, reviewVars)} ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <SliderArrows for="reviews-row" label="reviews" />
+        </div>
       </div>
-      <div class="rev-list"><Slider label={page.reviews.title} perView={3} perViewTablet={2}>{cards.map((r) => <ReviewCard review={r} />)}</Slider></div>
+      <div class="rev-list"><Slider id="reviews-row" label={page.reviews.title} perView={3} perViewTablet={2}>{cards.map((r) => <ReviewCard review={r} />)}</Slider></div>
     </div>
   </section>
 
@@ -155,8 +159,8 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   <!-- Guides (newest or pinned posts) -->
   {guides.length > 0 && (
     <section id="guides" class="container sec guides">
-      <div class="sec-head"><h2 class="h2-home">{guidesText.title}</h2><a href="/blog/" class="link-strong">{guidesText.all_link}</a></div>
-      <div class="guides-row"><Slider label={guidesText.title} perView={4} perViewTablet={2}>{guides.map((p) => <ArticleCard post={p} />)}</Slider></div>
+      <div class="sec-head"><h2 class="h2-home">{guidesText.title}</h2><div class="head-links"><a href="/blog/" class="link-strong">{guidesText.all_link}</a><SliderArrows for="guides-row" label="guides" /></div></div>
+      <div class="guides-row"><Slider id="guides-row" label={guidesText.title} perView={4} perViewTablet={2}>{guides.map((p) => <ArticleCard post={p} />)}</Slider></div>
     </section>
   )}
 
@@ -208,6 +212,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   /* Sections */
   .sec { padding-top: 104px; padding-bottom: 104px; }
   .sec-80 { padding-top: 80px; padding-bottom: 80px; }
+  .head-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
   .sec-head { display: flex; flex-wrap: wrap; gap: 16px 48px; align-items: flex-end; justify-content: space-between; }
   .sec-intro { max-width: 680px; }
   .sec-intro.narrow { max-width: 640px; }

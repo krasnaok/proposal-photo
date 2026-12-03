@@ -1,0 +1,19 @@
+---
+// ‹ › buttons for a <Slider>, placed in the section header next to its "All …" link (home mockup V0Home).
+//   <SliderArrows for="reviews-row" label="reviews" />   +   <Slider id="reviews-row" …>
+import Icon from './Icon.astro';
+
+interface Props { for: string; label: string }
+const { for: target, label } = Astro.props;
+---
+
+<div class="arrows">
+  <button type="button" class="arrow" aria-label={`Previous ${label}`} aria-controls={target} data-slider-prev={target}><Icon name="arrow-left" size={20} width={2} /></button>
+  <button type="button" class="arrow" aria-label={`More ${label}`} aria-controls={target} data-slider-next={target}><Icon name="arrow-right" size={20} width={2} /></button>
+</div>
+
+<style>
+  .arrows { display: flex; gap: 8px; }
+  .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .arrow:disabled { opacity: 0.4; cursor: default; }
+</style>
