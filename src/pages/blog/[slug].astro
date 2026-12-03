@@ -67,7 +67,7 @@ const schema = [
 
 <BaseLayout title={title} description={description} image={d.cover.src} type="article" crumbs={crumbs} schema={schema} preload={d.cover.src}>
   <article>
-    <div class="container phb">
+    <div class="hband"><div class="container phb">
       <Breadcrumbs crumbs={crumbs} />
       <header class="ph2">
         <div class="ph2p">
@@ -86,7 +86,7 @@ const schema = [
         </div>
         <div class="ph2i"><Photo img={d.cover} eager sizes="(min-width: 1024px) 500px, 100vw" /></div>
       </header>
-    </div>
+    </div></div>
 
     <div class="container art">
       {toc.length > 0 && (
@@ -163,10 +163,11 @@ const schema = [
 </BaseLayout>
 
 <style>
-  /* Header: text panel + cover */
+  /* Header: mist band to 48px below the hero, text left (5fr) + cover right (7fr) — v0 blog-article mockup */
+  .hband { background: var(--mist); padding-bottom: 48px; }
   .phb { padding-top: 28px; }
-  .ph2 { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
-  .ph2p { background: var(--mist); border: 1px solid var(--line); border-radius: var(--r-tile); padding: 48px 48px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .ph2 { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; min-height: 520px; }
+  .ph2p { padding: 16px 40px 8px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
   .meta { font-size: var(--small); color: var(--mut); }
   .h1-post { margin-top: 12px; line-height: 1.04; }
   .lead { margin-top: 18px; font-size: 21px; color: var(--mut); max-width: 560px; }
@@ -174,7 +175,7 @@ const schema = [
   .aname { font-weight: 600; }
   .ph2p :global(.avatar), .abox :global(.avatar) { width: 48px; height: 48px; border-radius: 50%; background: var(--line); flex: none; object-fit: cover; }
   .abox :global(.avatar.lg) { width: 64px; height: 64px; }
-  .ph2i { position: relative; min-height: 560px; border-radius: var(--r-tile); overflow: hidden; }
+  .ph2i { position: relative; min-height: 520px; border-radius: var(--r-tile); overflow: hidden; }
   .ph2i :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   /* Article column + TOC */
@@ -216,8 +217,8 @@ const schema = [
   .sgrid :global(h3) { font-size: 24px; }
 
   @media (max-width: 1023px) {
-    .ph2 { grid-template-columns: minmax(0, 1fr); }
-    .ph2i { min-height: 0; aspect-ratio: 4 / 5; order: -1; }
+    .ph2 { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .ph2i { min-height: 0; aspect-ratio: 4 / 5; }
     .ph2p { padding: 28px 24px; }
     .art { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .toc { display: none; }
@@ -226,6 +227,7 @@ const schema = [
   }
   @media (max-width: 767px) {
     .phb { padding-top: 20px; }
+    .ph2p { padding: 24px 0 8px; }
     .ph2i { aspect-ratio: 1 / 1; }
     .art { padding-top: 28px; padding-bottom: 56px; }
     .prose { font-size: 18px; }

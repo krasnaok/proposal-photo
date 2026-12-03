@@ -1,7 +1,6 @@
 ---
 // 404 (handoff static/404.html). Astro serves this with a real 404 status.
-// Copy: src/content/pages/404.json. The mockup's WhatsApp button is replaced by
-// "Plan my proposal" (SPEC 10.1: no WhatsApp, we answer by email).
+// Copy: src/content/pages/404.json. Main button calls the studio, as in the v0 mockup (V0404).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import page from '../content/pages/404.json';
 import { settings } from '../lib/data';
@@ -15,7 +14,7 @@ import { settings } from '../lib/data';
           <h1 class="title">{page.title}</h1>
           <p class="text">{page.text}</p>
           <div class="actions">
-            <a href="#plan" data-plan class="btn btn-primary">{page.cta}</a>
+            <a href={`tel:${settings.phone_e164}`} class="btn btn-primary">{page.cta.replace('{phone}', settings.phone)}</a>
             <a href={`mailto:${settings.email}`} class="link-strong">{settings.email}</a>
           </div>
           <nav aria-label={page.links_label} class="links">

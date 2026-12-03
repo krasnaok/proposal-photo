@@ -110,6 +110,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-03 — Pages checked against the v0 mockups (`design/v0/pages-v0/`) and aligned: article hero as a full-width mist band (text left, cover right), portfolio hero width, home guides heading size, legal title size, 404 main button calls the studio, help bands use the mockup copy ("Need help picking a spot?"). Note: in the mockup files, text without its own font falls back to Times 16px; that is a mockup artifact, the site keeps its body font — owner asked to match the mockups.
 - 2026-12-03 — v0 sells photo-only packages: the "Photo + setup" tab is hidden (`"hidden": true` in `packages.json`), setup mentions removed from the pricing and home copy. Setup data and `/setups/` stay for later — owner.
 
 - 2026-12-03 — `/portfolio/` is one page: a denser grid (4 columns, every 7th photo big), 18 photos first and a "Show more" button, no numbered pages (overrides SITE-V0 §4 "9 per page") — owner: a gallery reads better as one long page.

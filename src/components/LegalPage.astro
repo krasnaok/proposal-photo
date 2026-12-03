@@ -58,8 +58,8 @@ function inline(s: string): string {
 
 <style>
   .head { border-bottom: 1px solid var(--line); }
-  .head-in { padding-top: 28px; padding-bottom: 48px; }
-  .title { margin-top: 28px; font-size: var(--h1-page); line-height: 1.04; }
+  .head-in { padding-top: 28px; padding-bottom: 64px; }
+  .title { margin-top: 28px; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; }
   .lead { margin-top: 14px; font-size: 20px; color: var(--mut); max-width: var(--article); }
   .updated { margin-top: 18px; font-size: var(--small); color: var(--mut); }
   .art { padding-top: 16px; padding-bottom: 96px; display: grid; grid-template-columns: 220px minmax(0, 680px); gap: 72px; }

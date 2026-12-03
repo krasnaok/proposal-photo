@@ -159,7 +159,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   <!-- Guides (newest or pinned posts) -->
   {guides.length > 0 && (
     <section id="guides" class="container sec guides">
-      <div class="sec-head"><h2 class="h2-home">{guidesText.title}</h2><div class="head-links"><a href="/blog/" class="link-strong">{guidesText.all_link}</a><SliderArrows for="guides-row" label="guides" /></div></div>
+      <div class="sec-head"><h2 class="h2-faq">{guidesText.title}</h2><div class="head-links"><a href="/blog/" class="link-strong guides-all">{guidesText.all_link}</a><SliderArrows for="guides-row" label="guides" /></div></div>
       <div class="guides-row"><Slider id="guides-row" label={guidesText.title} perView={4} perViewTablet={2}>{guides.map((p) => <ArticleCard post={p} />)}</Slider></div>
     </section>
   )}
@@ -255,6 +255,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   .from .stars { color: var(--brass); letter-spacing: 1px; }
   .guides { padding-top: 0; }
   .guides-row { margin-top: 40px; }
+  .guides-all { font-size: 18px; }
 
   /* Next steps */
   .next { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px 80px; }
