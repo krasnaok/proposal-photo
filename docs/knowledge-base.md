@@ -111,6 +111,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-12-03 — All 23 demo blog posts deleted; the blog has only the 18 real articles from the old site — owner (demo texts were invented and confused the draft).
 - 2026-12-03 — Old service page `/services/professional-photographer-in-new-york-new-jersey-connecticut/` → 301 to home — owner; Search Console: 0 clicks, 8 impressions in 16 months, outdated prices.
 - 2026-12-03 — Old articles moved from the old site with their texts as published and their cover photos (`public/images/blog/`); pinned to home: Christmas 2026, Central Park fall/winter, how to find a proposal photographer (commercial guides, SPEC update 2 §5). Old portfolio gallery reused on `/portfolio/` without the 6 city-only shots and 4 review screenshots — owner asked to reuse the old site's photos.
 - 2026-12-03 — Home reaction video = YouTube `L1GzpBzSkxU` (youtube-nocookie), loaded only when the dialog opens. Portfolio shows the old site's gallery photos (photo only) until the shoots DB export.

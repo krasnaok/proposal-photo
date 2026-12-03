@@ -14,7 +14,7 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 | Pricing | `/pricing/` | built, placeholders to replace |
 | About | `/about/` (+ `/contact/` → `/about/#contact`) | built, placeholders to replace (photos, bio, photographers) |
 | Blog index | `/blog/`, `/blog/page/N/` | built, no category chips |
-| Blog posts | `/blog/{slug}/` | 18 old-site articles moved 2026-12-03 (same slugs, own cover photos); 23 demo posts (22 `draft: true`) |
+| Blog posts | `/blog/{slug}/` | 18 old-site articles moved 2026-12-03 (same slugs, own cover photos); the 23 demo posts were deleted 2026-12-03 |
 | Privacy / Terms | `/privacy/`, `/terms/` | built |
 | Thanks | `/thanks/` | built |
 | 404 | any unknown URL | built |
@@ -37,4 +37,5 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 - [x] Move the old `/services/` articles to `/blog/{same-slug}/` and add their 301s (2026-12-03).
 - [x] `/services/professional-photographer-in-new-york-new-jersey-connecticut/` → home (2026-12-03).
 - [ ] Portfolio: add month, couple and place to the photos (from the shoots database, status `pub`).
-- [ ] Decide which demo posts stay (most are `draft: true`); the old article texts are as on the old site — review them.
+- [x] Demo posts deleted (2026-12-03).
+- [ ] Owner reviews the old article texts (moved as published on the old site).
