@@ -24,8 +24,6 @@ blocks:
         alt: "Couple walking hand in hand under cherry blossoms"
       - src: /images/blog/gallery/magnolia-blossom.webp
         alt: "White magnolia blossom close up"
-      - src: /images/blog/gallery/pink-blossoms-portrait.webp
-        alt: "Woman among pink blossoms"
   - type: text
     md: |
       Concerned about the crowds? Don’t be. You’ll still manage to capture that perfect moment! Now, let’s go through the details.
@@ -47,16 +45,19 @@ blocks:
     h2: "CENTRAL PARK"
     md: |
       One of the most beautiful places to propose with a scenery of cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Picnic, rent a boat or just walking around you can get down on your knee and make a marriage proposal to your partner. Don’t forget to book a professional photographer to memorize this significant moment.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/pink-blossoms-portrait.webp
+        alt: "Woman among pink blossoms"
+      - src: /images/blog/gallery/magnolia-portrait.webp
+        alt: "Woman smiling behind magnolia flowers"
+  - type: text
+    md: |
       On the Central Park website, there is also a [**map**](https://www.centralpark.com/things-to-do/attractions/map-of-cherry-blossom-trees-in-central-park/#page=1) that can be used to find cherry trees. The main advantages of the park are its size and no need to pay for entrance.
   - type: photos
     items:
-      - src: /images/blog/gallery/magnolia-portrait.webp
-        alt: "Woman smiling behind magnolia flowers"
-      - src: /images/blog/gallery/cherry-blossom-embrace.webp
-        alt: "Couple in wedding clothes embracing under cherry blossoms"
-      - src: /images/blog/gallery/white-blossoms-portrait.webp
-        alt: "Woman looking up under white cherry blossoms"
+      - src: /images/blog/gallery/cherry-petals-bouquet.webp
+        alt: "Couple with a bouquet under falling cherry petals"
   - type: text
     id: here-are-the-spots-where-you-can-find-ch
     h2: "Here are the spots where you can find Cherry trees:"
@@ -72,18 +73,21 @@ blocks:
     h2: "NEW YORK BOTANICAL GARDEN"
     md: |
       In the Bronx, the New York Botanical Garden boasts over 200 cherry trees, featuring a picturesque line of pink weeping cherry trees near the Enid A. Haupt Conservatory.
+
+      Just imagine, you and your other half having romantic picnic surrounded with beautiful trees. She will definitely say “Yes!”. Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
   - type: photos
     items:
-      - src: /images/blog/gallery/cherry-petals-bouquet.webp
-        alt: "Couple with a bouquet under falling cherry petals"
-  - type: text
-    md: |
-      Just imagine, you and your other half having romantic picnic surrounded with beautiful trees. She will definitely say “Yes!”. Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
+      - src: /images/blog/gallery/cherry-blossom-embrace.webp
+        alt: "Couple in wedding clothes embracing under cherry blossoms"
+      - src: /images/blog/gallery/white-blossoms-portrait.webp
+        alt: "Woman looking up under white cherry blossoms"
   - type: text
     id: green-wood-cemetery-spooky-or-romantic
     h2: "GREEN-WOOD CEMETERY (Spooky or Romantic?)"
     md: |
       The historic Green-Wood Cemetery… It may sound creepy, but it’s not! It is home to over 170 cherry blossom trees, which look particularly luxurious against the somber backdrop of gray mausoleums.
+
+      If you are looking for something unique and with less crowds, this is it! It’s a great place to choose when looking to do secret proposal (photographer can hide behind the trees), or to do a couple photoshoot when you can propose to your partner.
   - type: photos
     items:
       - src: /images/blog/gallery/cherry-blossom-forehead-kiss.webp
@@ -92,8 +96,6 @@ blocks:
         alt: "Couple standing under a blooming cherry tree"
   - type: text
     md: |
-      If you are looking for something unique and with less crowds, this is it! It’s a great place to choose when looking to do secret proposal (photographer can hide behind the trees), or to do a couple photoshoot when you can propose to your partner.
-
       One day, in two decades, when sharing photos from the day of your marriage proposal, your children or friends will be very surprised that it’s happened in the cemetery. How exotic, right?
 
       [**Here**](https://gothamtogo.com/spring-in-full-swing-at-green-wood-cemetery-new-york-city-parks/) is the information on Cherry Blossom in Green-Wood Cemetery.

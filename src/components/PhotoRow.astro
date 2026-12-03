@@ -16,11 +16,11 @@ const single = items.length === 1;
 const vertical = single && isPortrait(items[0].src);
 const sizes = single
   ? vertical
-    ? '(max-width: 767px) 50vw, 335px'
-    : '(max-width: 767px) 100vw, 680px'
+    ? '(max-width: 767px) 50vw, 345px'
+    : '(max-width: 767px) 100vw, 700px'
   : items.length === 2
-    ? '(max-width: 767px) 50vw, 335px'
-    : '(max-width: 767px) 33vw, 220px';
+    ? '(max-width: 767px) 50vw, 345px'
+    : '(max-width: 767px) 33vw, 227px';
 // Never cropped: drop the focal point (object-position only matters when cropping).
 const img = (p: Image) => ({ src: p.src, alt: p.alt });
 ---

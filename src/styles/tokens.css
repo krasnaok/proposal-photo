@@ -55,7 +55,7 @@
   /* Grid */
   --container: 1200px;
   --gutter: 24px;
-  --article: 680px;
+  --article: 700px; /* blog post text column (owner 2026-12-03) */
   --gap-photo: 10px;
   --header-h: 73px;
 

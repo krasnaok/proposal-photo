@@ -26,6 +26,12 @@ blocks:
       The **2026 Rockefeller Center Christmas Tree Lighting takes place on December 2**, making early December through Christmas a particularly beautiful time for a holiday proposal.
 
       **Photography tip:** Rockefeller Center gets extremely crowded during the holidays. Plan your proposal early in the morning or later in the evening on a weekday. A professional NYC proposal photographer can help you choose the best angle to capture the tree and your partner’s reaction.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/courtyard-christmas-tree-proposal.webp
+        alt: "Proposal at night under a large lit Christmas tree in a courtyard"
+      - src: /images/blog/gallery/rockefeller-tree-couple.webp
+        alt: "Couple hugging in front of the Rockefeller Center Christmas tree"
   - type: text
     id: 2-central-park-a-romantic-and-intimate-c
     h2: "2. Central Park – A Romantic and Intimate Christmas Proposal"
@@ -35,14 +41,6 @@ blocks:
       Bow Bridge, Bethesda Terrace, and Gapstow Bridge are among the most romantic proposal locations in Central Park. Even without snow, the park’s winter scenery creates a beautiful backdrop for engagement photos.
 
       **Photography tip:** Gapstow Bridge is especially picturesque in winter, with views of the Manhattan skyline. For a quieter proposal, consider a weekday morning.
-  - type: photos
-    items:
-      - src: /images/blog/gallery/courtyard-christmas-tree-proposal.webp
-        alt: "Proposal at night under a large lit Christmas tree in a courtyard"
-      - src: /images/blog/gallery/rockefeller-tree-couple.webp
-        alt: "Couple hugging in front of the Rockefeller Center Christmas tree"
-      - src: /images/blog/gallery/rockefeller-rink-proposal.webp
-        alt: "Man on one knee on the ice rink under the Rockefeller Center tree"
   - type: text
     id: 3-bryant-park-winter-village-a-cozy-holi
     h2: "3. Bryant Park Winter Village – A Cozy Holiday Proposal"
@@ -54,6 +52,10 @@ blocks:
       You can plan a romantic walk through the Christmas market, enjoy hot chocolate together, and surprise your partner with a proposal near the beautifully decorated rink.
 
       **Photography tip:** Schedule your Bryant Park proposal around sunset or shortly afterward, when the holiday lights begin to stand out against the evening sky.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/holiday-lights-couple.webp
+        alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     id: 4-dumbo-and-brooklyn-bridge-park-christm
     h2: "4. DUMBO and Brooklyn Bridge Park – Christmas with a Skyline View"
@@ -63,10 +65,6 @@ blocks:
       The Manhattan skyline, Brooklyn Bridge, and East River create a cinematic setting for a surprise marriage proposal. While this area doesn’t have the same Christmas decorations as Midtown, its waterfront views make it one of the most beautiful places to propose in NYC during winter.
 
       **Photography tip:** Consider proposing at Pebble Beach or along the Brooklyn waterfront around sunset. The skyline looks especially romantic during blue hour, when the city lights begin to glow.
-  - type: photos
-    items:
-      - src: /images/blog/gallery/holiday-lights-couple.webp
-        alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     id: 5-fifth-avenue-a-proposal-surrounded-by
     h2: "5. Fifth Avenue – A Proposal Surrounded by Christmas Lights"
@@ -81,7 +79,14 @@ blocks:
     h2: "6. A Private NYC Rooftop – A Christmas Proposal with a View"
     md: |
       If you’re looking for something more intimate or luxurious, a private rooftop overlooking Manhattan can be an unforgettable setting.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rockefeller-rink-proposal.webp
+        alt: "Man on one knee on the ice rink under the Rockefeller Center tree"
+      - src: /images/blog/gallery/winter-hats-ring.webp
+        alt: "Couple in winter hats looking at the engagement ring"
+  - type: text
+    md: |
       Imagine proposing with the Empire State Building or the illuminated city skyline behind you. We can arrange flowers, candles or LED lights, and a personalized message to create a truly memorable experience.
 
       Private rooftop proposals are particularly appealing to couples who want beautiful photographs without crowds.
@@ -98,10 +103,10 @@ blocks:
       For more privacy and better photographs, weekday mornings are generally preferable at popular locations. If Christmas lights are essential to your proposal, choose an evening and plan for larger crowds.
   - type: photos
     items:
-      - src: /images/blog/gallery/winter-hats-ring.webp
-        alt: "Couple in winter hats looking at the engagement ring"
       - src: /images/blog/gallery/ring-christmas-tree.webp
         alt: "Engagement ring held up in front of a Christmas tree"
+      - src: /images/blog/gallery/bench-christmas-wreath.webp
+        alt: "Couple on a bench under a Christmas wreath with a red bow"
   - type: text
     id: tips-for-planning-a-surprise-christmas-p
     h2: "Tips for Planning a Surprise Christmas Proposal in NYC"
@@ -122,12 +127,6 @@ blocks:
       At **Proposal.photo**, we specialize in surprise proposals and engagement photography in New York City. Whether you’re planning a Rockefeller Center Christmas proposal, a romantic moment in Central Park, or a private rooftop experience, we can help you coordinate the perfect moment and capture it naturally.
 
       **Planning to propose in NYC this Christmas?**[**Contact Proposal.photo**](/about/#contact)**to book your proposal photographer and start planning your unforgettable moment.**
-  - type: photos
-    items:
-      - src: /images/blog/gallery/bench-christmas-wreath.webp
-        alt: "Couple on a bench under a Christmas wreath with a red bow"
-      - src: /images/blog/gallery/rockefeller-tree-proposal.webp
-        alt: "Man kneeling in front of the Rockefeller Center Christmas tree"
   - type: text
     id: frequently-asked-questions-about-christm
     h2: "Frequently Asked Questions About Christmas Proposals in NYC"
@@ -135,6 +134,10 @@ blocks:
       **Where is the best place to propose in NYC at Christmas?**
 
       Rockefeller Center is the most iconic choice for a Christmas proposal, while Central Park offers a more intimate atmosphere. Bryant Park is another excellent option for couples who love holiday lights and festive markets.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rockefeller-tree-proposal.webp
+        alt: "Man kneeling in front of the Rockefeller Center Christmas tree"
   - type: text
     id: can-you-propose-in-front-of-the-rockefel
     h2: "Can you propose in front of the Rockefeller Center Christmas Tree?"

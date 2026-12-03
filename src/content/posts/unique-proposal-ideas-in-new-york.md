@@ -19,8 +19,6 @@ blocks:
         alt: "Couple close together at night with warm lights behind"
       - src: /images/blog/gallery/lanterns-night-hug.webp
         alt: "Couple hugging at night by a torch"
-      - src: /images/blog/gallery/night-ring-kiss.webp
-        alt: "Couple kissing at night, the ring in focus"
   - type: text
     id: the-moment-before-the-moment
     h2: "The Moment Before the Moment"
@@ -35,38 +33,42 @@ blocks:
     h2: "Freezing Something You Can’t Repeat"
     md: |
       What people want today isn’t just the proposal. It’s the ability to relive it. A good proposal photographer in NYC doesn’t just take pictures — they understand timing. They stay invisible until the exact second matters. They capture the hesitation, the surprise, the shift in expression when everything clicks. Later, those photos become more than images. They become proof that the moment was real — not rushed, not staged. It was yours.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/night-ring-kiss.webp
+        alt: "Couple kissing at night, the ring in focus"
+      - src: /images/blog/gallery/night-hand-kiss.webp
+        alt: "Man kissing her hand at night"
   - type: text
     id: when-decoration-becomes-emotion
     h2: "When Decoration Becomes Emotion"
     md: |
       Decorations used to be extra. Now, they’re part of the story. But the difference is subtle. It’s not about filling a space — it’s about shaping a feeling. A candle path. A quiet rooftop. A simple floral setup that feels like it belongs there. The best NYC proposal setups don’t scream for attention. They create a mood you step into without even realizing it.
-  - type: photos
-    items:
-      - src: /images/blog/gallery/night-hand-kiss.webp
-        alt: "Man kissing her hand at night"
-      - src: /images/blog/gallery/night-embrace-torch.webp
-        alt: "Couple embracing at night by a torch"
-      - src: /images/blog/gallery/night-pointing-sky.webp
-        alt: "Couple at night pointing at the sky"
   - type: text
     id: the-city-as-your-backdrop
     h2: "The City as Your Backdrop"
     md: |
       New York gives you contrast in a way no other place can. Central Park. Rooftops. DUMBO. Hidden corners you’d never notice unless someone showed you. Each location becomes part of your story. That’s what makes it unique — not just where you propose, but how it reflects you.
-  - type: text
-    id: what-people-are-really-searching-for
-    h2: "What People Are Really Searching For"
-    md: |
-      When someone types “best proposal ideas in NYC,” they’re not looking for something flashy. They’re asking: How do I make this feel real? How do I make it unforgettable without making it awkward? How do I create something beautiful that still feels like us? And the answer is almost always the same: Simplicity done right.
   - type: photos
     items:
       - src: /images/blog/gallery/night-lanterns-hands.webp
         alt: "Couple holding hands under floating lights at night"
   - type: text
+    id: what-people-are-really-searching-for
+    h2: "What People Are Really Searching For"
+    md: |
+      When someone types “best proposal ideas in NYC,” they’re not looking for something flashy. They’re asking: How do I make this feel real? How do I make it unforgettable without making it awkward? How do I create something beautiful that still feels like us? And the answer is almost always the same: Simplicity done right.
+  - type: text
     id: in-the-end-it-s-not-about-the-proposal
     h2: "In the End, It’s Not About the Proposal"
     md: |
       It’s about the pause in the middle of a fast-moving city. It’s about creating a moment where everything fades out — noise, traffic, time — and there’s just one question, one answer, one memory. New York doesn’t make proposals special. It just gives you the perfect place to make them yours.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/night-embrace-torch.webp
+        alt: "Couple embracing at night by a torch"
+      - src: /images/blog/gallery/night-pointing-sky.webp
+        alt: "Couple at night pointing at the sky"
   - type: text
     id: let-s-create-your-moment
     h2: "Let’s Create Your Moment"
