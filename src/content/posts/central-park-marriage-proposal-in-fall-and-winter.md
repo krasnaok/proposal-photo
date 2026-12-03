@@ -20,13 +20,9 @@ blocks:
     items:
       - src: /images/blog/gallery/bow-bridge-proposal.webp
         alt: "Man kneeling by Bow Bridge in Central Park"
-      - src: /images/blog/gallery/couple-golden-light.webp
-        alt: "Two men smiling together in warm evening light"
   - type: text
     md: |
       Winter is another story. The park gets calm. Sometimes, even silent. Occasional snow on the ground or on the trees creates a feeling of a private world, even in the middle of New York City. If it is cloudy, the light is soft and flattering for photos. If it is sunny, everything sparkles. Dress warm, get a hot chocolate and enjoy the park resembling those childhood movie ‘Home Alone’. Just imagine it’s her dream to get proposed to during that Christmas time magic.
-
-      Both seasons make the marriage proposal feel more personal. This moment is meant for just the two of you. Of course, there are small things to plan for. If you are thinking of hiring a photographer, check the weather for rain and wind. If it’s not sunny on the day you planned to propose, that’s fine, the light is still perfect (the sun won’t shine straight to your face while you’re saying very important words). In winter, dress warmly and choose a spot that is easy to reach without walking far in the cold. Bring hand warmers, a cup of coffee, and positive energy. Usually, the light looks best in early mornings and late afternoons.
   - type: photos
     items:
       - src: /images/blog/gallery/autumn-couple-seated.webp
@@ -35,8 +31,15 @@ blocks:
         alt: "Proposal by the Central Park lake with the San Remo towers behind"
   - type: text
     md: |
-      But the magic is already there. The city slows down a little. The colors feel richer. The air is fresh and calm. The season itself brings a kind of softness that makes you want to hold the person you love just a little closer.
+      Both seasons make the marriage proposal feel more personal. This moment is meant for just the two of you. Of course, there are small things to plan for. If you are thinking of hiring a photographer, check the weather for rain and wind. If it’s not sunny on the day you planned to propose, that’s fine, the light is still perfect (the sun won’t shine straight to your face while you’re saying very important words). In winter, dress warmly and choose a spot that is easy to reach without walking far in the cold. Bring hand warmers, a cup of coffee, and positive energy. Usually, the light looks best in early mornings and late afternoons.
 
+      But the magic is already there. The city slows down a little. The colors feel richer. The air is fresh and calm. The season itself brings a kind of softness that makes you want to hold the person you love just a little closer.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/couple-golden-light.webp
+        alt: "Two men smiling together in warm evening light"
+  - type: text
+    md: |
       A fall or winter proposal in Central Park feels real. It feels like New York in its most honest, intimate form. Not staged. Not forced. Just the two of you in your own moment, with the park quietly wrapping around you.
 
       It’s not just about getting down on one knee. It’s about the look in their eyes, the surprise, the laughter, the hands shaking a little. That’s the part you remember forever.

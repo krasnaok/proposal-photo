@@ -15,20 +15,23 @@ blocks:
       Planning to pop a question on busy streets of New York City?! It is an exciting yet nerve-wracking experience, especially when it involves crowds staring at you. As a professional photographer, I’ve witnessed countless public proposals, each with unique charm and challenges.
 
       I would love to share with you some tips to ensure your public proposal goes smoothly and becomes a cherished memory for both of you. Read further.
-  - type: text
-    id: 1-choose-the-right-location
-    h2: "1. Choose the Right Location"
-    md: |
-      It’s important to choose the perfect spot. Think about places that hold special meaning for both of you. It could be the park where you had your first picnic date, a landmark where you visit first time together, or a scenic viewpoint. There are some public proposal locations can be used, such as:
   - type: photos
     items:
       - src: /images/blog/gallery/empire-state-deck-proposal.webp
         alt: "Man on one knee on a glass observation deck, the Empire State Building behind"
   - type: text
+    id: 1-choose-the-right-location
+    h2: "1. Choose the Right Location"
     md: |
+      It’s important to choose the perfect spot. Think about places that hold special meaning for both of you. It could be the park where you had your first picnic date, a landmark where you visit first time together, or a scenic viewpoint. There are some public proposal locations can be used, such as:
+
       Central Park, overflowing with beautiful spots, and sometimes these spots are not crowded. Close to the park is the Roof Garden at the Met.
 
       The Brooklyn Bridge, the top of the Empire State Building, the Top of the Rock or the Edge.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/central-park-rowboat-proposal.webp
+        alt: "Proposal in a rowboat on the Central Park lake"
   - type: text
     id: 2-timing
     h2: "2. Timing"
@@ -41,8 +44,6 @@ blocks:
       Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have a tremendous experience in proposal photography and planning services.
   - type: photos
     items:
-      - src: /images/blog/gallery/central-park-rowboat-proposal.webp
-        alt: "Proposal in a rowboat on the Central Park lake"
       - src: /images/blog/gallery/night-skyline-candles-setup.webp
         alt: "Couple at night by a candle setup with the Manhattan skyline behind"
   - type: text
@@ -50,22 +51,24 @@ blocks:
     h2: "4. Prepare for the Unexpected"
     md: |
       Public places can be unpredictable, especially in New York. From weather changes to unexpected crowds, it’s essential to have a backup plan. Scout the location beforehand and identify alternative spots nearby. This ensures that even if something goes awry, you have a plan B.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rooftop-empire-state-proposal.webp
+        alt: "Man kneeling on a rooftop terrace with the Empire State Building in view"
   - type: text
     id: 5-keep-it-personal
     h2: "5. Keep It Personal"
     md: |
       While public proposals can be grand, it’s important to keep the moment personal and meaningful. Incorporate elements that reflect your relationship. It could be a favorite song, a special message, a letter, or even involving close friends and family secretly.
-  - type: photos
-    items:
-      - src: /images/blog/gallery/rooftop-empire-state-proposal.webp
-        alt: "Man kneeling on a rooftop terrace with the Empire State Building in view"
-      - src: /images/blog/gallery/holiday-lights-couple.webp
-        alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     id: 6-stay-calm
     h2: "6. Stay Calm"
     md: |
       Proposing in a public setting can be very stressful, but it’s important to stay calm. Focus on your partner and the moment rather than the people around you. Remember, in this moment it is only you and your other half and all this is about your love story.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/holiday-lights-couple.webp
+        alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     id: 7-celebration
     h2: "7. Celebration"
@@ -76,15 +79,15 @@ blocks:
     h2: "Public Proposal Checklist:"
     md: |
       **Choose a meaningful location.**
-  - type: photos
-    items:
-      - src: /images/blog/gallery/bow-bridge-proposal.webp
-        alt: "Man kneeling by Bow Bridge in Central Park"
   - type: text
     id: plan-the-timing-to-avoid-crowds
     h2: "Plan the timing to avoid crowds."
     md: |
       **[Hire a secret photographer](/about/#contact).**
+  - type: photos
+    items:
+      - src: /images/blog/gallery/bow-bridge-proposal.webp
+        alt: "Man kneeling by Bow Bridge in Central Park"
   - type: text
     id: have-a-backup-plan-for-unexpected-change
     h2: "Have a backup plan for unexpected changes."

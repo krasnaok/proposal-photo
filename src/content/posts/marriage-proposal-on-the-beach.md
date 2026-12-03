@@ -19,6 +19,10 @@ blocks:
       There are many ways to make a marriage proposal in such a romantic setting.
 
       Read further and we’ll share the ideas for classic and romantic Beach Proposal.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/beach-proposal-bw.webp
+        alt: "Black and white photo of a man kneeling on the beach"
   - type: text
     id: picnic
     h2: "Picnic"
@@ -26,18 +30,17 @@ blocks:
       This scenario involves organizing a romantic picnic on the beach. First, the day before the proposal come to the beach and find the best scenic spot for a picnic. On the day of a marriage proposal, bring a setup, such as light snacks such as wine or champagne, cheese, and fruits (prepared in advance). After pouring a drink and having a little snack, tell your partner how you see your future together. Take a ring box from the bottom of the picnic basket and place it on the blanket in front of her. Tell her how you feel about her, about your dreams of a life together, and ask the main question, “Will you marry me?”
 
       The romantic picnic on the beach can also be organized by our team of professional event planners. Just leave us a [message](/about/#contact) and we will get back to you!
-  - type: photos
-    items:
-      - src: /images/blog/gallery/beach-proposal-bw.webp
-        alt: "Black and white photo of a man kneeling on the beach"
-      - src: /images/blog/gallery/beach-picnic-couple.webp
-        alt: "Couple at a beach picnic with letters and champagne"
   - type: text
     id: marry-me-is-laid-out-in-stones-or-shells
     h2: "“Marry Me” is laid out in stones or shells on the sand."
     md: |
       Imagine you and your partner are walking hand in hand along the beach, listening to the sound of the waves and the wind. After a little while, you come to a spot where there is a message written in the sand. You pretend that you have never seen this message before, even though you wrote it just a few hours earlier. Choose a location beyond the reach of the tide. Ask your significant other to read the message, and when they do, take the ring box out of your pocket to propose.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/beach-picnic-couple.webp
+        alt: "Couple at a beach picnic with letters and champagne"
+  - type: text
+    md: |
       The photographer usually arrives earlier to check the spot and the light. All you need to do just follow the plan, be in the moment with your partner, and enjoy the process.
   - type: text
     id: stand-on-one-knee
@@ -52,13 +55,15 @@ blocks:
     items:
       - src: /images/blog/gallery/beach-kiss.webp
         alt: "Couple kissing on the beach by the waves"
-      - src: /images/blog/gallery/beach-blanket-toast.webp
-        alt: "Couple with champagne on a beach blanket"
   - type: text
     id: message-in-a-bottle
     h2: "Message in a bottle"
     md: |
       Invite your partner on a beach picnic under the pretense of a date. When you arrive, settle in comfortably, open a bottle of champagne, and after a few sips, pretend to notice something along the shoreline. Decide to approach and take a closer look. Seize the opportunity to pull out a small bottle from your pocket containing a letter with your proposal. Hand the bottle to your partner, asking them to open it and read the note inside. As they do so, take the ring out of your pocket. Once your partner realizes what’s happening, do the asking.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/beach-blanket-toast.webp
+        alt: "Couple with champagne on a beach blanket"
   - type: text
     id: treasure-hunt
     h2: "Treasure Hunt"
@@ -66,19 +71,19 @@ blocks:
       If you want to make a proposal that truly matches the setting, consider placing the engagement ring in a small treasure chest and burying it in the sand in a secluded area of the beach. It’s best to ask a friend to do this and keep an eye on the spot until you arrive. Make sure the edge of the treasure chest sticks out a little from the ground so you can notice it and ask your partner what she thinks of it. Suggest she dig it out of the sand and open it. When she finds the ring, tell her that she is your true treasure, and then propose to her.
 
       The professional photographer will capture the moments of pure emotion between you and your partner when the treasure is found or the letter is read.
-  - type: photos
-    items:
-      - src: /images/blog/gallery/boat-sunset-proposal-2.webp
-        alt: "Man on one knee on a boat at sunset"
-  - type: text
-    md: |
+
       Having a professional photographer is essential for capturing the essence of your secret proposal. Their expertise ensures that every heartfelt moment is preserved beautifully and candidly. Let’s talk what are key requests to make when hiring a photographer:
 
       - **Discreet Positioning**: Our photographers know how to remain unnoticed to keep the element of surprise.
       - **Timing**: We will guide you through our timing plan before the proposal.
       - **Photos**: You will get a mix of candid and posed shots that capture genuine emotions and a romantic setting.
       - **Post-Proposal Session:** After the proposal, the photographer will do a photo session to capture your happiness and any celebratory moments.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/boat-sunset-proposal-2.webp
+        alt: "Man on one knee on a boat at sunset"
+  - type: text
+    md: |
       Having a professional photographer is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends.
   - type: text
     id: final-thoughts

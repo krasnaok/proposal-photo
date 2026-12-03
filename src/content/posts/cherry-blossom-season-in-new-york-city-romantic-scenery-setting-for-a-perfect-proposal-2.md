@@ -18,10 +18,6 @@ blocks:
       Back in 1912 Japan gifted cherry trees seeds to the people of United States as a symbol of friendship.
 
       The pink-blossomed Okame cherry trees start to flower around mid-to-late March. However, the ones that capture my heart are the Yoshino cherry trees, with their white to pale pink blooms, and the opulent pink Kwanzan cherry trees, typically flourishing in April.
-
-      Concerned about the crowds? Don’t be. You’ll still manage to capture that perfect moment! Now, let’s go through the details.
-
-      **Here are our top four picks for marriage proposal amidst the beauty of cherry blossoms:**
   - type: photos
     items:
       - src: /images/blog/gallery/cherry-blossom-walk.webp
@@ -30,6 +26,11 @@ blocks:
         alt: "White magnolia blossom close up"
       - src: /images/blog/gallery/pink-blossoms-portrait.webp
         alt: "Woman among pink blossoms"
+  - type: text
+    md: |
+      Concerned about the crowds? Don’t be. You’ll still manage to capture that perfect moment! Now, let’s go through the details.
+
+      **Here are our top four picks for marriage proposal amidst the beauty of cherry blossoms:**
   - type: text
     id: brooklyn-botanic-garden
     h2: "BROOKLYN BOTANIC GARDEN"
@@ -41,8 +42,6 @@ blocks:
     items:
       - src: /images/blog/gallery/pink-cherry-blossoms.webp
         alt: "Pink cherry blossoms close up"
-      - src: /images/blog/gallery/cherry-petals-bouquet.webp
-        alt: "Couple with a bouquet under falling cherry petals"
   - type: text
     id: central-park
     h2: "CENTRAL PARK"
@@ -73,7 +72,12 @@ blocks:
     h2: "NEW YORK BOTANICAL GARDEN"
     md: |
       In the Bronx, the New York Botanical Garden boasts over 200 cherry trees, featuring a picturesque line of pink weeping cherry trees near the Enid A. Haupt Conservatory.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/cherry-petals-bouquet.webp
+        alt: "Couple with a bouquet under falling cherry petals"
+  - type: text
+    md: |
       Just imagine, you and your other half having romantic picnic surrounded with beautiful trees. She will definitely say “Yes!”. Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
   - type: text
     id: green-wood-cemetery-spooky-or-romantic
