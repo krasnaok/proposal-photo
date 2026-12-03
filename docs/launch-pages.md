@@ -10,7 +10,7 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 | Page | URL | Status now |
 |---|---|---|
 | Home | `/` | built to the V0Home mockup, placeholders to replace |
-| Portfolio | `/portfolio/`, `/portfolio/page/N/` | built 2026-12-03; 62 photos from the old site's portfolio gallery (`src/content/portfolio.json`, photo only — add month, names, place when known) |
+| Portfolio | `/portfolio/` (one page: 18 photos, then "Show more") | built 2026-12-03; 62 photos from the old site's portfolio gallery (`src/content/portfolio.json`, photo only — add month, names, place when known) |
 | Pricing | `/pricing/` | built, placeholders to replace |
 | About | `/about/` (+ `/contact/` → `/about/#contact`) | built, placeholders to replace (photos, bio, photographers) |
 | Blog index | `/blog/`, `/blog/page/N/` | built, no category chips |

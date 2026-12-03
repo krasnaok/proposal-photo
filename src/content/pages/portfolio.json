@@ -1,7 +1,6 @@
 {
   "seo": {
     "title": "Proposal Photography Portfolio in New York · proposal.photo",
-    "title_paged": "Portfolio, page {page} · proposal.photo",
     "description": "Real secret proposals we planned and photographed in New York, from Bow Bridge and Bethesda Terrace in Central Park to piers and private rooftops."
   },
   "crumb": "Portfolio",
@@ -13,5 +12,6 @@
     "title": "Need help picking a spot?",
     "text": "Tell us your date and what you have in mind. We’ll suggest 2–3 places for free.",
     "button": "Find a proposal spot"
-  }
+  },
+  "more": "Show more"
 }

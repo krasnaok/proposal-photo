@@ -108,8 +108,8 @@ export const portfolio = z
   })
   .parse(portfolioRaw).shoots;
 export type Shoot = (typeof portfolio)[number];
-export const PORTFOLIO_PER_PAGE = 9;
-export const portfolioPages = () => Math.max(1, Math.ceil(portfolio.length / PORTFOLIO_PER_PAGE));
+/** /portfolio/ shows this many photos first; "Show more" reveals the next batch. */
+export const PORTFOLIO_BATCH = 18;
 
 /** Replaces {name} placeholders in data strings. */
 export const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);
