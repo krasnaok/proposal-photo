@@ -123,7 +123,7 @@ New ideas go here with a date and one line on why.
 | Simple inquiry viewer (list of D1 inquiries) | 2026-11-29 | For now: Cloudflare → D1 → Explore Data |
 | Telegram inquiries to group chats instead of the owner's DM | 2026-11-29 | Code already supports several chats: add the bot to each group, put the group ids (with the minus) into `TELEGRAM_CHAT_ID`, comma-separated |
 | Photographer portfolio pages `/photographers/{name}/` | 2026-12-02 | Owner's idea. Each story shows "Photographed by {name}" with a link to the photographer's page. The page: about the photographer, number of shoots, and all their stories below. Used to send a client a link to one photographer's work. Needs a `photographer` field on stories (+ photographer profiles; check reuse of `authors`) |
-
+| Square corners on photos and blocks | 2026-12-03 | Owner, to consider: rounded corners on every photo feel like an "AI template". Proposal: 0 radius on all photos (posts, covers, portfolio, blog and review cards, area tiles) and on bands/price cards; keep 6 px on buttons and form fields. One change in `src/styles/tokens.css` (`--r-card`, `--r-tile`, `--r-band`) |
 ---
 
 ## TODO-DATA (what's missing from the owner)
