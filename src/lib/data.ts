@@ -50,10 +50,12 @@ const pkgSchema = z.object({
 export type Package = z.infer<typeof pkgSchema>;
 export const packagesData = z
   .object({
-    tabs: z.array(z.object({ id: z.string(), label: z.string(), sub: z.string(), group: z.string(), price_prefix: z.string(), note: z.string().default('') })),
+    tabs: z.array(z.object({ id: z.string(), label: z.string(), sub: z.string(), group: z.string(), price_prefix: z.string(), note: z.string().default(''), hidden: z.boolean().default(false) })),
     packages: z.array(pkgSchema),
   })
   .parse(packagesRaw);
+/** Tabs shown in the pricing calculator (`hidden: true` in packages.json keeps a tab off the site). */
+export const visibleTabs = packagesData.tabs.filter((t) => !t.hidden);
 export const packagesIn = (tab: string) => packagesData.packages.filter((p) => p.tab === tab);
 
 export const extras = z

@@ -29,7 +29,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 | What | Where |
 |---|---|
 | Design source for site v0 (spec, SPEC update 2, content DB handoff, HTML export of every v0 mockup) | `design/v0/` — `SITE-V0.md` is the v0 build spec; `pages-v0/*.html` are the mockups |
-| Packages and prices (single source, "From $…" is computed) / extras | `src/content/packages.json` / `src/content/extras.json` (an extra in a package's `included_extras` shows "included") |
+| Packages and prices (single source, "From $…" is computed) / extras | `src/content/packages.json` / `src/content/extras.json` (an extra in a package's `included_extras` shows "included"; a tab with `"hidden": true` is left out of the calculator, and with one tab there is no tab switcher) |
 | Portfolio cards (`/portfolio/`, blog and thanks rows; not links in v0) | `src/content/portfolio.json` (photos from the old site's gallery; month/couple/place optional, later from the shoots DB, status `pub`) → `portfolio` in `src/lib/data.ts`; photos in `public/images/portfolio/` |
 | Photographers (cards on /about/, later `/photographers/<slug>/`) | `src/content/photographers/*.json`; stories link to them with `photographer` |
 | "Behind the camera" years counter | `src/lib/years.mjs` (grows on January 31, New York time; computed at build) |
@@ -110,6 +110,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-03 — v0 sells photo-only packages: the "Photo + setup" tab is hidden (`"hidden": true` in `packages.json`), setup mentions removed from the pricing and home copy. Setup data and `/setups/` stay for later — owner.
 
 - 2026-12-03 — `/portfolio/` is one page: a denser grid (4 columns, every 7th photo big), 18 photos first and a "Show more" button, no numbered pages (overrides SITE-V0 §4 "9 per page") — owner: a gallery reads better as one long page.
 - 2026-12-03 — All 23 demo blog posts deleted; the blog has only the 18 real articles from the old site — owner (demo texts were invented and confused the draft).

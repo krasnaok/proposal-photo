@@ -13,6 +13,7 @@
       "label": "Photo + setup",
       "sub": "Decor-friendly locations",
       "group": "Setup",
+      "hidden": true,
       "price_prefix": "from",
       "note": "Prices depend on the location. We confirm yours in the plan."
     }

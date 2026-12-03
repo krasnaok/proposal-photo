@@ -1,6 +1,6 @@
 ---
 // Packages calculator V3 (home and /pricing/), SPEC update 2 §3:
-// - Photo only / Photo + setup tabs; 3 cards on desktop, tier picker + one card ≤1023 px.
+// - Photo only / Photo + setup tabs (a tab with `hidden: true` is skipped; with one tab left there is no switcher); 3 cards on desktop, tier picker + one card ≤1023 px.
 // - Clicking a card selects it (green ring, dark button). Best Seller always has the brass frame.
 // - Every card has its own "Add extras" switches. The set of extras is shared: switching one on
 //   in any card counts in all three prices and selects that card. Extra prices can differ per
@@ -8,7 +8,7 @@
 // - Emits `pk:change` on window with the current tab's selected package (for the /pricing/ sum bar).
 // Prices come from src/content/packages.json and extras.json only.
 import Icon from './Icon.astro';
-import { packagesData, packagesIn, extras, extraPrice, money, rich } from '../lib/data';
+import { visibleTabs, packagesIn, extras, extraPrice, money, rich } from '../lib/data';
 
 interface Props {
   title: string;
@@ -23,7 +23,7 @@ interface Props {
 }
 const p = Astro.props;
 const Title = p.as ?? 'h2';
-const tabs = packagesData.tabs;
+const tabs = visibleTabs;
 ---
 
 <div class="pk" data-pk data-tab={tabs[0].id}>
@@ -32,14 +32,14 @@ const tabs = packagesData.tabs;
       <Title class={p.titleClass ?? 'pk-title'}>{p.title}</Title>
       {p.lead && <p class="muted lead">{p.lead}</p>}
     </div>
-    <div class="seg-wrap">
+    {tabs.length > 1 && <div class="seg-wrap">
       <div role="tablist" aria-label="Package type" class="seg">
         {tabs.map((t, i) => (
           <button type="button" role="tab" aria-selected={String(i === 0)} data-pk-tab={t.id}>{t.label}<span>{t.sub}</span></button>
         ))}
       </div>
       {tabs.map((t, i) => <p class="seg-note" data-pk-note={t.id} hidden={i !== 0 || !t.note}>{t.note}</p>)}
-    </div>
+    </div>}
   </div>
 
   {tabs.map((t, ti) => {
