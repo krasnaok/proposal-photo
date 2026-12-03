@@ -93,6 +93,7 @@ New ideas go here with a date and one line on why.
 
 | Idea | Added | Notes |
 |---|---|---|
+| New blog posts from Search Console demand (10 topics, priority order) | 2026-12-03 | [docs/blog-ideas.md](docs/blog-ideas.md); top: proposal planner NYC, Brooklyn, Central Park, hiring a photographer |
 | Map of locations | 2026-11-28 | Postponed by the owner (TZ-site.md section 11) |
 | Analytics and goals | 2026-11-28 | Postponed by the owner (section 13); the `generate_lead` event on /thank-you/ is ready |
 | CRM integration (Studio Ninja or other) | 2026-11-28 | Spec phase 3; form field keys are already stable for mapping |
