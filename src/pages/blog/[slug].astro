@@ -10,10 +10,10 @@ import PhotoRow from '../../components/PhotoRow.astro';
 import PostFaq from '../../components/PostFaq.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
-import { getPosts, postUrl, authorUrl, type Post } from '../../lib/content';
+import { getPosts, postUrl, type Post } from '../../lib/content';
 import { rich } from '../../lib/data';
 import { articleSchema, faqSchema } from '../../lib/schema';
-import { blogCopy, category, categoryName, categoryHref, readMinutes, shortDate, isoDate, markdown, inline } from './_blog';
+import { blogCopy, cardMeta, readMinutes, shortDate, isoDate, markdown, inline } from './_blog';
 
 export const getStaticPaths = (async () => (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))) satisfies GetStaticPaths;
 
@@ -23,8 +23,8 @@ const d = post.data;
 const copy = blogCopy.post;
 const author = await getEntry(d.author);
 if (!author) throw new Error(`Post ${post.id}: author "${d.author.id}" not found`);
-const aUrl = authorUrl(author.id);
-const cat = category(d.category);
+// v0 has no author pages: the author name links to /about/ (design/v0/SITE-V0.md §3).
+const aUrl = '/about/';
 
 // One visible date: "Updated …" only after a significant update (SPEC 8).
 const updated = d.significant_update && d.updated_at;
@@ -39,14 +39,12 @@ const toc = d.blocks.flatMap((b) => {
   return [];
 });
 
-// Keep reading: 3 posts of the same category, then the newest others.
-const others = (await getPosts()).filter((p) => p.id !== post.id);
-const more = [...others.filter((p) => p.data.category === d.category), ...others.filter((p) => p.data.category !== d.category)].slice(0, 3);
+// Keep reading: the 3 newest other posts (SITE-V0 §5).
+const more = (await getPosts()).filter((p) => p.id !== post.id).slice(0, 3);
 
 const crumbs = [
   { name: 'Home', href: '/' },
   { name: blogCopy.crumb, href: '/blog/' },
-  { name: categoryName(d.category), href: categoryHref(d.category) },
   { name: d.crumb ?? d.title },
 ];
 const title = d.seo.title ?? `${d.title}${copy.seo_suffix}`;
@@ -74,7 +72,7 @@ const schema = [
       <header class="ph2">
         <div class="ph2p">
           <div>
-            <p class="meta">{categoryName(d.category)}, {readMinutes(post)} min read</p>
+            <p class="meta">{cardMeta(post)}</p>
             <h1 class="h1-post">{d.title}</h1>
             {d.excerpt && <p class="lead" set:html={rich(d.excerpt)} />}
           </div>
@@ -154,7 +152,7 @@ const schema = [
       <div class="container more">
         <div class="head">
           <h2 class="h2">{copy.keep_reading}</h2>
-          <a href={categoryHref(d.category)} class="link-strong">{cat?.all_link ?? blogCopy.grid.title}</a>
+          <a href="/blog/" class="link-strong">{copy.all_guides}</a>
         </div>
         <div class="sgrid">{more.map((p) => <ArticleCard post={p} sizes="(min-width: 1024px) 384px, (min-width: 768px) 50vw, 100vw" />)}</div>
       </div>

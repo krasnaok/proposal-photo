@@ -21,7 +21,7 @@ blocks:
     h2: "How do you choose a proposal spot in NYC?"
     toc: "Choose the spot"
     md: |
-      Start with a place that means something to you both, then check it against three things: how busy it gets, whether there is a quiet corner to stop in, and what you would do if it rains. The famous places, like [Bow Bridge in Central Park](/locations/central-park/bow-bridge/), are famous for a reason, but they need good timing. Our [guide to proposal spots](/locations/) lists each one with its quiet hours and rain plan. If you’d rather not plan it alone, our [secret proposal photographers in NYC](/) can plan it with you.
+      Start with a place that means something to you both, then check it against three things: how busy it gets, whether there is a quiet corner to stop in, and what you would do if it rains. The famous places, like Bow Bridge in Central Park, are famous for a reason, but they need good timing. Not sure yet? [Look through our portfolio](/portfolio/) to see real proposals at each kind of spot. If you’d rather not plan it alone, our [secret proposal photographers in NYC](/) can plan it with you.
   - type: photos
     items:
       - src: /images/draft/museum-bench-couple.webp

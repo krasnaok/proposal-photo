@@ -1,14 +1,16 @@
 ---
 // Area tile: text on photo with the card overlay (SPEC 4.8). big = the large home tile.
+// plan = opens the quiz with the area prefilled instead of linking to the area page
+// (site v0 has no location pages, design/v0/SITE-V0.md §3).
 import Photo from './Photo.astro';
 import { areaUrl, type Area } from '../lib/content';
 
-interface Props { area: Area; big?: boolean; class?: string }
-const { area, big = false, class: className } = Astro.props;
+interface Props { area: Area; big?: boolean; class?: string; plan?: boolean }
+const { area, big = false, class: className, plan = false } = Astro.props;
 const d = area.data;
 ---
 
-<a href={areaUrl(area.id)} class:list={['tile', { big }, className]}>
+<a href={plan ? '#plan' : areaUrl(area.id)} data-plan={plan ? 'help' : undefined} data-plan-idea={plan ? d.name : undefined} class:list={['tile', { big }, className]}>
   <Photo img={d.cover} alt="" sizes={big ? '(min-width: 1024px) 400px, 100vw' : '(min-width: 1024px) 240px, 50vw'} />
   <span class="shade" aria-hidden="true"></span>
   <span class="text">

@@ -30,6 +30,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 |---|---|
 | Design source for site v0 (spec, SPEC update 2, content DB handoff, HTML export of every v0 mockup) | `design/v0/` — `SITE-V0.md` is the v0 build spec; `pages-v0/*.html` are the mockups |
 | Packages and prices (single source, "From $…" is computed) / extras | `src/content/packages.json` / `src/content/extras.json` (an extra in a package's `included_extras` shows "included") |
+| Portfolio cards (`/portfolio/`, blog and thanks rows; not links in v0) | `src/content/portfolio.json` (sample cards now; later exported from the shoots DB, status `pub`) → `portfolio` in `src/lib/data.ts` |
 | Photographers (cards on /about/, later `/photographers/<slug>/`) | `src/content/photographers/*.json`; stories link to them with `photographer` |
 | "Behind the camera" years counter | `src/lib/years.mjs` (grows on January 31, New York time; computed at build) |
 | Business data (prices, contacts, reviews, FAQ, team, counters) | `src/content/settings.json` → validated in `src/config/site.ts` |
@@ -81,9 +82,11 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 - View inquiries: Cloudflare → Storage & databases → D1 → proposal-photo-inquiries → Explore Data.
 - Worker logs: Cloudflare → Workers → proposal-photo → Observability.
 
-### Launch v1 / v2 (hidden sections)
-- Live shows only the v1 pages; `/locations/`, `/setups/`, `/stories/` are hidden on live until v2 (`V2_SECTIONS` in `src/lib/launch.mjs`). The draft shows everything.
-- Hidden on live = not built (removed in `integrations/indexing.mjs`), not in the sitemap, nav links dropped (`src/lib/data.ts`), other links unlinked to plain text. Details: [launch-pages.md](launch-pages.md).
+### Site v0 (launch page set)
+- v0 = home, portfolio, pricing, blog + posts, about, 404, privacy, terms, thanks (spec `design/v0/SITE-V0.md`). Menu: Portfolio · Pricing · Blog · About.
+- v0 pages don't link to `/locations/`, `/setups/`, `/stories/`, `/blog/authors/`: area/idea tiles open the quiz (`data-plan="help" data-plan-idea="…"` prefills "Your idea"), story links go to `/portfolio/`, author names to `/about/`.
+- Those sections still build on the draft; on live they are removed (`V2_SECTIONS` in `src/lib/launch.mjs`, `integrations/indexing.mjs`), dropped from the sitemap, and leftover links become plain text. Details: [launch-pages.md](launch-pages.md).
+- Blog in v0: one list, no categories; card and post meta = read time only (words / 230, rounded up); "Keep reading" = 3 newest other posts. Home guides row: up to 3 pinned (`home: true`, `home_order`), then the newest.
 
 ### Publishing
 - Push to `draft` → Cloudflare rebuilds the draft. Pull request `draft` → `main` → live. Owner guide: [how-to-publish.md](how-to-publish.md).
@@ -108,6 +111,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-12-03 — Home reaction video = YouTube `L1GzpBzSkxU` (youtube-nocookie), loaded only when the dialog opens. Portfolio uses sample cards with `[[ ]]` names until the shoots DB export, so live can't ship them.
 - 2026-12-03 — Site v0 replaces the v1 page list: home, portfolio (new), pricing, blog + posts, about, 404, privacy, terms, thanks. Spec and mockups in `design/v0/` (translated to English). Links to pages v0 doesn't have open the quiz or go to `/portfolio/`, not plain text — owner's v0 spec.
 - 2026-12-02 — Owner's SPEC update 2 applied (overrides the first design spec): packages Basic $450 / Best Seller $650 / Best Value $950, new extra "Photos in 24 hours" +$100 (included in Best Value), calculator V3 on home and /pricing/, new /about/ page, 13 reviews and a guides row on home, years counter (since 2009, +1 on January 31), photographer model. Home title kept long on purpose (SPEC §6.2, keeps the old site's keywords). Extra prices are still test values.
 - 2026-12-02 — Author pages moved to `/blog/authors/<slug>/` (plural, like `/locations/`, `/stories/`, later `/photographers/`) — owner; the old site had no author pages, so no redirects needed.

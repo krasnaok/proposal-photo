@@ -1,38 +1,66 @@
 {
   "seo": {
-    "title": "Blog · proposal.photo",
+    "title": "Proposal Planning Guides for New York · proposal.photo",
     "title_paged": "Blog, page {page} · proposal.photo",
     "description": "Proposal planning guides for New York: where to propose, ideas and setups, timing, cover stories, costs and rain plans, from the team that plans them every week."
   },
   "crumb": "Blog",
   "hero": {
-    "title": "What are you wondering about?",
-    "lead": "The questions couples ask us most, answered by the people who plan these proposals every week.",
-    "chips_label": "Pick a question",
-    "all_chip": "Everything"
+    "title": "Proposal planning guides for New York",
+    "lead": "The questions couples ask us most, answered by the people who plan these proposals every week."
   },
   "categories": [
-    { "id": "where-to-propose", "question": "Where should I propose?", "name": "Places to propose", "all_link": "All place guides" },
-    { "id": "ideas", "question": "Ideas and setups", "name": "Ideas and setups", "all_link": "All ideas and setups" },
-    { "id": "planning", "question": "How do I plan it?", "name": "Planning", "all_link": "All planning guides" },
-    { "id": "surprise", "question": "How do I keep it a surprise?", "name": "Keeping it a surprise", "all_link": "All surprise guides" },
-    { "id": "costs", "question": "What does it cost?", "name": "Costs", "all_link": "All cost guides" },
-    { "id": "weather", "question": "What if it rains?", "name": "Weather and rain", "all_link": "All weather guides" }
+    {
+      "id": "where-to-propose",
+      "question": "Where should I propose?",
+      "name": "Places to propose",
+      "all_link": "All place guides"
+    },
+    {
+      "id": "ideas",
+      "question": "Ideas and setups",
+      "name": "Ideas and setups",
+      "all_link": "All ideas and setups"
+    },
+    {
+      "id": "planning",
+      "question": "How do I plan it?",
+      "name": "Planning",
+      "all_link": "All planning guides"
+    },
+    {
+      "id": "surprise",
+      "question": "How do I keep it a surprise?",
+      "name": "Keeping it a surprise",
+      "all_link": "All surprise guides"
+    },
+    {
+      "id": "costs",
+      "question": "What does it cost?",
+      "name": "Costs",
+      "all_link": "All cost guides"
+    },
+    {
+      "id": "weather",
+      "question": "What if it rains?",
+      "name": "Weather and rain",
+      "all_link": "All weather guides"
+    }
   ],
   "grid": {
     "title": "All guides",
-    "meta": "{category}, {minutes} min read",
+    "meta": "{minutes} min read",
     "per_page": 11,
     "cta_after": 6
   },
   "help": {
-    "title": "Not sure where yet?",
-    "text": "Tell us your date and what you both love. We’ll send 2–3 spots that fit, free.",
-    "button": "Help me choose a spot"
+    "title": "Need help picking a spot?",
+    "text": "Tell us your date and what you have in mind. We’ll suggest 2–3 places for free.",
+    "button": "Find a proposal spot"
   },
   "stories": {
-    "title": "Real stories",
-    "all_link": "All stories"
+    "title": "Real proposal stories",
+    "all_link": "See our portfolio"
   },
   "post": {
     "seo_suffix": " · proposal.photo",
@@ -48,8 +76,13 @@
       "title": "Want us to plan it with you?",
       "text": "We pick the spot and time, hide the photographer and send you a plan for the day.",
       "button": "Plan my proposal",
-      "image": { "src": "/images/draft/two-men-hugging-proposal.webp", "alt": "", "position": "40% 30%" }
-    }
+      "image": {
+        "src": "/images/draft/two-men-hugging-proposal.webp",
+        "alt": "",
+        "position": "40% 30%"
+      }
+    },
+    "all_guides": "All guides"
   },
   "author": {
     "seo_title": "{name} · proposal.photo",

@@ -3,7 +3,10 @@
     "title": "Thank you · proposal.photo",
     "description": "Your proposal request is in. Watch a short video on how we plan it, see what happens next and read our guides before we email you with your spot ideas."
   },
-  "header_cta": { "label": "Real stories", "href": "/stories/" },
+  "header_cta": {
+    "label": "Real stories",
+    "href": "/portfolio/"
+  },
   "hero": {
     "title_start": "Thank you",
     "title_end": "Your request is in.",
@@ -14,7 +17,10 @@
     "video_label": "Play the video from Eugene",
     "video_placeholder": "[[VSL from Eugene, 2–3 min]]",
     "video_url": "",
-    "video_poster": { "src": "/images/draft/museum-bench-couple.webp", "alt": "" },
+    "video_poster": {
+      "src": "/images/draft/museum-bench-couple.webp",
+      "alt": ""
+    },
     "video_note": "Watch this before our email arrives: how we plan it, what it costs and what we’ll ask you.",
     "spam_note": "Don’t see our email? Check Promotions or Spam, and add {email} to your contacts."
   },
@@ -28,8 +34,14 @@
     "all_link": "All guides",
     "spot_label": "The spot you picked",
     "fixed": [
-      { "post": "cover-stories-that-work", "label": "Keeping it a surprise" },
-      { "post": "hidden-costs-of-a-rooftop-proposal", "label": "Costs" }
+      {
+        "post": "cover-stories-that-work",
+        "label": "Keeping it a surprise"
+      },
+      {
+        "post": "hidden-costs-of-a-rooftop-proposal",
+        "label": "Costs"
+      }
     ],
     "note": "[[The first guide matches the spot chosen in the form; the other two are fixed]]"
   },

@@ -1,18 +1,13 @@
 {
   "main": [
-    { "label": "Locations", "href": "/locations/", "sub": "Spots by area and season" },
-    { "label": "Stories", "href": "/stories/", "sub": "Real proposals we photographed" },
-    { "label": "Setups", "href": "/setups/", "sub": "Flowers, candles, signs" },
+    { "label": "Portfolio", "href": "/portfolio/", "sub": "Real proposals we photographed" },
     { "label": "Pricing", "href": "/pricing/", "sub": "Packages from {from}" },
-    { "label": "Blog", "href": "/blog/", "sub": "Planning guides" }
+    { "label": "Blog", "href": "/blog/", "sub": "Planning guides" },
+    { "label": "About", "href": "/about/", "sub": "Team and contact" }
   ],
-  "popular_areas": [
-    { "label": "Central Park", "href": "/locations/central-park/" },
-    { "label": "All spots", "href": "/locations/" }
-  ],
+  "popular_areas": [],
   "footer": [
-    { "title": "Places", "links": [{ "label": "All spots", "href": "/locations/" }, { "label": "Central Park", "href": "/locations/central-park/" }] },
-    { "title": "Studio", "links": [{ "label": "Setups", "href": "/setups/" }, { "label": "Pricing", "href": "/pricing/" }, { "label": "Stories", "href": "/stories/" }, { "label": "Blog", "href": "/blog/" }, { "label": "About", "href": "/about/" }] },
+    { "title": "Studio", "links": [{ "label": "Portfolio", "href": "/portfolio/" }, { "label": "Pricing", "href": "/pricing/" }, { "label": "Blog", "href": "/blog/" }, { "label": "About", "href": "/about/" }] },
     { "title": "Legal", "links": [{ "label": "Privacy Policy", "href": "/privacy/" }, { "label": "Terms of Service", "href": "/terms/" }] }
   ]
 }

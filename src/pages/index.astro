@@ -22,7 +22,11 @@ const reviews = await getReviews();
 const cards = reviews;
 // Guides row: posts pinned to the home page first, then the newest (up to 10).
 const posts = await getPosts();
-const guides = [...posts.filter((p) => p.data.home), ...posts.filter((p) => !p.data.home)].slice(0, 10);
+// Up to 3 pinned (by home_order), the rest are the newest (SPEC update 2 §5).
+const pinnedAll = posts.filter((p) => p.data.home).sort((a, b) => a.data.home_order - b.data.home_order);
+if (pinnedAll.length > 3) console.warn(`[home] ${pinnedAll.length} posts are pinned to the home page; only the first 3 by home_order are shown.`);
+const pinned = pinnedAll.slice(0, 3);
+const guides = [...pinned, ...posts.filter((p) => !pinned.includes(p))].slice(0, 10);
 const years = yearsBehindCamera();
 const reviewVars = { rating: settings.google_rating, count: String(settings.google_reviews_count) };
 const quote = reviews.find((r) => r.data.quote);
@@ -56,24 +60,23 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     <div class="container sec">
       <div class="sec-head">
         <div class="sec-intro"><h2 class="h2-home">{where.title}</h2><p class="muted sub">{where.lead}</p></div>
-        <a href="/locations/" class="link-strong more">{where.all_link}</a>
       </div>
       <h3 class="label">{where.by_area}</h3>
       <div class="areas">
-        {bigArea && <AreaTile area={bigArea} big class="t-big" />}
-        {otherAreas.map((a) => <AreaTile area={a} />)}
+        {bigArea && <AreaTile area={bigArea} big plan class="t-big" />}
+        {otherAreas.map((a) => <AreaTile area={a} plan />)}
       </div>
       <h3 class="label label-ideas">{where.by_idea}</h3>
       <div class="ideas">
         {ideas.map((i) => (
-          <a href={i.href || '/locations/'} class="idea">
+          <a href="#plan" data-plan="help" data-plan-idea={i.name} class="idea">
             <Icon name={i.icon} size={32} stroke="var(--pine)" />
             <span class="idea-name">{i.name}</span>
             <span class="idea-note">{i.note}</span>
           </a>
         ))}
       </div>
-      <div class="cta-band"><CtaBand /></div>
+      <div class="cta-band"><CtaBand title={where.help.title} text={where.help.text} button={where.help.button} /></div>
     </div>
   </section>
 
@@ -87,7 +90,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
             <figcaption><span class="stars">★★★★★</span> {quote.data.name} on Google</figcaption>
           </figure>
         )}
-        <a href="/stories/" class="link-strong">{stories.all_link}</a>
+        <a href={stories.all_href} class="link-strong">{stories.all_link}</a>
       </div>
       <div class="st-grid">
         <button type="button" class="video" data-video-open>
@@ -144,7 +147,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     <h2 class="h2-home">{for_you.title}</h2>
     <div class="fy-grid">
       {for_you.cards.map((c) => (
-        <a href={c.href} class="fy-card"><span class="fy-title">{c.title}</span><span class="muted">{c.text}</span><span class="fy-link">{c.link}</span></a>
+        <a href="#plan" data-plan="help" data-plan-idea={c.idea} class="fy-card"><span class="fy-title">{c.title}</span><span class="muted">{c.text}</span><span class="fy-link">{c.link}</span></a>
       ))}
     </div>
   </section>
@@ -181,9 +184,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   <!-- Reaction video (plays on click, no autoplay) -->
   <dialog class="video-dialog" aria-label={hero.video_cta}>
     <form method="dialog"><button class="vd-close" aria-label="Close">×</button></form>
-    {stories.video_url
-      ? <video src={stories.video_url} controls playsinline preload="none"></video>
-      : <div class="vd-empty"><span class="ph">VSL / reaction video goes here</span></div>}
+    <div class="vd-frame" data-youtube={stories.youtube_id}></div>
   </dialog>
 </BaseLayout>
 
@@ -283,7 +284,8 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   /* Video dialog */
   .video-dialog { border: 0; padding: 0; background: transparent; width: min(960px, 92vw); }
   .video-dialog::backdrop { background: var(--overlay); }
-  .video-dialog video, .vd-empty { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: var(--r-card); display: flex; align-items: center; justify-content: center; }
+  .vd-frame, .vd-frame :global(iframe) { width: 100%; aspect-ratio: 16 / 9; background: var(--ink); border-radius: var(--r-card); display: flex; align-items: center; justify-content: center; }
+  .vd-frame :global(iframe) { border: 0; }
   .vd-close { display: block; margin-left: auto; background: none; border: 0; color: var(--white); font-size: 36px; cursor: pointer; }
 
   /* Tablet */
@@ -315,6 +317,18 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
 <script>
   const dlg = document.querySelector<HTMLDialogElement>('.video-dialog');
   document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', () => dlg?.showModal()));
-  dlg?.addEventListener('close', () => dlg.querySelector('video')?.pause());
+  // YouTube loads only when the dialog opens (no third-party requests on page load).
+  const frame = dlg?.querySelector<HTMLElement>('.vd-frame');
+  const play = () => {
+    if (!frame?.dataset.youtube) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.youtube}?autoplay=1&rel=0`;
+    f.title = dlg!.getAttribute('aria-label') ?? 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    frame.replaceChildren(f);
+  };
+  document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', play));
+  dlg?.addEventListener('close', () => frame?.replaceChildren());
   dlg?.addEventListener('click', (e) => e.target === dlg && dlg.close());
 </script>

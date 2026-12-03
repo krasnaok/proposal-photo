@@ -7,7 +7,7 @@ import { fill } from '../../lib/data';
 export const blogCopy = page;
 export const categories = page.categories;
 export const category = (id: string) => categories.find((c) => c.id === id);
-export const categoryName = (id: string) => category(id)?.name ?? id.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
+export const categoryName = (id: string = '') => category(id)?.name ?? id.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase());
 
 /** Category pages don't exist yet: links go to /blog/ (SPEC 3). */
 export const categoryHref = (_id: string) => '/blog/';
@@ -19,11 +19,11 @@ export function readMinutes(post: Post): number {
   let n = words(post.body ?? '') + words(d.short_answer ?? '');
   for (const b of d.blocks) if (b.type === 'text') n += words(`${b.h2 ?? ''} ${b.md}`);
   for (const f of d.faq) n += words(`${f.q} ${f.a}`);
-  return Math.max(1, Math.round(n / 220));
+  return Math.max(1, Math.ceil(n / 230));
 }
 
-export const cardMeta = (post: Post) =>
-  fill(page.grid.meta, { category: categoryName(post.data.category), minutes: String(readMinutes(post)) });
+/** "8 min read" — only the read time in v0 (no categories, SPEC update 2 §7). */
+export const cardMeta = (post: Post) => fill(page.grid.meta, { minutes: String(readMinutes(post)) });
 
 /** "28 Nov 2026" */
 export const shortDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });

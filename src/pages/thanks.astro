@@ -1,5 +1,5 @@
 ---
-// Thank you (handoff static/thanks.html), noindex. Header button "Real stories" → /stories/,
+// Thank you (handoff static/thanks.html), noindex. Header button "Real stories" → /portfolio/ (site v0),
 // no sticky mobile bar. The form saves {first_name, email, spot} in sessionStorage "lead"
 // (PlanModal); the script below fills the name and email and shows the guide for the chosen
 // spot first (posts list their `spots`; fallback: the newest post). VSL plays on click only.
@@ -8,13 +8,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import StoryCard from '../components/StoryCard.astro';
+import PortfolioCard from '../components/PortfolioCard.astro';
 import page from '../content/pages/thanks.json';
-import { fill, rich, settings } from '../lib/data';
-import { getPosts, getStories, getSpots, type Post } from '../lib/content';
+import { fill, rich, settings, portfolio } from '../lib/data';
+import { getPosts, getSpots, type Post } from '../lib/content';
 
 const { hero, next, articles, stories } = page;
-const [posts, allStories, spots] = await Promise.all([getPosts(), getStories(), getSpots()]);
+const [posts, spots] = await Promise.all([getPosts(), getSpots()]);
 const spotName = new Map(spots.map((s) => [s.id, s.data.name]));
 
 // Articles: slot 1 = guide for the chosen spot (picked in the browser), default = newest post.
@@ -34,7 +34,7 @@ for (const f of articles.fixed) {
   used.add(post.id);
   fixed.push({ post, label });
 }
-const storyCards = allStories.slice(0, 4);
+const storyCards = portfolio.slice(0, 4);
 
 const reply = settings.reply_time || hero.reply_fallback;
 const leadEmail = rich(fill(hero.lead_email, { email: '\u0001', reply: '\u0002' }))
@@ -94,9 +94,9 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
   <!-- Real stories -->
   {storyCards.length > 0 && (
     <section class="container band band-last">
-      <div class="row-head"><h2 class="h2">{stories.title}</h2><a href="/stories/" class="link-strong">{stories.all_link}</a></div>
+      <div class="row-head"><h2 class="h2">{stories.title}</h2><a href="/portfolio/" class="link-strong">{stories.all_link}</a></div>
       <div class="sgrid4">
-        {storyCards.map((s) => <StoryCard story={s} ratio="2 / 3" place={s.data.spot ? spotName.get(s.data.spot.id) : undefined} sizes="(min-width: 1024px) 285px, 62vw" />)}
+        {storyCards.map((s) => <PortfolioCard shoot={s} ratio="2 / 3" sizes="(min-width: 1024px) 285px, 62vw" />)}
       </div>
     </section>
   )}

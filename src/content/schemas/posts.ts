@@ -43,8 +43,12 @@ export const postSchema = z.object({
   title: z.string(),
   /** Short name for the breadcrumbs (defaults to the title). */
   crumb: z.string().optional(),
-  /** Category id from src/content/pages/blog.json → categories. */
-  category: z.string(),
+  /** Category id from src/content/pages/blog.json → categories. Optional and not shown in v0:
+   *  categories turn on at ~30 posts (SPEC update 2 §7). The URL never depends on it. */
+  category: z.string().optional(),
+  /** Place and season tags (0–5 each). Stored now, not used on the site yet (SPEC update 2 §7). */
+  places: z.array(z.string()).max(5).default([]),
+  seasons: z.array(z.string()).max(5).default([]),
   author: reference('authors'),
   cover: image,
   /** Lead under the H1 and the card excerpt. */
@@ -58,6 +62,8 @@ export const postSchema = z.object({
   note: z.string().optional(),
   /** Pin to the home page "Guides" row (pinned ones first, then the newest). */
   home: z.boolean().default(false),
+  /** Order among pinned posts on the home page (lower first). Up to 3 pinned posts are shown. */
+  home_order: z.number().default(0),
   published_at: z.coerce.date(),
   updated_at: z.coerce.date().optional(),
   /** Show "Updated …" instead of "Published …" (SPEC 8). */

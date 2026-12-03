@@ -2,6 +2,7 @@
 // "Plan my proposal" form: modal, 4 steps (SPEC 5). Opened by any [data-plan] element:
 //   data-plan            → normal start
 //   data-plan="help"     → straight into "help me choose" mode
+//   data-plan="help" data-plan-idea="Brooklyn" → help mode, the area/idea prefilled in "Your idea"
 //   data-plan-spot="Bow Bridge" → spot preselected (spot pages pass it via BaseLayout `formSpot`)
 //   data-plan-package="Photo only · 1 hour" + data-plan-extras="video,flowers" → package line
 // Sends to /api/inquiry (worker/index.js). On success → /thanks/ (name, email, spot via
@@ -222,6 +223,7 @@ const chips = (await getSpots()).filter((s) => s.data.form_chip).map((s) => s.da
     overlay.hidden = false;
     document.body.classList.add('no-scroll');
     openedAt = Date.now();
+    if (trigger?.dataset.planIdea) field('idea').value = trigger.dataset.planIdea;
     if (trigger?.dataset.plan === 'help') { setIntent('help'); go(2); }
     else if (presetSpot) {
       setIntent('know');

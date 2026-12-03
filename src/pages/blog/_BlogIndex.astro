@@ -1,28 +1,21 @@
 ---
-// Blog home and its numbered pages (handoff static/blog.html). Copy: src/content/pages/blog.json.
+// Blog home and its numbered pages (site v0: design/v0/pages-v0/blog.html). Copy: src/content/pages/blog.json.
+// v0: all posts in one list, no category chips (SPEC update 2 §7).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ArticleGrid from '../../components/ArticleGrid.astro';
 import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
-import StoryCard from '../../components/StoryCard.astro';
-import { getPosts, getStories, getSpots } from '../../lib/content';
-import { fill } from '../../lib/data';
-import { blogCopy as page, categories, categoryHref, pageCount, pageSlice } from './_blog';
+import PortfolioCard from '../../components/PortfolioCard.astro';
+import { getPosts } from '../../lib/content';
+import { fill, portfolio } from '../../lib/data';
+import { blogCopy as page, pageCount, pageSlice } from './_blog';
 
 interface Props { current: number }
 const { current } = Astro.props;
 
 const posts = await getPosts();
 const total = pageCount(posts.length);
-const count = (id: string) => posts.filter((p) => p.data.category === id).length;
-const chips = [
-  { id: 'all', label: page.hero.all_chip, num: posts.length, href: '/blog/', on: true },
-  ...categories.map((c) => ({ id: c.id, label: c.question, num: count(c.id), href: categoryHref(c.id), on: false })),
-];
-
-const stories = (await getStories()).slice(0, 4);
-const spotNames = new Map((await getSpots()).map((s) => [s.id, s.data.name]));
-const place = (s: (typeof stories)[number]) => (s.data.spot ? spotNames.get(s.data.spot.id) : undefined) ?? s.data.spot_label;
+const stories = portfolio.slice(0, 4);
 
 const crumbs = current === 1 ? [{ name: 'Home', href: '/' }, { name: page.crumb }] : [{ name: 'Home', href: '/' }, { name: page.crumb, href: '/blog/' }, { name: String(current) }];
 const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page: String(current) });
@@ -33,17 +26,8 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
     <div class="container top">
       <Breadcrumbs crumbs={crumbs} />
       <div class="bA">
-        <div>
-          <h1 class="h1-page">{page.hero.title}</h1>
-          <p class="lead">{page.hero.lead}</p>
-        </div>
-        <div role="group" aria-label={page.hero.chips_label} class="qchips">
-          {chips.map((c) => (
-            <a href={c.href} class:list={['qchip', { on: c.on }]} aria-current={c.on && current === 1 ? 'page' : undefined}>
-              {c.label}<span class="num">{c.num}</span>
-            </a>
-          ))}
-        </div>
+        <h1 class="h1-page">{page.hero.title}</h1>
+        <p class="lead">{page.hero.lead}</p>
       </div>
     </div>
   </section>
@@ -58,9 +42,9 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
   {stories.length > 0 && (
     <section>
       <div class="container sec">
-        <div class="head"><h2 class="h2">{page.stories.title}</h2><a href="/stories/" class="link-strong">{page.stories.all_link}</a></div>
+        <div class="head"><h2 class="h2">{page.stories.title}</h2><a href="/portfolio/" class="link-strong">{page.stories.all_link}</a></div>
         <div class="sgrid4">
-          {stories.map((s) => <StoryCard story={s} place={place(s)} ratio="2 / 3" sizes="(min-width: 1024px) 285px, 62vw" />)}
+          {stories.map((s) => <PortfolioCard shoot={s} ratio="2 / 3" sizes="(min-width: 1024px) 285px, 62vw" />)}
         </div>
       </div>
     </section>
@@ -71,32 +55,20 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
 
 <style>
   .top { padding-top: 32px; padding-bottom: 56px; }
-  .bA { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px 64px; align-items: end; }
+  .bA { margin-top: 28px; max-width: 760px; }
   .h1-page { line-height: 1.02; }
   .lead { margin-top: 16px; font-size: 20px; color: var(--mut); }
-  .qchips { display: flex; flex-wrap: wrap; gap: 10px; }
-  .qchip {
-    display: inline-flex; align-items: center; gap: 10px; min-height: var(--chip-h); padding: 10px 16px;
-    border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--white); color: var(--ink);
-    font-size: 17px; line-height: 1.2; text-decoration: none;
-  }
-  .qchip:hover { border-color: var(--pine); color: var(--ink); }
-  .qchip .num { font-size: var(--caption); font-weight: 600; color: var(--mut); }
-  .qchip.on { background: var(--pine); border-color: var(--pine); color: var(--white); }
-  .qchip.on .num { color: var(--lg); }
 
   .sec { padding-top: 56px; padding-bottom: 32px; }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .sgrid4 :global(.names) { font-size: clamp(20px, 2vw, 26px); line-height: 1.1; }
   .sgrid4 { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
   @media (max-width: 1023px) {
-    .bA { grid-template-columns: minmax(0, 1fr); }
     .sgrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
     .top { padding-top: 56px; }
-    .qchips { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--gutter)); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
-    .qchip { flex: 0 0 auto; white-space: nowrap; }
     .sgrid4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
     .sgrid4 > :global(*) { flex: 0 0 62%; scroll-snap-align: start; }
   }

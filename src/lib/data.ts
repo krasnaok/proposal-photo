@@ -9,6 +9,8 @@ import { isHiddenHref } from './launch.mjs';
 import formRaw from '../content/form.json';
 import vibesRaw from '../content/vibes.json';
 import ideasRaw from '../content/ideas.json';
+import portfolioRaw from '../content/portfolio.json';
+import { image } from '../content/schemas/common';
 
 const settingsSchema = z.object({
   brand: z.string(),
@@ -88,6 +90,16 @@ nav.footer = nav.footer
 export const formText = formRaw;
 export const vibes = z.array(z.object({ id: z.string(), label: z.string() })).parse(vibesRaw);
 export const ideas = z.array(z.object({ id: z.string(), name: z.string(), note: z.string(), icon: z.string(), href: z.string() })).parse(ideasRaw);
+
+/** Portfolio shoots (site v0, /portfolio/), newest first. Later exported from the shoots
+ *  database (status 'pub' only); cards are not links until story pages exist. */
+export const portfolio = z
+  .object({ shoots: z.array(z.object({ id: z.string(), date: z.string().regex(/^\d{4}-\d{2}$/), couple: z.string(), place: z.string(), photo: image })) })
+  .parse(portfolioRaw)
+  .shoots.sort((a, b) => b.date.localeCompare(a.date));
+export type Shoot = (typeof portfolio)[number];
+export const PORTFOLIO_PER_PAGE = 9;
+export const portfolioPages = () => Math.max(1, Math.ceil(portfolio.length / PORTFOLIO_PER_PAGE));
 
 /** Replaces {name} placeholders in data strings. */
 export const fill = (s: string, vars: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? `{${k}}`);

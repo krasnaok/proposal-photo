@@ -1,7 +1,6 @@
-// Launch in two steps (owner's decision 2026-12-02, docs/launch-pages.md).
-//
-// v1 (live now): home, pricing, privacy, terms, thanks, 404, blog.
-// v2 (later): the sections below. On the live site they are not built,
+// Launch in steps (docs/launch-pages.md). Site v0 (owner's spec 2026-12-03, design/v0/SITE-V0.md):
+// home, portfolio, pricing, blog + posts, about, 404, privacy, terms, thanks.
+// Later: the sections below. On the live site they are not built,
 // not in the sitemap, and links to them are dropped from v1 pages.
 // The draft site still shows everything.
 //
@@ -10,7 +9,7 @@
 
 import { isProduction } from './env.mjs';
 
-export const V2_SECTIONS = ['/locations/', '/setups/', '/stories/'];
+export const V2_SECTIONS = ['/locations/', '/setups/', '/stories/', '/blog/authors/'];
 
 export function hideV2() {
   return isProduction() || process.env.HIDE_V2 === '1';

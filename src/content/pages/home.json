@@ -5,14 +5,14 @@
   },
   "hero": {
     "title": "Proposal photographer and planner in New York",
-    "lead": "We find the spot, pick the time and stay out of sight. You just show up and ask.",
+    "lead": "We plan the spot and your cover story, then photograph the surprise.",
     "points": [
-      "Spot and time chosen for you",
-      "A plan for the day, down to your signal",
-      "Out of sight until the yes. Your secret is safe with us"
+      "We help you pick the spot and time",
+      "Know where to stop and when to kneel",
+      "Your photographer stays out of sight until you ask."
     ],
     "cta": "Plan my proposal",
-    "video_cta": "Watch a real reaction",
+    "video_cta": "Watch a proposal unfold",
     "from_note": "From {from} ·",
     "reviews_link": "{rating} · {count} reviews on Google",
     "image_main": {
@@ -27,95 +27,100 @@
   },
   "where": {
     "title": "Where to propose in New York",
-    "lead": "Start with the area you love, or with the kind of moment you have in mind.",
-    "all_link": "All locations",
+    "lead": "Browse places you know, or find a spot that fits the proposal you have in mind.",
     "by_area": "By area",
-    "by_idea": "By idea"
+    "by_idea": "By idea",
+    "help": {
+      "title": "Need help picking a spot?",
+      "text": "Tell us your date and what you have in mind. We’ll suggest 2–3 places for free.",
+      "button": "Find a proposal spot"
+    }
   },
   "stories": {
-    "all_link": "All stories",
+    "all_link": "See our portfolio",
     "video_label": "Watch the reaction",
     "video": {
       "src": "/images/draft/two-men-hugging-proposal.webp",
       "alt": "Two men hugging and laughing right after a proposal",
       "position": "40% 30%"
     },
-    "video_url": "",
-    "side_title": "A quiet yes at the museum",
-    "side_href": "/stories/",
+    "side_title": "A proposal at the museum",
+    "side_href": "/portfolio/",
     "side_image": {
       "src": "/images/draft/museum-bench-couple.webp",
       "alt": "Couple on a museum bench beneath a large ceiling painting"
-    }
+    },
+    "all_href": "/portfolio/",
+    "youtube_id": "L1GzpBzSkxU"
   },
   "pricing": {
-    "title": "Simple, honest pricing",
-    "lead": "Every package includes planning help and a secret photographer.",
+    "title": "Proposal photography prices",
+    "lead": "Every package includes planning help and a secret proposal photographer.",
     "included": "What’s included",
     "cta": "Plan my proposal",
     "extras_title": "Add extras",
-    "rain_note": "Edited photos in 5 days, or in 24 hours for $100 (included in Best Value). Rain? Free reschedule.",
+    "rain_note": "Edited photos in 5 days. Delivery in 24 hours is $100 extra, or included in Best Value.",
     "idea_link": "Not sure? Tell us your idea",
     "compare_link": "Compare everything",
     "included_label": "included"
   },
   "reviews": {
-    "title": "Couples who said yes",
-    "lead": "Real reviews from couples we planned and photographed in New York.",
+    "title": "After they said yes",
+    "lead": "Read what couples say about planning their New York proposal with us.",
     "all_link": "See all {count} reviews on Google"
   },
   "next": {
-    "title": "From your message to a booked date",
+    "title": "How we plan your surprise proposal",
     "cta": "Plan my proposal",
     "steps": [
       {
         "when": "First",
-        "title": "A real person writes back",
-        "text": "By email, as soon as we can. Shh, your secret is safe with us."
+        "title": "We reply by email or phone.",
+        "text": "Tell us your date and what you have in mind."
       },
       {
         "when": "Next",
-        "title": "Your mini-plan, free",
-        "text": "2–3 spots with photos, the best time on your date and the package we’d suggest."
+        "title": "Start with a free mini-plan.",
+        "text": "We suggest 2–3 places for your date and help you choose a time."
       },
       {
         "when": "When you’re ready",
-        "title": "Reserve your date",
-        "text": "A deposit holds the date and the team."
+        "title": "Book your date.",
+        "text": "We’ll walk you through the next steps."
       },
       {
         "when": "A week before",
-        "title": "Your full plan and photo board",
-        "text": "Route, timing, cover story and the exact spot to kneel."
+        "title": "We plan your route and cover story",
+        "text": "Including where to stop and the signal before you kneel."
       }
     ]
   },
   "for_you": {
-    "title": "Planning it from afar, or for someone else?",
+    "title": "Planning from out of town or helping someone?",
     "cards": [
       {
-        "title": "Coming from out of town",
-        "text": "A video call, a pin on the map, a step-by-step plan and a direct line to us on the day. You only need to land.",
+        "title": "Visiting New York?",
+        "text": "We’ll choose your spot and time with you by email or phone, then plan where to walk and stop.",
         "link": "How it works from afar",
-        "href": "/blog/planning-a-nyc-proposal-from-out-of-town/"
+        "idea": "We’re visiting New York and want to plan the proposal from afar."
       },
       {
-        "title": "Booking for your son, sister or friend",
-        "text": "You organise and pay, they just propose. We keep it secret from both of them, if you want.",
+        "title": "Helping your son, sister or friend?",
+        "text": "Tell us who’s proposing and who should hear from us. We’ll work out the plan together.",
         "link": "How a gift booking works",
-        "href": "/blog/booking-a-proposal-for-someone-else/"
+        "idea": "I’m booking this proposal for someone else."
       }
     ]
   },
   "guides": {
-    "title": "Guides for planning your proposal",
-    "all_link": "All guides"
+    "title": "Proposal planning guides",
+    "all_link": "All proposal guides"
   },
   "team": {
-    "title": "Who’ll be hiding with the camera",
+    "title": "Your proposal photographer in New York",
     "text": [
-      "Eugene and the Kaple Photo & Video team. Photographing proposals in New York since 2020, and behind the camera since 2009: {years} years of being in the right place before the question.",
-      "Before the day we help you choose the spot and the time. On the day your photographer is already there, blending in like any visitor with a camera. After the yes we guide you through a few relaxed portraits: where to stand, how to hold each other, nothing stiff. Your edited photos arrive in 5 days, or within 24 hours for $100."
+      "Eugene founded proposal.photo with the Kaple Photo & Video team. A photographer for {years} years, since 2009, he and the team have photographed 300+ proposals, with New York proposals part of their work since 2020.",
+      "We help you choose a place and time, then plan how to get your partner there. Your photographer arrives early and stays out of sight. After the yes, we’ll show you where to stand and how to move for portraits together. You can also book a proposal videographer. Edited photos arrive in 5 days, with 24-hour delivery for $100 extra or included in Best Value."
     ],
     "more_link": "More about us",
     "more_href": "/about/",
@@ -125,49 +130,53 @@
     "title": "Before you book",
     "items": [
       {
-        "q": "How does the day itself work?",
-        "a": "You follow your plan: where to walk, when to arrive and where to stop. We’re already there, hidden, and wait for your signal."
+        "q": "How does the proposal day itself work?",
+        "a": "Follow the plan we agreed on. Your photographer arrives early and stays out of sight. We agree on a signal before you kneel."
       },
       {
-        "q": "What’s the signal?",
-        "a": "A small gesture you agree with us in advance. It tells us you’re about to kneel, so we never miss the moment."
+        "q": "What signal do we use before I propose?",
+        "a": "A small gesture we agree on before the day. You’ll know what to do before you kneel, and we’ll know what to watch for."
       },
       {
         "q": "What if my partner suspects something?",
-        "a": "Your plan includes a cover story that fits the spot, like a walk or brunch nearby. We stay out of sight. Shh, your secret is safe with us."
+        "a": "We’ll plan a cover story that fits your stop, like a walk or brunch nearby. Your photographer stays out of sight."
       },
       {
-        "q": "Do I need to pick a spot first?",
-        "a": "No. Choosing it together is part of every package."
+        "q": "Do I need to choose my proposal spot before booking?",
+        "a": "No. We’ll help you choose a spot and time."
       },
       {
-        "q": "How do I get my partner there without them guessing?",
-        "a": "Your plan includes a cover story that fits the spot, like a walk or a brunch nearby."
+        "q": "How much does a proposal photographer cost in NYC?",
+        "a": "From $450. Basic is $450, Best Seller is $650, and Best Value is $950."
       },
       {
-        "q": "Will you help us pose after the yes?",
-        "a": "Yes. Most people aren’t used to being photographed, so we tell you where to stand, where to look and how to move. You can also ask us what to wear so it suits the spot and the season."
+        "q": "Will you help us pose after the proposal?",
+        "a": "Yes. After you ask, we’ll guide you through portraits together. We’ll show you where to stand and how to move, so you have something to follow when the camera turns toward you."
       },
       {
-        "q": "When do we get the photos?",
-        "a": "Edited photos arrive in 5 days. Need them sooner? We can deliver within 24 hours for $100, and it’s included in Best Value."
+        "q": "When will we receive our proposal photos?",
+        "a": "In 5 days. Delivery within 24 hours is $100 extra, or included in Best Value. We’ll help you choose the package before you book."
       },
       {
-        "q": "What if it rains?",
-        "a": "You can move the date. We confirm the terms with you when you book."
+        "q": "What happens if it rains on my proposal day?",
+        "a": "In light rain, we shoot as planned with umbrellas, often getting beautiful, unusual photos. Heavy rain or a storm means a free date change. Other requests to reschedule are discussed individually."
       },
       {
-        "q": "We don’t live in New York. Does that work?",
-        "a": "Yes. About one in five couples we plan for fly in. We plan everything by call and message."
+        "q": "Can we plan a New York proposal from out of town?",
+        "a": "Yes. We can choose your spot and plan the surprise with you by email or phone before you arrive."
       },
       {
-        "q": "How far ahead should I book?",
-        "a": "As early as you can. Weekends near Valentine’s Day go first."
+        "q": "How far ahead should I book a proposal photographer?",
+        "a": "Contact us once you have a date so we can start planning with you."
+      },
+      {
+        "q": "Do I need a permit to propose in Central Park?",
+        "a": "For photography alone, you don’t need a permit. A proposal setup with decor does require one. Without it, you could arrive to find another setup in your spot or someone with a permit for the same time. If you book a package with a setup, we arrange the permit for you."
       }
     ]
   },
   "final": {
-    "kicker": "Valentine’s Day 2027 is a Sunday. Weekends book first.",
+    "kicker": "Planning a secret proposal? Start with your date.",
     "title": "Let’s plan your proposal",
     "cta": "Plan my proposal"
   }
