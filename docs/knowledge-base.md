@@ -110,6 +110,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-03 — Central Park fall/winter post rewritten by an editor to the article structure (short answer, question H2s, FAQ, SEO title and description); open checks: Cherry Hill closure and Bethesda Fountain restoration before publishing, family portraits after the proposal, the 20–30 minute arrival advice — owner.
 - 2026-12-03 — Business markup: type Organization + ProfessionalService; geo and hours (24/7) taken from the Google Business Profile; socials @proposal.photo (YouTube @proposalphoto); temporary logo PNG until a real logo; Eugene's job title in markup = "Proposal photographer · founder" for now — owner.
 - 2026-12-03 — Structured data audit done ([seo-schema-audit.md](seo-schema-audit.md)); `llms.txt` added to TODO with medium priority (Google ignores it, other AI assistants may use it); no rating markup on the business (Google treats own reviews as self-serving); FAQPage kept although Google dropped FAQ rich results in 2026-05 — owner asked for the audit.
 - 2026-12-03 — Old article galleries moved: 44 photos (originals from the old site, new descriptive alt texts) in `public/images/blog/gallery/`, placed as `photos` rows through the text (text column 700 px; horizontals one per row at 700 px, verticals in pairs across 700 px, a single vertical centered at half width — owner) of the 10 posts that had a gallery; a photo already used as the post cover is skipped — owner.

@@ -23,7 +23,7 @@ _Updated 2026-12-03._
 **Blog topics by priority** (from Search Console, 16 months; queries and numbers in [docs/blog-ideas.md](docs/blog-ideas.md))
 1. [ ] Proposal planner in NYC: what they do and do you need one (~1,950 impressions, pos. ~50)
 2. [ ] Surprise proposal in Brooklyn: DUMBO, Brooklyn Bridge Park and more (~700, main query pos. 13)
-3. [ ] Proposing in Central Park: the best spots and ideas (~550)
+3. [ ] Proposing in Central Park: the best spots and ideas (~550) — fall/winter post rewritten 2026-12-03; an all-season spots guide still to do
 4. [ ] How to hire a photographer for your proposal (~1,250; refresh the old "How to find a proposal photographer" post)
 5. [ ] Winter proposal in NYC: where to propose and what to plan (~290; seasonal, publish before mid-December)
 6. [ ] Proposal videographer: photo, video or both? (~300, pos. 17)
