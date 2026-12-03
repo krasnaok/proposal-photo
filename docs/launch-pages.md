@@ -14,7 +14,7 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 | Pricing | `/pricing/` | built, placeholders to replace; photo-only packages (the setup tab is hidden in v0) |
 | About | `/about/` (+ `/contact/` → `/about/#contact`) | built, placeholders to replace (photos, bio, photographers) |
 | Blog index | `/blog/`, `/blog/page/N/` | built, no category chips |
-| Blog posts | `/blog/{slug}/` | 18 old-site articles moved 2026-12-03 (same slugs, own cover photos); the 23 demo posts were deleted 2026-12-03 |
+| Blog posts | `/blog/{slug}/` | 18 old-site articles moved 2026-12-03 (same slugs, own cover photos; the old galleries are placed through the text, 2026-12-03); the 23 demo posts were deleted 2026-12-03 |
 | Privacy / Terms | `/privacy/`, `/terms/` | built |
 | Thanks | `/thanks/` | built |
 | 404 | any unknown URL | built |

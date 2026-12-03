@@ -20,7 +20,12 @@ blocks:
     h2: "1. Choose the Right Location"
     md: |
       It’s important to choose the perfect spot. Think about places that hold special meaning for both of you. It could be the park where you had your first picnic date, a landmark where you visit first time together, or a scenic viewpoint. There are some public proposal locations can be used, such as:
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/empire-state-deck-proposal.webp
+        alt: "Man on one knee on a glass observation deck, the Empire State Building behind"
+  - type: text
+    md: |
       Central Park, overflowing with beautiful spots, and sometimes these spots are not crowded. Close to the park is the Roof Garden at the Met.
 
       The Brooklyn Bridge, the top of the Empire State Building, the Top of the Rock or the Edge.
@@ -34,6 +39,12 @@ blocks:
     h2: "3. Photographer"
     md: |
       Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have a tremendous experience in proposal photography and planning services.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/central-park-rowboat-proposal.webp
+        alt: "Proposal in a rowboat on the Central Park lake"
+      - src: /images/blog/gallery/night-skyline-candles-setup.webp
+        alt: "Couple at night by a candle setup with the Manhattan skyline behind"
   - type: text
     id: 4-prepare-for-the-unexpected
     h2: "4. Prepare for the Unexpected"
@@ -44,6 +55,12 @@ blocks:
     h2: "5. Keep It Personal"
     md: |
       While public proposals can be grand, it’s important to keep the moment personal and meaningful. Incorporate elements that reflect your relationship. It could be a favorite song, a special message, a letter, or even involving close friends and family secretly.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rooftop-empire-state-proposal.webp
+        alt: "Man kneeling on a rooftop terrace with the Empire State Building in view"
+      - src: /images/blog/gallery/holiday-lights-couple.webp
+        alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     id: 6-stay-calm
     h2: "6. Stay Calm"
@@ -59,6 +76,10 @@ blocks:
     h2: "Public Proposal Checklist:"
     md: |
       **Choose a meaningful location.**
+  - type: photos
+    items:
+      - src: /images/blog/gallery/bow-bridge-proposal.webp
+        alt: "Man kneeling by Bow Bridge in Central Park"
   - type: text
     id: plan-the-timing-to-avoid-crowds
     h2: "Plan the timing to avoid crowds."

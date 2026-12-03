@@ -21,6 +21,10 @@ blocks:
       New York City is home to some of the world’s most famous landmarks, each providing a breathtaking backdrop for a proposal:
 
       These Iconic NYC proposal places, such as Central Park, the Brooklyn Bridge, Times Square, the Empire State Building, and the Statue of Liberty are not only iconic or historically interesting but also offer unique charming views and photogenic scenery.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/empire-state-deck-proposal.webp
+        alt: "Man on one knee on a glass observation deck, the Empire State Building behind"
   - type: text
     id: 2-romantic-atmosphere
     h2: "2. Romantic Atmosphere"
@@ -30,6 +34,12 @@ blocks:
       **Romantic NYC proposal locations** can be found in the tranquil paths of Central Park, the scenic views along the High Line, or the intimate corners of the West Village.
 
       **Hidden gems for proposals in NYC** include the serene Conservatory Garden, the picturesque Bow Bridge, Cop Cot or Boat ride in Central Park, or a cozy rooftop with a skyline view and more.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/central-park-rowboat-proposal.webp
+        alt: "Proposal in a rowboat on the Central Park lake"
+      - src: /images/blog/gallery/night-skyline-candles-setup.webp
+        alt: "Couple at night by a candle setup with the Manhattan skyline behind"
   - type: text
     id: 3-unique-and-creative-spots
     h2: "3. Unique and Creative Spots"
@@ -48,6 +58,12 @@ blocks:
       **Proposals in Central Park**vary with the seasons, from the vibrant foliage in the fall to the blooming flowers in the spring.
 
       **NYC waterfront proposals** along the Hudson River or East River offer picturesque views of Brooklyn and New Jersey. If you would like the Manhattan view, the Hoboken Broadwalk or Brooklyn Bridge Broadwalk are perfect to pop the question.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rooftop-empire-state-proposal.webp
+        alt: "Man kneeling on a rooftop terrace with the Empire State Building in view"
+      - src: /images/blog/gallery/waterfront-lawn-roses-violinist.webp
+        alt: "Couple with roses and a violinist on a waterfront lawn across from Hudson Yards"
   - type: text
     id: 5-practical-tips-for-proposing-in-nyc
     h2: "5. Practical Tips for Proposing in NYC"
@@ -57,6 +73,12 @@ blocks:
       **NYC proposal planning** involves scouting and visiting the location beforehand, considering the time of day to avoid crowds, and having a backup plan in case of unexpected changes. Arranging a private celebration at a nearby restaurant, or even planning a surprise visit from family and friends.
 
       Consider hiring a professional photographer to capture the moment discreetly. If you have any questions, please fill out our [contact form](/about/#contact) or give us a call. We will be happy to help you!
+  - type: photos
+    items:
+      - src: /images/blog/gallery/holiday-lights-couple.webp
+        alt: "Couple hugging under the holiday lights in Midtown"
+      - src: /images/blog/gallery/bow-bridge-proposal.webp
+        alt: "Man kneeling by Bow Bridge in Central Park"
   - type: text
     id: 6-personal-touches
     h2: "6. Personal Touches"

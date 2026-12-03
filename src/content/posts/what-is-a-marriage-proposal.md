@@ -17,10 +17,21 @@ blocks:
       It starts in quiet conversations between a couple about the future. In shared dreams, inside jokes, and the feeling that life is better together than apart. By the time someone decides to propose, the moment is rarely impulsive — it is the result of love and intention.
 
       Centuries ago, proposals looked very different. They were not always romantic or private. In many cultures, marriage was a practical arrangement shaped by families, status, and economics. Love was sometimes secondary, and the “proposal” could happen between parents rather than partners.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/empire-state-deck-proposal.webp
+        alt: "Man on one knee on a glass observation deck, the Empire State Building behind"
+  - type: text
+    md: |
       Over time, that changed.
 
       As society shifted toward personal choice and romantic partnership, proposals became more intimate and emotional. By the early 20th century, popular culture and cinema shaped the image we now recognize — one person kneeling, presenting a ring, asking its partner to marry him. What feels like ancient tradition today is, in many ways, a modern love story written by culture, media, and evolving ideals.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/central-park-rowboat-proposal.webp
+        alt: "Proposal in a rowboat on the Central Park lake"
+      - src: /images/blog/gallery/night-skyline-candles-setup.webp
+        alt: "Couple at night by a candle setup with the Manhattan skyline behind"
   - type: text
     id: but-the-heart-of-a-proposal-has-always-r
     h2: "But the heart of a proposal has always remained the same."
@@ -28,13 +39,27 @@ blocks:
       A marriage proposal is the moment someone says, in their own words, *I choose you. I choose our future. I choose the life we haven’t lived yet.*
 
       For some, that moment happens quietly at home. For others, it unfolds in iconic places — under city lights, in Central Park, on rooftops, or in destinations tied to their story. Some proposals are spontaneous. Others are carefully planned down to the smallest detail. Some are captured on camera and celebrated with the world.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rooftop-empire-state-proposal.webp
+        alt: "Man kneeling on a rooftop terrace with the Empire State Building in view"
+      - src: /images/blog/gallery/waterfront-lawn-roses-violinist.webp
+        alt: "Couple with roses and a violinist on a waterfront lawn across from Hudson Yards"
+  - type: text
+    md: |
       What makes a proposal meaningful is not how big it is, but how personal it feels.
 
       It is in the trembling voice before the big question. In the pause before the answer. In the tears, laughter, and joy that follow.
 
       And because the moment passes in seconds, many couples choose to preserve it — through thoughtful planning, elegant staging, and professional photography and video that allow them to relive it for years to come.
-
+  - type: photos
+    items:
+      - src: /images/blog/gallery/holiday-lights-couple.webp
+        alt: "Couple hugging under the holiday lights in Midtown"
+      - src: /images/blog/gallery/bow-bridge-proposal.webp
+        alt: "Man kneeling by Bow Bridge in Central Park"
+  - type: text
+    md: |
       At [**Proposal.Photo**](/), we witness these moments from the inside. We help shape the experience, anticipate the emotions, and quietly document the instant when two lives shift into a new chapter. Not by scripting love — but by honoring it.
 
       In the end, a marriage proposal is not just a tradition. It is not just a ring. It is not just a question.

@@ -18,11 +18,25 @@ blocks:
     h2: "The Moment Before the Moment"
     md: |
       Imagine this. It’s early morning on the Brooklyn Bridge. The city hasn’t fully woken up yet. The air is quiet, the light is soft, and the skyline looks almost unreal. It feels like the city paused — just for you. Your partner thinks it’s just a walk. Maybe you said you wanted photos, or coffee, or just time together. But as you reach a certain spot, something feels different. There’s a subtle setup — nothing overwhelming. A few flowers. Candles placed just right. Maybe a simple sign, maybe nothing at all. And somewhere nearby, a New York proposal photographer you’ve never noticed is already capturing everything. That’s what makes it unique. Not the scale — but the intention.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/lanterns-night-couple.webp
+        alt: "Couple close together at night with warm lights behind"
+      - src: /images/blog/gallery/lanterns-night-hug.webp
+        alt: "Couple hugging at night by a torch"
+      - src: /images/blog/gallery/night-ring-kiss.webp
+        alt: "Couple kissing at night, the ring in focus"
   - type: text
     id: freezing-something-you-can-t-repeat
     h2: "Freezing Something You Can’t Repeat"
     md: |
       What people want today isn’t just the proposal. It’s the ability to relive it. A good proposal photographer in NYC doesn’t just take pictures — they understand timing. They stay invisible until the exact second matters. They capture the hesitation, the surprise, the shift in expression when everything clicks. Later, those photos become more than images. They become proof that the moment was real — not rushed, not staged. It was yours.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/torch-ring-look.webp
+        alt: "Woman looking at her ring by a torch at night"
+      - src: /images/blog/gallery/night-lanterns-hands.webp
+        alt: "Couple holding hands under floating lights at night"
   - type: text
     id: when-decoration-becomes-emotion
     h2: "When Decoration Becomes Emotion"
@@ -38,6 +52,14 @@ blocks:
     h2: "What People Are Really Searching For"
     md: |
       When someone types “best proposal ideas in NYC,” they’re not looking for something flashy. They’re asking: How do I make this feel real? How do I make it unforgettable without making it awkward? How do I create something beautiful that still feels like us? And the answer is almost always the same: Simplicity done right.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/night-hand-kiss.webp
+        alt: "Man kissing her hand at night"
+      - src: /images/blog/gallery/night-embrace-torch.webp
+        alt: "Couple embracing at night by a torch"
+      - src: /images/blog/gallery/night-pointing-sky.webp
+        alt: "Couple at night pointing at the sky"
   - type: text
     id: in-the-end-it-s-not-about-the-proposal
     h2: "In the End, It’s Not About the Proposal"

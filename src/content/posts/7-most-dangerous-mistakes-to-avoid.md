@@ -18,6 +18,10 @@ blocks:
     h2: "1. Keep it Secret"
     md: |
       I know, it’s so tempting to share your excitement, but trust me, keep it to yourself. Even the most trustworthy people, like family or friends, can accidentally slip up. If your partner finds out beforehand, the surprise is ruined and for some, it’s crucial to have this as a surprise. Just imagine how they’d feel knowing others knew about the engagement before they did. Not so great. So, keep it in secret—it’ll be worth it.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/empire-state-deck-proposal.webp
+        alt: "Man on one knee on a glass observation deck, the Empire State Building behind"
   - type: text
     id: 2-don-t-act-suspicious
     h2: "2. Don’t Act Suspicious"
@@ -28,11 +32,23 @@ blocks:
     h2: "3. Get a Photographer to capture the Proposal"
     md: |
       You’ll want to remember this moment forever, and let’s face it, memories fade, but pictures do not. A professional photographer can discreetly capture the moment without you having to stress. Plus, they’ll make sure the lighting and angles are just right, and trust me, it’s worth it.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/central-park-rowboat-proposal.webp
+        alt: "Proposal in a rowboat on the Central Park lake"
+      - src: /images/blog/gallery/night-skyline-candles-setup.webp
+        alt: "Couple at night by a candle setup with the Manhattan skyline behind"
   - type: text
     id: 4-skip-the-public-proposal
     h2: "4. Skip the Public Proposal"
     md: |
       Sure, proposing in front of a crowd might seem romantic, but not everyone loves the attention. Your partner might prefer a private, intimate moment. You know better what your partner prefers. Pick a spot that’s meaningful to both of you, like where you had your first date or a favorite quiet place. It’ll feel so much more special.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rooftop-empire-state-proposal.webp
+        alt: "Man kneeling on a rooftop terrace with the Empire State Building in view"
+      - src: /images/blog/gallery/waterfront-lawn-roses-violinist.webp
+        alt: "Couple with roses and a violinist on a waterfront lawn across from Hudson Yards"
   - type: text
     id: 5-prepare-what-you-are-going-to-say
     h2: "5. Prepare What You are going to Say"
@@ -43,6 +59,12 @@ blocks:
     h2: "6. Hide the Ring Box Better"
     md: |
       Okay, those traditional ring boxes? They’re bulky and kind of obvious to spot. If it’s sticking out of your pocket, the surprise could be ruined. Cause your partner can figure out that it is. Look for a slim ring box or come up with a creative way to keep it hidden. Pro tip: jackets or bags can be lifesavers here.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/holiday-lights-couple.webp
+        alt: "Couple hugging under the holiday lights in Midtown"
+      - src: /images/blog/gallery/bow-bridge-proposal.webp
+        alt: "Man kneeling by Bow Bridge in Central Park"
   - type: text
     id: 7-avoid-risky-spots
     h2: "7. Avoid Risky Spots"

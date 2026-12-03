@@ -22,6 +22,12 @@ blocks:
     h2: "Selecting the Ideal Photographer"
     md: |
       Choosing a photographer specializing in proposals is essential to capturing your proposal’s most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. With over 12 years of experience in New York City, we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to delivering high-quality and best service ensures your satisfaction, documenting the journey of your relationship.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/rink-christmas-tree-couple.webp
+        alt: "Couple showing the ring by an outdoor rink with a Christmas tree"
+      - src: /images/blog/gallery/couple-golden-light.webp
+        alt: "Two men smiling together in warm evening light"
   - type: text
     id: find-the-right-location
     h2: "Find The Right Location"
@@ -31,6 +37,10 @@ blocks:
       Alternatively, you may choose other places, such as the Brooklyn Bridge, Dumbo or Central Park, take a scenic sunset boat ride around Manhattan, visit a tranquil beach, or cozy restaurant for a romantic dinner. Also, consider the allure of the New York Bridge or the romantic ambiance of the shoreline at Battery Park for a unique experience together.
 
       If you need more location inspiration, check out “[New York: The Most Romantic Proposal Destinations.](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)“
+  - type: photos
+    items:
+      - src: /images/blog/gallery/observation-deck-view.webp
+        alt: "Couple looking out over Manhattan from an observation deck"
   - type: text
     id: perfect-timing
     h2: "Perfect Timing"
@@ -50,6 +60,10 @@ blocks:
     h2: "Keep It as a Secret"
     md: |
       Surprising your partner is critical to a memorable proposal. Keep your plans under wraps to avoid giving anything away—team up with your photographer to plan everything, especially when you pop the question. We will send you instructions the day before your proposal and a picture of the spot few minutes before you arrive. Remember we got you covered, no need to stress, just relax and enjoy your unique moment. This way, we can capture every moment without ruining the surprise.
+  - type: photos
+    items:
+      - src: /images/blog/gallery/farmers-market-couple.webp
+        alt: "Couple smiling at a farmers market stand after the proposal"
   - type: text
     id: take-a-photo-session
     h2: "Take a Photo Session"
