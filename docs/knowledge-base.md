@@ -28,6 +28,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 ## 3. Where things live
 | What | Where |
 |---|---|
+| Design source for site v0 (spec, SPEC update 2, content DB handoff, HTML export of every v0 mockup) | `design/v0/` — `SITE-V0.md` is the v0 build spec; `pages-v0/*.html` are the mockups |
 | Packages and prices (single source, "From $…" is computed) / extras | `src/content/packages.json` / `src/content/extras.json` (an extra in a package's `included_extras` shows "included") |
 | Photographers (cards on /about/, later `/photographers/<slug>/`) | `src/content/photographers/*.json`; stories link to them with `photographer` |
 | "Behind the camera" years counter | `src/lib/years.mjs` (grows on January 31, New York time; computed at build) |
@@ -107,6 +108,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 
+- 2026-12-03 — Site v0 replaces the v1 page list: home, portfolio (new), pricing, blog + posts, about, 404, privacy, terms, thanks. Spec and mockups in `design/v0/` (translated to English). Links to pages v0 doesn't have open the quiz or go to `/portfolio/`, not plain text — owner's v0 spec.
 - 2026-12-02 — Owner's SPEC update 2 applied (overrides the first design spec): packages Basic $450 / Best Seller $650 / Best Value $950, new extra "Photos in 24 hours" +$100 (included in Best Value), calculator V3 on home and /pricing/, new /about/ page, 13 reviews and a guides row on home, years counter (since 2009, +1 on January 31), photographer model. Home title kept long on purpose (SPEC §6.2, keeps the old site's keywords). Extra prices are still test values.
 - 2026-12-02 — Author pages moved to `/blog/authors/<slug>/` (plural, like `/locations/`, `/stories/`, later `/photographers/`) — owner; the old site had no author pages, so no redirects needed.
 - 2026-12-02 — Launch in two steps: v1 shows only home, pricing, privacy, terms, thanks, 404 and the blog; locations, setups and stories stay hidden until v2 ([launch-pages.md](launch-pages.md)) — owner: get a first version live sooner.
