@@ -48,7 +48,9 @@
   --body: 19px;
   --small: 16px;
   --caption: 14px;
-  --wordmark: min(12.5vw, 200px);
+  /* Footer wordmark: % of the footer column width (container query units), so it always fits.
+     "proposal.photo" in Newsreader 300 is ~6.17× the font size wide → 15.8cqi ≈ 97% of the column. */
+  --wordmark: 15.8cqi;
 
   /* Grid */
   --container: 1200px;

@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
 
 <style>
   .site-footer { background: var(--white); font-size: var(--small); color: var(--mut); }
-  .wrap { max-width: 1240px; margin: 0 auto; padding: 72px 32px 32px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 72px 32px 32px; container-type: inline-size; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px; }
   .tagline { font-family: var(--serif); font-size: 24px; line-height: 1.2; color: var(--ink); }
   .col { display: flex; flex-direction: column; gap: 8px; }
@@ -56,6 +56,5 @@ const year = new Date().getFullYear();
   .legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: var(--caption); }
   @media (max-width: 767px) {
     .contact { grid-template-columns: 1fr; }
-    .wordmark { font-size: 11.5vw; }
   }
 </style>
