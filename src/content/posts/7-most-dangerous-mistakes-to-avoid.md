@@ -1,0 +1,56 @@
+---
+title: "7 Most Dangerous Proposal Mistakes to Avoid"
+author: eugene
+cover:
+  src: /images/blog/7-most-dangerous-mistakes-to-avoid.webp
+  alt: "Two men hugging and smiling after a proposal, one wearing a ring"
+excerpt: "Seven common proposal mistakes that can spoil the moment, and how to avoid each one when you plan your proposal in New York City."
+published_at: 2024-12-23
+seo:
+  title: "7 Most Dangerous Proposal Mistakes to Avoid · proposal.photo"
+  description: "Seven common proposal mistakes that can spoil the moment, and how to avoid each one when you plan your proposal in New York City."
+blocks:
+  - type: text
+    md: |
+      Proposing to your partner is such a huge moment, right? It’s one of those once-in-a-lifetime things, and you want this proposal to be absolutely perfect. But believe me, there are some common mistakes people make that can really mess things up. So, here are seven mistakes you absolutely want to avoid when planning your proposal:
+  - type: text
+    id: 1-keep-it-secret
+    h2: "1. Keep it Secret"
+    md: |
+      I know, it’s so tempting to share your excitement, but trust me, keep it to yourself. Even the most trustworthy people, like family or friends, can accidentally slip up. If your partner finds out beforehand, the surprise is ruined and for some, it’s crucial to have this as a surprise. Just imagine how they’d feel knowing others knew about the engagement before they did. Not so great. So, keep it in secret—it’ll be worth it.
+  - type: text
+    id: 2-don-t-act-suspicious
+    h2: "2. Don’t Act Suspicious"
+    md: |
+      I get it, you’re nervous, but if you start acting weird, your partner is going to pick up on it. Your partner knows you from tip to toe, am I right?! If you’re overly anxious or texting constantly, it might give away your plans. Just take a deep breath, stay calm, and act like your usual self. Confidence is everything here.
+  - type: text
+    id: 3-get-a-photographer-to-capture-the-prop
+    h2: "3. Get a Photographer to capture the Proposal"
+    md: |
+      You’ll want to remember this moment forever, and let’s face it, memories fade, but pictures do not. A professional photographer can discreetly capture the moment without you having to stress. Plus, they’ll make sure the lighting and angles are just right, and trust me, it’s worth it.
+  - type: text
+    id: 4-skip-the-public-proposal
+    h2: "4. Skip the Public Proposal"
+    md: |
+      Sure, proposing in front of a crowd might seem romantic, but not everyone loves the attention. Your partner might prefer a private, intimate moment. You know better what your partner prefers. Pick a spot that’s meaningful to both of you, like where you had your first date or a favorite quiet place. It’ll feel so much more special.
+  - type: text
+    id: 5-prepare-what-you-are-going-to-say
+    h2: "5. Prepare What You are going to Say"
+    md: |
+      When the moment comes, emotions can overwhelm you, and you might forget what you wanted to say. Take some time to think about why you love your partner and what makes them so special to you. Even if you go blank and just say something simple, that’s okay—just speak from the heart.
+  - type: text
+    id: 6-hide-the-ring-box-better
+    h2: "6. Hide the Ring Box Better"
+    md: |
+      Okay, those traditional ring boxes? They’re bulky and kind of obvious to spot. If it’s sticking out of your pocket, the surprise could be ruined. Cause your partner can figure out that it is. Look for a slim ring box or come up with a creative way to keep it hidden. Pro tip: jackets or bags can be lifesavers here.
+  - type: text
+    id: 7-avoid-risky-spots
+    h2: "7. Avoid Risky Spots"
+    md: |
+      This one’s big—don’t propose near the water or in other locations, as it might ruin everything. You don’t want to be the person who drops the ring into the water or loses it in the grass. Pick a safe, secure spot, and maybe, even practice opening the ring box beforehand. Better safe than sorry, right?
+
+      Proposing is such a personal and unforgettable moment. If you avoid these mistakes, you’re setting yourself up for a proposal that’ll be just as perfect as your love story. And hey, if you need help with planning or photography, send us a message and we will make sure your proposal is perfect.
+
+      Read more [How To Plan The Perfect Secret Proposal Photoshoot](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/)
+  - type: cta
+---

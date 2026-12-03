@@ -91,12 +91,22 @@ export const formText = formRaw;
 export const vibes = z.array(z.object({ id: z.string(), label: z.string() })).parse(vibesRaw);
 export const ideas = z.array(z.object({ id: z.string(), name: z.string(), note: z.string(), icon: z.string(), href: z.string() })).parse(ideasRaw);
 
-/** Portfolio shoots (site v0, /portfolio/), newest first. Later exported from the shoots
- *  database (status 'pub' only); cards are not links until story pages exist. */
+/** Portfolio shoots (site v0, /portfolio/), shown in file order (newest first). Later exported
+ *  from the shoots database (status 'pub' only); cards are not links until story pages exist.
+ *  date / couple / place are optional: a card without them is just the photo. */
 export const portfolio = z
-  .object({ shoots: z.array(z.object({ id: z.string(), date: z.string().regex(/^\d{4}-\d{2}$/), couple: z.string(), place: z.string(), photo: image })) })
-  .parse(portfolioRaw)
-  .shoots.sort((a, b) => b.date.localeCompare(a.date));
+  .object({
+    shoots: z.array(
+      z.object({
+        id: z.string(),
+        date: z.string().regex(/^\d{4}-\d{2}$/).optional(),
+        couple: z.string().optional(),
+        place: z.string().optional(),
+        photo: image,
+      }),
+    ),
+  })
+  .parse(portfolioRaw).shoots;
 export type Shoot = (typeof portfolio)[number];
 export const PORTFOLIO_PER_PAGE = 9;
 export const portfolioPages = () => Math.max(1, Math.ceil(portfolio.length / PORTFOLIO_PER_PAGE));

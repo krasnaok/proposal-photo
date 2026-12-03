@@ -10,11 +10,11 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 | Page | URL | Status now |
 |---|---|---|
 | Home | `/` | built to the V0Home mockup, placeholders to replace |
-| Portfolio | `/portfolio/`, `/portfolio/page/N/` | built 2026-12-03 with 11 sample cards (`src/content/portfolio.json`); real list comes from the shoots database (status `pub`) |
+| Portfolio | `/portfolio/`, `/portfolio/page/N/` | built 2026-12-03; 62 photos from the old site's portfolio gallery (`src/content/portfolio.json`, photo only — add month, names, place when known) |
 | Pricing | `/pricing/` | built, placeholders to replace |
 | About | `/about/` (+ `/contact/` → `/about/#contact`) | built, placeholders to replace (photos, bio, photographers) |
 | Blog index | `/blog/`, `/blog/page/N/` | built, no category chips |
-| Blog posts | `/blog/{slug}/` | 23 demo posts (22 `draft: true`); the 19 old-site articles are not moved yet |
+| Blog posts | `/blog/{slug}/` | 18 old-site articles moved 2026-12-03 (same slugs, own cover photos); 23 demo posts (22 `draft: true`) |
 | Privacy / Terms | `/privacy/`, `/terms/` | built |
 | Thanks | `/thanks/` | built |
 | 404 | any unknown URL | built |
@@ -34,7 +34,7 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 - To open a section later: remove it from `V2_SECTIONS` and put the links back per the approved mockups.
 
 ## Not done yet (needed for v0 launch)
-- [ ] Move the 19 old `/services/` articles to `/blog/{same-slug}/` and add their 301s (SITE-V0 §6, map in [old-url-map.md](old-url-map.md)).
+- [x] Move the old `/services/` articles to `/blog/{same-slug}/` and add their 301s (2026-12-03).
 - [ ] Owner: where `/services/professional-photographer-in-new-york-new-jersey-connecticut/` goes (home or `/about/`).
-- [ ] Real portfolio list from the shoots database (status `pub`).
-- [ ] Decide which demo posts stay (most are `draft: true`).
+- [ ] Portfolio: add month, couple and place to the photos (from the shoots database, status `pub`).
+- [ ] Decide which demo posts stay (most are `draft: true`); the old article texts are as on the old site — review them.

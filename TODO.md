@@ -7,7 +7,7 @@ How the project works, where things are, and why decisions were made: [docs/know
 _Updated 2026-12-03._
 
 **Now**
-- Site v0 (owner's spec 2026-12-03, `design/v0/SITE-V0.md` + mockups `design/v0/pages-v0/`): built on the draft 2026-12-03 — menu Portfolio/Pricing/Blog/About, new `/portfolio/` (sample cards), home copy from V0Home, quiz instead of location links, blog without categories/author page. Left: move the 19 old articles + redirects, real portfolio list — [docs/launch-pages.md](docs/launch-pages.md)
+- Site v0 (owner's spec 2026-12-03, `design/v0/SITE-V0.md` + mockups `design/v0/pages-v0/`): built on the draft 2026-12-03 — menu Portfolio/Pricing/Blog/About, new `/portfolio/` (sample cards), home copy from V0Home, quiz instead of location links, blog without categories/author page. Old articles (18) + redirects and old portfolio photos moved 2026-12-03. Left: owner reviews the old article texts, month/names/place for portfolio photos — [docs/launch-pages.md](docs/launch-pages.md)
 - Content DB (internal tool, `tools/content-db/`): live 2026-12-01 at https://proposal-photo-content.krasnaok.workers.dev — 93 shoots, 12 spots, 7 districts imported; accounts `eugene` and `manager` (passwords in `private/content-db/ACCOUNTS.md`, Mac mini only). Next: Eugene sorts places and moods (filter "To sort"). 2026-12-02: +155 shoots from Pic-Time links (249 total); moods "Indoor" and "On the boat" added; 9 are `check` (5 galleries offline, 4 likely duplicates)
 - Photographer on-site guide: written 2026-11-30, owner's answers added (`private/photographer-guide.md`, Mac mini only); example photos being added as the owner sends them (profile angle done 2026-12-01)
 - Design update 2 (owner's SPEC update 2, 2026-12-02) built on the draft: new prices and calculator (home + /pricing/), /about/, home reviews/guides rows, years counter, photographer model, `/blog/authors/`. Owner to review on the draft URL
@@ -15,8 +15,8 @@ _Updated 2026-12-03._
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
-- Move the 19 old `/services/` articles to `/blog/{same-slug}/` + 301s in `public/_redirects` (SITE-V0 §6); owner decides where `/services/professional-photographer-…/` goes
-- Portfolio: export published shoots (status `pub`) from the content DB into `src/content/portfolio.json`
+- Owner decides where `/services/professional-photographer-in-new-york-new-jersey-connecticut/` goes (home or /about/); then add its 301
+- Portfolio: add month, couple and place to the photos (from the content DB, status `pub`)
 - Daily rebuild of the live site (Cloudflare deploy hook + cron) so the "behind the camera" years counter changes on January 31, and auto-update of the Google rating and review count (5.0 / 35, entered by hand in `settings.json` now; needs a Google Places API key)
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
@@ -56,7 +56,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 ### 3. Content
 - [ ] Replace every `TODO-DATA` with real data (`src/content/settings.json`)
 - [ ] Areas, spots, stories, articles — added as files via Claude
-- [~] Move content from the old site; old URLs mapped 2026-12-02 in [docs/old-url-map.md](docs/old-url-map.md) (18 articles to move to /blog/, review pages dropped). Next: full Ahrefs CSV + Search Console check, then move article texts
+- [x] Old articles and portfolio photos moved 2026-12-03 (site v0). Earlier note: old URLs mapped 2026-12-02 in [docs/old-url-map.md](docs/old-url-map.md) (18 articles to move to /blog/, review pages dropped). Next: full Ahrefs CSV + Search Console check, then move article texts
 - [ ] Show the owner photo file sizes on real photos, adjust quality if needed
 - [ ] Delete demo entries (`draft: true` with "demo" in the text) and `public/images/demo/`
 

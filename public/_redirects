@@ -1,11 +1,71 @@
-# 301 redirects from old URLs to new ones (spec, section 7).
-# Format: old-url  new-url  301
-# To be filled in once we have the list of old pages and the final new URLs.
-# Cloudflare limit: 2000 static + 100 dynamic rules.
-#
-# Example:
-# /old-page   /new-page   301
+# 301 redirects from the old WordPress site (design/v0/SITE-V0.md §6, map in docs/old-url-map.md).
+# Format: old-url  new-url  301. Cloudflare limit: 2000 static + 100 dynamic rules.
 
-# Contact lives on /about/ (SPEC update 2 §1).
-/contact    /about/#contact   301
-/contact/   /about/#contact   301
+# Pages
+/packages-2    /pricing/   301
+/packages-2/   /pricing/   301
+/packages      /pricing/   301
+/packages/     /pricing/   301
+/contact       /about/#contact   301
+/contact/      /about/#contact   301
+/services      /blog/   301
+/services/     /blog/   301
+
+# Thin review pages → portfolio
+/review    /portfolio/   301
+/review/   /portfolio/   301
+/review2    /portfolio/   301
+/review2/   /portfolio/   301
+/review-2    /portfolio/   301
+/review-2/   /portfolio/   301
+/review-3    /portfolio/   301
+/review-3/   /portfolio/   301
+/review-4    /portfolio/   301
+/review-4/   /portfolio/   301
+/review-5    /portfolio/   301
+/review-5/   /portfolio/   301
+/review-6    /portfolio/   301
+/review-6/   /portfolio/   301
+/review-7    /portfolio/   301
+/review-7/   /portfolio/   301
+
+# Old articles (/services/) → /blog/ (same slug; the -2 duplicate of the Central Park post drops the -2)
+/services/what-is-a-marriage-proposal    /blog/what-is-a-marriage-proposal/   301
+/services/what-is-a-marriage-proposal/   /blog/what-is-a-marriage-proposal/   301
+/services/unique-proposal-ideas-in-new-york    /blog/unique-proposal-ideas-in-new-york/   301
+/services/unique-proposal-ideas-in-new-york/   /blog/unique-proposal-ideas-in-new-york/   301
+/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2    /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/   301
+/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/   /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/   301
+/services/is-new-york-city-good-for-a-marriage-proposal    /blog/is-new-york-city-good-for-a-marriage-proposal/   301
+/services/is-new-york-city-good-for-a-marriage-proposal/   /blog/is-new-york-city-good-for-a-marriage-proposal/   301
+/services/7-most-dangerous-mistakes-to-avoid    /blog/7-most-dangerous-mistakes-to-avoid/   301
+/services/7-most-dangerous-mistakes-to-avoid/   /blog/7-most-dangerous-mistakes-to-avoid/   301
+/services/planning-a-proposal-in-a-public-place-read    /blog/planning-a-proposal-in-a-public-place-read/   301
+/services/planning-a-proposal-in-a-public-place-read/   /blog/planning-a-proposal-in-a-public-place-read/   301
+/services/marriage-proposal-on-the-beach    /blog/marriage-proposal-on-the-beach/   301
+/services/marriage-proposal-on-the-beach/   /blog/marriage-proposal-on-the-beach/   301
+/services/best-places-to-propose-in-nyc-during-christmas-2026    /blog/best-places-to-propose-in-nyc-during-christmas-2026/   301
+/services/best-places-to-propose-in-nyc-during-christmas-2026/   /blog/best-places-to-propose-in-nyc-during-christmas-2026/   301
+/services/how-to-plan-the-perfect-secret-proposal-photoshoot    /blog/how-to-plan-the-perfect-secret-proposal-photoshoot/   301
+/services/how-to-plan-the-perfect-secret-proposal-photoshoot/   /blog/how-to-plan-the-perfect-secret-proposal-photoshoot/   301
+/services/central-park-marriage-proposal-in-fall-and-winter-2    /blog/central-park-marriage-proposal-in-fall-and-winter/   301
+/services/central-park-marriage-proposal-in-fall-and-winter-2/   /blog/central-park-marriage-proposal-in-fall-and-winter/   301
+/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal    /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/   301
+/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/   /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/   301
+/services/what-is-proposal-photography    /blog/what-is-proposal-photography/   301
+/services/what-is-proposal-photography/   /blog/what-is-proposal-photography/   301
+/services/what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc    /blog/what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc/   301
+/services/what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc/   /blog/what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc/   301
+/services/planning-engagement-proposal-photoshoot-in-nyc    /blog/planning-engagement-proposal-photoshoot-in-nyc/   301
+/services/planning-engagement-proposal-photoshoot-in-nyc/   /blog/planning-engagement-proposal-photoshoot-in-nyc/   301
+/services/new-york-city-of-dreams-the-most-beautiful-places-to-propose    /blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/   301
+/services/new-york-city-of-dreams-the-most-beautiful-places-to-propose/   /blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/   301
+/services/why-hire-a-professional-photographer-for-a-marriage-proposal    /blog/why-hire-a-professional-photographer-for-a-marriage-proposal/   301
+/services/why-hire-a-professional-photographer-for-a-marriage-proposal/   /blog/why-hire-a-professional-photographer-for-a-marriage-proposal/   301
+/services/important-words-what-to-say-when-making-a-marriage-proposal    /blog/important-words-what-to-say-when-making-a-marriage-proposal/   301
+/services/important-words-what-to-say-when-making-a-marriage-proposal/   /blog/important-words-what-to-say-when-making-a-marriage-proposal/   301
+/services/how-to-find-a-proposal-photographer-criteria-for-the-right-choice    /blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/   301
+/services/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/   /blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/   301
+
+# TODO(owner): not a proposal post — 301 to / or to /about/? Until decided it returns 404.
+# /services/professional-photographer-in-new-york-new-jersey-connecticut/   /about/   301

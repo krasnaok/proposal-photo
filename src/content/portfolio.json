@@ -1,114 +1,438 @@
 {
-  "_note": "Sample cards until the real list is exported from the shoots database (tools/content-db, status 'pub' only). [[ ]] = placeholder: the production build fails while any remain.",
+  "_note": "Photos from the old site's /portfolio/ gallery (same order, city-only shots left out). Add date (YYYY-MM), couple and place when known — later exported from the shoots database (status 'pub' only).",
   "shoots": [
     {
-      "id": "sample-1",
-      "date": "2026-09",
-      "couple": "[[Name & Name]]",
-      "place": "[[Private rooftop, Manhattan]]",
+      "id": "old-portfolio-01",
       "photo": {
-        "src": "/images/draft/rooftop-skyline-couple.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-01.webp",
+        "alt": "Couple celebrating in front of a white flower circle with candles"
       }
     },
     {
-      "id": "sample-2",
-      "date": "2025-11",
-      "couple": "[[Name & Name]]",
-      "place": "[[Bethesda Terrace, Central Park]]",
+      "id": "old-portfolio-02",
       "photo": {
-        "src": "/images/draft/bethesda-terrace-proposal.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-02.webp",
+        "alt": "Engagement ring in an open black box"
       }
     },
     {
-      "id": "sample-3",
-      "date": "2026-02",
-      "couple": "[[Name & Name]]",
-      "place": "[[The Met, Manhattan]]",
+      "id": "old-portfolio-03",
       "photo": {
-        "src": "/images/draft/museum-bench-couple.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-03.webp",
+        "alt": "Woman laughing and showing her new ring on a bench"
       }
     },
     {
-      "id": "sample-4",
-      "date": "2026-05",
-      "couple": "[[Name & Name]]",
-      "place": "[[Wagner Cove, Central Park]]",
+      "id": "old-portfolio-04",
       "photo": {
-        "src": "/images/draft/flower-arch-setup-kiss.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-04.webp",
+        "alt": "Couple under a flower heart with Marry Me letters and the Manhattan skyline"
       }
     },
     {
-      "id": "sample-5",
-      "date": "2025-10",
-      "couple": "[[Name & Name]]",
-      "place": "[[Gantry Plaza, Queens]]",
+      "id": "old-portfolio-05",
       "photo": {
-        "src": "/images/draft/couple-night-city-lights.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-05.webp",
+        "alt": "Close-up of an oval engagement ring on her hand"
       }
     },
     {
-      "id": "sample-6",
-      "date": "2026-04",
-      "couple": "[[Name & Name]]",
-      "place": "[[Bow Bridge, Central Park]]",
+      "id": "old-portfolio-07",
       "photo": {
-        "src": "/images/draft/spring-blossoms-embrace.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-07.webp",
+        "alt": "Proposal in a rowboat on a lake in Central Park"
       }
     },
     {
-      "id": "sample-7",
-      "date": "2026-06",
-      "couple": "[[Name & Name]]",
-      "place": "[[Pier 45, Hudson River]]",
+      "id": "old-portfolio-08",
       "photo": {
-        "src": "/images/draft/sunset-proposal-hudson.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-08.webp",
+        "alt": "Man on one knee by the Hudson River with towers behind"
       }
     },
     {
-      "id": "sample-8",
-      "date": "2025-09",
-      "couple": "[[Name & Name]]",
-      "place": "[[Private rooftop, Manhattan]]",
+      "id": "old-portfolio-09",
       "photo": {
-        "src": "/images/draft/couple-skyline-view.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-09.webp",
+        "alt": "Couple touching foreheads and smiling after the proposal"
       }
     },
     {
-      "id": "sample-9",
-      "date": "2025-11",
-      "couple": "[[Name & Name]]",
-      "place": "[[Bethesda Terrace, Central Park]]",
+      "id": "old-portfolio-10",
       "photo": {
-        "src": "/images/draft/pier-proposal-skyline.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-10.webp",
+        "alt": "Woman kneeling to propose in front of a flower wall"
       }
     },
     {
-      "id": "sample-10",
-      "date": "2025-12",
-      "couple": "[[Name & Name]]",
-      "place": "[[DUMBO, Brooklyn]]",
+      "id": "old-portfolio-11",
       "photo": {
-        "src": "/images/draft/two-men-hugging-proposal.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-11.webp",
+        "alt": "Two women smiling at each other after the proposal"
       }
     },
     {
-      "id": "sample-11",
-      "date": "2026-03",
-      "couple": "[[Name & Name]]",
-      "place": "[[Cherry Hill, Central Park]]",
+      "id": "old-portfolio-12",
       "photo": {
-        "src": "/images/draft/couple-laughing-market.webp",
-        "alt": ""
+        "src": "/images/portfolio/old-portfolio-12.webp",
+        "alt": "Couple cheek to cheek, smiling at the camera"
+      }
+    },
+    {
+      "id": "old-portfolio-13",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-13.webp",
+        "alt": "Black-and-white photo of a couple hugging and laughing"
+      }
+    },
+    {
+      "id": "old-portfolio-14",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-14.webp",
+        "alt": "Couple posing under blossoms, she shows the ring"
+      }
+    },
+    {
+      "id": "old-portfolio-15",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-15.webp",
+        "alt": "Man on one knee on a beach by the ocean"
+      }
+    },
+    {
+      "id": "old-portfolio-16",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-16.webp",
+        "alt": "Close-up of two hands with an engagement ring"
+      }
+    },
+    {
+      "id": "old-portfolio-17",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-17.webp",
+        "alt": "Couple hugging on an observation deck above Manhattan"
+      }
+    },
+    {
+      "id": "old-portfolio-18",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-18.webp",
+        "alt": "Black-and-white photo of a tight hug by the water"
+      }
+    },
+    {
+      "id": "old-portfolio-20",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-20.webp",
+        "alt": "Couple with champagne, she shows the ring"
+      }
+    },
+    {
+      "id": "old-portfolio-21",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-21.webp",
+        "alt": "Two women hugging and smiling after the proposal"
+      }
+    },
+    {
+      "id": "old-portfolio-22",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-22.webp",
+        "alt": "Close-up of a hand with an engagement ring"
+      }
+    },
+    {
+      "id": "old-portfolio-23",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-23.webp",
+        "alt": "Man kissing his partner on the cheek by the water"
+      }
+    },
+    {
+      "id": "old-portfolio-24",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-24.webp",
+        "alt": "Man on one knee on a beach with a flower setup"
+      }
+    },
+    {
+      "id": "old-portfolio-25",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-25.webp",
+        "alt": "Two men hugging and smiling, one wearing a ring"
+      }
+    },
+    {
+      "id": "old-portfolio-26",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-26.webp",
+        "alt": "Proposal by the Brooklyn Bridge with roses on the pier"
+      }
+    },
+    {
+      "id": "old-portfolio-27",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-27.webp",
+        "alt": "Couple kissing on a beach after the proposal"
+      }
+    },
+    {
+      "id": "old-portfolio-28",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-28.webp",
+        "alt": "Man on one knee on the sand at sunset"
+      }
+    },
+    {
+      "id": "old-portfolio-29",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-29.webp",
+        "alt": "Black-and-white photo of a couple under a clear umbrella"
+      }
+    },
+    {
+      "id": "old-portfolio-30",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-30.webp",
+        "alt": "Proposal on the Empire State Building observation deck"
+      }
+    },
+    {
+      "id": "old-portfolio-32",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-32.webp",
+        "alt": "Man on one knee on a wooden pier as she reacts"
+      }
+    },
+    {
+      "id": "old-portfolio-34",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-34.webp",
+        "alt": "Two men close together in warm evening light"
+      }
+    },
+    {
+      "id": "old-portfolio-36",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-36.webp",
+        "alt": "Man in a blue suit on one knee outside a white building"
+      }
+    },
+    {
+      "id": "old-portfolio-37",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-37.webp",
+        "alt": "Proposal inside a glass sky deck with a heart of red petals"
+      }
+    },
+    {
+      "id": "old-portfolio-38",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-38.webp",
+        "alt": "Close-up of joined hands with an engagement ring"
+      }
+    },
+    {
+      "id": "old-portfolio-39",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-39.webp",
+        "alt": "Silhouette of a proposal at sunset by the water"
+      }
+    },
+    {
+      "id": "old-portfolio-40",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-40.webp",
+        "alt": "Couple at night by a candle setup with the skyline behind"
+      }
+    },
+    {
+      "id": "old-portfolio-41",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-41.webp",
+        "alt": "Close-up of a diamond ring on her hand"
+      }
+    },
+    {
+      "id": "old-portfolio-42",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-42.webp",
+        "alt": "Couple hugging at night on a waterfront terrace"
+      }
+    },
+    {
+      "id": "old-portfolio-43",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-43.webp",
+        "alt": "Family with a little boy at a rose setup on a lawn by the skyline"
+      }
+    },
+    {
+      "id": "old-portfolio-44",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-44.webp",
+        "alt": "Proposal under an umbrella at a red rose arch"
+      }
+    },
+    {
+      "id": "old-portfolio-45",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-45.webp",
+        "alt": "Close-up of hands holding, with an engagement ring"
+      }
+    },
+    {
+      "id": "old-portfolio-46",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-46.webp",
+        "alt": "Man on one knee on a sky deck with a heart of petals"
+      }
+    },
+    {
+      "id": "old-portfolio-47",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-47.webp",
+        "alt": "Proposal under the arches of Bethesda Terrace in Central Park"
+      }
+    },
+    {
+      "id": "old-portfolio-48",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-48.webp",
+        "alt": "Couple kissing as she shows the ring"
+      }
+    },
+    {
+      "id": "old-portfolio-49",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-49.webp",
+        "alt": "Couple toasting with champagne, ring on her hand"
+      }
+    },
+    {
+      "id": "old-portfolio-50",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-50.webp",
+        "alt": "Proposal on stone steps in Central Park with a clear umbrella"
+      }
+    },
+    {
+      "id": "old-portfolio-51",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-51.webp",
+        "alt": "Man on one knee on a rooftop deck facing the Empire State Building"
+      }
+    },
+    {
+      "id": "old-portfolio-52",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-52.webp",
+        "alt": "Man on one knee on a lawn in a park"
+      }
+    },
+    {
+      "id": "old-portfolio-53",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-53.webp",
+        "alt": "Black-and-white close-up of a ring on her hand"
+      }
+    },
+    {
+      "id": "old-portfolio-54",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-54.webp",
+        "alt": "Proposal in front of a heart of red roses"
+      }
+    },
+    {
+      "id": "old-portfolio-55",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-55.webp",
+        "alt": "Woman kneeling to propose in a shop"
+      }
+    },
+    {
+      "id": "old-portfolio-56",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-56.webp",
+        "alt": "Man on one knee at Bethesda Terrace in Central Park"
+      }
+    },
+    {
+      "id": "old-portfolio-57",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-57.webp",
+        "alt": "Man on one knee by the river with Manhattan behind"
+      }
+    },
+    {
+      "id": "old-portfolio-58",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-58.webp",
+        "alt": "Engagement ring in a box in a dark room"
+      }
+    },
+    {
+      "id": "old-portfolio-59",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-59.webp",
+        "alt": "Proposal by Bow Bridge in Central Park"
+      }
+    },
+    {
+      "id": "old-portfolio-60",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-60.webp",
+        "alt": "Man on one knee on stone steps in Central Park"
+      }
+    },
+    {
+      "id": "old-portfolio-61",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-61.webp",
+        "alt": "Man on one knee on a tree-lined path in a park"
+      }
+    },
+    {
+      "id": "old-portfolio-63",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-63.webp",
+        "alt": "Proposal on the Empire State Building observation deck on a cloudy day"
+      }
+    },
+    {
+      "id": "old-portfolio-64",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-64.webp",
+        "alt": "Couple under a clear umbrella on a misty day"
+      }
+    },
+    {
+      "id": "old-portfolio-65",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-65.webp",
+        "alt": "Black-and-white close-up of a couple with her ring"
+      }
+    },
+    {
+      "id": "old-portfolio-66",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-66.webp",
+        "alt": "Man on one knee by the river with a Marry Me setup"
+      }
+    },
+    {
+      "id": "old-portfolio-67",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-67.webp",
+        "alt": "Couple forehead to forehead, ring on her hand"
+      }
+    },
+    {
+      "id": "old-portfolio-68",
+      "photo": {
+        "src": "/images/portfolio/old-portfolio-68.webp",
+        "alt": "Black-and-white photo of a couple smiling in an embrace"
       }
     }
   ]

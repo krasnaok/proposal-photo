@@ -1,5 +1,5 @@
 ---
-// Portfolio card (site v0): photo with the card overlay, month, couple names, place.
+// Portfolio card (site v0): photo; with the card overlay, month, couple names and place when known.
 // Not a link in v0 (no story pages yet, design/v0/SITE-V0.md §4).
 import Photo from './Photo.astro';
 import { rich, type Shoot } from '../lib/data';
@@ -10,17 +10,22 @@ interface Props {
   ratio?: string;
 }
 const { shoot, big = false, sizes = '(min-width: 1024px) 400px, 100vw', class: className, eager = false, ratio } = Astro.props;
-const month = new Date(`${shoot.date}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+const month = shoot.date ? new Date(`${shoot.date}-01T00:00:00Z`).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' }) : '';
+const hasText = !!(month || shoot.couple || shoot.place);
 ---
 
 <div class:list={['pcard', { big }, className]} style={ratio ? `aspect-ratio: ${ratio}` : undefined}>
   <Photo img={shoot.photo} sizes={sizes} eager={eager} />
-  <span class="shade" aria-hidden="true"></span>
-  <span class="text">
-    <span class="month">{month}</span>
-    <span class="names" set:html={rich(shoot.couple)} />
-    <span class="place" set:html={rich(shoot.place)} />
-  </span>
+  {hasText && (
+    <>
+      <span class="shade" aria-hidden="true"></span>
+      <span class="text">
+        {month && <span class="month">{month}</span>}
+        {shoot.couple && <span class="names" set:html={rich(shoot.couple)} />}
+        {shoot.place && <span class="place" set:html={rich(shoot.place)} />}
+      </span>
+    </>
+  )}
 </div>
 
 <style>

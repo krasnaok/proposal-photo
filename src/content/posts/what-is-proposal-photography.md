@@ -1,0 +1,29 @@
+---
+title: "What is proposal photography?"
+author: eugene
+cover:
+  src: /images/blog/what-is-proposal-photography.webp
+  alt: "Close-up of a diamond ring on her hand"
+excerpt: "Our proposal photography services are designed to discreetly capture the surprise and genuine reactions of the couple during this significant moment. You can…"
+published_at: 2024-01-31
+seo:
+  title: "What is proposal photography? · proposal.photo"
+blocks:
+  - type: text
+    md: |
+      In the history of love stories, few moments are as magical as the one where a romantic journey takes an amazing turn – the marriage proposal. It’s a fascinating instance filled with connection, love, and the promise of a lifetime together. These moments will last forever, and to ensure that this chapter of your life is frozen in time, you should consider hiring a professional photographer.
+
+      Our proposal photography services are designed to discreetly capture the surprise and genuine reactions of the couple during this significant moment. You can choose a beautiful outdoor spot, the bustling streets of Manhattan, your first date location, a romantic dinner setup, or rely on our creative and personalized approach. Our team of skilled photographers is dedicated to creating stunning visual narratives that tell the story of your love.
+  - type: text
+    id: why-choose-our-proposal-photography-serv
+    h2: "Why choose our proposal photography services:"
+    md: |
+      1. **Capture the Moment:** Our team is here to help preserve raw and authentic emotions through the lens of a photographer. Every tear, every smile, and expression of love are beautifully documented.
+      2. **Expertise:** From scouting the ideal location to providing creative direction, our team is truly dedicated to making your proposal photography session unique and unforgettable.
+      3. **Discretion:** Our photographers are experienced in keeping a low profile, allowing the couple to be fully immersed in the moment without feeling intruded upon. The proposal is a surprise!
+      4. **High-Quality Images:** We use top-of-the-line equipment and techniques to deliver a collection of high-resolution images of your marriage proposal.
+      5. **Packages:** We’ve made it easy for you. Our proposal photography packages are “Ready to go” and can also be customizable to meet the specific preferences and needs of each couple. Whether you prefer a discreet documentary style or a staged and artistic approach.
+
+      Elevate your engagement proposal to a tremendous memory with our professional proposal photography services. [Contact us](/about/#contact) today to discuss your ideas, receive a personalized quote, and book a photographer who will capture your special day!
+  - type: cta
+---

@@ -1,5 +1,7 @@
 # Old site → new site URL map
 
+> **Done 2026-12-03 (site v0):** all old articles moved to `/blog/{same-slug}/` with 301s in `public/_redirects` (SITE-V0 §6 overrides the short slugs below). Only `central-park-marriage-proposal-in-fall-and-winter-2` drops the `-2`. The two cherry-blossom URLs are different articles (cherry blossoms / staged vs. surprise), so both kept their own slug. `/portfolio/` stays `/portfolio/`; `/review*` → `/portfolio/`. Open: `/services/professional-photographer-in-new-york-new-jersey-connecticut/` (owner: home or /about/), the two Cyrillic pages. The table below is the earlier draft plan, kept for history.
+
 Source: Ahrefs "Top pages" for proposal.photo, 2026-12-02 (38 pages; 37 read from screenshots).
 Goal: move to the new structure without losing rankings. Every old URL gets a 301 to the closest new page.
 These lines go into `public/_redirects` once the target pages exist (a redirect to a missing page = 404).
