@@ -67,5 +67,6 @@
 /services/how-to-find-a-proposal-photographer-criteria-for-the-right-choice    /blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/   301
 /services/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/   /blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/   301
 
-# TODO(owner): not a proposal post — 301 to / or to /about/? Until decided it returns 404.
-# /services/professional-photographer-in-new-york-new-jersey-connecticut/   /about/   301
+# Old service page (not an article; 0 clicks, 8 impressions in 16 months) → home. Owner, 2026-12-03.
+/services/professional-photographer-in-new-york-new-jersey-connecticut    /   301
+/services/professional-photographer-in-new-york-new-jersey-connecticut/   /   301

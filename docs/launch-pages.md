@@ -35,6 +35,6 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 
 ## Not done yet (needed for v0 launch)
 - [x] Move the old `/services/` articles to `/blog/{same-slug}/` and add their 301s (2026-12-03).
-- [ ] Owner: where `/services/professional-photographer-in-new-york-new-jersey-connecticut/` goes (home or `/about/`).
+- [x] `/services/professional-photographer-in-new-york-new-jersey-connecticut/` → home (2026-12-03).
 - [ ] Portfolio: add month, couple and place to the photos (from the shoots database, status `pub`).
 - [ ] Decide which demo posts stay (most are `draft: true`); the old article texts are as on the old site — review them.

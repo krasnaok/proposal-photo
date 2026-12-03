@@ -15,7 +15,6 @@ _Updated 2026-12-03._
 - Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
-- Owner decides where `/services/professional-photographer-in-new-york-new-jersey-connecticut/` goes (home or /about/); then add its 301
 - Portfolio: add month, couple and place to the photos (from the content DB, status `pub`)
 - Daily rebuild of the live site (Cloudflare deploy hook + cron) so the "behind the camera" years counter changes on January 31, and auto-update of the Google rating and review count (5.0 / 35, entered by hand in `settings.json` now; needs a Google Places API key)
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
