@@ -39,7 +39,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 | Blog | `src/content/blog/*.md` |
 | Content schemas (required fields, tags, categories) | `src/content.config.ts` |
 | Content helpers (URLs, related items, spot quality gate) | `src/lib/content.ts` |
-| Schema.org markup | `src/lib/schema.ts` |
+| Schema.org markup | `src/lib/schema.ts`; business data (address, geo, hours, logo, socials) in `src/content/settings.json`; `priceRange` is computed from `packages.json` (visible tabs only); business `image` = the page's main photo; one Person id per person: `/about/#<slug>` |
 | Pages / templates | `src/pages/` |
 | Shared components | `src/components/` |
 | Layout (meta, OG, canonical) | `src/layouts/BaseLayout.astro` |
@@ -110,6 +110,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-03 — Business markup: type Organization + ProfessionalService; geo and hours (24/7) taken from the Google Business Profile; socials @proposal.photo (YouTube @proposalphoto); temporary logo PNG until a real logo; Eugene's job title in markup = "Proposal photographer · founder" for now — owner.
 - 2026-12-03 — Structured data audit done ([seo-schema-audit.md](seo-schema-audit.md)); `llms.txt` added to TODO with medium priority (Google ignores it, other AI assistants may use it); no rating markup on the business (Google treats own reviews as self-serving); FAQPage kept although Google dropped FAQ rich results in 2026-05 — owner asked for the audit.
 - 2026-12-03 — Old article galleries moved: 44 photos (originals from the old site, new descriptive alt texts) in `public/images/blog/gallery/`, placed as `photos` rows through the text (horizontals one per row at full width — owner, verticals up to 3 per row) of the 10 posts that had a gallery; a photo already used as the post cover is skipped — owner.
 - 2026-12-03 — Pages checked against the v0 mockups (`design/v0/pages-v0/`) and aligned: article hero as a full-width mist band (text left, cover right), portfolio hero width, home guides heading size, legal title size, 404 main button calls the studio, help bands use the mockup copy ("Need help picking a spot?"). Note: in the mockup files, text without its own font falls back to Times 16px; that is a mockup artifact, the site keeps its body font — owner asked to match the mockups.

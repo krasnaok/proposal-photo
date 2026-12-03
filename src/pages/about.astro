@@ -27,6 +27,7 @@ const shootsIn = (areas: string[]) => (areas.length ? ` · shoots mostly in ${ar
 
 const aboutSchema = { '@type': 'AboutPage', '@id': abs('/about/#page'), url: abs('/about/'), name: page.seo.title, about: { '@id': ORG_ID }, mainEntity: { '@id': ORG_ID } };
 const people = photographers.map((p) => personSchema({
+  id: p.data.author ?? p.id,
   name: plain(p.data.name),
   jobTitle: plain(p.data.role),
   image: p.data.portrait?.src,

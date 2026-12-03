@@ -1,5 +1,5 @@
 // Schema.org markup (JSON-LD), SPEC 8. Data comes from src/content/settings.json and page content.
-import { settings } from './data';
+import { settings, visibleTabs, packagesIn } from './data';
 
 type Json = Record<string, unknown>;
 export const SITE_URL = 'https://proposal.photo';
@@ -14,21 +14,45 @@ export function clean<T extends Json>(obj: T): T {
 
 export const ORG_ID = abs('/#business');
 export const WEBSITE_ID = abs('/#website');
-const sameAs = () => settings.socials.map((s) => s.url).filter(Boolean);
+/** One id per person across the site (about, author page, article author): /about/#<slug>. */
+export const personId = (slug: string) => abs(`/about/#${slug}`);
+/** Socials + Google Business Profile. */
+const sameAs = () => [...settings.socials.map((s) => s.url), settings.google_reviews_url].filter(Boolean);
+
+/** "$450–$950" from the packages shown on the site (hidden tabs skipped), so it follows price changes. */
+export function priceRange(): string | null {
+  const prices = visibleTabs.flatMap((t) => packagesIn(t.id).map((p) => p.price)).filter((n) => n > 0);
+  if (!prices.length) return null;
+  const [lo, hi] = [Math.min(...prices), Math.max(...prices)];
+  const usd = (n: number) => `$${n.toLocaleString('en-US')}`;
+  return lo === hi ? usd(lo) : `${usd(lo)}–${usd(hi)}`;
+}
+
+const ALL_DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+function openingHours(): Json | null {
+  if (settings.opening_hours !== '24/7') return null;
+  return { '@type': 'OpeningHoursSpecification', dayOfWeek: ALL_DAYS, opens: '00:00', closes: '23:59' };
+}
 
 export function websiteSchema(): Json {
   return { '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE_URL, name: settings.brand, inLanguage: 'en', publisher: { '@id': ORG_ID } };
 }
 
-/** Home: Organization + LocalBusiness (SPEC 8). Elsewhere a short node other markup points to. */
-export function businessSchema(full = true): Json {
-  if (!full) return { '@type': ['Organization', 'LocalBusiness'], '@id': ORG_ID, name: settings.brand, url: SITE_URL };
+const BUSINESS_TYPES = ['Organization', 'ProfessionalService'];
+
+/** Home and about: full Organization + ProfessionalService (a LocalBusiness subtype, SPEC 8).
+ * Elsewhere a short node other markup points to. `image`: the page's main photo (home hero). */
+export function businessSchema(full = true, image?: string): Json {
+  if (!full) return { '@type': BUSINESS_TYPES, '@id': ORG_ID, name: settings.brand, url: SITE_URL };
   return clean({
-    '@type': ['Organization', 'LocalBusiness'],
+    '@type': BUSINESS_TYPES,
     '@id': ORG_ID,
     name: settings.brand,
     legalName: settings.legal_name,
+    description: settings.tagline,
     url: SITE_URL,
+    logo: { '@type': 'ImageObject', url: abs(settings.logo), width: 512, height: 512 },
+    image: image ? abs(image) : null,
     email: settings.email,
     telephone: settings.phone_e164,
     address: {
@@ -39,6 +63,10 @@ export function businessSchema(full = true): Json {
       postalCode: settings.address.postal,
       addressCountry: settings.address.country,
     },
+    geo: { '@type': 'GeoCoordinates', latitude: settings.geo.lat, longitude: settings.geo.lng },
+    hasMap: settings.google_reviews_url,
+    openingHoursSpecification: openingHours(),
+    priceRange: priceRange(),
     areaServed: { '@type': 'City', name: 'New York' },
     sameAs: sameAs(),
   });
@@ -56,10 +84,10 @@ export function breadcrumbSchema(crumbs: Crumb[], currentPath: string): Json {
   };
 }
 
-export function personSchema(p: { name: string; jobTitle?: string; image?: string; url: string; sameAs?: string[]; description?: string }): Json {
+export function personSchema(p: { id: string; name: string; jobTitle?: string; image?: string; url: string; sameAs?: string[]; description?: string }): Json {
   return clean({
     '@type': 'Person',
-    '@id': abs(`${p.url}#person`),
+    '@id': personId(p.id),
     name: p.name,
     jobTitle: p.jobTitle,
     image: p.image ? abs(p.image) : null,
@@ -77,7 +105,7 @@ export function articleSchema(a: {
   image?: string;
   datePublished: Date;
   dateModified?: Date;
-  author?: { name: string; url: string };
+  author?: { id: string; name: string; url: string };
 }): Json {
   return clean({
     '@type': 'Article',
@@ -88,7 +116,7 @@ export function articleSchema(a: {
     image: a.image ? abs(a.image) : null,
     datePublished: a.datePublished.toISOString(),
     dateModified: (a.dateModified ?? a.datePublished).toISOString(),
-    author: a.author ? { '@type': 'Person', '@id': abs(`${a.author.url}#person`), name: a.author.name, url: abs(a.author.url) } : null,
+    author: a.author ? { '@type': 'Person', '@id': personId(a.author.id), name: a.author.name, url: abs(a.author.url) } : null,
     publisher: { '@id': ORG_ID },
     inLanguage: 'en',
   });

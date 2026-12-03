@@ -6,9 +6,9 @@ import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Photo from '../../../components/Photo.astro';
 import ArticleGrid from '../../../components/ArticleGrid.astro';
 import ArticleHelpBand from '../../../components/ArticleHelpBand.astro';
-import { authorUrl, type Author } from '../../../lib/content';
+import { authorUrl, getPhotographers, type Author } from '../../../lib/content';
 import { fill, rich } from '../../../lib/data';
-import { personSchema, abs } from '../../../lib/schema';
+import { personSchema, personId, abs } from '../../../lib/schema';
 import { blogCopy, postsByAuthor, pageCount, pageSlice, markdown } from '../_blog';
 
 interface Props { author: Author; current: number }
@@ -26,15 +26,18 @@ const facts = [...a.facts, { value: String(posts.length), label: copy.guides_wri
 const crumbs = [{ name: 'Home', href: '/' }, { name: blogCopy.crumb, href: '/blog/' }, { name: a.name, href: current > 1 ? url : undefined }, ...(current > 1 ? [{ name: String(current) }] : [])];
 const shownCrumbs = [crumbs[0], crumbs[1], { name: copy.crumb_authors }, ...crumbs.slice(2)];
 
+// Job title in markup = the role on /about/ ("photographer since 2009" is a byline, not a title).
+const role = (await getPhotographers()).find((p) => (p.data.author ?? p.id) === author.id)?.data.role;
 const person = personSchema({
+  id: author.id,
   name: a.name,
-  jobTitle: vars.job_title,
+  jobTitle: role ? role.replace(/\[\[|\]\]/g, '') : vars.job_title,
   image: a.portrait?.src,
   url,
   description: a.headline || undefined,
   sameAs: [...a.profiles.map((p) => p.url), ...a.same_as].filter(Boolean),
 });
-const profilePage = { '@type': 'ProfilePage', '@id': abs(`${url}#profile`), url: abs(url), mainEntity: { '@id': abs(`${url}#person`) } };
+const profilePage = { '@type': 'ProfilePage', '@id': abs(`${url}#profile`), url: abs(url), mainEntity: { '@id': personId(author.id) } };
 const title = fill(copy.seo_title, { ...vars, name: current > 1 ? `${a.name}, page ${current}` : a.name });
 ---
 

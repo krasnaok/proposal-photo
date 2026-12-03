@@ -20,6 +20,12 @@ const settingsSchema = z.object({
   phone_e164: z.string(),
   email: z.string().email(),
   address: z.object({ street: z.string(), city: z.string(), region: z.string(), postal: z.string(), country: z.string() }),
+  /** Office pin, from the Google Business Profile. */
+  geo: z.object({ lat: z.number(), lng: z.number() }),
+  /** As on the Google Business Profile. "24/7" or empty. */
+  opening_hours: z.string(),
+  /** Square PNG for Schema.org (min 112x112). Temporary until the real logo (TODO). */
+  logo: z.string(),
   maps_url: z.string(),
   socials: z.array(z.object({ name: z.string(), url: z.string(), icon: z.string() })),
   google_reviews_url: z.string(),

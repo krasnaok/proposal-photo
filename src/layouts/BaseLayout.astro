@@ -56,7 +56,7 @@ if (description.length < 120 || description.length > 160) console.warn(`[SEO] ${
 
 const ogPath = image ?? '/images/draft/pier-proposal-skyline.webp';
 const og = dims(ogPath);
-const jsonLd = graph([websiteSchema(), businessSchema(business), crumbs?.length ? breadcrumbSchema(crumbs, path) : null, ...schema]);
+const jsonLd = graph([websiteSchema(), businessSchema(business, image), crumbs?.length ? breadcrumbSchema(crumbs, path) : null, ...schema]);
 ---
 
 <!doctype html>

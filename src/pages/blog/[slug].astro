@@ -59,7 +59,7 @@ const schema = [
     image: d.cover.src,
     datePublished: d.published_at,
     dateModified: d.updated_at,
-    author: { name: author.data.name, url: aUrl },
+    author: { id: author.id, name: author.data.name, url: aUrl },
   }),
   showFaq ? faqSchema(d.faq.map((f) => ({ q: f.q, a: plain(f.a) }))) : null,
 ];
