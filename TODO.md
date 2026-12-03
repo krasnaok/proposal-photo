@@ -110,7 +110,7 @@ New ideas go here with a date and one line on why.
 | CRM integration (Studio Ninja or other) | 2026-11-28 | Spec phase 3; form field keys are already stable for mapping |
 | Location filters refinement | 2026-11-28 | Spec phase 3 |
 | Image sitemap tuning | 2026-11-28 | Spec phase 3 |
-| Admin panel | 2026-11-28 | After launch only (phase 7) |
+| Admin panel | 2026-11-28 | After launch only (phase 7). 2026-12-03: owner asked about a blog admin; agreed to wait. Plan: git-based CMS (e.g. Sveltia/Decap or Keystatic) on top of the same post files, with photo upload |
 | Content DB: link shoots to spots/districts (`place` → `spot`) | 2026-12-01 | Places are free text for now |
 | Content DB: consented shoots → Locations and Stories pages | 2026-12-01 | Step by step, after places and moods are sorted |
 | Content DB: fetch the Pic-Time date automatically on paste | 2026-12-01 | Needs a server call to Pic-Time's internal endpoint (see tools/content-db/README.md) |
