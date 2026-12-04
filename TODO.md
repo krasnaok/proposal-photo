@@ -73,7 +73,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 
 ### 4. SEO check
 - [ ] Rich Results Test on every template with real content
-- [~] Structured data fixes from the audit [docs/seo-schema-audit.md](docs/seo-schema-audit.md) (2026-12-03). **High — done 2026-12-03**: one Person id for Eugene (#1), full business node (#2). **Medium**: Service + offers on /pricing/ (#3), image credit/license markup (#4), production gate also checks JSON-LD for placeholders (#5). **Low**: #6–#10
+- [~] Structured data fixes from the audit [docs/seo-schema-audit.md](docs/seo-schema-audit.md) (2026-12-03). **High and medium — done 2026-12-03**: one Person id for Eugene (#1), full business node (#2), Service + offers on /pricing/ (#3), photo credit Eugene Krasnaok (#4), production gate checks JSON-LD for placeholders (#5). **Low**: #6–#10
 - [ ] `llms.txt` at the site root — after all v0 pages are done, before v0 goes to production (owner, 2026-12-03); ~30 min. Short Markdown summary for AI assistants (ChatGPT, Claude, Perplexity): what we do, NYC area, prices, how to book, links to key pages and top articles. Google Search ignores it (Google docs, 2026-06), so it does not replace structured data. Generate at build from `settings.json` and content so it stays current
 - [ ] Internal linking and FAQ blocks on real pages
 - [ ] Redirects from the old URLs

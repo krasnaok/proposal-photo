@@ -10,13 +10,14 @@ import PortfolioCard from '../../components/PortfolioCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import page from '../../content/pages/portfolio.json';
 import { portfolio, PORTFOLIO_BATCH } from '../../lib/data';
+import { imageObjects } from '../../lib/schema';
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: page.crumb }];
 // Every 7th photo is a big tile (2×2) to keep a rhythm in the grid.
 const isBig = (i: number) => i % 7 === 0;
 ---
 
-<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs}>
+<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} schema={imageObjects(portfolio.map((s) => s.photo))}>
   <section class="bg-mist hero">
     <div class="container top">
       <Breadcrumbs crumbs={crumbs} />

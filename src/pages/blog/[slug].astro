@@ -12,7 +12,7 @@ import ArticleCard from '../../components/ArticleCard.astro';
 import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
 import { getPosts, postUrl, type Post } from '../../lib/content';
 import { rich } from '../../lib/data';
-import { articleSchema, faqSchema } from '../../lib/schema';
+import { articleSchema, faqSchema, imageObjects } from '../../lib/schema';
 import { blogCopy, cardMeta, readMinutes, shortDate, isoDate, markdown, inline } from './_blog';
 
 export const getStaticPaths = (async () => (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))) satisfies GetStaticPaths;
@@ -61,6 +61,7 @@ const schema = [
     dateModified: d.updated_at,
     author: { id: author.id, name: author.data.name, url: aUrl },
   }),
+  ...imageObjects([d.cover, ...d.blocks.flatMap((b) => (b.type === 'photos' ? b.items : []))]),
   showFaq ? faqSchema(d.faq.map((f) => ({ q: f.q, a: plain(f.a) }))) : null,
 ];
 ---

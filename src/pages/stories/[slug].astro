@@ -10,7 +10,7 @@ import StoryHelpBand from '../../components/StoryHelpBand.astro';
 import { rich, fill } from '../../lib/data';
 import { isPortrait, dims } from '../../lib/images';
 import { storyUrl, type Story } from '../../lib/content';
-import { articleSchema } from '../../lib/schema';
+import { articleSchema, imageObjects } from '../../lib/schema';
 import { loadStories, page, md, plain, galleryRows, type Filter } from './_lib';
 import type { StoryBlock } from '../../content/schemas/stories';
 
@@ -55,13 +55,14 @@ const title = d.title ?? fill(t.default_title, { place });
 const seoTitle = d.seo.title ?? plain(fill(t.seo_title, { couple }));
 const seoDesc = d.seo.description ?? plain(fill(t.seo_description, { couple, place }));
 const crumbs = [{ name: 'Home', href: '/' }, { name: t.crumb, href: '/stories/' }, { name: couple }];
+const photoLd = imageObjects([d.cover, ...sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === 'photos' ? b.items : []))), ...d.photos]);
 const schema = articleSchema({ headline: plain(title), description: seoDesc, path: storyUrl(story), image: d.cover.src, datePublished: d.date });
 const portrait = (p: { src: string }) => isPortrait(p.src);
 /** Width/height: flex-grow by aspect ratio keeps every frame in a row the same height, uncropped. */
 const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.width / x.height).toFixed(4) : '1'; };
 ---
 
-<BaseLayout title={seoTitle} description={seoDesc} image={d.cover.src} type="article" crumbs={crumbs} schema={[schema]} preload={d.cover.src}>
+<BaseLayout title={seoTitle} description={seoDesc} image={d.cover.src} type="article" crumbs={crumbs} schema={[schema, ...photoLd]} preload={d.cover.src}>
   <article>
     {d.note && <div class="container note"><p set:html={rich(d.note)} /></div>}
 

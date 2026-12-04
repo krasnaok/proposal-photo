@@ -14,7 +14,7 @@ import PricingCtaBand from '../components/PricingCtaBand.astro';
 import page from '../content/pages/pricing.json';
 import { money, fromPrice, rich, settings } from '../lib/data';
 import { getReviews } from '../lib/content';
-import { faqSchema } from '../lib/schema';
+import { faqSchema, serviceSchema } from '../lib/schema';
 
 const { hero, packages: pk, included, factors, reviews, faq, cta } = page;
 const cards = (await getReviews()).filter((r) => r.data.photo).slice(0, 3);
@@ -23,7 +23,7 @@ const [leadStart, leadEnd = ''] = hero.lead.split('{from}');
 const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
 ---
 
-<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} schema={[faqSchema(faqHtml)]} mobileBar={false}>
+<BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} schema={[serviceSchema('/pricing/'), faqSchema(faqHtml)]} mobileBar={false}>
   <PricingSumBar slot="mobile-bar" cta={pk.sum_cta} />
   <!-- Hero -->
   <section class="hero bg-mist">

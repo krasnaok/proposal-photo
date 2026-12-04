@@ -15,6 +15,7 @@
   "geo": { "lat": 40.7652325, "lng": -73.9708126 },
   "opening_hours": "24/7",
   "logo": "/images/brand/logo-512.png",
+  "photo_credit": { "name": "Eugene Krasnaok", "person": "eugene" },
   "maps_url": "https://maps.google.com/?q=21+E+61+St,+New+York,+NY+10065",
   "socials": [
     {

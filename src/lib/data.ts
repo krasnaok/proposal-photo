@@ -26,6 +26,8 @@ const settingsSchema = z.object({
   opening_hours: z.string(),
   /** Square PNG for Schema.org (min 112x112). Temporary until the real logo (TODO). */
   logo: z.string(),
+  /** Photo author for image markup (creator, credit, copyright). `person` = photographer/author slug. */
+  photo_credit: z.object({ name: z.string(), person: z.string() }),
   maps_url: z.string(),
   socials: z.array(z.object({ name: z.string(), url: z.string(), icon: z.string() })),
   google_reviews_url: z.string(),

@@ -29,7 +29,7 @@ Scope: JSON-LD on all 50 pages of the draft build (`npm run build`, `dist/`), ch
 The base is good: one `@graph`, stable `@id`s, the business is linked from all nodes, no self-serving ratings, valid JSON on every page.
 
 ## Findings (most important first)
-Fixed 2026-12-03: #1, #2 (#6 job title too; Eugene's portrait still missing).
+Fixed 2026-12-03: #1, #2 (#6 job title too; Eugene's portrait still missing), #3, #4 (credit only, no license/acquireLicensePage: we don't sell photo licenses; /images/draft/ samples get no credit), #5.
 
 
 | # | Issue | Where | Severity | Fix |

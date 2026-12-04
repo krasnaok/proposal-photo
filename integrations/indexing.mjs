@@ -116,13 +116,30 @@ async function tuneSitemaps(dir, prod) {
 }
 
 // SPEC 7: the live site must not ship draft placeholders (.ph, yellow highlight).
+// JSON-LD is checked too: [[ ]] markers are stripped there, so known placeholder texts are matched.
+const LD_PLACEHOLDERS = [/\[\[|\]\]/, /Photographer name/i, /"Answer[: ]/, /\bTODO\b/, /lorem ipsum/i];
+function ldPlaceholder(html) {
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    const hit = LD_PLACEHOLDERS.find((re) => re.test(m[1]));
+    if (hit) return hit.source;
+  }
+  return null;
+}
 async function failOnPlaceholders(dir) {
   const left = [];
   async function walk(url) {
     for (const e of await readdir(url, { withFileTypes: true })) {
       const u = new URL(e.name + (e.isDirectory() ? '/' : ''), url);
       if (e.isDirectory()) await walk(u);
-      else if (e.name.endsWith('.html') && /class="(?:[^"]*\s)?ph(?:\s[^"]*)?"/.test(await readFile(u, 'utf8'))) left.push(u.pathname.replace(dir.pathname, '/'));
+      else if (e.name.endsWith('.html')) {
+        const html = await readFile(u, 'utf8');
+        const page = u.pathname.replace(dir.pathname, '/');
+        if (/class="(?:[^"]*\s)?ph(?:\s[^"]*)?"/.test(html)) left.push(page);
+        else {
+          const ld = ldPlaceholder(html);
+          if (ld) left.push(`${page} (markup: ${ld})`);
+        }
+      }
     }
   }
   await walk(dir);

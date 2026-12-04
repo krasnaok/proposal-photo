@@ -1,5 +1,5 @@
 // Schema.org markup (JSON-LD), SPEC 8. Data comes from src/content/settings.json and page content.
-import { settings, visibleTabs, packagesIn } from './data';
+import { settings, visibleTabs, packagesIn, type Package } from './data';
 
 type Json = Record<string, unknown>;
 export const SITE_URL = 'https://proposal.photo';
@@ -16,6 +16,47 @@ export const ORG_ID = abs('/#business');
 export const WEBSITE_ID = abs('/#website');
 /** One id per person across the site (about, author page, article author): /about/#<slug>. */
 export const personId = (slug: string) => abs(`/about/#${slug}`);
+/** Image credit (Google image metadata): creator, creditText, copyrightNotice. Sample photos in
+ *  /images/draft/ are not ours and get no credit. One node per unique photo. */
+export function imageObjects(imgs: ({ src: string; alt?: string } | null | undefined)[]): Json[] {
+  const seen = new Set<string>();
+  const { name, person } = settings.photo_credit;
+  return imgs
+    .filter((i): i is { src: string; alt?: string } => !!i && !i.src.startsWith('/images/draft/') && !seen.has(i.src) && !!seen.add(i.src))
+    .map((i) => clean({
+      '@type': 'ImageObject',
+      contentUrl: abs(i.src),
+      caption: i.alt,
+      creator: { '@type': 'Person', '@id': personId(person), name },
+      creditText: `${name} · ${settings.brand}`,
+      copyrightNotice: `© ${name}`,
+    }));
+}
+
+/** Pricing: the service + one Offer per package shown on the site (hidden tabs skipped). */
+export function serviceSchema(path: string): Json | null {
+  const pkgs: Package[] = visibleTabs.flatMap((t) => packagesIn(t.id));
+  if (!pkgs.length) return null;
+  return {
+    '@type': 'Service',
+    '@id': abs(`${path}#service`),
+    name: 'Proposal photography',
+    serviceType: 'Proposal photography',
+    description: settings.tagline,
+    url: abs(path),
+    provider: { '@id': ORG_ID },
+    areaServed: { '@type': 'City', name: 'New York' },
+    offers: pkgs.map((p) => clean({
+      '@type': 'Offer',
+      name: [p.name, p.duration].filter(Boolean).join(' · '),
+      description: p.includes.map((s) => s.replace(/<[^>]+>|\[\[|\]\]/g, '')).join('; '),
+      price: p.price,
+      priceCurrency: 'USD',
+      url: abs(path),
+    })),
+  };
+}
+
 /** Socials + Google Business Profile. */
 const sameAs = () => [...settings.socials.map((s) => s.url), settings.google_reviews_url].filter(Boolean);
 
@@ -89,6 +130,7 @@ export function personSchema(p: { id: string; name: string; jobTitle?: string; i
     '@type': 'Person',
     '@id': personId(p.id),
     name: p.name,
+    alternateName: p.id === settings.photo_credit.person && settings.photo_credit.name !== p.name ? settings.photo_credit.name : null,
     jobTitle: p.jobTitle,
     image: p.image ? abs(p.image) : null,
     url: abs(p.url),
