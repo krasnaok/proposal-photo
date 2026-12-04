@@ -74,12 +74,14 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 ### 4. SEO check
 - [ ] Rich Results Test on every template with real content
 - [~] Structured data fixes from the audit [docs/seo-schema-audit.md](docs/seo-schema-audit.md) (2026-12-03). **High — done 2026-12-03**: one Person id for Eugene (#1), full business node (#2). **Medium**: Service + offers on /pricing/ (#3), image credit/license markup (#4), production gate also checks JSON-LD for placeholders (#5). **Low**: #6–#10
-- [ ] `llms.txt` at the site root — priority **medium**, before launch (~30 min). Short Markdown summary for AI assistants (ChatGPT, Claude, Perplexity): what we do, NYC area, prices, how to book, links to key pages and top articles. Google Search ignores it (Google docs, 2026-06), so it does not replace structured data. Generate at build from `settings.json` and content so it stays current
+- [ ] `llms.txt` at the site root — after all v0 pages are done, before v0 goes to production (owner, 2026-12-03); ~30 min. Short Markdown summary for AI assistants (ChatGPT, Claude, Perplexity): what we do, NYC area, prices, how to book, links to key pages and top articles. Google Search ignores it (Google docs, 2026-06), so it does not replace structured data. Generate at build from `settings.json` and content so it stays current
 - [ ] Internal linking and FAQ blocks on real pages
 - [ ] Redirects from the old URLs
 
 - [ ] Real logo: the current ring icon is AI-generated; the schema logo `public/images/brand/logo-512.png` is a temporary PNG of it. Replace both when the owner has a logo (square PNG, at least 112×112)
 - [ ] Before launch, check the business markup: `priceRange` (built from the visible packages, now $450–$950), `image` (= home hero photo, will change), YouTube handle `@proposalphoto` (the owner said `proposal.photo`, that one is 404), Instagram profile (could not be checked without login)
+
+- [ ] Before v0 goes to production: check all structured data on every page type (Schema Markup Validator + Rich Results Test), incl. the business node, Person ids, FAQ, Service/offers, image credits (owner, 2026-12-03)
 
 ### 5. Quality check
 - [ ] Lighthouse / PageSpeed on mobile (targets: TZ-site.md section 7)
