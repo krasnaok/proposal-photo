@@ -32,6 +32,8 @@ _Updated 2026-12-03._
 9. [ ] How to propose at Edge, Hudson Yards (~66)
 10. [ ] Proposal ideas in NYC (~90; refresh the old "Unique proposal ideas" post)
 
+**Analytics:** GA4 + Search Console connected 2026-12-04, weekly snapshot every Monday ([how-to](docs/how-to-analytics.md)). The new site still needs the GA4 tag before launch (phase 6).
+
 **Waiting on the owner:** TODO-DATA list, domain/DNS access.
 
 ---

@@ -39,6 +39,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 | Blog | `src/content/blog/*.md` |
 | Content schemas (required fields, tags, categories) | `src/content.config.ts` |
 | Content helpers (URLs, related items, spot quality gate) | `src/lib/content.ts` |
+| Analytics data (old site now, new site after launch): weekly GA4 + Search Console snapshot, MCP `analytics-mcp` | `scripts/analytics-weekly.py` → `private/analytics/` (Mac mini only); schedule `~/Library/LaunchAgents/photo.proposal.analytics-weekly.plist` (Mondays 9:00); guide [how-to-analytics.md](how-to-analytics.md) |
 | Schema.org markup | `src/lib/schema.ts`; business data (address, geo, hours, logo, socials) in `src/content/settings.json`; `priceRange` is computed from `packages.json` (visible tabs only); business `image` = the page's main photo; one Person id per person: `/about/#<slug>`; `/pricing/` has Service + one Offer per visible package; photos on stories, blog posts and portfolio get ImageObject credit from `settings.photo_credit` (not `/images/draft/`); the production build fails on placeholders inside JSON-LD (`LD_PLACEHOLDERS` in `integrations/indexing.mjs`) |
 | Pages / templates | `src/pages/` |
 | Shared components | `src/components/` |
@@ -110,6 +111,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-04 — Analytics access: read-only service account `ga-reader` in Cloud project `proposal-photo-analytics`, used via impersonation (Google blocks the gcloud app for the Analytics scope); weekly snapshot on Mondays, files stay on the Mac mini — owner asked for weekly data and analysis.
 - 2026-12-03 — Photo credit in markup: creator Eugene Krasnaok (copyright © Eugene Krasnaok, credit "Eugene Krasnaok · proposal.photo"); no license badge — owner. A story by another photographer will need its own credit when the `photographer` field exists.
 - 2026-12-03 — Central Park fall/winter post rewritten by an editor to the article structure (short answer, question H2s, FAQ, SEO title and description); open checks: Cherry Hill closure and Bethesda Fountain restoration before publishing, family portraits after the proposal, the 20–30 minute arrival advice — owner.
 - 2026-12-03 — Business markup: type Organization + ProfessionalService; geo and hours (24/7) taken from the Google Business Profile; socials @proposal.photo (YouTube @proposalphoto); temporary logo PNG until a real logo; Eugene's job title in markup = "Proposal photographer · founder" for now — owner.
