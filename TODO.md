@@ -20,6 +20,13 @@ _Updated 2026-12-03._
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
+**SEO / AI visibility growth points** (2026-12-04, full list and data in [docs/seo-growth-plan.md](docs/seo-growth-plan.md)), easiest with biggest result first:
+1. [ ] Bing Webmaster Tools (ChatGPT search uses Bing; ChatGPT is already our #2 search source)
+2. [ ] Google reviews campaign: past clients from the content DB (35 reviews now, competitors 114–500+)
+3. [ ] Google Business Profile: categories, services with prices, photos, weekly posts
+4. [ ] New-site titles: home ≤60 chars, /pricing/ "Proposal Photography Packages & Prices in NYC"
+5. [ ] AI visibility pack: llms.txt + one consistent facts block (site, GBP, Instagram, directories)
+
 **Blog topics by priority** (from Search Console, 16 months; queries and numbers in [docs/blog-ideas.md](docs/blog-ideas.md))
 1. [ ] Proposal planner in NYC: what they do and do you need one (~1,950 impressions, pos. ~50)
 2. [ ] Surprise proposal in Brooklyn: DUMBO, Brooklyn Bridge Park and more (~700, main query pos. 13)
