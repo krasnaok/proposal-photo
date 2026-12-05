@@ -2,9 +2,10 @@
 // Packages calculator V3 (home and /pricing/), SPEC update 2 §3:
 // - Photo only / Photo + setup tabs (a tab with `hidden: true` is skipped; with one tab left there is no switcher); 3 cards on desktop, tier picker + one card ≤1023 px.
 // - Clicking a card selects it (green ring, dark button). Best Seller always has the brass frame.
-// - Every card has its own "Add extras" switches. The set of extras is shared: switching one on
-//   in any card counts in all three prices and selects that card. Extra prices can differ per
+// - Every card has its own "Add extras" switches (same list in every card). A switch changes only
+//   its own card's price and selects that card (owner 2026-12-05, QA). Extra prices can differ per
 //   package (video); an extra listed in a package's `included_extras` shows on, muted, "included".
+// - No extra line under the price: only the price changes (and flashes), so the card does not jump.
 // - Emits `pk:change` on window with the current tab's selected package (for the /pricing/ sum bar).
 // Prices come from src/content/packages.json and extras.json only.
 import Icon from './Icon.astro';
@@ -63,7 +64,6 @@ const tabs = visibleTabs;
             <div class:list={['card', { pop: pk.popular, sel: i === sel }]} data-pk-card={i} data-base={pk.price} data-name={pk.name} data-label={`${t.label} · ${pk.name}`}>
               <p class="name">{pk.name}</p>
               <p class="price" aria-live="polite">{t.price_prefix && <span class="pre">{t.price_prefix}</span>}<span data-pk-price>{money(pk.price)}</span></p>
-              <p class="adds muted" data-pk-adds hidden></p>
               <p class="incl-title">{p.included}</p>
               <ul class="list">{pk.includes.map((i) => <li><Icon name="check" size={18} stroke="var(--pine)" width={2.4} /><span set:html={rich(i)} /></li>)}</ul>
               <div class="xbox">
@@ -114,8 +114,10 @@ const tabs = visibleTabs;
   .name { font-weight: 600; }
   .price { display: flex; align-items: baseline; gap: 8px; font-family: var(--serif); font-size: 48px; line-height: 1.08; }
   .pre { font-family: var(--sans); font-size: var(--small); color: var(--mut); }
-  .adds { margin-top: -4px; font-size: 15px; }
-  .adds[hidden] { display: none; }
+  [data-pk-price] { border-radius: 6px; }
+  [data-pk-price].flash { animation: pk-flash 700ms ease-out; }
+  @keyframes pk-flash { from { background: var(--mist); color: var(--pine); } to { background: transparent; } }
+  @media (prefers-reduced-motion: reduce) { [data-pk-price].flash { animation: none; } }
   .incl-title { margin-top: 8px; font-size: 15px; font-weight: 600; }
   .list { margin: 0 0 8px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; color: var(--mut); font-size: 17px; }
   .list li { display: flex; gap: 10px; }
@@ -133,7 +135,7 @@ const tabs = visibleTabs;
   .x.inc .sw { background: var(--switch-included); border-color: var(--switch-included); }
 
   /* ≤1023: tier picker + one card */
-  .mob { display: none; margin-top: 24px; max-width: 560px; }
+  .mob { display: none; margin-top: 24px; }
   .tiers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
   .tiers button { position: relative; text-align: center; padding: 14px 6px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); background: var(--white); border: 1px solid var(--line); margin: 1px; }
   .tiers button[aria-checked='true'] { border: 2px solid var(--pine); margin: 0; }
@@ -142,11 +144,19 @@ const tabs = visibleTabs;
   .tier-price { display: block; margin-top: 2px; font-size: var(--small); }
   @media (max-width: 1023px) {
     .mob { display: block; }
-    .cards { display: block; max-width: 560px; margin-top: 12px; }
+    .cards { display: block; margin-top: 12px; }
     .card { display: none; cursor: default; }
     .card.sel { display: flex; padding: 19px; box-shadow: none; }
     .card.pop.sel { box-shadow: none; }
     .xbox { margin-top: 4px; }
+  }
+  /* Tablets (700–1023, iPad mini and up): one full-width card, included list on the left, extras on the right */
+  @media (min-width: 700px) and (max-width: 1023px) {
+    .card.sel { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: dense; column-gap: 40px; align-content: start; padding: 27px; }
+    .card > :not(.xbox, .btn) { grid-column: 1; }
+    .xbox { grid-column: 2; grid-row: 1 / span 4; margin: 0; border-top: 0; border-left: 1px solid var(--line); padding-left: 32px; }
+    .x-title { margin-top: 0; }
+    .card .btn { grid-column: 1 / -1; margin-top: 16px; }
   }
   @media (max-width: 767px) {
     .seg-wrap { width: 100%; }
@@ -156,13 +166,14 @@ const tabs = visibleTabs;
 <script>
   const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   document.querySelectorAll<HTMLElement>('[data-pk]').forEach((root) => {
-    const on = new Set<string>(); // extras switched on, shared by all cards and tabs
+    const onOf = new Map<HTMLElement, Set<string>>(); // extras switched on, per card
+    const on = (card: HTMLElement) => onOf.get(card) ?? onOf.set(card, new Set()).get(card)!;
     const panels = [...root.querySelectorAll<HTMLElement>('[data-pk-panel]')];
     const current = () => panels.find((p) => p.dataset.pkPanel === root.dataset.tab)!;
 
     // Charged extras of a card: on, and not included in that package.
     const charged = (card: HTMLElement) =>
-      [...card.querySelectorAll<HTMLElement>('[data-pk-x]')].filter((x) => on.has(x.dataset.pkX!) && !x.classList.contains('inc'));
+      [...card.querySelectorAll<HTMLElement>('[data-pk-x]')].filter((x) => on(card).has(x.dataset.pkX!) && !x.classList.contains('inc'));
     const priceOf = (card: HTMLElement) => Number(card.dataset.base) + charged(card).reduce((s, x) => s + Number(x.dataset.price), 0);
 
     function render() {
@@ -171,11 +182,12 @@ const tabs = visibleTabs;
         panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
           const i = Number(card.dataset.pkCard), adds = charged(card);
           card.classList.toggle('sel', i === sel);
-          card.querySelector('[data-pk-price]')!.textContent = money(priceOf(card));
-          const line = card.querySelector<HTMLElement>('[data-pk-adds]')!;
-          line.hidden = !adds.length;
-          line.textContent = adds.length ? `incl. ${adds.map((x) => x.dataset.short).join(', ')} · +${money(priceOf(card) - Number(card.dataset.base))}` : '';
-          card.querySelectorAll<HTMLElement>('[data-pk-x]:not(.inc)').forEach((x) => x.setAttribute('aria-checked', String(on.has(x.dataset.pkX!))));
+          const price = card.querySelector<HTMLElement>('[data-pk-price]')!, text = money(priceOf(card));
+          if (price.textContent !== text) {
+            price.textContent = text;
+            price.classList.remove('flash'); void price.offsetWidth; price.classList.add('flash');
+          }
+          card.querySelectorAll<HTMLElement>('[data-pk-x]:not(.inc)').forEach((x) => x.setAttribute('aria-checked', String(on(card).has(x.dataset.pkX!))));
           const btn = card.querySelector<HTMLElement>('[data-plan]')!;
           btn.dataset.planExtras = adds.map((x) => x.dataset.short).join(',');
           btn.classList.toggle('btn-primary', i === sel);
@@ -202,7 +214,8 @@ const tabs = visibleTabs;
       panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
         card.addEventListener('click', (e) => {
           const x = (e.target as HTMLElement).closest<HTMLElement>('[data-pk-x]');
-          if (x && !x.classList.contains('inc')) on.has(x.dataset.pkX!) ? on.delete(x.dataset.pkX!) : on.add(x.dataset.pkX!);
+          const set = on(card);
+          if (x && !x.classList.contains('inc')) set.has(x.dataset.pkX!) ? set.delete(x.dataset.pkX!) : set.add(x.dataset.pkX!);
           select(panel, Number(card.dataset.pkCard));
         });
       });

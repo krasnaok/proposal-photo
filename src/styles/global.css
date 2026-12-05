@@ -2,7 +2,7 @@
 @import './tokens.css';
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; accent-color: var(--pine); caret-color: var(--pine); scroll-padding-top: 88px; }
+html { scrollbar-gutter: stable; /* no page shift when a modal hides the scrollbar */ -webkit-text-size-adjust: 100%; accent-color: var(--pine); caret-color: var(--pine); scroll-padding-top: 88px; }
 body {
   margin: 0;
   background: var(--white);

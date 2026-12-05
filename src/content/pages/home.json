@@ -14,7 +14,7 @@
     "cta": "Plan my proposal",
     "video_cta": "Watch a proposal unfold",
     "from_note": "From {from} ·",
-    "reviews_link": "{rating} · {count} reviews on Google",
+    "reviews_link": "{rating} · {count} reviews",
     "image_main": {
       "src": "/images/draft/pier-proposal-skyline.webp",
       "alt": "Man kneeling to propose on a waterfront pier with the skyline behind",

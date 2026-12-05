@@ -34,7 +34,7 @@
       "icon": "youtube"
     }
   ],
-  "google_reviews_url": "https://www.google.com/maps/place/?q=place_id:ChIJ_blNf91MNE4RilQ11S1raSo",
+  "google_reviews_url": "https://www.google.com/maps/search/?api=1&query=proposal.photo&query_place_id=ChIJ_blNf91MNE4RilQ11S1raSo",
   "google_rating": "5.0",
   "google_reviews_count": 35,
   "reply_time": "",
