@@ -107,7 +107,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 ### 6. Launch
 - [ ] Explicit "yes" from the owner
 - [ ] **Must before launch (2026-12-04):** the same GA4 tag as the old site + the inquiry key event (`generate_lead` on /thanks/), otherwise stats and inquiries drop to zero on launch day; in GA4 unmark `first_visit` and `scroll` as key events (they are not inquiries)
-- [ ] **Must before launch:** 301 for the two Cyrillic pages (`/классная-фотосессия-2/`, `-3/`, URL-encoded in `_redirects`) → `/portfolio/`
+- [~] **Must before launch:** 301 for the two Cyrillic pages (added to `_redirects` 2026-12-05; check with curl on the live domain) (`/классная-фотосессия-2/`, `-3/`, URL-encoded in `_redirects`) → `/portfolio/`
 - [ ] **Must before launch:** home page check against Search Console — the queries it gets impressions for stay in its title, H1 and text
 - [ ] **Launch timing:** avoid the peak season (Sep–Dec in GA4); safer in January or right after the holidays. A 2–6 week dip after a move is normal
 - [ ] Domain to Cloudflare (owner changes DNS, step by step); HTTPS, one version of `www`
