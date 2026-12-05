@@ -7,7 +7,7 @@ Goal: move to the new structure without losing rankings. Every old URL gets a 30
 These lines go into `public/_redirects` once the target pages exist (a redirect to a missing page = 404).
 
 Key facts
-- Only the home page has external backlinks (727). Keep `/` as is. Every other page has 0 external backlinks, so moving them is low risk.
+- Only the home page has external backlinks (727; owner 2026-12-04: most are likely spam, so the home page's rankings come from its content and age, not these links). Keep `/` as is. Every other page has 0 external backlinks, so moving them is low risk.
 - Most articles live under `/services/` — wrong section. They move to `/blog/{short-slug}/`.
 - Before dropping a page, check Google Search Console (clicks for the last 12 months). A page with traffic gets a real article on the new site, not just a redirect to a hub.
 
