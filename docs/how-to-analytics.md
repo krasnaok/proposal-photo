@@ -6,6 +6,9 @@ Set up 2026-12-04. Read-only. Runs on the Mac mini.
 - Every Monday at 9:00 the Mac mini saves last week's numbers to `private/analytics/<date>.md` (and `.json`): visitors, sessions, key events (inquiries), channels, landing pages, Search Console clicks, impressions, positions and top queries. Compared with the previous week and the same week last year.
 - Ask Claude "what changed in analytics?" or "how did the change on X affect traffic?" — it reads these files and can also query Google Analytics directly (MCP server `analytics-mcp`).
 
+## Caution: "key events" on the old site are not inquiries
+In GA4 the old site's key events are `first_visit`, `scroll` and `click` (outbound clicks, mostly to Instagram/TikTok/YouTube). There is no inquiry event, so GA4 cannot count inquiries before launch. Real inquiry numbers come from the owner's email/CRM. On the new site `generate_lead` (/thanks/) must become the only key event (TODO phase 6).
+
 ## How access works
 - Google Cloud project `proposal-photo-analytics` (owner's Google account).
 - A read-only robot account `ga-reader@proposal-photo-analytics.iam.gserviceaccount.com`:
