@@ -21,7 +21,11 @@ _Updated 2026-12-03._
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
 **SEO / AI visibility growth points** (2026-12-04, full list and data in [docs/seo-growth-plan.md](docs/seo-growth-plan.md)), easiest with biggest result first:
-1. [ ] Bing Webmaster Tools (ChatGPT search uses Bing; ChatGPT is already our #2 search source)
+1. [ ] Bing (ChatGPT and Copilot search use Bing; ChatGPT is already our #2 search source). Owner thinks the site may already be in Bing Webmaster Tools — check first:
+   - [ ] Bing Webmaster Tools: site present and verified (else "Import from Google Search Console"); sitemap submitted; look at Bing queries and index errors
+   - [ ] Bing Places: import the Google Business Profile (address, hours, photos, reviews)
+   - [ ] At launch: Cloudflare Crawler Hints (IndexNow) on, so new pages reach Bing in hours
+   - [ ] After launch: submit the new sitemap in Bing, check the old-URL redirects there
 2. [ ] Google reviews campaign: past clients from the content DB (35 reviews now, competitors 114–500+)
 3. [ ] Google Business Profile: categories, services with prices, photos, weekly posts
 4. [ ] New-site titles: home ≤60 chars, /pricing/ "Proposal Photography Packages & Prices in NYC"
