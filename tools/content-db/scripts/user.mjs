@@ -41,8 +41,8 @@ function ask(prompt) {
   });
 }
 
-const pw = await ask(`Password for ${login} (at least 10 characters): `);
-if (pw.length < 10) { console.error('Too short: use at least 10 characters.'); process.exit(1); }
+const pw = await ask(`Password for ${login} (at least 4 characters): `);
+if (pw.length < 4) { console.error('Too short: use at least 4 characters.'); process.exit(1); }
 if (!process.env.CONTENT_PASSWORD) {
   const again = await ask('Same password again: ');
   if (again !== pw) { console.error('The two passwords differ. Nothing changed.'); process.exit(1); }
