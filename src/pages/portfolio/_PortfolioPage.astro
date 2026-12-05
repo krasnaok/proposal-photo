@@ -4,6 +4,9 @@
 // "Show more" reveals the next batch (all cards are in the HTML; without JS all are visible).
 // Copy: src/content/pages/portfolio.json. Data: src/content/portfolio.json.
 // Later /portfolio/ gets a 301 to /stories/ once story pages exist.
+// Layout: justified rows (owner 2026-12-05: no cropping). Every photo keeps its own aspect ratio;
+// photos in a row share one height and fill the width; order stays left to right, newest first.
+// How: flex-grow and flex-basis are proportional to the photo's width/height (--r).
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
@@ -11,10 +14,10 @@ import CtaBand from '../../components/CtaBand.astro';
 import page from '../../content/pages/portfolio.json';
 import { portfolio, PORTFOLIO_BATCH } from '../../lib/data';
 import { imageObjects } from '../../lib/schema';
+import { dims } from '../../lib/images';
 
 const crumbs = [{ name: 'Home', href: '/' }, { name: page.crumb }];
-// Every 7th photo is a big tile (2×2) to keep a rhythm in the grid.
-const isBig = (i: number) => i % 7 === 0;
+const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.height).toFixed(4) : 1.5; };
 ---
 
 <BaseLayout title={page.seo.title} description={page.seo.description} crumbs={crumbs} schema={imageObjects(portfolio.map((s) => s.photo))}>
@@ -30,15 +33,16 @@ const isBig = (i: number) => i % 7 === 0;
     <div class="container band">
       <div class="pf-grid" data-batch={PORTFOLIO_BATCH}>
         {portfolio.map((s, i) => (
-          <div class:list={['cell', { big: isBig(i) }]} hidden={i >= PORTFOLIO_BATCH ? true : undefined}>
+          <div class="cell" style={`--r: ${ratio(s.photo.src)}`} hidden={i >= PORTFOLIO_BATCH ? true : undefined}>
             <PortfolioCard
               shoot={s}
-              big={isBig(i)}
               eager={i < 4}
-              sizes={isBig(i) ? '(min-width: 1024px) 600px, 100vw' : '(min-width: 1024px) 300px, 50vw'}
+              ratio="var(--r)"
+              sizes={`(min-width: 1024px) ${Math.round(ratio(s.photo.src) * 420)}px, ${ratio(s.photo.src) > 1 ? 100 : 50}vw`}
             />
           </div>
         ))}
+        <span class="fill" aria-hidden="true"></span>
       </div>
       {portfolio.length > PORTFOLIO_BATCH && (
         <p class="more"><button type="button" class="btn btn-secondary" data-more>{page.more}</button></p>
@@ -56,20 +60,22 @@ const isBig = (i: number) => i % 7 === 0;
   .h1-page { margin-top: 28px; line-height: 1.02; max-width: calc((100% - 64px) * 7 / 12); }
   .lead { margin-top: 18px; font-size: 20px; color: var(--mut); max-width: 560px; }
   .band { padding-top: 48px; padding-bottom: 96px; }
-  .pf-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 260px; grid-auto-flow: dense; gap: 12px; }
-  .cell { min-width: 0; }
-  .cell.big { grid-column: span 2; grid-row: span 2; }
-  .cell :global(.pcard) { height: 100%; }
+  /* --row: target row height; real rows stretch a little to fill the width */
+  .pf-grid { --row: 340px; display: flex; flex-wrap: wrap; gap: 12px; }
+  /* grow ×100: with a total grow < 1 (one portrait alone in a row) flex would not fill the row */
+  .cell { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row)); min-width: 0; }
+  .cell[hidden] { display: none; }
+  /* Last row keeps its natural size instead of blowing up */
+  .fill { flex: 100000 1 0; }
   .more { margin-top: 32px; text-align: center; }
   .help { margin-top: 56px; }
   @media (max-width: 1023px) {
     .h1-page { max-width: none; }
-    .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 220px; }
+    .pf-grid { --row: 260px; }
   }
   @media (max-width: 767px) {
     .band { padding-top: 24px; padding-bottom: 64px; }
-    .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 8px; }
-    .cell.big { grid-row: span 2; }
+    .pf-grid { --row: 140px; gap: 8px; }
   }
 </style>
 
