@@ -152,7 +152,7 @@ Newest first. One line: date — decision — why.
 - 2026-12-02 — Old site migration: keep `/` and `/blog/`; old `/services/` articles move to `/blog/{short-slug}/`; `/review*` and Cyrillic pages are dropped with 301 to `/stories/`. Map: `docs/old-url-map.md`.
 - 2026-12-05 — Content DB: minimum password length lowered from 10 to 4 characters — owner's request (the lockout after 8 wrong tries in 15 min stays).
 - 2026-12-05 — QA fixes (owner OK): pricing extras switch only their own card; no "incl. …" line under the price (price flashes instead); price stays on top; tablets 700–1023 px get one full-width two-column card; hero reviews link says "5.0 · 35 reviews" and scrolls to on-site reviews; Google reviews URL in the official Maps URLs format (works on phones); two-stroke $ in Newsreader kept; `scrollbar-gutter: stable` so modals don't shift the page.
-- 2026-12-05 — /portfolio/ grid: justified rows instead of cropped tiles (owner: no cropping). Each photo keeps its own aspect ratio, rows share a height and fill the width, order stays left to right.
+- 2026-12-05 — /portfolio/ grid: masonry columns (3 from 768 px, 2 on phones), no cropping. Justified rows were tried first, but portraits came out too small (owner). Script deals photos into the shortest column so the newest stay on top; CSS columns without JS.
 
 ## 8. Incidents
 - 2026-11-28 → 2026-11-29 — GitHub account `krasnaok` flagged (repo 404 for others, Cloudflare builds failed). Restored after support; `gh auth login`, pushed commits, re-ran builds.

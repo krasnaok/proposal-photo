@@ -4,9 +4,10 @@
 // "Show more" reveals the next batch (all cards are in the HTML; without JS all are visible).
 // Copy: src/content/pages/portfolio.json. Data: src/content/portfolio.json.
 // Later /portfolio/ gets a 301 to /stories/ once story pages exist.
-// Layout: justified rows (owner 2026-12-05: no cropping). Every photo keeps its own aspect ratio;
-// photos in a row share one height and fill the width; order stays left to right, newest first.
-// How: flex-grow and flex-basis are proportional to the photo's width/height (--r).
+// Layout: masonry columns (owner 2026-12-05: no cropping, and portraits must not get small, so not
+// justified rows). Columns share one width, every photo keeps its own aspect ratio.
+// The script deals the visible photos into the shortest column (heights from the known ratio,
+// no layout reads), so the newest stay at the top, read left to right. Without JS: CSS columns.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
@@ -33,21 +34,20 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
     <div class="container band">
       <div class="pf-grid" data-batch={PORTFOLIO_BATCH}>
         {portfolio.map((s, i) => (
-          <div class="cell" style={`--r: ${ratio(s.photo.src)}`} hidden={i >= PORTFOLIO_BATCH ? true : undefined}>
+          <div class="cell" data-r={ratio(s.photo.src)} hidden={i >= PORTFOLIO_BATCH ? true : undefined}>
             <PortfolioCard
               shoot={s}
               eager={i < 4}
-              ratio="var(--r)"
-              sizes={`(min-width: 1024px) ${Math.round(ratio(s.photo.src) * 420)}px, ${ratio(s.photo.src) > 1 ? 100 : 50}vw`}
+              ratio={String(ratio(s.photo.src))}
+              sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 50vw"
             />
           </div>
         ))}
-        <span class="fill" aria-hidden="true"></span>
       </div>
       {portfolio.length > PORTFOLIO_BATCH && (
         <p class="more"><button type="button" class="btn btn-secondary" data-more>{page.more}</button></p>
       )}
-      <noscript><style>.pf-grid > [hidden] { display: block !important; } .more { display: none; }</style></noscript>
+      <noscript><style>.pf-grid .cell[hidden] { display: block !important; } .more { display: none; }</style></noscript>
       <div class="help"><CtaBand title={page.help.title} text={page.help.text} button={page.help.button} /></div>
     </div>
   </section>
@@ -60,22 +60,21 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
   .h1-page { margin-top: 28px; line-height: 1.02; max-width: calc((100% - 64px) * 7 / 12); }
   .lead { margin-top: 18px; font-size: 20px; color: var(--mut); max-width: 560px; }
   .band { padding-top: 48px; padding-bottom: 96px; }
-  /* --row: target row height; real rows stretch a little to fill the width */
-  .pf-grid { --row: 340px; display: flex; flex-wrap: wrap; gap: 12px; }
-  /* grow ×100: with a total grow < 1 (one portrait alone in a row) flex would not fill the row */
-  .cell { flex: calc(var(--r) * 100) 1 calc(var(--r) * var(--row)); min-width: 0; }
+  /* --cols is read by the script; CSS columns are the no-JS fallback */
+  .pf-grid { --cols: 3; --gap: 12px; columns: var(--cols); column-gap: var(--gap); }
+  .cell { break-inside: avoid; margin-bottom: var(--gap); }
   .cell[hidden] { display: none; }
-  /* Last row keeps its natural size instead of blowing up */
-  .fill { flex: 100000 1 0; }
+  .pf-grid.js { columns: auto; display: flex; gap: var(--gap); align-items: flex-start; }
+  .pf-grid :global(.col) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+  .pf-grid.js .cell { margin: 0; }
   .more { margin-top: 32px; text-align: center; }
   .help { margin-top: 56px; }
   @media (max-width: 1023px) {
     .h1-page { max-width: none; }
-    .pf-grid { --row: 260px; }
   }
   @media (max-width: 767px) {
     .band { padding-top: 24px; padding-bottom: 64px; }
-    .pf-grid { --row: 140px; gap: 8px; }
+    .pf-grid { --cols: 2; --gap: 8px; }
   }
 </style>
 
@@ -83,9 +82,33 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
   const grid = document.querySelector<HTMLElement>('.pf-grid');
   const btn = document.querySelector<HTMLButtonElement>('[data-more]');
   const batch = Number(grid?.dataset.batch) || 18;
+  const cells = [...(grid?.querySelectorAll<HTMLElement>('.cell') ?? [])]; // original order, newest first
+  let cols = 0;
+
+  // Deal visible cells into the shortest column; height of a cell = 1 / ratio (column width = 1).
+  function layout(force = false) {
+    if (!grid) return;
+    const n = Number(getComputedStyle(grid).getPropertyValue('--cols')) || 3;
+    if (n === cols && !force) return;
+    cols = n;
+    const columns = Array.from({ length: n }, () => Object.assign(document.createElement('div'), { className: 'col' }));
+    const h = new Array(n).fill(0);
+    cells.forEach((c) => {
+      if (c.hidden) { columns[0].append(c); return; } // hidden ones are display: none anyway
+      const k = h.indexOf(Math.min(...h));
+      columns[k].append(c);
+      h[k] += 1 / (Number(c.dataset.r) || 1.5);
+    });
+    grid.replaceChildren(...columns);
+    grid.classList.add('js');
+  }
+  layout();
+  addEventListener('resize', () => layout());
+
   btn?.addEventListener('click', () => {
-    const rest = [...(grid?.querySelectorAll<HTMLElement>(':scope > [hidden]') ?? [])];
+    const rest = cells.filter((el) => el.hidden);
     rest.slice(0, batch).forEach((el) => (el.hidden = false));
+    layout(true);
     if (rest.length <= batch) btn.closest('p')?.remove();
   });
 </script>
