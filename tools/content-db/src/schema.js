@@ -23,6 +23,9 @@ export const STATUS = {
 };
 export const CONSENT = { ask: 'Not asked', yes: 'Yes, can publish', initials: 'Initials only', no: 'No' };
 export const DECOR = { unknown: 'Not marked', yes: 'Had decor', no: 'No decor' };
+// Setting type (added 2026-12-08): where the proposal happened. "spot" = a public place another
+// couple can go to (goes to location pages); the rest go to their own pages (restaurant, boat…).
+export const SETTING = { spot: 'Spot', restaurant: 'Restaurant', home: 'At home', boat: 'Boat', venue: 'Venue' };
 export const PERMIT = { unknown: "Don't know", no: 'Not needed', yes: 'Needed' };
 
 // type: text | longtext | date | url | list (string[]) | moods (string[] from MOODS)
@@ -35,6 +38,7 @@ export const COLLECTIONS = {
       proposer: { type: 'text' },
       partner: { type: 'text' },
       place: { type: 'text' },
+      setting: { type: 'enum', values: SETTING, default: 'spot' },
       spot: { type: 'ref' },
       tags: { type: 'moods' },
       decor: { type: 'enum', values: DECOR, default: 'unknown' },

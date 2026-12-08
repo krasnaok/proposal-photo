@@ -108,9 +108,10 @@ const TAGS=['Iconic New York','By the water','Just the two of us','Rooftop','Rai
 const STATUS=[['val','Validation'],['valx','Validation X'],['check','Check'],['raw','Links only'],['int','Needs interview'],['ready','Ready to publish'],['pub','Published']];
 const CONSENT=[['ask','Not asked'],['yes','Yes, can publish'],['initials','Initials only'],['no','No']];
 const DECOR=[['unknown','Not marked'],['yes','Had decor'],['no','No decor']];
+const SETTING=[['spot','Spot'],['restaurant','Restaurant'],['home','At home'],['boat','Boat'],['venue','Venue']];
 const PERMIT=[['unknown',"Don't know"],['no','Not needed'],['yes','Needed']];
 const TODO=[['either','Missing place or mood'],['noplace','No place'],['notags','No mood']];
-const S={tab:'proposals',data:{districts:[],spots:[],proposals:[]},me:null,edit:null,q:'',f1:'',f2:'',f3:'',f4:'',loaded:false};
+const S={tab:'proposals',data:{districts:[],spots:[],proposals:[]},me:null,edit:null,q:'',f1:'',f2:'',f3:'',f4:'',f5:'',loaded:false};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=v=>/^https:\/\//i.test(String(v||'').trim())?String(v).trim():'';
 const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-');
@@ -172,6 +173,7 @@ function formHTML(){
   <label>Video links <small>one per line, if any</small><textarea name="videos" placeholder="https://">${esc((e.videos||[]).join('\n'))}</textarea></label>
   <div class="row2"><label>Consent to publish<select name="consent">${opt(CONSENT,e.consent||'ask')}</select></label>
   <label>Status<select name="status">${opt(STATUS,e.status||'raw')}</select></label></div>
+  <label>Setting <small>Spot = a public place another couple can go to</small><select name="setting">${opt(SETTING,e.setting||'spot')}</select></label>
   <label>Decor at the shoot<select name="decor">${opt(DECOR,e.decor||'unknown')}</select></label>
   <details${e.met||e.knew||e.ring||e.cover?' open':''}><summary style="cursor:pointer;font-weight:600;font-size:14px;padding:6px 0">Interview for the story</summary>
   <div style="display:grid;gap:12px;margin-top:8px"><label>How they met<textarea name="met">${esc(e.met)}</textarea></label>
@@ -191,11 +193,11 @@ function listHTML(){
   const dName=id=>byId('districts',id)?.name||'—', sp=id=>byId('spots',id);
   if(t==='proposals'){
     const todo=p=>!S.f4||(S.f4==='noplace'?missPlace(p):S.f4==='notags'?missTags(p):missPlace(p)||missTags(p));
-    rows=rows.filter(p=>(!S.f2||p.status===S.f2)&&(!S.f3||(p.decor||'unknown')===S.f3)&&todo(p)&&(!q||[p.proposer,p.partner,p.place,sp(p.spot)?.name,p.notes,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
+    rows=rows.filter(p=>(!S.f2||p.status===S.f2)&&(!S.f3||(p.decor||'unknown')===S.f3)&&(!S.f5||(p.setting||'spot')===S.f5)&&todo(p)&&(!q||[p.proposer,p.partner,p.place,sp(p.spot)?.name,p.notes,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
       .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(a.proposer).localeCompare(String(b.proposer)));
     head='<tr><th>Date</th><th>Place</th><th>Couple</th><th>Mood</th><th>Gallery</th><th>Video</th><th>Status</th></tr>';
     body=rows.map(p=>{const s=sp(p.spot);const st=STATUS.find(x=>x[0]===p.status)||STATUS[0];const g=url(p.gallery);const vids=(p.videos||[]).map(url).filter(Boolean);
-      return `<tr class="row${S.edit?.id===p.id?' sel':''}" data-id="${esc(p.id)}"><td data-l="Date">${esc(p.date||'—')}</td><td data-l="Place">${missPlace(p)?'<span class="miss">no place</span>':esc(placeOf(p))}${s?`<br><span style="color:var(--mut)">${esc(dName(s.district))}</span>`:''}</td><td data-l="Couple">${esc(who(p))}</td><td data-l="Mood">${p.decor==='yes'?'<span class="pill st-decor">Decor</span>':''}${(p.tags||[]).map(g=>`<span class="pill">${esc(g)}</span>`).join('')}${missTags(p)?'<span class="miss">no mood</span>':''}</td><td data-l="Gallery">${g?`<a href="${esc(g)}" target="_blank" rel="noopener">Open</a>`:'—'}</td><td data-l="Video">${vids.length?vids.map((v,i)=>`<a href="${esc(v)}" target="_blank" rel="noopener">Video ${i+1}</a>`).join('<br>'):'—'}</td><td data-l="Status"><span class="pill st-${esc(st[0])}">${esc(st[1])}</span></td></tr>`}).join('');
+      return `<tr class="row${S.edit?.id===p.id?' sel':''}" data-id="${esc(p.id)}"><td data-l="Date">${esc(p.date||'—')}</td><td data-l="Place">${missPlace(p)?'<span class="miss">no place</span>':esc(placeOf(p))}${(p.setting||'spot')!=='spot'?` <span class="pill st-int">${esc((SETTING.find(x=>x[0]===p.setting)||[,p.setting])[1])}</span>`:''}${s?`<br><span style="color:var(--mut)">${esc(dName(s.district))}</span>`:''}</td><td data-l="Couple">${esc(who(p))}</td><td data-l="Mood">${p.decor==='yes'?'<span class="pill st-decor">Decor</span>':''}${(p.tags||[]).map(g=>`<span class="pill">${esc(g)}</span>`).join('')}${missTags(p)?'<span class="miss">no mood</span>':''}</td><td data-l="Gallery">${g?`<a href="${esc(g)}" target="_blank" rel="noopener">Open</a>`:'—'}</td><td data-l="Video">${vids.length?vids.map((v,i)=>`<a href="${esc(v)}" target="_blank" rel="noopener">Video ${i+1}</a>`).join('<br>'):'—'}</td><td data-l="Status"><span class="pill st-${esc(st[0])}">${esc(st[1])}</span></td></tr>`}).join('');
   } else if(t==='spots'){
     const cnt=id=>{const n=(byId('spots',id)?.name||'').toLowerCase();return S.data.proposals.filter(p=>p.spot===id||(n&&String(p.place||'').toLowerCase().includes(n))).length};
     rows=rows.filter(s=>(!S.f1||s.district===S.f1)&&(!q||[s.name,s.notes,(s.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))).sort((a,b)=>cnt(b.id)-cnt(a.id)||a.name.localeCompare(b.name));
@@ -208,7 +210,7 @@ function listHTML(){
     body=rows.map(d=>`<tr class="row${S.edit?.id===d.id?' sel':''}" data-id="${esc(d.id)}"><td data-l="District"><strong>${esc(d.name)}</strong></td><td data-l="Spots">${sc(d.id)}</td><td data-l="Shoots">${pc(d.id)}</td><td data-l="Intro">${esc(d.intro||'')}</td></tr>`).join('');
   }
   const P=S.data.proposals, nTodo={either:P.filter(p=>missPlace(p)||missTags(p)).length,noplace:P.filter(missPlace).length,notags:P.filter(missTags).length};
-  const filters=t==='proposals'?`<select id="f4" aria-label="To sort">${opt(TODO.map(([v,l])=>[v,l+' ('+nTodo[v]+')']),S.f4,'To sort: all')}</select><select id="f2" aria-label="Status">${opt(STATUS,S.f2,'All statuses')}</select><select id="f3" aria-label="Decor">${opt(DECOR.slice(1),S.f3,'Decor: all')}</select>`
+  const filters=t==='proposals'?`<select id="f4" aria-label="To sort">${opt(TODO.map(([v,l])=>[v,l+' ('+nTodo[v]+')']),S.f4,'To sort: all')}</select><select id="f2" aria-label="Status">${opt(STATUS,S.f2,'All statuses')}</select><select id="f3" aria-label="Decor">${opt(DECOR.slice(1),S.f3,'Decor: all')}</select><select id="f5" aria-label="Setting">${opt(SETTING,S.f5,'Setting: all')}</select>`
     :t==='spots'?`<select id="f1" aria-label="District">${opt(S.data.districts.map(d=>[d.id,d.name]),S.f1,'All districts')}</select>`:'';
   const title={proposals:'Shoots',spots:'Spots',districts:'Districts'}[t];
   const lastTxt=t==='proposals'?latestShoot():'', last=!!lastTxt;
@@ -278,14 +280,14 @@ async function del(){
   }catch(err){ say('Not deleted: '+err.message,true); }
 }
 function csv(){
-  const t=S.tab, rows=S.data[t]; const cols={proposals:['date','proposer','partner','place','tags','decor','gallery','videos','consent','status','met','knew','ring','cover','notes','id','updated_at','updated_by'],spots:['name','slug','district','tags','best','crowds','rain','permit','photos','notes','id'],districts:['name','slug','intro','cover','order','id']}[t];
+  const t=S.tab, rows=S.data[t]; const cols={proposals:['date','proposer','partner','place','setting','tags','decor','gallery','videos','consent','status','met','knew','ring','cover','notes','id','updated_at','updated_by'],spots:['name','slug','district','tags','best','crowds','rain','permit','photos','notes','id'],districts:['name','slug','intro','cover','order','id']}[t];
   const val=(r,c)=>{let v=r[c]; if(c==='district') v=byId('districts',v)?.name; if(Array.isArray(v)) v=v.join(' | '); return '"'+String(v??'').replace(/"/g,'""')+'"';};
   const text='\ufeff'+[cols.join(','),...rows.map(r=>cols.map(c=>val(r,c)).join(','))].join('\r\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'}));
   a.download=`${t}-${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 document.addEventListener('click',e=>{
-  const tab=e.target.closest('nav button'); if(tab){S.tab=tab.dataset.t;S.edit=null;S.q='';S.f1='';S.f2='';S.f3='';S.f4='';render();return}
+  const tab=e.target.closest('nav button'); if(tab){S.tab=tab.dataset.t;S.edit=null;S.q='';S.f1='';S.f2='';S.f3='';S.f4='';S.f5='';render();return}
   const tr=e.target.closest('tr.row'); if(tr&&!e.target.closest('a')){S.edit=S.data[S.tab].find(x=>x.id===tr.dataset.id)||null;render();$('#formCard').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.id==='cancel'){S.edit=null;render();return}
   if(e.target.id==='del'){del();return}
@@ -297,7 +299,7 @@ document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;r
     const fill=(n,v)=>{const i=f.elements[n]; if(i&&!i.value.trim()&&v){i.value=v; i.classList.add('auto'); setTimeout(()=>i.classList.remove('auto'),1600)}};
     fill('proposer',pt.proposer); fill('partner',pt.partner); if(pt.x&&f.elements.status) f.elements.status.value='valx';
     const h=$('#gHint'); if(h) h.textContent=(pt.proposer?'Link cleaned, name filled in — fix it if wrong. Enter the date yourself: it is not in the link.':'Link cleaned.')+(pt.x?' "x" in the link → status Validation X.':''); }});
-document.addEventListener('change',e=>{for(const k of ['f1','f2','f3','f4']) if(e.target.id===k){S[k]=e.target.value;renderList()}});
+document.addEventListener('change',e=>{for(const k of ['f1','f2','f3','f4','f5']) if(e.target.id===k){S[k]=e.target.value;renderList()}});
 
 /* ---------- date picker ---------- */
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
