@@ -33,32 +33,18 @@ cost: "A secret proposal here starts at {from} for {duration}. Most couples choo
 rain_plan: "bethesda-terrace"
 rain_short: "Bethesda Terrace, covered, a short walk away"
 rain_text: "A short walk away, and its arcade is covered. We plan it as your backup, or move the date for free."
-rain_image: { src: "/images/draft/bethesda-terrace-proposal.webp", alt: "The covered arcade of Bethesda Terrace, the rain backup", position: "55% center" }
-permits_decor:
-  permit: "[[Do we need one? Confirm NYC Parks rules]]"
-  decor_badge: "Photo only"
-  decor: "[[confirm what is allowed on the bridge]] For flowers and a setup, see [nearby spots](/locations/central-park/) where decor works."
+rain_image: {"src": "/images/portfolio/old-portfolio-47.webp", "alt": "Proposal at the arches of Bethesda Terrace, the rain backup"}
+permits_decor: {"permit": "For photos with a handheld camera or a tripod, the [Central Park Conservancy](https://centralparknyc.org/film) says you don’t need a permit.", "decor_badge": "Photo only", "decor": "Props and setups are a different case and need a check with the park first. Tell us what you have in mind before you book."}
 getting_there: "Mid-park at about 74th Street. The closest entrance is Central Park West at 72nd Street, a few minutes from the B and C trains at 72 St."
 maps_query: "Bow Bridge Central Park New York"
-cover: { src: "/images/draft/pier-proposal-skyline.webp", alt: "A man on one knee by the water, the skyline behind", position: "center 70%" }
-cover_note: "[[Swap for photos taken at Bow Bridge]]"
-photos:
-  - { src: "/images/draft/pier-proposal-skyline.webp", alt: "Proposal at Bow Bridge: He kneels by the railing, skyline behind" }
-  - { src: "/images/draft/spring-blossoms-embrace.webp", alt: "Proposal at Bow Bridge: A couple embracing among spring blossoms" }
-  - { src: "/images/draft/two-men-hugging-proposal.webp", alt: "Proposal at Bow Bridge: Two men hugging right after the yes", position: "40% 30%" }
-  - { src: "/images/draft/flower-arch-setup-kiss.webp", alt: "Proposal at Bow Bridge: A kiss by the flower arch" }
-  - { src: "/images/draft/sunset-proposal-hudson.webp", alt: "Proposal at Bow Bridge: On one knee at sunset" }
-  - { src: "/images/draft/bethesda-terrace-proposal.webp", alt: "Proposal at Bow Bridge: The moment under the arches" }
-  - { src: "/images/draft/couple-skyline-view.webp", alt: "Proposal at Bow Bridge: Looking out over the city" }
-  - { src: "/images/draft/couple-laughing-market.webp", alt: "Proposal at Bow Bridge: Laughing right after the yes" }
-  - { src: "/images/draft/couple-night-city-lights.webp", alt: "Proposal at Bow Bridge: City lights after dark" }
-  - { src: "/images/draft/museum-bench-couple.webp", alt: "Proposal at Bow Bridge: A quiet moment together" }
-photos_note: "[[Vertical shots from real Bow Bridge sessions · tap any photo to open the viewer]]"
-nearby: ["gapstow-bridge", "bethesda-terrace", "cherry-hill", "wagner-cove"]
+cover: {"src": "/images/portfolio/old-portfolio-59.webp", "alt": "Proposal by Bow Bridge in Central Park"}
+cover_note: "[[Draft: more of our own photos from this spot needed]]"
+photos: [{"src": "/images/portfolio/old-portfolio-59.webp", "alt": "Proposal by Bow Bridge in Central Park"}, {"src": "/images/portfolio/old-portfolio-07.webp", "alt": "Proposal in a rowboat on the Lake, near Bow Bridge"}]
+nearby: ["the-lake", "gapstow-bridge", "bethesda-terrace", "wagner-cove"]
 faq:
   - { q: "When is Bow Bridge least crowded?", a: "On weekdays before 9am, and in winter. Weekend afternoons are the busiest time." }
-  - { q: "Do we need a permit to propose here?", a: "[[Answer after checking NYC Parks rules for photographers]]" }
-  - { q: "Can we bring flowers or a setup?", a: "[[Answer: what decor is allowed on the bridge]]" }
+  - { q: "Do we need a permit to propose here?", a: "Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park." }
+  - { q: "Can we bring flowers or a setup?", a: "The bridge is narrow and people cross it all day, so we plan it photo only. Decor elsewhere in the park needs a check with the park first." }
   - { q: "What if it rains?", a: "Bethesda Terrace is a short walk away and its arcade is covered. We plan it as your backup, or move the date for free." }
   - { q: "Will my partner see the photographer?", a: "No. We stay out of sight until the yes. Shh, your secret is safe with us." }
 seo:
