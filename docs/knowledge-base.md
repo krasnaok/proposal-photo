@@ -111,6 +111,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-11 — Manager's photo pickup covers location photos only: the proposal on one knee with the place visible, plus photos of the place without people; no couple portraits, no couple stories for now — owner.
 - 2026-12-04 — Analytics access: read-only service account `ga-reader` in Cloud project `proposal-photo-analytics`, used via impersonation (Google blocks the gcloud app for the Analytics scope); weekly snapshot on Mondays, files stay on the Mac mini — owner asked for weekly data and analysis.
 - 2026-12-03 — Photo credit in markup: creator Eugene Krasnaok (copyright © Eugene Krasnaok, credit "Eugene Krasnaok · proposal.photo"); no license badge — owner. A story by another photographer will need its own credit when the `photographer` field exists.
 - 2026-12-03 — Central Park fall/winter post rewritten by an editor to the article structure (short answer, question H2s, FAQ, SEO title and description); open checks: Cherry Hill closure and Bethesda Fountain restoration before publishing, family portraits after the proposal, the 20–30 minute arrival advice — owner.
