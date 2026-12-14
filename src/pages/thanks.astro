@@ -39,8 +39,10 @@ const storyCards = portfolio.slice(0, 4);
 const reply = settings.reply_time || hero.reply_fallback;
 const leadEmail = rich(fill(hero.lead_email, { email: '\u0001', reply: '\u0002' }))
   .replace('\u0001', '<strong data-lead-email></strong>')
-  .replace('\u0002', rich(reply));
-const leadNoEmail = rich(fill(hero.lead_no_email, { reply: '\u0002' })).replace('\u0002', rich(reply));
+  .replace('\u0002', `<span data-reply>${rich(reply)}</span>`);
+const leadNoEmail = rich(fill(hero.lead_no_email, { reply: '\u0002' })).replace('\u0002', `<span data-reply>${rich(reply)}</span>`);
+// Reply time depends on the time in New York (owner 2026-12-14): the script swaps the text outside working hours.
+const replyHours = JSON.stringify({ ...hero.reply_hours, after: hero.reply_after_hours, weekend: hero.reply_weekend });
 const spam = rich(fill(hero.spam_note, { email: '\u0001' })).replace('\u0001', `<a href="mailto:${settings.email}">${settings.email}</a>`);
 const nextHtml = rich(next.text).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
 const deposit = settings.deposit_terms || next.deposit_fallback;
@@ -55,6 +57,7 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
         <h1 class="h1-page">{hero.title_start}<span data-lead-name-wrap hidden>, <span data-lead-name></span></span>.<br />{hero.title_end}</h1>
       </div>
       <p class="lead">
+        <span data-reply-hours={replyHours} hidden></span>
         <span data-lead-with-email hidden set:html={leadEmail} /><span data-lead-no-email set:html={leadNoEmail} /> {hero.secret}
       </p>
       <div class="vsl" data-vsl={hero.video_url || undefined}>
@@ -118,6 +121,17 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
     document.querySelector<HTMLElement>('[data-lead-with-email]')!.hidden = false;
     document.querySelector<HTMLElement>('[data-lead-no-email]')!.hidden = true;
   }
+
+  // Reply time: within minutes on weekdays 8–17 New York time, otherwise a longer-wait text.
+  try {
+    const h = JSON.parse(document.querySelector<HTMLElement>('[data-reply-hours]')?.dataset.replyHours || '{}');
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(parts.find((p) => p.type === 'weekday')?.value || '');
+    const hour = Number(parts.find((p) => p.type === 'hour')?.value);
+    const workday = (h.days as number[]).includes(day);
+    const text = !workday ? h.weekend : hour < h.from || hour >= h.to ? h.after : '';
+    if (text) document.querySelectorAll<HTMLElement>('[data-reply]').forEach((el) => (el.textContent = text));
+  } catch {}
 
   // First guide: the one about the chosen spot, if any.
   const spot = (lead.spot || '').trim().toLowerCase();

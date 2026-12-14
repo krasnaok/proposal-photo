@@ -43,7 +43,7 @@
   "contact": {
     "title": "Contact",
     "email_label": "Email",
-    "email_note": "We reply by email. [[Usual reply time]]",
+    "email_note": "We reply by email. On weekdays from 8 a.m. to 5 p.m. New York time, usually within minutes; evenings and weekends can take longer.",
     "phone_label": "Phone",
     "phone_note": "[[Hours when calls are answered]]",
     "studio_label": "Studio",

@@ -79,7 +79,7 @@
     "items": [
       {
         "q": "How do I hold my date?",
-        "a": "You confirm the plan and pay a deposit. [[Deposit amount and when the balance is due]]"
+        "a": "You sign the contract, and that holds your date. No deposit: you pay after the shoot. The only exception is a shoot less than 24 hours away, then we ask for a deposit."
       },
       {
         "q": "What isn’t included?",
