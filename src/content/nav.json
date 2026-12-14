@@ -1,13 +1,14 @@
 {
   "main": [
     { "label": "Portfolio", "href": "/portfolio/", "sub": "Real proposals we photographed" },
+    { "label": "Stories", "href": "/stories/", "sub": "How real couples got engaged" },
     { "label": "Pricing", "href": "/pricing/", "sub": "Packages from {from}" },
     { "label": "Blog", "href": "/blog/", "sub": "Planning guides" },
     { "label": "About", "href": "/about/", "sub": "Team and contact" }
   ],
   "popular_areas": [],
   "footer": [
-    { "title": "Studio", "links": [{ "label": "Portfolio", "href": "/portfolio/" }, { "label": "Pricing", "href": "/pricing/" }, { "label": "Blog", "href": "/blog/" }, { "label": "About", "href": "/about/" }] },
+    { "title": "Studio", "links": [{ "label": "Portfolio", "href": "/portfolio/" }, { "label": "Stories", "href": "/stories/" }, { "label": "Pricing", "href": "/pricing/" }, { "label": "Blog", "href": "/blog/" }, { "label": "About", "href": "/about/" }] },
     { "title": "Legal", "links": [{ "label": "Privacy Policy", "href": "/privacy/" }, { "label": "Terms of Service", "href": "/terms/" }] }
   ]
 }
