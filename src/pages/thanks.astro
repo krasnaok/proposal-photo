@@ -130,8 +130,13 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
     const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(part('weekday'));
     const hour = Number(part('hour'));
     const mmdd = `${part('month')}-${part('day')}`;
-    const thanksgiving = part('month') === '11' && day === 4 && Number(part('day')) >= 22 && Number(part('day')) <= 28;
-    const holiday = (h.holidays as string[] || []).some((d) => d === mmdd || (d === 'thanksgiving' && thanksgiving));
+    const m = part('month'), dd = Number(part('day'));
+    const floating: Record<string, boolean> = {
+      'memorial-day': m === '05' && day === 1 && dd >= 25, // last Monday of May
+      'labor-day': m === '09' && day === 1 && dd <= 7, // 1st Monday of September
+      thanksgiving: m === '11' && day === 4 && dd >= 22 && dd <= 28, // 4th Thursday of November
+    };
+    const holiday = (h.holidays as string[] || []).some((d) => d === mmdd || floating[d]);
     const workday = (h.days as number[]).includes(day);
     const text = holiday ? h.holiday : !workday ? h.weekend : hour < h.from || hour >= h.to ? h.after : '';
     if (text) document.querySelectorAll<HTMLElement>('[data-reply]').forEach((el) => (el.textContent = text));

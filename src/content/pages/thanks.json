@@ -13,7 +13,7 @@
     "lead_email": "We’ll email you at {email} {reply}.",
     "lead_no_email": "We’ll email you {reply}.",
     "reply_fallback": "[[reply time]]",
-    "reply_hours": { "days": [1, 2, 3, 4, 5], "from": 8, "to": 17, "holidays": ["01-01", "07-04", "12-25", "thanksgiving"], "note": "Weekdays 8 a.m.–5 p.m. New York time: the reply_time from settings. Outside those hours and on holidays (MM-DD; thanksgiving = 4th Thursday of November) the page shows one of the texts below." },
+    "reply_hours": { "days": [1, 2, 3, 4, 5], "from": 8, "to": 17, "holidays": ["01-01", "memorial-day", "07-04", "labor-day", "thanksgiving", "12-25"], "note": "Weekdays 8 a.m.–5 p.m. New York time: the reply_time from settings. Outside those hours and on holidays (MM-DD; memorial-day = last Monday of May, labor-day = 1st Monday of September, thanksgiving = 4th Thursday of November) the page shows one of the texts below." },
     "reply_after_hours": "as soon as we can. It’s after hours in New York, so it may take a little longer (on weekdays from 8 a.m. to 5 p.m. we reply within minutes)",
     "reply_holiday": "as soon as we can. It’s a holiday in New York, so it may take a little longer (on weekdays from 8 a.m. to 5 p.m. we reply within minutes)",
     "reply_weekend": "as soon as we can. It’s the weekend in New York, so it may take a little longer (on weekdays from 8 a.m. to 5 p.m. we reply within minutes)",
