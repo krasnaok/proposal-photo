@@ -6,6 +6,9 @@ backend:
   name: github
   repo: krasnaok/proposal-photo
   branch: draft
+  # Sign-in with a username and password (tools/cms-auth, Sveltia CMS Additions).
+  auth_type: additions
+  base_url: https://proposal-photo-cms-auth.krasnaok.workers.dev
   commit_messages:
     create: 'Admin: create {{collection}} "{{slug}}"'
     update: 'Admin: update {{collection}} "{{slug}}"'
