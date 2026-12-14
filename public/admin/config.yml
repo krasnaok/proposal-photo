@@ -283,6 +283,48 @@ collections:
       - { name: note, label: Draft note (draft site only), widget: string, required: false }
       - { name: draft, label: Draft (hidden on the live site), widget: boolean, default: false, required: false }
 
+  # Location guides: photos only (texts are edited by Claude). Other fields in the file are kept as they are.
+  - name: locations
+    label: Location photos
+    label_singular: location
+    folder: src/content/spots
+    extension: md
+    format: frontmatter
+    create: false
+    delete: false
+    identifier_field: name
+    filter: { field: page, value: true }
+    media_folder: /public/images/locations
+    public_folder: /images/locations
+    summary: '{{name}}'
+    description: 'Photos on the location guides. Upload full-size photos (2000 px or more); they are converted automatically. When your photos are in, clear the yellow draft notes.'
+    fields:
+      - { name: name, label: Location, widget: string, readonly: true }
+      - { name: page, widget: hidden }
+      - name: cover
+        label: Main photo
+        widget: object
+        required: false
+        hint: 'The big photo at the top of the page and on location cards. Best: someone on one knee with the place clearly visible.'
+        fields: *image
+      - { name: cover_note, label: Draft note under the main photo, widget: string, required: false, hint: 'Yellow note on the draft site. Clear it once the main photo is yours.' }
+      - name: photos
+        label: Gallery
+        label_singular: photo
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.alt}}'
+        hint: 'Vertical photos work best. The first 3 show on the page; all of them open in the viewer. Drag to reorder.'
+        fields: *image
+      - { name: photos_note, label: Draft note under the gallery, widget: string, required: false }
+      - name: rain_image
+        label: Rain plan photo
+        widget: object
+        required: false
+        hint: 'Photo for the "If it rains" box (usually the covered backup spot). Empty = the backup spot’s main photo.'
+        fields: *image
+
   # Lists used by the fields above (read only here).
   - { name: spots, label: Locations (read only), folder: src/content/spots, extension: md, format: frontmatter, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }
   - { name: authors, label: Authors, folder: src/content/authors, extension: json, format: json, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }

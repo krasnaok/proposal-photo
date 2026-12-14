@@ -61,3 +61,14 @@ If you forget your password: ask Claude. Claude sets a new admin secret, then yo
 
 - **The draft site shows an error or the old text after 5 minutes:** tell Claude which page you edited. Every save is a separate change in GitHub, so it can be undone.
 - **"This field is required":** fill in the field marked with *.
+
+## Location photos
+
+Admin → **Location photos** lists the location guides that have a page (Gapstow Bridge, Bow Bridge, …). Only photos are edited here; the page texts stay as they are.
+
+1. Open the location.
+2. **Main photo:** Replace → upload a full-size photo (2000 px or more), write the description (alt), e.g. “Proposal on Gapstow Bridge with Midtown behind”.
+3. **Gallery:** Add photo for each one, vertical photos work best. The first 3 show on the page, all open in the viewer. Drag to reorder.
+4. **Rain plan photo:** optional, the photo in the “If it rains” box.
+5. When the photos are yours, clear **Draft note under the main photo** and **Draft note under the gallery**.
+6. Save. The draft site updates in 1–2 minutes.
