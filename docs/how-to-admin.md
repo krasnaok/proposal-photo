@@ -20,7 +20,7 @@ Everything you save goes to the **draft site** first. The live site changes only
 
 Roles: **Admin** (you): everything, including users. **Editor**: edit and save stories and articles. **Viewer**: read only.
 
-If you forget your password: **Use Admin Secret** → reset the admin password.
+If you forget your password: ask Claude. Claude sets a new admin secret, then you open **Use Admin Secret** and reset the password (GitHub may ask you to reconnect the app once).
 
 ## Edit a story or an article
 

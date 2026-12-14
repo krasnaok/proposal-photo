@@ -121,7 +121,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 - [ ] Guides: publish, add an article, request a change
 - [ ] After 1–2 weeks: indexing, Search Console errors, speed
 - [ ] First content plan (articles, locations, FAQ)
-- [x] Admin panel for stories and blog posts (Sveltia CMS at /admin/, 2026-12-14). 2026-12-14: username/password sign-in (tools/cms-auth). Next: owner runs the setup wizard (docs/how-to-admin.md), saves the admin secret and Claude deletes `private/cms-admin-secret.txt`; owner adds the manager; optional: GitHub ruleset blocking force pushes/deletion of main and draft (Additions security checklist); later locations and other pages if needed
+- [x] Admin panel for stories and blog posts (Sveltia CMS at /admin/, 2026-12-14). 2026-12-14: username/password sign-in (tools/cms-auth). Owner ran the setup wizard (2026-12-14); the admin secret file is deleted and the owner does not keep the secret (lost-secret recovery: Claude sets a new ADMIN_SECRET with wrangler, wizard → Start Over, owner uploads a new private key of the GitHub App); optional: GitHub ruleset blocking force pushes/deletion of main and draft (Additions security checklist); later locations and other pages if needed
 
 ---
 
