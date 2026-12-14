@@ -50,7 +50,8 @@ const {
 
 const path = Astro.url.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
 const canonical = abs(path);
-const robots = !isProduction() || noindex ? 'noindex, nofollow' : null;
+// noindex pages still pass link weight on (follow): story filters send it to the location pages.
+const robots = !isProduction() ? 'noindex, nofollow' : noindex ? 'noindex, follow' : null;
 if (title.length > 60) console.warn(`[SEO] ${path}: title is ${title.length} characters (max 60): "${title}"`);
 if (description.length < 120 || description.length > 160) console.warn(`[SEO] ${path}: description is ${description.length} characters (aim for 150–160)`);
 

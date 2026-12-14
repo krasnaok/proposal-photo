@@ -12,6 +12,8 @@ import type { Crumb } from '../lib/schema';
 
 interface Props {
   seo: { title: string; description: string };
+  /** Filter pages: noindex, follow, so they don't compete with the location hubs. */
+  noindex?: boolean;
   crumbs: Crumb[];
   title: string;
   lead: string;
@@ -24,14 +26,14 @@ interface Props {
   help: { title: string; text: string; button: string };
   pager?: { current: number; total: number; base: string };
 }
-const { seo, crumbs, title, lead, stories, placeOf, chips, filtersLabel, draftNote, help, pager } = Astro.props;
+const { seo, crumbs, title, lead, stories, placeOf, chips, filtersLabel, draftNote, help, pager, noindex = false } = Astro.props;
 
 const groups: Story[][] = [];
 for (let i = 0; i < stories.length; i += 3) groups.push(stories.slice(i, i + 3));
 const showNote = draftNote && stories.some((s) => s.data.draft);
 ---
 
-<BaseLayout title={seo.title} description={seo.description} image={stories[0]?.data.cover.src} crumbs={crumbs}>
+<BaseLayout title={seo.title} description={seo.description} image={stories[0]?.data.cover.src} crumbs={crumbs} noindex={noindex}>
   <section class="bg-mist head">
     <div class="container head-wrap">
       <Breadcrumbs crumbs={crumbs} />

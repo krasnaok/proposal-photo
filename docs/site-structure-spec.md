@@ -192,7 +192,7 @@ Delivery for now (NO CRM integration yet):
 - Spot pages are noindex (frontmatter `draft: true` or auto-check) until they have: short answer, quick facts, ≥6 own photos, ≥300 words of unique text. No placeholder spot pages in the index.
 - Homepage SEO text visible (short, 150–250 words), not hidden in a collapsed block.
 - Descriptive internal anchor text ("Bow Bridge proposal guide"), never "click here".
-- Story slug pattern: /stories/{spot}-proposal-{names}/ e.g. /stories/bow-bridge-proposal-alex-maria/.
+- Story slug pattern: /stories/{names}-{spot}/ e.g. /stories/alex-and-maria-bow-bridge/ (owner 2026-12-14: names first so stories don't compete with the spot page).
 - Keep the domain and the Google Business Profile link pointing to the homepage.
 
 ### Keyword → page map (one primary intent per URL, no overlap)

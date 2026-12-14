@@ -17,6 +17,8 @@ export async function listProps(opts: { pageNo?: number; filterId?: string }) {
   if (filter) {
     return {
       seo: filter.seo,
+      // "Central Park proposal stories" would compete with /locations/central-park/.
+      noindex: true,
       crumbs: [{ name: 'Home', href: '/' }, { name: ix.crumb, href: '/stories/' }, { name: filter.label }],
       title: filter.title,
       lead: filter.lead,
