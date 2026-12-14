@@ -7,7 +7,7 @@ cover: { src: "/images/draft/couple-night-city-lights.webp", alt: "Troy proposin
 title: "Troy & Tamika’s surprise proposal in Times Square"
 teaser: "Visiting from Chicago, Troy had a plan for Times Square. Tamika had suggested the same idea, then convinced herself he wouldn’t do it."
 meta: "Winter · Visiting from Chicago"
-note: "[[Waiting for: the couple’s consent and 10–20 photos from this shoot. The cover and photo spots below are placeholders.]]"
+note: "[[Waiting for: 10–20 photos from this shoot. The cover and photo spots below are placeholders.]]"
 lede: "Tamika had told Troy that Times Square would be a good place to propose. Then she figured he wouldn’t choose it, since she’d already mentioned it."
 sections:
   - id: "intro"
@@ -75,7 +75,7 @@ sections:
       - type: text
         text: "We can agree on a meeting point and a signal before you arrive, just as Troy and I did. Tell us your date and what you have in mind through our [booking form](#plan)."
 tags: ["out-of-town"]
-consent: false
+consent: true
 seo:
   title: "Troy & Tamika’s Times Square Proposal | proposal.photo"
   description: "Tamika suggested Times Square, then thought Troy would choose somewhere else. See how he kept the surprise during their short trip from Chicago."
