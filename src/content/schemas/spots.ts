@@ -53,6 +53,8 @@ export const spotSchema = z.object({
   cover: image.optional(),
   /** Gallery (vertical shots work best): the first 3 show on the page, all open in the viewer. */
   photos: z.array(image).default([]),
+  /** Spots on site: the different places to propose around this location (photo + name + 1–2 lines). */
+  points: z.array(z.object({ title: z.string(), text: z.string().default(''), photo: image })).default([]),
   /** Draft notes under the hero / gallery ([[placeholder]]). */
   cover_note: z.string().optional(),
   photos_note: z.string().optional(),

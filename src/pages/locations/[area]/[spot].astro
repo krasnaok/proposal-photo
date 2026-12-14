@@ -57,6 +57,7 @@ const faqItems = d.faq.map((i) => ({ q: i.q, a: rich(i.a) }));
 const mapsQuery = d.maps_query ?? d.address ?? `${d.name} ${areaName} New York`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
 const toc = [
+  d.points.length && { id: 'spots', label: t.toc.points },
   d.seasons.length && { id: 'time', label: t.toc.time },
   d.surprise && { id: 'surprise', label: t.toc.surprise },
   d.cost && { id: 'cost', label: t.toc.cost },
@@ -120,6 +121,26 @@ const placeSchema = clean({
           <nav aria-label={t.on_page} class="onpage">{toc.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}</nav>
         )}
       </div>
+
+      {d.points.length > 0 && (
+        <section id="spots" class="pts-sec">
+          <h2 class="h2s">{fill(t.points_title, { ...vars, n: String(d.points.length) })}</h2>
+          <p class="muted pts-lead">{t.points_lead}</p>
+          <div class="pts">
+            {d.points.map((pt) => (
+              <figure class="pt">
+                <a href={pt.photo.src} data-lightbox="points" data-alt={pt.photo.alt} class="pt-img" aria-label={pt.photo.alt}>
+                  <Photo img={pt.photo} sizes="(min-width: 1024px) 300px, 75vw" />
+                </a>
+                <figcaption>
+                  <span class="pt-t" set:html={rich(pt.title)} />
+                  {pt.text && <span class="pt-x" set:html={rich(pt.text)} />}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
 
       {d.seasons.length > 0 && (
         <section id="time" class="seas-sec">
@@ -319,6 +340,16 @@ const placeSchema = clean({
   .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
   .row-head .strong { font-size: 17px; }
 
+  .pts-sec { padding-top: 56px; }
+  .pts-lead { margin-top: 8px; font-size: 17px; }
+  .pts { margin-top: 24px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; }
+  .pt { margin: 0; min-width: 0; }
+  .pt-img { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: var(--mist); cursor: zoom-in; }
+  .pt-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+  .pt-img:hover :global(img) { transform: scale(1.03); }
+  .pt figcaption { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
+  .pt-t { font-family: var(--serif); font-size: 24px; line-height: 1.2; }
+  .pt-x { font-size: 16px; line-height: 1.5; color: var(--mut); }
   .seas-sec { padding-top: 56px; }
   .seas { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; align-items: start; }
   .seas-intro { margin-top: 12px; }
@@ -393,6 +424,9 @@ const placeSchema = clean({
     .s4 { grid-template-columns: minmax(0, 1fr); }
     .honest { grid-template-columns: minmax(0, 1fr); padding: 20px; }
     .gal { flex-wrap: wrap; gap: 10px; }
+    /* Spots on site: swipe sideways on phones */
+    .pts { grid-auto-columns: 75%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .pt { scroll-snap-align: start; }
     .g { flex-basis: calc((100% - 10px) / 2 - 1px); max-width: none; }
     .g:first-child { flex-basis: 100%; }
     .rain { grid-template-columns: minmax(0, 1fr); }

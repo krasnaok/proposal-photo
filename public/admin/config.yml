@@ -318,6 +318,18 @@ collections:
         hint: 'Vertical photos work best. The first 3 show on the page; all of them open in the viewer. Drag to reorder.'
         fields: *image
       - { name: photos_note, label: Draft note under the gallery, widget: string, required: false }
+      - name: points
+        label: Spots on site
+        label_singular: spot
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        hint: 'The different places to propose around this location (on the bridge, from the path…). Shown as cards under the intro. A vertical photo of someone on one knee works best. Drag to reorder.'
+        fields:
+          - { name: title, label: Name, widget: string, hint: 'Short: “On the bridge”, “From the Pond path”.' }
+          - { name: text, label: What is in the frame, widget: text, required: false, hint: '1–2 lines: what is behind the couple, when it is best.' }
+          - { name: photo, label: Photo, widget: object, fields: *image }
       - name: rain_image
         label: Rain plan photo
         widget: object
