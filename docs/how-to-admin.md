@@ -3,13 +3,24 @@
 The admin is at **https://draft-proposal-photo.krasnaok.workers.dev/admin/**.
 Everything you save goes to the **draft site** first. The live site changes only after you give Claude an OK to publish (a pull request to `main`).
 
-## First sign-in (once)
+## First setup (owner, once)
 
-1. Open the admin link above and click **Sign In with Token**.
-2. In the window that opens, click the link to GitHub. GitHub opens a page for a new token with the right permissions already ticked.
-3. Name it `proposal.photo admin`, set **Expiration** to 1 year, and click **Generate token** at the bottom.
-4. Copy the token (it starts with `ghp_` or `github_pat_`), paste it into the admin and press **Enter**.
-5. Don't send the token to anyone, Claude included. The browser remembers it. On a new computer, repeat these steps.
+1. Open `private/cms-admin-secret.txt` on the Mac mini (Claude shows where). Copy the **admin secret** into your password manager. Then ask Claude to delete the file.
+2. Open the admin link above and click **Use Admin Secret**. Paste the secret.
+3. **Step 1 of the wizard:** choose your username and a strong password. This is the admin account.
+4. **Step 2:** click to connect GitHub. GitHub opens a page to create the app: click **Create GitHub App**, then **Install**. Choose **Only select repositories** → `proposal-photo` → **Install**. GitHub sends you back to the admin.
+5. Sign in with your new username and password.
+
+## Add the manager (or anyone else)
+
+1. In the admin, open **Administration** in the top bar.
+2. Add a user: username, a temporary password, role **Editor** (can edit and save; can't manage users).
+3. Send the manager the admin link, the username and the password. They can change the password after signing in.
+4. To remove access, open **Administration** and disable the user. It works at once.
+
+Roles: **Admin** (you): everything, including users. **Editor**: edit and save stories and articles. **Viewer**: read only.
+
+If you forget your password: **Use Admin Secret** → reset the admin password.
 
 ## Edit a story or an article
 
@@ -38,6 +49,12 @@ Everything you save goes to the **draft site** first. The live site changes only
 
 - New stories start as **Draft** (hidden on the live site). Turn **Draft** off only when the couple agreed to publish; tick **Couple agreed to publish** too.
 - Then tell Claude "publish". Claude checks the page and moves it to the live site after your OK.
+
+## History and rollback
+
+- Every save is kept as a separate version, forever.
+- In an open story or article, the **History** icon (clock) in the right sidebar lists who saved it and when. Click a line to see what changed.
+- **To roll back**, tell Claude which page and which version (date or "before the manager's change today"). Claude restores it on the draft site.
 
 ## If something goes wrong
 
