@@ -49,8 +49,6 @@ const facts = [
 ].filter((f) => f.v);
 /** width / height, so gallery photos are never cropped (owner, 2026-12-05) */
 const ratio = (src: string) => { const x = dims(src); return x ? (x.width / x.height).toFixed(4) : '1.5'; };
-/** Hero follows the cover's own format, never cropped (owner 2026-12-14): a vertical cover gets a narrow column. */
-const tallHero = d.cover ? Number(ratio(d.cover.src)) < 1 : false;
 const shown = d.photos.slice(0, 3);
 const more = d.photos.length - shown.length;
 const stories = (await getStories()).filter((s) => s.data.spot?.id === spot.id).slice(0, 3);
@@ -101,8 +99,8 @@ const placeSchema = clean({
     <Breadcrumbs crumbs={crumbs} />
 
     <!-- Hero -->
-    <div class:list={['hc', { tall: tallHero }]}>
-      <div class="hc-img">{d.cover && <Photo img={d.cover} eager sizes={tallHero ? '(min-width: 1024px) 480px, 100vw' : '(min-width: 1024px) 700px, 100vw'} />}</div>
+    <div class="hc">
+      <div class="hc-img">{d.cover && <Photo img={d.cover} eager sizes="(min-width: 1024px) 700px, 100vw" />}</div>
       <div class="hcp">
         <p class="eyebrow">{fill(t.eyebrow, vars)}</p>
         <h1>{d.name}</h1>
@@ -318,13 +316,9 @@ const placeSchema = clean({
   .draft-note { margin-top: 8px; font-size: 14px; color: var(--mut); }
 
   /* Hero */
-  .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; align-items: start; }
-  .hc.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
-  /* The whole cover in its own format, never cropped (owner 2026-12-14) */
-  .hc-img { border-radius: var(--r-tile); overflow: hidden; background: var(--mist); }
-  .hc-img :global(img) { display: block; width: 100%; height: auto; }
-  .hcp { align-self: stretch; }
-  .hc:not(.tall) .hc-img { align-self: center; }
+  .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; min-height: 560px; }
+  .hc-img { position: relative; min-height: 0; border-radius: var(--r-tile); overflow: hidden; background: var(--mist); }
+  .hc-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hcp { background: var(--mist); border-radius: var(--r-tile); padding: 36px 36px 28px; display: flex; flex-direction: column; gap: 16px; }
   .eyebrow { font-size: 15px; color: var(--mut); }
   h1 { font-size: clamp(48px, 5vw, 72px); line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
@@ -418,12 +412,12 @@ const placeSchema = clean({
     .rain { grid-template-columns: 1fr 1fr; }
   }
   @media (min-width: 768px) and (max-width: 1023px) {
-    .hc { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-    .hc.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+    .hc { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); min-height: 520px; }
   }
   @media (max-width: 767px) {
     .spot { padding-top: 56px; padding-bottom: 56px; }
-    .hc, .hc.tall { grid-template-columns: minmax(0, 1fr); }
+    .hc { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hc-img { aspect-ratio: 16 / 10; }
     .hcp { padding: 24px 20px; }
     .hc-cta { width: 100%; }
     .onpage { display: none; }
