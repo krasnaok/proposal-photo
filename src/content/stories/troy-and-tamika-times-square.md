@@ -68,6 +68,8 @@ sections:
       - type: text
         text: "Then they had dinner and a play planned before returning to Chicago the following day. They were already talking about the wedding, too. Tamika told us Troy was hoping to get married in early spring."
       - type: text
+        text: "Thinking about a proposal somewhere busy? Read our tips on [planning a proposal in a public place](/blog/planning-a-proposal-in-a-public-place-read/)."
+      - type: text
         text: "[[Photo: final portrait with the Times Square screens in the background]]"
   - id: "planning"
     title: "Planning a proposal in Times Square?"

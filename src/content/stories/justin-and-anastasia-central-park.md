@@ -57,7 +57,7 @@ sections:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 5 alt]]" }
         caption: "[[PHOTO 5: close-up of the ring or a portrait of the couple with the ring in the frame]]"
       - type: text
-        text: "Thinking about a proposal during your own New York trip? See our [proposal photography packages](/pricing/) for coverage options and pricing."
+        text: "Thinking about a proposal during your own New York trip? Read [why New York is a good place to propose](/blog/is-new-york-city-good-for-a-marriage-proposal/)."
   - id: "remember"
     title: "What Justin wanted them to remember"
     blocks:

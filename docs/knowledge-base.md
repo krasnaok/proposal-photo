@@ -111,6 +111,7 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-14 — Story links: the owner's "[LINK → packages]" becomes a link to a matching blog article (Claude picks it; /pricing/ only if no article fits); the spot guide link comes first wherever a location page exists. Pricing is linked from every page already, so story links help articles and locations more — owner OK, to be reviewed later.
 - 2026-12-14 — Stories get an optional horizontal `card` photo for the wide tiles on /stories/ (desktop); the cover stays in the story hero, More stories and on phones — owner: vertical covers were cropped badly in the list.
 - 2026-12-14 — Stories the owner sends already have the couple's consent, and their text is published as sent (no rewriting): Claude only lays it out (sections, photo slots, links, URL by the naming rule) — owner.
 - 2026-12-14 — Admin sign-in by username and password (owner: one account for the owner, one for the manager; no GitHub for users): Sveltia CMS Additions Worker `proposal-photo-cms-auth` (tools/cms-auth). GitHub stays under the hood (the site is built from it; free version history). Rollback is done by Claude on request (History panel shows versions; no one-click restore in Sveltia).

@@ -65,7 +65,7 @@ sections:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 5 alt]]" }
         caption: "[[PHOTO 5: close-up of the ring on Maddy’s hand]]"
       - type: text
-        text: "Thinking about a beach proposal of your own? See our [proposal photography packages](/pricing/) for coverage options and pricing."
+        text: "Thinking about a beach proposal of your own? See our [beach proposal ideas](/blog/marriage-proposal-on-the-beach/)."
   - id: "after"
     title: "A call to her parents, then a celebration with friends"
     blocks:

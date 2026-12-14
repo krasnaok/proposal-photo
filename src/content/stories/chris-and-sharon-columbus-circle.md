@@ -58,7 +58,7 @@ sections:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 5 alt]]" }
         caption: "[[PHOTO 5: close-up of the ring or the couple hugging after the proposal]]"
       - type: text
-        text: "Thinking about a proposal during an evening in New York? See our [proposal photography packages](/pricing/) for coverage options and pricing."
+        text: "Thinking about a proposal during an evening in New York? Read our tips on [planning a proposal in a public place](/blog/planning-a-proposal-in-a-public-place-read/)."
   - id: "opera"
     title: "Their first opera together"
     blocks:
