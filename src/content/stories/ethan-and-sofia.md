@@ -1,5 +1,5 @@
 ---
-couple: "[[Ethan & Sofia]]"
+couple: "[[TEST Ethan & Sofia]]"
 spot: "wagner-cove"
 spot_label: "Wagner Cove, Central Park"
 date: 2026-05-09

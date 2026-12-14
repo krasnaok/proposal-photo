@@ -1,5 +1,5 @@
 ---
-couple: "[[James & Olivia]]"
+couple: "[[TEST James & Olivia]]"
 spot: "bethesda-terrace"
 spot_label: "Bethesda Terrace, Central Park"
 date: 2025-11-15

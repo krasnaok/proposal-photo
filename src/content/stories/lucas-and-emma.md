@@ -1,5 +1,5 @@
 ---
-couple: "[[Lucas & Emma]]"
+couple: "[[TEST Lucas & Emma]]"
 spot: "bow-bridge"
 spot_label: "Bow Bridge, Central Park"
 date: 2026-04-18

@@ -1,5 +1,5 @@
 ---
-couple: "[[Noah & Ava]]"
+couple: "[[TEST Noah & Ava]]"
 spot_label: "DUMBO, Brooklyn"
 date: 2025-12-06
 cover: { src: "/images/draft/rooftop-skyline-couple.webp", alt: "A couple right after the proposal at DUMBO" }

@@ -1,5 +1,5 @@
 ---
-couple: "[[Ryan & Chloe]]"
+couple: "[[TEST Ryan & Chloe]]"
 spot_label: "The Met, Manhattan"
 date: 2026-02-14
 cover: { src: "/images/draft/bethesda-terrace-proposal.webp", alt: "A couple right after the proposal at The Met" }

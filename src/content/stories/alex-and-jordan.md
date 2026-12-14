@@ -1,5 +1,5 @@
 ---
-couple: "[[Alex & Jordan]]"
+couple: "[[TEST Alex & Jordan]]"
 spot_label: "Private rooftop, Manhattan"
 date: 2026-09-12
 cover: { src: "/images/draft/flower-arch-setup-kiss.webp", alt: "A couple right after the proposal at Private rooftop" }

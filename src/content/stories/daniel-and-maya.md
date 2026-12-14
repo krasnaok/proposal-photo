@@ -1,5 +1,5 @@
 ---
-couple: "Daniel & Maya"
+couple: "TEST Daniel & Maya"
 spot_label: "Pier 45, Hudson River"
 date: 2026-06-18
 cover: { src: "/images/draft/flower-arch-setup-kiss.webp", alt: "Daniel and Maya kissing right after the proposal on Pier 45" }

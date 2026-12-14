@@ -1,5 +1,5 @@
 ---
-couple: "[[Leo & Mia]]"
+couple: "[[TEST Leo & Mia]]"
 spot: "gantry-plaza"
 spot_label: "Gantry Plaza, Queens"
 date: 2025-10-11
