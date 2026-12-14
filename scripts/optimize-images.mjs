@@ -29,6 +29,8 @@ const MAX_SIDE = 1600; // px, long side: anything larger is downscaled
 const MIN_SIDE = 1200; // px, long side: anything smaller is rejected (looks blurry on screen)
 // Folders where small images are allowed (logo, icons)
 const SMALL_OK = [/^\/images\/site\//];
+// Folders left exactly as they are (the logo PNG for schema.org and icons)
+const KEEP_AS_IS = [/^\/images\/brand\//];
 const QUALITY = 78; // WebP quality (0–100)
 // Smaller copies for phones (srcset): photo.webp -> photo.w800.webp
 const VARIANT_WIDTHS = [800];
@@ -183,6 +185,7 @@ async function main() {
     if (VARIANT_RE.test(file)) continue; // generated copies, handled below
     const url = toUrl(file);
     if (claimed.has(url)) continue; // just produced from images-src/ in step A
+    if (KEEP_AS_IS.some((re) => re.test(url))) continue;
     const isWebp = path.extname(file).toLowerCase() === '.webp';
     const outRel = webpRelPath(path.relative(OUT_DIR, file));
     if (!outRel) {

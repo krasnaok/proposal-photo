@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "rm -rf node_modules/.astro .astro/data-store.json && astro build",
     "build:prod": "SITE_ENV=production astro build",
     "preview": "astro build && wrangler dev",
     "astro": "astro",

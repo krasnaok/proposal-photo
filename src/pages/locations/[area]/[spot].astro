@@ -56,13 +56,15 @@ const nearby = pickSpots(spotsAll, d.nearby).slice(0, 4);
 const faqItems = d.faq.map((i) => ({ q: i.q, a: rich(i.a) }));
 const mapsQuery = d.maps_query ?? d.address ?? `${d.name} ${areaName} New York`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+/** `?? []`: an older cached content store on the build server may not have the field yet. */
+const points = d.points ?? [];
 const toc = [
   d.seasons.length && { id: 'time', label: t.toc.time },
   d.surprise && { id: 'surprise', label: t.toc.surprise },
   d.cost && { id: 'cost', label: t.toc.cost },
   rain && { id: 'rain', label: t.toc.rain },
   d.getting_there && { id: 'getting', label: t.toc.getting },
-  d.points.length && { id: 'spots', label: t.toc.points },
+  points.length && { id: 'spots', label: t.toc.points },
 ].filter(Boolean) as { id: string; label: string }[];
 const formOptions = [
   { label: fill(t.form.spot_here, vars), value: d.name },
@@ -247,12 +249,12 @@ const placeSchema = clean({
     </div>
 
     {/* Spots on site take the place of the stories band (owner 2026-12-14); stories show only where there are no spots. */}
-    {d.points.length > 0 && (
+    {points.length > 0 && (
       <section id="spots" class="stband pts-sec">
-        <h2 class="h2s">{fill(t.points_title, { ...vars, n: String(d.points.length) })}</h2>
+        <h2 class="h2s">{fill(t.points_title, { ...vars, n: String(points.length) })}</h2>
         <p class="muted pts-lead">{t.points_lead}</p>
         <div class="pts">
-          {d.points.map((pt) => (
+          {points.map((pt) => (
             <figure class="pt">
               <a href={pt.photo.src} data-lightbox="points" data-alt={pt.photo.alt} class="pt-img" style={`aspect-ratio: ${ratio(pt.photo.src)}`} aria-label={pt.photo.alt}>
                 <Photo img={pt.photo} sizes="(min-width: 1024px) 300px, 75vw" />
@@ -267,7 +269,7 @@ const placeSchema = clean({
       </section>
     )}
 
-    {d.points.length === 0 && stories.length > 0 && (
+    {points.length === 0 && stories.length > 0 && (
       <section class="stband">
         <div class="row-head">
           <h2 class="h2s">{fill(t.stories_title, vars)}</h2>
