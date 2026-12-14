@@ -37,7 +37,7 @@ export const storySchema = z.object({
   lede: z.string().optional(),
   /** Story sections: H2 + blocks. Listed in "In this story". */
   sections: z
-    .array(z.object({ id: z.string(), title: z.string(), toc: z.string().optional(), blocks: z.array(block).default([]) }))
+    .array(z.object({ id: z.string(), title: z.string().default(''), toc: z.string().optional(), blocks: z.array(block).default([]) }))
     .default([]),
   /** Simple interview (used when `sections` is empty). */
   interview: z.array(z.object({ q: z.string(), a: z.string(), who: z.string().optional() })).default([]),

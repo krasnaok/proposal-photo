@@ -1,0 +1,276 @@
+# Content admin for proposal.photo (Sveltia CMS, https://sveltiacms.app/docs).
+# It edits the same files Claude edits (src/content/...) and commits to the `draft` branch.
+# Field names must match the schemas in src/content/schemas/. Optional fields need `required: false`.
+# Owner's guide: docs/how-to-admin.md
+backend:
+  name: github
+  repo: krasnaok/proposal-photo
+  branch: draft
+  commit_messages:
+    create: 'Admin: create {{collection}} "{{slug}}"'
+    update: 'Admin: update {{collection}} "{{slug}}"'
+    delete: 'Admin: delete {{collection}} "{{slug}}"'
+    uploadMedia: 'Admin: upload "{{path}}"'
+    deleteMedia: 'Admin: delete "{{path}}"'
+
+# Leave unfilled optional fields out of the files (the site's schemas expect them missing, not empty).
+output:
+  omit_empty_optional_fields: true
+
+site_url: https://draft-proposal-photo.krasnaok.workers.dev
+display_url: https://draft-proposal-photo.krasnaok.workers.dev
+editor:
+  preview: false
+
+# All site photos live in public/images/ (shown as /images/...). New uploads go to the
+# collection's own folder below.
+media_folder: public/images
+public_folder: /images
+# Photos are made WebP in the browser; GitHub then resizes them, adds the phone copy and
+# their sizes (.github/workflows/optimize-images.yml, about 2 minutes after saving).
+media_libraries:
+  stock_assets:
+    providers: [] # our own photos only
+  default:
+    config:
+      max_file_size: 30000000
+      slugify_filename: true # "Troy Tamika 01.JPG" -> troy-tamika-01.webp
+      transformations:
+        raster_image: { format: webp, quality: 88, width: 2400, height: 2400 }
+
+collections:
+  # ───────────────────────────── Stories ─────────────────────────────
+  - name: stories
+    label: Stories
+    label_singular: Story
+    description: Real proposal stories. A story goes live only when “Draft” is off and the couple agreed.
+    folder: src/content/stories
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    media_folder: /public/images/stories
+    public_folder: /images/stories
+    slug:
+      template: '{{couple}}'
+      hint: 'Page address: first names, then the place, e.g. troy-and-tamika-times-square (no word “proposal”, no date).'
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only']
+    preview_path: stories/{{slug}}/
+    summary: '{{couple}} · {{spot_label}}'
+    sortable_fields: [date, couple]
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+      - { label: Published, field: draft, pattern: false }
+    fields:
+      - { name: couple, label: Couple, widget: string, hint: 'As it appears on the page: “Troy & Tamika”.' }
+      - { name: title, label: Page heading (H1), widget: string, required: false }
+      - { name: teaser, label: Lead under the heading, widget: text, required: false }
+      - { name: meta, label: Small line under the lead, widget: string, required: false, hint: 'E.g. “Winter · Visiting from Chicago”. A link is written as [text](/pricing/).' }
+      - name: cover
+        label: Main photo
+        widget: object
+        hint: The first photo on the page and in story cards.
+        fields: &image
+          - { name: src, label: Photo, widget: image }
+          - { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }
+          - { name: position, label: Crop focus, widget: string, required: false, hint: 'Only if the face is cut off in cards, e.g. “50% 30%”. Usually empty.' }
+      - { name: date, label: Proposal date, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: spot, label: Location page, widget: relation, collection: spots, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, hint: Links the story to a location guide. }
+      - { name: spot_label, label: Place name on cards, widget: string, required: false, hint: 'E.g. “Times Square, Manhattan”. Wins over the location page name.' }
+      - { name: photographer, label: Photographer, widget: relation, collection: photographers, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false }
+      - { name: lede, label: First paragraph, widget: text, required: false }
+      - name: sections
+        label: Story sections
+        label_singular: section
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.title}}'
+        hint: Each section is a heading with text, photos and quotes. Drag to reorder.
+        fields:
+          - { name: title, label: Heading (H2), widget: string, required: false, hint: Empty for the opening section. }
+          - { name: id, label: Anchor, widget: string, hint: 'Short Latin name for the link to this section, e.g. “signal”.', pattern: ['^[a-z0-9-]+$', 'Lowercase letters, numbers and hyphens only'] }
+          - { name: toc, label: Short name in “In this story”, widget: string, required: false }
+          - name: blocks
+            label: Content
+            label_singular: block
+            widget: list
+            required: false
+            hint: Text, photos and quotes in page order. Drag to move photos between paragraphs.
+            types:
+              - name: text
+                label: Text
+                widget: object
+                summary: '{{fields.text | truncate(80)}}'
+                fields:
+                  - { name: text, label: Paragraph, widget: text, hint: 'A link is written as [text](/url/); the booking form as [booking form](#plan).' }
+              - name: photos
+                label: Photos (1–3 in a row)
+                widget: object
+                fields:
+                  - { name: items, label: Photos, label_singular: photo, widget: list, min: 1, max: 3, fields: *image }
+                  - { name: caption, label: Caption, widget: string, required: false }
+              - name: quote
+                label: Quote
+                widget: object
+                summary: '{{fields.text | truncate(80)}}'
+                fields:
+                  - { name: text, label: Quote (without quote marks), widget: text }
+                  - { name: who, label: Who said it, widget: string, required: false }
+              - name: qa
+                label: Question and answer
+                widget: object
+                summary: '{{fields.q}}'
+                fields:
+                  - { name: q, label: Question, widget: string }
+                  - { name: who, label: Who answers, widget: string, required: false }
+                  - { name: a, label: Answer, widget: text }
+              - name: place
+                label: Location card
+                widget: object
+                fields: []
+      - name: photos
+        label: All photos (gallery at the end)
+        label_singular: photo
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.alt}}'
+        hint: 10–20 photos. Drag to change the order.
+        fields: *image
+      - name: place
+        label: Location card (only if there is no location page)
+        widget: object
+        required: false
+        collapsed: true
+        fields:
+          - { name: name, label: Name, widget: string, required: false }
+          - { name: text, label: Text, widget: text, required: false }
+          - { name: image, label: Photo, widget: object, required: false, fields: *image }
+          - { name: href, label: Link, widget: string, required: false }
+          - { name: link, label: Link text, widget: string, required: false }
+      - name: interview
+        label: Simple interview (old format, used only when there are no sections)
+        widget: list
+        required: false
+        collapsed: true
+        fields:
+          - { name: q, label: Question, widget: string }
+          - { name: who, label: Who answers, widget: string, required: false }
+          - { name: a, label: Answer, widget: text }
+      - { name: tags, label: Filters, widget: list, required: false, hint: 'One per line: central-park, brooklyn, rooftops, with-a-setup, out-of-town.' }
+      - { name: note, label: Draft note (draft site only), widget: string, required: false }
+      - name: seo
+        label: SEO
+        widget: object
+        required: false
+        fields:
+          - { name: title, label: Google title, widget: string, required: false, maxlength: 60, hint: 'Up to 60 characters. Start with the names: “Troy & Tamika’s Times Square Proposal | proposal.photo”.' }
+          - { name: description, label: Google description, widget: text, required: false, maxlength: 160, hint: Up to 160 characters. }
+      - { name: consent, label: Couple agreed to publish, widget: boolean, default: false }
+      - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: draft, label: Draft (hidden on the live site), widget: boolean, default: true }
+
+  # ───────────────────────────── Blog ─────────────────────────────
+  - name: posts
+    label: Blog articles
+    label_singular: Article
+    folder: src/content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    media_folder: /public/images/blog
+    public_folder: /images/blog
+    slug:
+      template: '{{title}}'
+      hint: 'Page address after /blog/. Changing it on a published article breaks old links: ask Claude to add a redirect.'
+      pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', 'Lowercase letters, numbers and hyphens only']
+    preview_path: blog/{{slug}}/
+    summary: '{{title}}'
+    view_filters:
+      - { label: Drafts, field: draft, pattern: true }
+    sortable_fields: [published_at, title]
+    fields:
+      - { name: title, label: Heading (H1), widget: string }
+      - { name: crumb, label: Short name in breadcrumbs, widget: string, required: false }
+      - { name: excerpt, label: Lead (also on cards), widget: text, required: false }
+      - { name: short_answer, label: Short answer box, widget: text, required: false }
+      - { name: cover, label: Main photo, widget: object, fields: *image }
+      - { name: author, label: Author, widget: relation, collection: authors, value_field: '{{slug}}', search_fields: [name], display_fields: [name], default: eugene }
+      - { name: published_at, label: Published, widget: datetime, type: date, format: YYYY-MM-DD }
+      - { name: updated_at, label: Updated, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
+      - { name: significant_update, label: Show “Updated” instead of “Published”, widget: boolean, default: false, required: false }
+      - name: blocks
+        label: Article
+        label_singular: block
+        widget: list
+        required: false
+        hint: Sections, photos, FAQ and the booking box in page order. Drag to move photos between sections.
+        types:
+          - name: text
+            label: Text section
+            widget: object
+            summary: '{{fields.h2}}'
+            fields:
+              - { name: h2, label: Heading (H2), widget: string, required: false, hint: 'A question as people search it. Empty: text continues the previous section.' }
+              - { name: toc, label: Short name in “In this guide”, widget: string, required: false }
+              - { name: id, label: Anchor, widget: string, required: false, pattern: ['^[a-z0-9-]*$', 'Lowercase letters, numbers and hyphens only'] }
+              - name: md
+                label: Text
+                widget: richtext
+                required: false
+                modes: [rich_text, raw]
+                buttons: [bold, italic, link, heading-three, bulleted-list, numbered-list]
+                editor_components: []
+          - name: photos
+            label: Photos (1–2 in a row)
+            widget: object
+            fields:
+              - { name: items, label: Photos, label_singular: photo, widget: list, min: 1, max: 2, fields: *image }
+              - { name: caption, label: Caption, widget: string, required: false }
+          - name: faq
+            label: FAQ (questions below)
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string, required: false }
+              - { name: toc, label: Short name in “In this guide”, widget: string, required: false }
+          - name: cta
+            label: Booking box
+            widget: object
+            fields:
+              - { name: title, label: Heading, widget: string, required: false }
+              - { name: text, label: Text, widget: text, required: false }
+              - { name: image, label: Photo, widget: object, required: false, fields: *image }
+      - name: faq
+        label: FAQ questions
+        label_singular: question
+        widget: list
+        required: false
+        collapsed: true
+        summary: '{{fields.q}}'
+        hint: Shown where the FAQ block is, and sent to Google as FAQ markup.
+        fields:
+          - { name: q, label: Question, widget: string }
+          - { name: a, label: Answer, widget: text }
+      - name: seo
+        label: SEO
+        widget: object
+        required: false
+        fields:
+          - { name: title, label: Google title, widget: string, required: false, maxlength: 60, hint: Up to 60 characters. }
+          - { name: description, label: Google description, widget: text, required: false, maxlength: 160, hint: Up to 160 characters. }
+      - { name: spots, label: Locations this article is about, widget: relation, collection: spots, value_field: '{{slug}}', search_fields: [name], display_fields: [name], multiple: true, required: false }
+      - { name: places, label: Place tags (not shown yet), widget: list, required: false, max: 5 }
+      - { name: seasons, label: Season tags (not shown yet), widget: list, required: false, max: 5 }
+      - { name: category, label: Category (not shown yet), widget: string, required: false }
+      - { name: home, label: Pin to the home page, widget: boolean, default: false, required: false }
+      - { name: home_order, label: Order on the home page, widget: number, value_type: int, default: 0, required: false }
+      - { name: read_minutes, label: Read time override (minutes), widget: number, value_type: int, required: false }
+      - { name: note, label: Draft note (draft site only), widget: string, required: false }
+      - { name: draft, label: Draft (hidden on the live site), widget: boolean, default: false, required: false }
+
+  # Lists used by the fields above (read only here).
+  - { name: spots, label: Locations (read only), folder: src/content/spots, extension: md, format: frontmatter, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }
+  - { name: authors, label: Authors, folder: src/content/authors, extension: json, format: json, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }
+  - { name: photographers, label: Photographers, folder: src/content/photographers, extension: json, format: json, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }
