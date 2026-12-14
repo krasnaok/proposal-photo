@@ -72,17 +72,21 @@ collections:
       - name: cover
         label: Main photo
         widget: object
-        hint: The first photo on the page and in story cards.
+        hint: 'Best: a horizontal photo. No horizontal one? Upload a vertical photo and set Crop below (usually Top or Upper part), so it looks right in the stories list. The story page always shows the whole photo.'
         fields: &image
           - { name: src, label: Photo, widget: image }
           - { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }
-          - { name: position, label: Crop focus, widget: string, required: false, hint: 'Only if the face is cut off in cards, e.g. “50% 30%”. Usually empty.' }
-      - name: card
-        label: Horizontal photo for the stories list
-        widget: object
-        required: false
-        hint: 'The list of stories shows wide tiles. If the main photo is vertical, add a horizontal photo here so it isn’t cropped. Phones and the story page keep the main photo.'
-        fields: *image
+          - name: position
+            label: Crop (which part stays in view when the photo is cut to fit a tile)
+            widget: select
+            required: false
+            hint: 'Empty = center. For a vertical photo in the stories list, pick the part with the couple, usually Top or Upper part.'
+            options:
+              - { label: Top, value: '50% 0%' }
+              - { label: Upper part, value: '50% 25%' }
+              - { label: Center, value: '50% 50%' }
+              - { label: Lower part, value: '50% 75%' }
+              - { label: Bottom, value: '50% 100%' }
       - { name: date, label: Proposal date, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: spot, label: Location page, widget: relation, collection: spots, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, hint: Links the story to a location guide. }
       - { name: spot_label, label: Place name on cards, widget: string, required: false, hint: 'E.g. “Times Square, Manhattan”. Wins over the location page name.' }
