@@ -1,7 +1,7 @@
 ---
 // Spot guide (handoff static/spot.html). Generated for every spot with `page: true`.
 // Data: src/content/spots/<slug>.md; copy: src/content/pages/locations.json (spot).
-// Schema: TouristAttraction/Park + FAQPage + BreadcrumbList (SPEC 8).
+// Schema: TouristAttraction + FAQPage + BreadcrumbList (SPEC 8).
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Photo from '../../../components/Photo.astro';
@@ -73,7 +73,7 @@ const formOptions = [
 ];
 
 const placeSchema = clean({
-  '@type': ['TouristAttraction', 'Park'],
+  '@type': 'TouristAttraction',
   '@id': abs(`${path}#place`),
   name: d.name,
   description: d.tagline ?? d.note,

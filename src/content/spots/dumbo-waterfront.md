@@ -25,7 +25,7 @@ cover_note: "[[Draft: more of our own photos from this spot needed]]"
 photos: [{"src": "/images/portfolio/old-portfolio-26.webp", "alt": "Proposal by the Brooklyn Bridge with red roses on the pier"}]
 nearby: ["pebble-beach", "washington-street"]
 faq: [{"q": "What time is DUMBO least crowded?", "a": "Around sunrise, especially on weekdays. Sunset on a weekend is the busiest time."}, {"q": "Sunrise or sunset?", "a": "Sunrise is quiet and soft. Sunset puts the sun behind Manhattan, with the city lights right after. Choose quiet or color; we plan either."}, {"q": "What if it rains?", "a": "The Archway under the Manhattan Bridge is covered and close. We can also move the date for free."}, {"q": "Where can we go after the yes?", "a": "Stay in DUMBO for dinner, or take the ferry across the river. If family is waiting nearby, we time the portraits around them."}, {"q": "Will my partner see the photographer?", "a": "No. We agree on the spot and a signal in advance, and we stay out of sight until the yes."}]
-seo: {"title": "DUMBO proposal in Brooklyn · proposal.photo", "description": "Proposing in DUMBO with the Brooklyn Bridge behind you: sunrise or sunset, the crowds, park permits, a rain plan and how to keep it a surprise."}
+seo: {"title": "DUMBO proposal by the Brooklyn Bridge · proposal.photo", "description": "Proposing in DUMBO with the Brooklyn Bridge behind you: sunrise or sunset, the crowds, park permits, a rain plan and how to keep it a surprise."}
 page: true
 listed: true
 form_chip: true

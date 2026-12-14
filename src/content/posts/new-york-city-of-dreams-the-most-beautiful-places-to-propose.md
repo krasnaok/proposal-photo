@@ -16,7 +16,7 @@ blocks:
     id: central-park-oasis-of-romance
     h2: "Central Park: Oasis of Romance"
     md: |
-      Central Park, the green heart of Manhattan, is a sanctuary of tranquility and romance. With over 20 picturesque spots to choose from, you can tailor your proposal to your unique style. Embark on a romantic boat ride on the serene *Central Park Lake*, or propose amidst the grandeur of *Bethesda Terrace*. The iconic* Bow Bridge*, adorned with intricate ironwork, offers a breathtaking backdrop for a heartfelt declaration of love. For a touch of springtime magic, propose beneath the delicate blooms of *the cherry blossom trees*.
+      [Central Park](/locations/central-park/), the green heart of Manhattan, is a sanctuary of tranquility and romance. With over 20 picturesque spots to choose from, you can tailor your proposal to your unique style. Embark on a romantic boat ride on the serene *Central Park Lake*, or propose amidst the grandeur of *Bethesda Terrace*. The iconic* Bow Bridge*, adorned with intricate ironwork, offers a breathtaking backdrop for a heartfelt declaration of love. For a touch of springtime magic, propose beneath the delicate blooms of *the cherry blossom trees*.
   - type: text
     id: observation-decks-a-bird-s-eye-view
     h2: "Observation Decks: A Bird’s-Eye View"
@@ -36,7 +36,7 @@ blocks:
     id: dumbo-and-brooklyn-bridge-park-waterfron
     h2: "DUMBO and Brooklyn Bridge Park: Waterfront Charm and Cobblestone Romance"
     md: |
-      The waterfront neighborhoods of DUMBO and Brooklyn Bridge Park exude a charming and historic ambiance. Cobblestone streets, scenic views of Manhattan, and the iconic Brooklyn and Manhattan Bridges create a romantic backdrop for your proposal. Hire a photographer to capture the surprise as your loved one strolls through the picturesque streets. You can **[contact us](/about/#contact)** to find out more.
+      The waterfront neighborhoods of [DUMBO](/locations/brooklyn/dumbo-waterfront/) and Brooklyn Bridge Park exude a charming and historic ambiance. Cobblestone streets, scenic views of Manhattan, and the iconic Brooklyn and Manhattan Bridges create a romantic backdrop for your proposal. Hire a photographer to capture the surprise as your loved one strolls through the picturesque streets. You can **[contact us](/about/#contact)** to find out more.
   - type: text
     id: grand-central-terminal-a-grandiose-setti
     h2: "Grand Central Terminal: A Grandiose Setting for a Grand Gesture"

@@ -38,7 +38,7 @@ blocks:
     md: |
       If you prefer something more private, Central Park offers a peaceful escape from Manhattan’s busy holiday streets.
 
-      Bow Bridge, Bethesda Terrace, and Gapstow Bridge are among the most romantic proposal locations in Central Park. Even without snow, the park’s winter scenery creates a beautiful backdrop for engagement photos.
+      [Bow Bridge](/locations/central-park/bow-bridge/), [Bethesda Terrace](/locations/central-park/bethesda-terrace/), and [Gapstow Bridge](/locations/central-park/gapstow-bridge/) are among the most romantic proposal locations in Central Park. Even without snow, the park’s winter scenery creates a beautiful backdrop for engagement photos.
 
       **Photography tip:** Gapstow Bridge is especially picturesque in winter, with views of the Manhattan skyline. For a quieter proposal, consider a weekday morning.
   - type: text
@@ -60,7 +60,7 @@ blocks:
     id: 4-dumbo-and-brooklyn-bridge-park-christm
     h2: "4. DUMBO and Brooklyn Bridge Park – Christmas with a Skyline View"
     md: |
-      For couples looking for spectacular views without the busiest Midtown crowds, DUMBO and Brooklyn Bridge Park are excellent choices.
+      For couples looking for spectacular views without the busiest Midtown crowds, [DUMBO](/locations/brooklyn/dumbo-waterfront/) and Brooklyn Bridge Park are excellent choices.
 
       The Manhattan skyline, Brooklyn Bridge, and East River create a cinematic setting for a surprise marriage proposal. While this area doesn’t have the same Christmas decorations as Midtown, its waterfront views make it one of the most beautiful places to propose in NYC during winter.
 

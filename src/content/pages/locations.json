@@ -1,7 +1,7 @@
 {
   "seo": {
-    "title": "Where to propose in New York · proposal.photo",
-    "description": "Proposal spots in New York with a guide for each: the best time, how busy it gets, where to stand and what to do if it rains. Filter by area and vibe."
+    "title": "Best places to propose in NYC · proposal.photo",
+    "description": "Proposal locations in New York, spot by spot: Central Park, DUMBO, rooftops and more, with the best time, the crowds and a rain plan for each."
   },
   "crumb": "Locations",
   "title": "Where to propose in New York",
@@ -42,7 +42,8 @@
     "all_link": "All {count} in {area} ↓",
     "all_title": "All spots in {area}",
     "facts_title": "Good to know about {area}",
-    "seo_title": "{area} proposal spots · proposal.photo",
+    "h1": "Where to propose in {area}",
+    "seo_title": "{area} proposal: best spots and times · proposal.photo",
     "seo_description": "Where to propose in {area}: the best spots, the quietest times, rain plans and tips for each one. A hidden photographer and a plan, from {from}.",
     "help": {
       "title": "Not sure which spot fits?",
@@ -83,7 +84,7 @@
     "faq_title": "{spot} questions",
     "nearby_title": "Nearby and similar",
     "nearby_all": "All {area} spots",
-    "seo_title": "{spot} proposal · proposal.photo",
+    "seo_title": "{spot} proposal in {area} · proposal.photo",
     "seo_description": "Proposing at {spot} in {area}: the best time to go, how busy it gets, a rain plan and how to keep it a surprise. A hidden photographer, from {from}.",
     "form": {
       "title": "Plan your proposal at {spot}",

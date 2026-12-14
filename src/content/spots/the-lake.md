@@ -28,7 +28,7 @@ cover_note: "[[Draft: more of our own photos from this spot needed]]"
 photos: [{"src": "/images/blog/gallery/central-park-lake-proposal.webp", "alt": "Proposal on the shore of the Lake in Central Park, San Remo towers behind"}, {"src": "/images/portfolio/old-portfolio-07.webp", "alt": "Proposal in a rowboat on the Lake in Central Park"}]
 nearby: ["bow-bridge", "bethesda-terrace", "gapstow-bridge"]
 faq: [{"q": "What are the two towers behind the Lake?", "a": "The San Remo, an apartment building on Central Park West. Its twin towers are the background in many Central Park photos."}, {"q": "When is the fall color best here?", "a": "Usually from late October into early November. It changes every year, so we check the park’s foliage reports before your date."}, {"q": "Can we propose in a rowboat?", "a": "Yes, when the boats are running. We agree on where to row before the day."}, {"q": "Do we need a permit to propose here?", "a": "Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park."}, {"q": "Will my partner see the photographer?", "a": "No. We agree on the spot and a signal in advance, and we stay out of sight until the yes."}]
-seo: {"title": "The Lake, Central Park proposal · proposal.photo", "description": "Proposing by the Lake in Central Park with the San Remo towers behind: the best season and hour, rowboats, a rain plan and how to keep it secret."}
+seo: {"title": "Proposal at the Lake in Central Park · proposal.photo", "description": "Proposing by the Lake in Central Park with the San Remo towers behind: the best season and hour, rowboats, a rain plan and how to keep it secret."}
 page: true
 listed: true
 form_chip: true

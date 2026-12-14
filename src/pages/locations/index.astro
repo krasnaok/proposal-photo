@@ -32,7 +32,7 @@ const firstTile = withSpots[0]?.area;
     </div>
   </section>
 
-  <section class="container list" data-spot-filter>
+  <section id="spots" class="container list" data-spot-filter>
     <div class="list-head">
       <h2 class="h2">{page.all_title}</h2>
       <p class="count" aria-live="polite" data-spot-count data-one={page.count_one} data-many={page.count_many}>{spotCount(spots.length)}</p>

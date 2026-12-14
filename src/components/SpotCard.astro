@@ -24,28 +24,30 @@ const {
   variant = 'default', planLabel, seeLabel, ...attrs
 } = Astro.props;
 const d = spot.data;
-const href = spotHref(spot);
+const href = spotHref(spot) ?? undefined;
+/** No page to open yet: plain text instead of a link. */
+const L = href ? 'a' : 'span';
 const mini = variant === 'mini';
 const r = ratio ?? (mini ? '4 / 3' : '3 / 2');
 ---
 
 {mini ? (
-  <a href={href} class="spot-mini" {...attrs}>
+  <L href={href} class="spot-mini" {...attrs}>
     {d.cover && <Photo img={d.cover} alt={areaName ? `${d.name}, ${areaName}` : d.name} sizes="(min-width: 1024px) 280px, 45vw" style={`aspect-ratio: ${r}`} />}
     <span class="m-name">{d.name}</span>
     {d.note && <span class="m-note">{d.note}</span>}
-  </a>
+  </L>
 ) : (
   <article class="spot-card" {...attrs}>
-    {d.cover && <a href={href} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt={d.name} sizes={sizes} style={`aspect-ratio: ${r}`} /></a>}
+    {d.cover && <L href={href} class="img" tabindex={href ? '-1' : undefined} aria-hidden="true"><Photo img={d.cover} alt={d.name} sizes={sizes} style={`aspect-ratio: ${r}`} /></L>}
     <div class="body">
       {areaName && <p class="meta">{areaName}</p>}
-      <h3><a href={href}>{d.name}</a></h3>
+      <h3>{href ? <a href={href}>{d.name}</a> : d.name}</h3>
       {d.note && <p class="note">{d.note}</p>}
       {planLabel && (
         <div class="acts">
           <a href="#plan" class="btn btn-primary btn-sm plan" data-plan data-plan-spot={d.name}>{planLabel}</a>
-          {seeLabel && <a href={href} class="see">{seeLabel}</a>}
+          {seeLabel && href && <a href={href} class="see">{seeLabel}</a>}
         </div>
       )}
     </div>

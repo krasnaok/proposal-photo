@@ -50,7 +50,7 @@ faq:
   - { q: "What if it rains?", a: "Bethesda Terrace is a short walk away and its arcade is covered. We plan it as your backup, or move the date for free." }
   - { q: "Will my partner see the photographer?", a: "No. We stay out of sight until the yes. Shh, your secret is safe with us." }
 seo:
-  title: "Bow Bridge proposal · proposal.photo"
+  title: "Bow Bridge proposal in Central Park · proposal.photo"
   description: "Proposing at Bow Bridge in Central Park: the quietest time to go, crowds by season, a covered rain plan, how to keep it a surprise and what it costs."
 page: true
 listed: true

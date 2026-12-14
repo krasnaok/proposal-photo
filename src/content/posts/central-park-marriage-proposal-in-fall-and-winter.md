@@ -40,7 +40,7 @@ blocks:
     toc: "Fall spots"
     id: fall-spots
     md: |
-      Bow Bridge is a good starting point if you want the bridge and fall trees in the same set of photographs. The decision is whether you want to stand on it or have it behind you. On the bridge, people need room to cross. From the shoreline, we can put more of the structure in the frame. We’ll agree on the position before you arrive so you don’t have to decide while holding the ring.
+      [Bow Bridge](/locations/central-park/bow-bridge/) is a good starting point if you want the bridge and fall trees in the same set of photographs. The decision is whether you want to stand on it or have it behind you. On the bridge, people need room to cross. From the shoreline, we can put more of the structure in the frame. We’ll agree on the position before you arrive so you don’t have to decide while holding the ring.
   - type: photos
     items:
       - src: /images/blog/gallery/bow-bridge-proposal.webp
@@ -67,9 +67,9 @@ blocks:
     toc: "Winter spots"
     id: winter-spots
     md: |
-      For a Bethesda Terrace proposal, we’d decide first whether you want the open terrace or the covered Arcade. The arches give us a recognizable background when the trees are bare, and the Arcade offers some cover from rain. It’s an outdoor passage, though, so you’ll still feel the cold and people will still walk through it. The fountain is currently off for restoration; the terrace remains open. We’d build the photos around the arches and stairs.
+      For a [Bethesda Terrace](/locations/central-park/bethesda-terrace/) proposal, we’d decide first whether you want the open terrace or the covered Arcade. The arches give us a recognizable background when the trees are bare, and the Arcade offers some cover from rain. It’s an outdoor passage, though, so you’ll still feel the cold and people will still walk through it. The fountain is currently off for restoration; the terrace remains open. We’d build the photos around the arches and stairs.
 
-      Gapstow Bridge works if you want stonework, the Pond, and the buildings along Central Park South. Its location near the south end can also suit a shorter visit before or after other plans in Midtown. On a holiday weekend, allow for people stopping on the bridge for pictures.
+      [Gapstow Bridge](/locations/central-park/gapstow-bridge/) works if you want stonework, the Pond, and the buildings along Central Park South. Its location near the south end can also suit a shorter visit before or after other plans in Midtown. On a holiday weekend, allow for people stopping on the bridge for pictures.
 
       Ladies Pavilion is another option if you prefer a lakeside shelter. You’ll still feel the cold under its roof, and the surrounding paths need checking in wet or icy weather. For any of these spots, we’d pick a nearby alternative in advance. That gives you somewhere to continue walking if your first position is occupied.
   - type: text

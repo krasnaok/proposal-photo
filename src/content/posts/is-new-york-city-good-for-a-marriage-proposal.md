@@ -37,7 +37,7 @@ blocks:
 
       **Romantic NYC proposal locations** can be found in the tranquil paths of Central Park, the scenic views along the High Line, or the intimate corners of the West Village.
 
-      **Hidden gems for proposals in NYC** include the serene Conservatory Garden, the picturesque Bow Bridge, Cop Cot or Boat ride in Central Park, or a cozy rooftop with a skyline view and more.
+      **Hidden gems for proposals in NYC** include the serene Conservatory Garden, the picturesque [Bow Bridge](/locations/central-park/bow-bridge/), Cop Cot or Boat ride in Central Park, or a cozy rooftop with a skyline view and more.
   - type: photos
     items:
       - src: /images/blog/gallery/night-skyline-candles-setup.webp

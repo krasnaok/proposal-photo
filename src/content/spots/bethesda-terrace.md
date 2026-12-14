@@ -25,7 +25,7 @@ cover_note: "[[Draft: more of our own photos from this spot needed]]"
 photos: [{"src": "/images/portfolio/old-portfolio-56.webp", "alt": "Man on one knee in front of the arches at Bethesda Terrace"}, {"src": "/images/portfolio/old-portfolio-47.webp", "alt": "Proposal at the arches of Bethesda Terrace in Central Park"}]
 nearby: ["bow-bridge", "the-lake", "gapstow-bridge"]
 faq: [{"q": "Is Bethesda Fountain open?", "a": "The terrace is open, but the fountain has been turned off for restoration, which is expected to last into 2027. Check the Central Park Conservancy’s alerts page before your date."}, {"q": "When is Bethesda Terrace least crowded?", "a": "Early in the morning, especially on weekdays and in winter."}, {"q": "Can we propose here in the rain?", "a": "Yes. The arcade is covered, which makes it our first rain plan in Central Park."}, {"q": "Do we need a permit to propose here?", "a": "Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park."}, {"q": "Will my partner see the photographer?", "a": "No. We agree on the spot and a signal in advance, and we stay out of sight until the yes."}]
-seo: {"title": "Bethesda Terrace proposal · proposal.photo", "description": "Proposing at Bethesda Terrace in Central Park: the quietest hours, the fountain restoration, rain, where to stand and how to keep it a surprise."}
+seo: {"title": "Bethesda Terrace proposal in Central Park · proposal.photo", "description": "Proposing at Bethesda Terrace in Central Park: the quietest hours, the fountain restoration, rain, where to stand and how to keep it a surprise."}
 page: true
 listed: true
 form_chip: true

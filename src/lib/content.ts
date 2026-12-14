@@ -25,8 +25,17 @@ export const getReviews = async () => (await getCollection('reviews')).sort(byOr
 // URLs (always with a trailing slash, SPEC 3)
 export const areaUrl = (slug: string) => `/locations/${slug}/`;
 export const spotUrl = (s: Spot) => `/locations/${s.data.area.id}/${s.id}/`;
-/** Spot link: its own page if it has one, else its area hub (404 until the hub exists, SPEC 3). */
-export const spotHref = (s: Spot) => (s.data.page ? spotUrl(s) : areaUrl(s.data.area.id));
+/** Areas that have their own page (`hub: true`), read from the files so links can be built synchronously. */
+const areaFiles = import.meta.glob<{ frontmatter: { hub?: boolean } }>('../content/areas/*.md', { eager: true });
+const HUBS = new Set(
+  Object.entries(areaFiles).filter(([, m]) => m.frontmatter.hub).map(([f]) => f.split('/').pop()!.replace(/\.md$/, '')),
+);
+export const hasHub = (slug: string) => HUBS.has(slug);
+/** Area link: its page, or the all-locations list filtered to it (never a 404). */
+export const areaHref = (slug: string) => (HUBS.has(slug) ? areaUrl(slug) : `/locations/?area=${slug}#spots`);
+/** Spot link: its own page, else its area page; null when neither exists (the card is shown without a link). */
+export const spotHref = (s: Spot): string | null =>
+  s.data.page ? spotUrl(s) : HUBS.has(s.data.area.id) ? areaUrl(s.data.area.id) : null;
 export const storyUrl = (s: Story) => `/stories/${s.id}/`;
 export const postUrl = (p: Post) => `/blog/${p.id}/`;
 export const authorUrl = (slug: string) => `/blog/authors/${slug}/`;

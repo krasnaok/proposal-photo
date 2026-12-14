@@ -33,7 +33,7 @@ const card = {
   name: d.place.name ?? spot?.data.name ?? place,
   text: d.place.text ?? spot?.data.note,
   image: d.place.image ?? spot?.data.cover ?? d.cover,
-  href: d.place.href ?? (spot ? spotHref(spot) : '/locations/'),
+  href: d.place.href ?? ((spot && spotHref(spot)) || '/locations/'),
   link: d.place.link ?? fill(t.place_link_short, { place: (spot?.data.name ?? place).split(',')[0] }),
 };
 

@@ -298,7 +298,7 @@ collections:
     public_folder: /images/locations
     preview_path: 'locations/{{area}}/{{slug}}/'
     summary: '{{name}}'
-    description: 'Photos on the location guides. Upload full-size photos (2000 px or more); they are converted automatically. When your photos are in, clear the yellow draft notes.'
+    description: 'Photos on the location guides. Upload full-size photos (2000 px or more); they are converted automatically. Name each file after the spot before uploading, e.g. bow-bridge-proposal-1.jpg (Google reads file names), and write what is in the photo in Alt. When your photos are in, clear the yellow draft notes.'
     fields:
       - { name: name, label: Location, widget: string, readonly: true }
       - { name: page, widget: hidden }

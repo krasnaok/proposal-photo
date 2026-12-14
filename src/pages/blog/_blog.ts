@@ -1,5 +1,6 @@
 // Blog helpers: categories, read time, dates, light Markdown → HTML for post blocks.
 // (Underscore file: not a route.)
+import { isHiddenHref } from '../../lib/launch.mjs';
 import page from '../../content/pages/blog.json';
 import { getPosts, type Post } from '../../lib/content';
 import { fill } from '../../lib/data';
@@ -45,6 +46,7 @@ export function inline(s: string): string {
   return esc(s)
     .replace(/\[\[(.+?)\]\]/g, '<span class="ph">$1</span>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
+      if (isHiddenHref(href)) return t; // e.g. /locations/ before it launches: text, no 404
       const ext = /^https?:\/\//.test(href);
       return `<a href="${href}"${ext ? ' rel="noopener"' : ''}>${t}</a>`;
     })

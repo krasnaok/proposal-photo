@@ -15,7 +15,7 @@ facts:
   - { title: "Dress for the wind", text: "The waterfront is open, so bring a layer even on a mild day." }
   - { title: "Parks have their own rules", text: "Brooklyn Bridge Park issues its own permits. Ask us before you plan decor." }
 seo:
-  title: "Brooklyn proposal spots · proposal.photo"
+  title: "Brooklyn proposal: best spots and times · proposal.photo"
   description: "Where to propose in Brooklyn: the DUMBO waterfront and more, with the quietest times, rain plans and tips from proposal photographers."
 home: true
 ---

@@ -51,7 +51,7 @@ const faqItems = d.faq.map((i) => ({ q: i.q, a: rich(i.a) }));
       </div>
       <div class="hcp">
         <p class="eyebrow">{d.region ? fill(h.eyebrow, vars) : h.eyebrow_no_region}</p>
-        <h1>{d.name}</h1>
+        <h1>{fill(h.h1, vars)}</h1>
         {d.intro && <p class="intro" set:html={rich(d.intro)} />}
         {mostChosen.length > 0 && (
           <>
