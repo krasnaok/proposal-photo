@@ -8,15 +8,15 @@ cover: { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "Chris pro
 title: "Chris & Sharon’s proposal at Center Bar, Columbus Circle"
 teaser: "They had tickets to their first opera together. Chris had also arranged flowers, a photographer, and a surprise beforehand."
 meta: "Winter · [[Package]]"
-note: "[[Waiting for: the date, the package and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix or a link. If the cover is a portrait, change its alt to “Chris and Sharon together at Center Bar after their engagement”.]]"
-lede: "Chris and Sharon had known each other for just over two years when he planned a surprise proposal at [[Center Bar in Columbus Circle]]. They already had tickets to the opera at Lincoln Center that evening. Sharon knew about that part of the plan."
+note: "[[Waiting for: the date, the package and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is a portrait, change its alt to “Chris and Sharon together at Center Bar after their engagement”.]]"
+lede: "Chris and Sharon had known each other for just over two years when he planned a surprise proposal at Center Bar in Columbus Circle. They already had tickets to the opera at Lincoln Center that evening. Sharon knew about that part of the plan."
 sections:
   - id: "intro"
     blocks:
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 1 alt]]" }
-        caption: "[[PHOTO 1 (cover): the proposal moment or a portrait of the couple at Center Bar. Link above: “Center Bar in Columbus Circle” → its location page, once it exists.]]"
+        caption: "[[PHOTO 1 (cover): the proposal moment or a portrait of the couple at Center Bar.]]"
       - type: text
         text: "Chris had decided to propose about four weeks earlier."
   - id: "hinge"
