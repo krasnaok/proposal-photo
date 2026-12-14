@@ -77,6 +77,12 @@ collections:
           - { name: src, label: Photo, widget: image }
           - { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }
           - { name: position, label: Crop focus, widget: string, required: false, hint: 'Only if the face is cut off in cards, e.g. “50% 30%”. Usually empty.' }
+      - name: card
+        label: Horizontal photo for the stories list
+        widget: object
+        required: false
+        hint: 'The list of stories shows wide tiles. If the main photo is vertical, add a horizontal photo here so it isn’t cropped. Phones and the story page keep the main photo.'
+        fields: *image
       - { name: date, label: Proposal date, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: spot, label: Location page, widget: relation, collection: spots, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, hint: Links the story to a location guide. }
       - { name: spot_label, label: Place name on cards, widget: string, required: false, hint: 'E.g. “Times Square, Manhattan”. Wins over the location page name.' }

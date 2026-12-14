@@ -25,6 +25,9 @@ export const storySchema = z.object({
   spot_label: z.string().optional(),
   date: z.coerce.date(), // month/year shown
   cover: image,
+  /** Horizontal photo for the wide tiles on /stories/ (desktop). Without it the cover is cropped to fit.
+   *  The cover stays in the story itself, in "More stories" and on phones. */
+  card: image.optional(),
   /** H1 on the story page ("A sunset surprise proposal at Pier 45"). */
   title: z.string().optional(),
   /** Lead under the H1. */

@@ -18,15 +18,25 @@ interface Props {
   /** Names size: "md" (28px, default), "lg" (30px, More stories), "xl" (52px, big mosaic tile). */
   size?: 'md' | 'lg' | 'xl';
   eager?: boolean;
+  /** Wide tile (stories list on desktop): use the horizontal `card` photo when there is one;
+   *  phones (tiles turn 4:5) keep the cover. */
+  wide?: boolean;
 }
-const { story, place, ratio = '4 / 5', sizes = '(min-width: 1024px) 380px, 80vw', class: className, size = 'md', eager = false } = Astro.props;
+const { story, place, ratio = '4 / 5', sizes = '(min-width: 1024px) 380px, 80vw', class: className, size = 'md', eager = false, wide = false } = Astro.props;
 const d = story.data;
 const month = d.date.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
 const label = place ?? d.spot_label;
 ---
 
 <a href={storyUrl(story)} class:list={['story-card', `s-${size}`, className]} style={ratio === 'none' ? undefined : `aspect-ratio: ${ratio}`}>
-  <Photo img={d.cover} alt="" sizes={sizes} eager={eager} />
+  {wide && d.card ? (
+    <>
+      <Photo img={d.card} alt="" sizes={sizes} eager={eager} class="only-wide" />
+      <Photo img={d.cover} alt="" sizes="100vw" class="only-tall" />
+    </>
+  ) : (
+    <Photo img={d.cover} alt="" sizes={sizes} eager={eager} />
+  )}
   <span class="shade" aria-hidden="true"></span>
   <span class="text">
     <span class="month">{month}</span>
@@ -51,5 +61,10 @@ const label = place ?? d.spot_label;
   .names :global(.ph) { color: var(--ink); }
   @media (max-width: 767px) {
     .text { left: 20px; right: 20px; bottom: 18px; }
+  }
+  .story-card :global(.only-tall) { display: none; }
+  @media (max-width: 767px) {
+    .story-card :global(.only-wide) { display: none; }
+    .story-card :global(.only-tall) { display: block; }
   }
 </style>

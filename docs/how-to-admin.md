@@ -34,6 +34,7 @@ If you forget your password: ask Claude. Claude sets a new admin secret, then yo
 - **Add a photo:** in the article (**Article**) or story (**Story sections → Content**) click **Add block → Photos**, then **Browse → Upload**. Any JPG, PNG or WebP from your computer works; at least 2000 px on the long side is best.
 - **Always fill in "Photo description (alt)"**: what is in the photo, in English, e.g. "Troy proposing to Tamika in Times Square". Google reads it.
 - **Move a photo:** drag the block by the ≡ handle to another place between paragraphs.
+- **Main photo and the stories list:** the story page shows the main photo tall. The list of stories (/stories/) shows wide tiles, so for a vertical main photo also add **Horizontal photo for the stories list**. Without it the vertical photo gets cropped there.
 - **Story gallery:** **All photos** at the bottom, 10–20 photos; drag to change the order.
 - Large photos are shrunk in the browser. About 2 minutes after saving, GitHub makes the phone copies on its own.
 
