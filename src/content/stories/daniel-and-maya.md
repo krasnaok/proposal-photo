@@ -95,4 +95,5 @@ consent: false
 seo:
   title: "Daniel & Maya · proposal.photo"
   description: "Daniel and Maya's sunset surprise proposal at Pier 45 in New York: how he planned it from Chicago, kept it a secret and how the moment looked."
+draft: true
 ---

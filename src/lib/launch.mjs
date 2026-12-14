@@ -9,7 +9,7 @@
 
 import { isProduction } from './env.mjs';
 
-export const V2_SECTIONS = ['/locations/', '/setups/', '/stories/', '/blog/authors/'];
+export const V2_SECTIONS = ['/locations/', '/setups/', '/blog/authors/'];
 
 export function hideV2() {
   return isProduction() || process.env.HIDE_V2 === '1';
