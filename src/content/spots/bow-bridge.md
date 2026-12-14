@@ -40,6 +40,7 @@ maps_query: "Bow Bridge Central Park New York"
 cover: {"src": "/images/portfolio/old-portfolio-59.webp", "alt": "Proposal by Bow Bridge in Central Park"}
 cover_note: "[[Draft: more of our own photos from this spot needed]]"
 photos: [{"src": "/images/portfolio/old-portfolio-59.webp", "alt": "Proposal by Bow Bridge in Central Park"}, {"src": "/images/portfolio/old-portfolio-07.webp", "alt": "Proposal in a rowboat on the Lake, near Bow Bridge"}]
+points: [{"title": "[[Spot 1: name, e.g. On the bridge]]", "text": "[[What is in the frame and the best time, 1–2 lines]]", "photo": {"src": "/images/draft/photo-placeholder-vertical.webp", "alt": "[[Spot 1 photo alt]]"}}, {"title": "[[Spot 2: name]]", "text": "[[What is in the frame and the best time, 1–2 lines]]", "photo": {"src": "/images/draft/photo-placeholder-vertical.webp", "alt": "[[Spot 2 photo alt]]"}}, {"title": "[[Spot 3: name]]", "text": "[[What is in the frame and the best time, 1–2 lines]]", "photo": {"src": "/images/draft/photo-placeholder-vertical.webp", "alt": "[[Spot 3 photo alt]]"}}, {"title": "[[Spot 4: name]]", "text": "[[What is in the frame and the best time, 1–2 lines]]", "photo": {"src": "/images/draft/photo-placeholder-vertical.webp", "alt": "[[Spot 4 photo alt]]"}}]
 nearby: ["the-lake", "gapstow-bridge", "bethesda-terrace", "wagner-cove"]
 faq:
   - { q: "When is Bow Bridge least crowded?", a: "On weekdays before 9am, and in winter. Weekend afternoons are the busiest time." }

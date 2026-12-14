@@ -296,11 +296,13 @@ collections:
     filter: { field: page, value: true }
     media_folder: /public/images/locations
     public_folder: /images/locations
+    preview_path: 'locations/{{area}}/{{slug}}/'
     summary: '{{name}}'
     description: 'Photos on the location guides. Upload full-size photos (2000 px or more); they are converted automatically. When your photos are in, clear the yellow draft notes.'
     fields:
       - { name: name, label: Location, widget: string, readonly: true }
       - { name: page, widget: hidden }
+      - { name: area, widget: hidden }
       - name: cover
         label: Main photo
         widget: object
