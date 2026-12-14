@@ -77,7 +77,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
           <div class="meta">
             {d.meta && <span class="muted" set:html={md(d.meta)} />}
             <span class="meta-links">
-              <a href={card.href}>{card.link}</a>
+              {(spot || d.place.href) && <a href={card.href}>{card.link}</a>}
               {rows.length > 0 && <a href="#gallery">{fill(t.see_all, { count })}</a>}
             </span>
           </div>

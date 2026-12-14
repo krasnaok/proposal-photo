@@ -13,7 +13,7 @@ export const plain = (s: string) => s.replace(/\[\[(.+?)\]\]/g, '$1');
 
 /** rich() + inline links written as [text](/url). Use with set:html. */
 export const md = (s: string) =>
-  rich(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t: string, href: string) => `<a href="${href}">${t}</a>`);
+  rich(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t: string, href: string) => `<a href="${href}"${href === '#plan' ? ' data-plan' : ''}>${t}</a>`);
 
 /** Stories plus their spot/area lookups. */
 export async function loadStories() {
