@@ -432,7 +432,9 @@ const placeSchema = clean({
     /* Spots on site: swipe sideways on phones */
     .pts { grid-auto-columns: 75%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
     .pt { scroll-snap-align: start; }
-    .g { flex-basis: calc((100% - 10px) / 2 - 1px); max-width: none; }
+    /* First photo full width, the next two share a row at the same height (each keeps its format). */
+    .g { max-width: none; }
+    .g:first-child { flex-basis: 100%; }
     .g:first-child { flex-basis: 100%; }
     .rain { grid-template-columns: minmax(0, 1fr); }
     .rain :global(img) { min-height: 0; aspect-ratio: 16 / 10; }
