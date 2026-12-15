@@ -7,19 +7,19 @@ cover:
   alt: Man on one knee in front of the arches at Bethesda Terrace
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
-  - src: /images/portfolio/old-portfolio-56.webp
+  - src: /images/locations/1.webp
     alt: Man on one knee in front of the arches at Bethesda Terrace
-  - src: /images/draft/flower-arch-setup-kiss.webp
+  - src: /images/locations/2-1.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Bethesda Terrace photo]]'
-  - src: /images/portfolio/old-portfolio-47.webp
+  - src: /images/locations/3-1.webp
     alt: Proposal at the arches of Bethesda Terrace in Central Park
-  - src: /images/draft/sunset-proposal-hudson.webp
+  - src: /images/locations/4.1.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Bethesda Terrace photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
+  - src: /images/locations/5-2.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Bethesda Terrace photo]]'
-  - src: /images/draft/couple-skyline-view.webp
+  - src: /images/locations/5-3.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Bethesda Terrace photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
+  - src: /images/locations/6-1.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Bethesda Terrace photo]]'
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Bethesda Terrace photos in the admin]]'
 points:
