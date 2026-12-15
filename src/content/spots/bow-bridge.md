@@ -19,7 +19,7 @@ photos:
     alt: '[[Gallery sample 3 (vertical): swap for a Bow Bridge photo]]'
   - src: /images/locations/ook21657.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Bow Bridge photo]]'
-  - src: /images/locations/ook_1558_websize.webp
+  - src: /images/locations/ook-1558-websize.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Bow Bridge photo]]'
 photos_note: '[[Draft: 5 sample photos (vertical and horizontal) added to show the layout; swap for Bow Bridge photos in the admin]]'
 points:
