@@ -16,7 +16,7 @@ photos:
   - src: /images/locations/ook25688.webp
     alt: Autumn proposal photo by the Lake near Bow Bridge
   - src: /images/locations/ook28822.webp
-    alt: Proposal by Bow Bridge in Central Park
+    alt: Summer proposal photo by the Lake in Central Park
   - src: /images/locations/ook21657.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Bow Bridge photo]]'
   - src: /images/locations/ook-1558-websize.webp
