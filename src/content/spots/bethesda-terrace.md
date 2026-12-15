@@ -36,7 +36,7 @@ points:
   - title: 'Spot 3: The Grand Staircase'
     text: Wide stone steps with carved balustrades leading to the upper terrace
     photo:
-      src: /images/locations/ook_9296_websize.webp
+      src: /images/locations/ook-9296-websize.webp
       alt: '[[Spot 3 photo alt]]'
   - title: 'Spot 4: Upper Terrace Overlook'
     text: The upper level of Bethesda Terrace, with a stone balustrade overlooking the fountain plaza and Central Park.
