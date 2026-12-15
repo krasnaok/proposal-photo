@@ -31,7 +31,7 @@ points:
   - title: 'Spot 2: Bow Bridge Boat Landing'
     text: A square wooden dock with railings, right at the water's edge. Bow Bridge stands in the background.
     photo:
-      src: /images/locations/ook-6593.webp
+      src: /images/locations/ook21382.webp
       alt: '[[Spot 2 photo alt]]'
   - title: 'Spot 3: Rocks & Stone Steps'
     text: The rocky shore near Bow Bridge, with large boulders and stone steps by the water. The bridge arch is just nearby.
