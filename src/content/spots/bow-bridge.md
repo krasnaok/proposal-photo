@@ -24,7 +24,7 @@ photos:
 photos_note: '[[Draft: 5 sample photos (vertical and horizontal) added to show the layout; swap for Bow Bridge photos in the admin]]'
 points:
   - title: 'Spot 1: On the Bridge'
-    text: The main walkway of Bow Bridge, with wooden decking, decorative cast-iron railings, and views of Central Park Lake. Best early in the morning.
+    text: The main walkway of Bow Bridge, with wooden decking, decorative cast-iron railings, and views of Central Park Lake.
     photo:
       src: /images/locations/ook-6772.webp
       alt: Happy couple walking on Bow Bridge after a proposal
