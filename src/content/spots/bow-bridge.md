@@ -9,7 +9,7 @@ cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/ook28822.webp
     alt: Proposal by Bow Bridge in Central Park
-  - src: /images/locations/ook_1698_websize.webp
+  - src: /images/locations/ook-1698-websize.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Bow Bridge photo]]'
   - src: /images/portfolio/old-portfolio-07.webp
     alt: Proposal in a rowboat on the Lake, near Bow Bridge
