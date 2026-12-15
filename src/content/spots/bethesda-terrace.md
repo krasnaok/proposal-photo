@@ -23,18 +23,18 @@ photos:
     alt: '[[Gallery sample 5 (vertical): swap for a Bethesda Terrace photo]]'
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Bethesda Terrace photos in the admin]]'
 points:
-  - title: '[[Spot 1: name, e.g. Under the arches]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 1: The Arcade'
+    text: A covered hall with stone arches and a colorful Minton tile ceiling.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/ook_2596.webp
       alt: '[[Spot 1 photo alt]]'
-  - title: '[[Spot 2: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 2: Bethesda Fountain'
+    text: The open plaza around Bethesda Fountain, with the Angel of the Waters statue in the background.
     photo:
       src: /images/locations/ook24587-websize.webp
-      alt: '[[Spot 2 photo alt]]'
-  - title: '[[Spot 3: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+      alt: Couple sitting by Bethesda Fountain after a proposal in Central Park
+  - title: 'Spot 3: The Grand Staircase'
+    text: Wide stone steps with carved balustrades leading to the upper terrace
     photo:
       src: /images/draft/photo-placeholder-vertical.webp
       alt: '[[Spot 3 photo alt]]'
