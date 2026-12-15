@@ -19,7 +19,7 @@ photos:
     alt: '[[Gallery sample 3 (vertical): swap for a Bethesda Terrace photo]]'
   - src: /images/locations/5-3.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Bethesda Terrace photo]]'
-  - src: /images/locations/6-1.webp
+  - src: /images/locations/ook_4926.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Bethesda Terrace photo]]'
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Bethesda Terrace photos in the admin]]'
 points:
