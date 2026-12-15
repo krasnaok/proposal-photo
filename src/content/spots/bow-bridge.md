@@ -8,7 +8,7 @@ cover:
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/ook29098.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Bow Bridge photo]]'
+    alt: Proposal photos on Bow Bridge in the rain, Central Park
   - src: /images/locations/ook-1698-websize.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Bow Bridge photo]]'
   - src: /images/locations/ook25182.webp
