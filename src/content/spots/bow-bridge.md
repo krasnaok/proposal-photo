@@ -41,7 +41,7 @@ points:
   - title: 'Spot 4: Wood Chip Vantage Point'
     text: A wood-chip clearing near The Ramble, with a side view of Bow Bridge across the water.
     photo:
-      src: /images/locations/ok3_9825_2_websize.webp
+      src: /images/locations/ok3-9825-2-websize.webp
       alt: Proposal photo by the Lake with Bow Bridge
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
