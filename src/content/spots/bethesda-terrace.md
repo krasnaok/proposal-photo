@@ -26,7 +26,7 @@ points:
   - title: 'Spot 1: The Arcade'
     text: A covered hall with stone arches and a colorful Minton tile ceiling.
     photo:
-      src: /images/locations/ook_2596.webp
+      src: /images/locations/ook-2596.webp
       alt: '[[Spot 1 photo alt]]'
   - title: 'Spot 2: Bethesda Fountain'
     text: The open plaza around Bethesda Fountain, with the Angel of the Waters statue in the background.
