@@ -33,16 +33,16 @@ points:
     photo:
       src: /images/locations/ook21363.webp
       alt: '[[Spot 2 photo alt]]'
-  - title: '[[Spot 3: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 3: Rocks & Stone Steps'
+    text: The rocky shore near Bow Bridge, with large boulders and stone steps by the water. The bridge arch is just nearby.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 3 photo alt]]'
-  - title: '[[Spot 4: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+      src: /images/locations/ook_1469_websize.webp
+      alt: Autumn proposal by the Lake near Bow Bridge in Central Park
+  - title: 'Spot 4: Wood Chip Vantage Point'
+    text: A wood-chip clearing near The Ramble, with a side view of Bow Bridge across the water.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 4 photo alt]]'
+      src: /images/locations/ook25668.webp
+      alt: Proposal photo by the Lake with Bow Bridge
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at the arches of Bethesda Terrace, the rain backup
