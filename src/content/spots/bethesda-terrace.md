@@ -41,7 +41,7 @@ points:
   - title: 'Spot 4: Upper Terrace Overlook'
     text: The upper level of Bethesda Terrace, with a stone balustrade overlooking the fountain plaza and Central Park.
     photo:
-      src: /images/locations/ook_6673_websize.webp
+      src: /images/locations/ook-6673-websize.webp
       alt: '[[Spot 4 photo alt]]'
 address: Bethesda Terrace, Central Park, New York, NY
 answer: 'Bethesda Terrace is our first rain plan in Central Park, because its arcade is covered. It is also a beautiful first choice: stone arches, a tiled ceiling and a wide staircase. Come early in the morning. By late morning it fills with visitors and street musicians.'
