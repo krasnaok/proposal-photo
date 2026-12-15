@@ -27,7 +27,7 @@ points:
     text: A covered hall with stone arches and a colorful Minton tile ceiling.
     photo:
       src: /images/locations/ook-2596.webp
-      alt: '[[Spot 1 photo alt]]'
+      alt: Winter proposal in front of Bethesda Terrace Arcade in Central Park
   - title: 'Spot 2: Bethesda Fountain'
     text: The open plaza around Bethesda Fountain, with the Angel of the Waters statue in the background.
     photo:
