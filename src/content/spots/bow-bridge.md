@@ -12,7 +12,7 @@ photos:
   - src: /images/locations/ook-1698-websize.webp
     alt: Proposal photo by the Lake near Bow Bridge, Central Park
   - src: /images/locations/ook25182.webp
-    alt: Proposal in a rowboat on the Lake, near Bow Bridge
+    alt: Winter proposal photos on Bow Bridge, Central Park
   - src: /images/locations/ook25688.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Bow Bridge photo]]'
   - src: /images/locations/ook28822.webp
