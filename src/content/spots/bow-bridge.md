@@ -13,7 +13,7 @@ photos:
     alt: Proposal photo by the Lake near Bow Bridge, Central Park
   - src: /images/locations/3.webp
     alt: Autumn proposal photo by the Lake near Bow Bridge
-  - src: /images/locations/4.webp
+  - src: /images/locations/ook24932.webp
     alt: Winter proposal photos on Bow Bridge, Central Park
   - src: /images/locations/5.webp
     alt: Summer proposal photo by the Lake in Central Park
