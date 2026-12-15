@@ -7,19 +7,19 @@ cover:
   alt: Proposal by Bow Bridge in Central Park
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
-  - src: /images/locations/ook28683.webp
+  - src: /images/locations/1ook_6669.webp
     alt: Proposal photos on Bow Bridge in the rain, Central Park
-  - src: /images/locations/ook25446.webp
+  - src: /images/locations/2.webp
     alt: Proposal photo by the Lake near Bow Bridge, Central Park
-  - src: /images/locations/ook25688.webp
+  - src: /images/locations/3.webp
     alt: Autumn proposal photo by the Lake near Bow Bridge
-  - src: /images/locations/ook25161.webp
+  - src: /images/locations/4.webp
     alt: Winter proposal photos on Bow Bridge, Central Park
-  - src: /images/locations/ook28822.webp
+  - src: /images/locations/5.webp
     alt: Summer proposal photo by the Lake in Central Park
-  - src: /images/locations/ook21657.webp
+  - src: /images/locations/6.webp
     alt: Sweet proposal moment on Bow Bridge in Central Park
-  - src: /images/locations/ook-1558-websize.webp
+  - src: /images/locations/7.webp
     alt: Sunny proposal photo by the Lake near Bow Bridge
 photos_note: '[[Draft: 5 sample photos (vertical and horizontal) added to show the layout; swap for Bow Bridge photos in the admin]]'
 points:
