@@ -26,7 +26,7 @@ points:
   - title: 'Spot 1: On the Bridge'
     text: The main walkway of Bow Bridge, with wooden decking, decorative cast-iron railings, and views of Central Park Lake.
     photo:
-      src: /images/locations/зимнее-предложение-на-мосту.webp
+      src: /images/locations/зимнее-предложение-у-городского-моста-1.webp
       alt: Happy couple walking on Bow Bridge after a proposal
   - title: 'Spot 2: Bow Bridge Boat Landing'
     text: A square wooden dock with railings, right at the water's edge. Bow Bridge stands in the background.
