@@ -28,8 +28,8 @@ points:
     photo:
       src: /images/locations/ook-6772.webp
       alt: Happy couple walking on Bow Bridge after a proposal
-  - title: '[[Spot 2: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 2: Bow Bridge Boat Landing'
+    text: A square wooden dock with railings, right at the water's edge. Bow Bridge stands in the background.
     photo:
       src: /images/draft/photo-placeholder-vertical.webp
       alt: '[[Spot 2 photo alt]]'
