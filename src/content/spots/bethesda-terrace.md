@@ -3,7 +3,7 @@ name: Bethesda Terrace
 page: true
 area: central-park
 cover:
-  src: /images/locations/ook_8769-2.webp
+  src: /images/locations/ook-8769-2.webp
   alt: Man on one knee in front of the arches at Bethesda Terrace
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
