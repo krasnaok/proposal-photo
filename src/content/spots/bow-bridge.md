@@ -23,11 +23,11 @@ photos:
     alt: Sunny proposal photo by the Lake near Bow Bridge
 photos_note: '[[Draft: 5 sample photos (vertical and horizontal) added to show the layout; swap for Bow Bridge photos in the admin]]'
 points:
-  - title: '[[Spot 1: name, e.g. On the bridge]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 1: On the Bridge'
+    text: The main walkway of Bow Bridge, with wooden decking, decorative cast-iron railings, and views of Central Park Lake. Best early in the morning.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 1 photo alt]]'
+      src: /images/locations/ook_6772.webp
+      alt: Happy couple walking on Bow Bridge after a proposal
   - title: '[[Spot 2: name]]'
     text: '[[What is in the frame and the best time, 1–2 lines]]'
     photo:
