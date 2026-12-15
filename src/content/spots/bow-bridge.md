@@ -33,7 +33,6 @@ points:
     photo:
       src: /images/locations/ook-6593.webp
       alt: '[[Spot 2 photo alt]]'
-      position: 50% 50%
   - title: 'Spot 3: Rocks & Stone Steps'
     text: The rocky shore near Bow Bridge, with large boulders and stone steps by the water. The bridge arch is just nearby.
     photo:
