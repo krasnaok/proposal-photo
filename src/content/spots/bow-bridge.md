@@ -28,6 +28,7 @@ points:
     photo:
       src: /images/locations/зимнее-предложение-на-мосту.webp
       alt: Happy couple walking on Bow Bridge after a proposal
+      position: 50% 0%
   - title: 'Spot 2: Bow Bridge Boat Landing'
     text: A square wooden dock with railings, right at the water's edge. Bow Bridge stands in the background.
     photo:
