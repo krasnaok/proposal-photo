@@ -32,7 +32,7 @@ points:
     text: A square wooden dock with railings, right at the water's edge. Bow Bridge stands in the background.
     photo:
       src: /images/locations/ook21382.webp
-      alt: '[[Spot 2 photo alt]]'
+      alt: Surprise proposal by the Lake near Bow Bridge in Central Park
   - title: 'Spot 3: Rocks & Stone Steps'
     text: The rocky shore near Bow Bridge, with large boulders and stone steps by the water. The bridge arch is just nearby.
     photo:
