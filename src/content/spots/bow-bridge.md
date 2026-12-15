@@ -7,7 +7,7 @@ cover:
   alt: Proposal by Bow Bridge in Central Park
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
-  - src: /images/locations/1ook_6669.webp
+  - src: /images/locations/1ook-6669.webp
     alt: Proposal photos on Bow Bridge in the rain, Central Park
   - src: /images/locations/2.webp
     alt: Proposal photo by the Lake near Bow Bridge, Central Park
