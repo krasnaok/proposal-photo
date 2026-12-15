@@ -31,7 +31,7 @@ points:
   - title: '[[Spot 2: name]]'
     text: '[[What is in the frame and the best time, 1–2 lines]]'
     photo:
-      src: /images/locations/ook24587_websize.webp
+      src: /images/locations/ook24587-websize.webp
       alt: '[[Spot 2 photo alt]]'
   - title: '[[Spot 3: name]]'
     text: '[[What is in the frame and the best time, 1–2 lines]]'
