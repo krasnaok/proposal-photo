@@ -36,7 +36,7 @@ points:
   - title: 'Spot 3: Rocks & Stone Steps'
     text: The rocky shore near Bow Bridge, with large boulders and stone steps by the water. The bridge arch is just nearby.
     photo:
-      src: /images/locations/ook_1469_websize.webp
+      src: /images/locations/ook-1469-websize.webp
       alt: Autumn proposal by the Lake near Bow Bridge in Central Park
   - title: 'Spot 4: Wood Chip Vantage Point'
     text: A wood-chip clearing near The Ramble, with a side view of Bow Bridge across the water.
