@@ -11,9 +11,9 @@ photos:
     alt: Proposal by Bow Bridge in Central Park
   - src: /images/locations/ook-1698-websize.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Bow Bridge photo]]'
-  - src: /images/portfolio/old-portfolio-07.webp
+  - src: /images/locations/ook25182.webp
     alt: Proposal in a rowboat on the Lake, near Bow Bridge
-  - src: /images/draft/bethesda-terrace-proposal.webp
+  - src: /images/locations/ook25688.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Bow Bridge photo]]'
   - src: /images/draft/spring-blossoms-embrace.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Bow Bridge photo]]'
