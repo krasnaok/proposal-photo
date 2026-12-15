@@ -13,7 +13,7 @@ photos:
     alt: '[[Gallery sample 1 (vertical): swap for a Bethesda Terrace photo]]'
   - src: /images/locations/3-1.webp
     alt: Proposal at the arches of Bethesda Terrace in Central Park
-  - src: /images/locations/4.1.webp
+  - src: /images/locations/4-1.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Bethesda Terrace photo]]'
   - src: /images/locations/5-2.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Bethesda Terrace photo]]'
