@@ -15,11 +15,11 @@ photos:
     alt: Proposal in a rowboat on the Lake, near Bow Bridge
   - src: /images/locations/ook25688.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Bow Bridge photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
+  - src: /images/locations/ook29098.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Bow Bridge photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
+  - src: /images/locations/ook21657.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Bow Bridge photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
+  - src: /images/locations/ook_1558_websize.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Bow Bridge photo]]'
 photos_note: '[[Draft: 5 sample photos (vertical and horizontal) added to show the layout; swap for Bow Bridge photos in the admin]]'
 points:
