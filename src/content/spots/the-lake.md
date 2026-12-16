@@ -7,10 +7,20 @@ cover:
   alt: Romantic engagement portrait by The Lake with The San Remo twin towers behind
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
-  - src: /images/blog/gallery/central-park-lake-proposal.webp
-    alt: Proposal on the shore of the Lake in Central Park, San Remo towers behind
-  - src: /images/portfolio/old-portfolio-07.webp
-    alt: Proposal in a rowboat on the Lake in Central Park
+  - src: /images/locations/1-2.webp
+    alt: Summer proposal overlooking The Lake and The San Remo twin towers in Central Park
+  - src: /images/locations/3-3.webp
+    alt: Summer proposal in a wooden rowboat on The Lake, Central Park
+  - src: /images/locations/4-3.webp
+    alt: Golden hour engagement portrait by The Lake with The San Remo behind
+  - src: /images/locations/5-5.webp
+    alt: Man proposing by The Lake with red petals and The San Remo behind
+  - src: /images/locations/6-3.webp
+    alt: Man proposing in a rowboat on The Lake in front of Bow Bridge
+  - src: /images/locations/7-2.webp
+    alt: Couple kissing under umbrellas by The Lake with The San Remo behind
+  - src: /images/locations/8.webp
+    alt: Couple celebrating their proposal by The Lake, Central Park
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
