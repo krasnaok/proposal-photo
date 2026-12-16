@@ -53,6 +53,7 @@ honest: The shore is natural, with rock, roots and mud after rain. Heels are a b
 listed: true
 maps_query: The Lake Central Park New York
 nearby:
+  - the-lake
   - bow-bridge
   - bethesda-terrace
   - gapstow-bridge
