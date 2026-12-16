@@ -7,12 +7,12 @@ cover:
   alt: Summer proposal by the water at the Pond East Shore with Gapstow Bridge behind
 cover_note: '[[Draft: swap for photos taken at Gapstow Bridge]]'
 photos:
-  - src: /images/locations/1-1.webp
-    alt: Man proposing on one knee near Gapstow Bridge
-  - src: /images/locations/2-2.webp
-    alt: Couple celebrating their engagement by Gapstow Bridge after a summer proposal
   - src: /images/locations/3-2.webp
     alt: Man proposing on one knee by the water with Gapstow Bridge behind
+  - src: /images/locations/2-2.webp
+    alt: Couple celebrating their engagement by Gapstow Bridge after a summer proposal
+  - src: /images/locations/1-1.webp
+    alt: Man proposing on one knee near Gapstow Bridge
   - src: /images/locations/4-2.webp
     alt: Autumn proposal portrait with the stone arch of Gapstow Bridge in the background
   - src: /images/locations/5-4.webp
