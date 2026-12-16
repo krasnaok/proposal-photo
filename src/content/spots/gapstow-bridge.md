@@ -24,7 +24,7 @@ points:
   - title: 'Spot 1: Gapstow Bridge'
     text: Photos taken directly on the bridge, with its rugged stone railings and the city skyline in the background.
     photo:
-      src: /images/locations/ook28495.webp
+      src: /images/locations/ook27066.webp
       alt: Couple hugging by the stone railing on Gapstow Bridge after a proposal in Central Park
   - title: 'Spot 2: The Pond East Shore'
     text: The open eastern shore, offering a clear, front-facing view of the bridge’s stone arch across the water
