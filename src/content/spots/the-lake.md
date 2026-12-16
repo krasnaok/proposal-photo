@@ -9,15 +9,15 @@ cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/3-3.webp
     alt: Summer proposal in a wooden rowboat on The Lake, Central Park
-  - src: /images/draft/flower-arch-setup-kiss.webp
+  - src: /images/locations/2-4.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Lake photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
+  - src: /images/locations/3-6.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Lake photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
+  - src: /images/locations/6-4.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Lake photo]]'
-  - src: /images/draft/couple-skyline-view.webp
+  - src: /images/locations/ok3_9575_2.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Lake photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
+  - src: /images/locations/1-3.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Lake photo]]'
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Lake photos in the admin]]'
 points:
