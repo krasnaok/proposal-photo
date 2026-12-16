@@ -10,17 +10,17 @@ photos:
   - src: /images/locations/1.webp
     alt: Man on one knee in front of the arches at Bethesda Terrace
   - src: /images/locations/2-1.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Bethesda Terrace photo]]'
+    alt: Happy couple showing the ring after a proposal at Bethesda Terrace
   - src: /images/locations/3-1.webp
     alt: Proposal at the arches of Bethesda Terrace in Central Park
   - src: /images/locations/4-1.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Bethesda Terrace photo]]'
+    alt: Couple hugging inside Bethesda Terrace Arcade after a proposal
   - src: /images/locations/5-2.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Bethesda Terrace photo]]'
+    alt: Happy couple sitting on the Grand Staircase showing the ring after a proposal
   - src: /images/locations/5-3.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Bethesda Terrace photo]]'
+    alt: Proposal moment on the tiled floor of Bethesda Terrace Arcade
   - src: /images/locations/ook-4926.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Bethesda Terrace photo]]'
+    alt: Couple smiling together in front of the Grand Staircase after a proposal
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Bethesda Terrace photos in the admin]]'
 points:
   - title: 'Spot 1: The Arcade'
@@ -37,12 +37,12 @@ points:
     text: Wide stone steps with carved balustrades leading to the upper terrace
     photo:
       src: /images/locations/ook-9296-websize.webp
-      alt: '[[Spot 3 photo alt]]'
+      alt: Couple walking down the Grand Staircase after a proposal in Central Park
   - title: 'Spot 4: Upper Terrace Overlook'
     text: The upper level of Bethesda Terrace, with a stone balustrade overlooking the fountain plaza and Central Park.
     photo:
       src: /images/locations/ook-6673-websize.webp
-      alt: '[[Spot 4 photo alt]]'
+      alt: Couple hugging at the Upper Terrace Overlook after a proposal in Central Park
 address: Bethesda Terrace, Central Park, New York, NY
 answer: 'Bethesda Terrace is our first rain plan in Central Park, because its arcade is covered. It is also a beautiful first choice: stone arches, a tiled ceiling and a wide staircase. Come early in the morning. By late morning it fills with visitors and street musicians.'
 badges:
