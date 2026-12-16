@@ -303,6 +303,10 @@
     "width": 1067,
     "height": 1600
   },
+  "/images/locations/1-2.webp": {
+    "width": 1067,
+    "height": 1600
+  },
   "/images/locations/1.webp": {
     "width": 1600,
     "height": 1067
@@ -331,6 +335,10 @@
     "width": 1067,
     "height": 1600
   },
+  "/images/locations/3-3.webp": {
+    "width": 1600,
+    "height": 1067
+  },
   "/images/locations/3.webp": {
     "width": 1067,
     "height": 1600
@@ -342,6 +350,10 @@
   "/images/locations/4-2.webp": {
     "width": 1600,
     "height": 1067
+  },
+  "/images/locations/4-3.webp": {
+    "width": 1067,
+    "height": 1600
   },
   "/images/locations/4.webp": {
     "width": 1600,
@@ -359,6 +371,10 @@
     "width": 1067,
     "height": 1600
   },
+  "/images/locations/5-5.webp": {
+    "width": 1067,
+    "height": 1600
+  },
   "/images/locations/5.webp": {
     "width": 1067,
     "height": 1600
@@ -371,6 +387,10 @@
     "width": 1600,
     "height": 1067
   },
+  "/images/locations/6-3.webp": {
+    "width": 1067,
+    "height": 1600
+  },
   "/images/locations/6.webp": {
     "width": 1600,
     "height": 1067
@@ -379,7 +399,15 @@
     "width": 1067,
     "height": 1600
   },
+  "/images/locations/7-2.webp": {
+    "width": 1067,
+    "height": 1600
+  },
   "/images/locations/7.webp": {
+    "width": 1067,
+    "height": 1600
+  },
+  "/images/locations/8.webp": {
     "width": 1067,
     "height": 1600
   },
