@@ -39,7 +39,7 @@ points:
   - title: 'Spot 4: The Pond Shoreline & Lawns'
     text: The open areas along the pond, including the shoreline, nearby paths, and lawns, with views of the water and surrounding greenery.
     photo:
-      src: /images/locations/ook_5448.webp
+      src: /images/locations/ook-5448.webp
       alt: '[[Spot 3 photo alt]]'
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
