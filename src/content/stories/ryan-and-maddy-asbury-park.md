@@ -1,5 +1,6 @@
 ---
 couple: "Ryan & Maddy"
+spot: asbury-park
 spot_label: "Asbury Park, New Jersey"
 photographer: eugene
 # [[Date: not confirmed]] Replace with the real proposal date.
@@ -9,14 +10,14 @@ title: "Ryan & Maddy’s anniversary proposal in Asbury Park"
 teaser: "They met outside a college party on a freezing night. Nine years of dating later, Ryan proposed on the beach."
 meta: "[[Season]] · [[Package]]"
 note: "[[Waiting for: the date, season and package, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix or a link.]]"
-lede: "Ryan and Maddy had known each other for ten years and been together for nine when he proposed on their anniversary. For his [[Asbury Park beach proposal]], Ryan wanted somewhere quiet where they could spend the moment together, away from a crowd."
+lede: "Ryan and Maddy had known each other for ten years and been together for nine when he proposed on their anniversary. For his [Asbury Park beach proposal](/locations/new-jersey/asbury-park/), Ryan wanted somewhere quiet where they could spend the moment together, away from a crowd."
 sections:
   - id: "intro"
     blocks:
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 1 alt]]" }
-        caption: "[[PHOTO 1 (cover): Ryan proposing to Maddy, the beach visible. Link above: “Asbury Park beach proposal” → the Asbury Park location page, once it exists.]]"
+        caption: "[[PHOTO 1 (cover): Ryan proposing to Maddy, the beach visible.]]"
       - type: text
         text: "He’d been thinking about it for a long time. More than a year and a half earlier, he had asked Maddy’s parents for their blessing."
   - id: "college"

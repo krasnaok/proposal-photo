@@ -71,7 +71,7 @@ nearby:
   - bow-bridge
   - san-remo
   - bethesda-terrace
-  - wagner-cove
+  - shakespeare-garden
 note: Rowboats, rocky shores and Bow Bridge across the water.
 order: 5
 permits_decor:
