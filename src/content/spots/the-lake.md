@@ -15,7 +15,7 @@ photos:
     alt: '[[Gallery sample 2 (horizontal): swap for a Lake photo]]'
   - src: /images/locations/6-4.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Lake photo]]'
-  - src: /images/locations/ok3_9575_2.webp
+  - src: /images/locations/ok3-9575-2.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Lake photo]]'
   - src: /images/locations/1-3.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Lake photo]]'
