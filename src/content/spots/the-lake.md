@@ -3,7 +3,7 @@ name: The Lake
 page: true
 area: central-park
 cover:
-  src: /images/locations/6-3.webp
+  src: /images/locations/ook26733-1.webp
   alt: Man proposing in a rowboat on The Lake in front of Bow Bridge
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
