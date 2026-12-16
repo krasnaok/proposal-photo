@@ -21,11 +21,11 @@ photos:
     alt: '[[Gallery sample 6 (vertical): swap for a Gapstow Bridge photo]]'
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Gapstow Bridge photos in the admin]]'
 points:
-  - title: '[[Spot 1: name, e.g. On the bridge]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 1: Gapstow Bridge'
+    text: Photos taken directly on the bridge, with its rugged stone railings and the city skyline in the background.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 1 photo alt]]'
+      src: /images/locations/ook28495.webp
+      alt: Couple hugging by the stone railing on Gapstow Bridge after a proposal in Central Park
   - title: '[[Spot 2: name]]'
     text: '[[What is in the frame and the best time, 1–2 lines]]'
     photo:
