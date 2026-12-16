@@ -34,7 +34,7 @@ points:
   - title: 'Spot 3: Boathouse Dock'
     text: The waterfront area near Loeb Boathouse, with rowboats along the shore and a classic lakeside atmosphere.
     photo:
-      src: /images/locations/3-5.webp
+      src: /images/locations/3-7.webp
       alt: '[[Spot 3 photo alt]]'
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
