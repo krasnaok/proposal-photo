@@ -36,11 +36,6 @@ points:
     photo:
       src: /images/locations/3-5.webp
       alt: '[[Spot 3 photo alt]]'
-  - title: '[[Spot 4: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
-    photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 4 photo alt]]'
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
