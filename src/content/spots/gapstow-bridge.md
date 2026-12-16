@@ -7,18 +7,20 @@ cover:
   alt: Summer proposal by the water at the Pond East Shore with Gapstow Bridge behind
 cover_note: '[[Draft: swap for photos taken at Gapstow Bridge]]'
 photos:
-  - src: /images/draft/sunset-proposal-hudson.webp
-    alt: '[[Gallery sample 1 (horizontal): swap for a Gapstow Bridge photo]]'
-  - src: /images/draft/flower-arch-setup-kiss.webp
-    alt: '[[Gallery sample 2 (vertical): swap for a Gapstow Bridge photo]]'
-  - src: /images/draft/bethesda-terrace-proposal.webp
-    alt: '[[Gallery sample 3 (horizontal): swap for a Gapstow Bridge photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
-    alt: '[[Gallery sample 4 (vertical): swap for a Gapstow Bridge photo]]'
-  - src: /images/draft/couple-skyline-view.webp
-    alt: '[[Gallery sample 5 (horizontal): swap for a Gapstow Bridge photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
-    alt: '[[Gallery sample 6 (vertical): swap for a Gapstow Bridge photo]]'
+  - src: /images/locations/1-1.webp
+    alt: Man proposing on one knee near Gapstow Bridge
+  - src: /images/locations/2-2.webp
+    alt: Couple celebrating their engagement by Gapstow Bridge after a summer proposal
+  - src: /images/locations/3-2.webp
+    alt: Man proposing on one knee by the water with Gapstow Bridge behind
+  - src: /images/locations/4-2.webp
+    alt: Autumn proposal portrait with the stone arch of Gapstow Bridge in the background
+  - src: /images/locations/5-4.webp
+    alt: Romantic post-proposal portrait on the rocks in front of Gapstow Bridge
+  - src: /images/locations/6-2.webp
+    alt: Summer proposal with the stone arch of Gapstow Bridge in the background
+  - src: /images/locations/7-1.webp
+    alt: Romantic post-proposal portrait with the stone arch of Gapstow Bridge in the background
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Gapstow Bridge photos in the admin]]'
 points:
   - title: 'Spot 1: Gapstow Bridge'
