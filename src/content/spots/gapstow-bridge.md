@@ -4,7 +4,7 @@ page: true
 area: central-park
 cover:
   src: /images/locations/ook-4821.webp
-  alt: A couple embracing among spring blossoms
+  alt: Summer proposal by the water at the Pond East Shore with Gapstow Bridge behind
 cover_note: '[[Draft: swap for photos taken at Gapstow Bridge]]'
 photos:
   - src: /images/draft/sunset-proposal-hudson.webp
@@ -26,21 +26,21 @@ points:
     photo:
       src: /images/locations/ook28495.webp
       alt: Couple hugging by the stone railing on Gapstow Bridge after a proposal in Central Park
-  - title: '[[Spot 2: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 2: The Pond East Shore'
+    text: The open eastern shore, offering a clear, front-facing view of the bridge’s stone arch across the water
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 2 photo alt]]'
-  - title: '[[Spot 3: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+      src: /images/locations/ook27111.webp
+      alt: Proposal moment on the rocky shore of the Pond East Shore in Central Park
+  - title: 'Spot 3: The Pond North Shore'
+    text: The quieter northern shore and stone steps near the base of the bridge’s arch, offering a closer view of the stone structure from the water’s edge
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 3 photo alt]]'
-  - title: '[[Spot 4: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
-    photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/ook27846.webp
       alt: '[[Spot 4 photo alt]]'
+  - title: 'Spot 4: The Pond Shoreline & Lawns'
+    text: The open areas along the pond, including the shoreline, nearby paths, and lawns, with views of the water and surrounding greenery.
+    photo:
+      src: /images/locations/ook_5448.webp
+      alt: '[[Spot 3 photo alt]]'
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
