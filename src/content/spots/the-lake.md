@@ -21,20 +21,20 @@ photos:
     alt: '[[Gallery sample 5 (vertical): swap for a Lake photo]]'
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Lake photos in the admin]]'
 points:
-  - title: '[[Spot 1: name, e.g. In a rowboat]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 1: Rowboat Shoreline'
+    text: The shoreline with open views of the water and rowboats passing by. The San Remo towers can be seen in the distance
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/1-3.webp
       alt: '[[Spot 1 photo alt]]'
-  - title: '[[Spot 2: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 2: Rowboat on The Lake'
+    text: A proposal taking place directly in a rowboat on the water
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/2-3.webp
       alt: '[[Spot 2 photo alt]]'
-  - title: '[[Spot 3: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 3: Boathouse Dock'
+    text: The waterfront area near Loeb Boathouse, with rowboats along the shore and a classic lakeside atmosphere.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/3-5.webp
       alt: '[[Spot 3 photo alt]]'
   - title: '[[Spot 4: name]]'
     text: '[[What is in the frame and the best time, 1–2 lines]]'
