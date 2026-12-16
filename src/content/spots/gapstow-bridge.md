@@ -34,7 +34,7 @@ points:
       src: /images/locations/ook27111.webp
       alt: Proposal moment on the rocky shore of the Pond East Shore in Central Park
   - title: 'Spot 3: The Pond North Shore'
-    text: The quieter northern shore and stone steps near the base of the bridge’s arch, offering a closer view of the stone structure from the water’s edge
+    text: The quieter northern shore and stone steps near the base of the bridge’s arch, offering a closer view from the water’s edge
     photo:
       src: /images/locations/ook29539.webp
       alt: '[[Spot 4 photo alt]]'
