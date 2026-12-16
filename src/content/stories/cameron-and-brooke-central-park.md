@@ -1,6 +1,6 @@
 ---
 couple: "Cameron & Brooke"
-spot: the-lake
+spot: san-remo
 spot_label: "Central Park, Manhattan"
 photographer: eugene
 # [[Date: not confirmed]] Replace with the real proposal date.
@@ -47,7 +47,7 @@ sections:
     title: "A view of the San Remo towers"
     blocks:
       - type: text
-        text: "The couple came from Texas, and both enjoy being outdoors. Cameron considered several locations before choosing a spot in [Central Park with views of the San Remo towers](/locations/central-park/the-lake/)."
+        text: "The couple came from Texas, and both enjoy being outdoors. Cameron considered several locations before choosing a spot in [Central Park with views of the San Remo towers](/locations/central-park/san-remo/)."
       - type: text
         text: "He liked the scenery and chose it as the place to ask Brooke to marry him."
       - type: photos

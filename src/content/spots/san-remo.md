@@ -1,5 +1,5 @@
 ---
-name: The Lake
+name: San Remo
 page: true
 area: central-park
 cover:
@@ -82,7 +82,7 @@ seasons:
     text: The clearest view through bare branches, and the fewest people.
 seo:
   description: 'Proposing by the Lake in Central Park with the San Remo towers behind: the best season and hour, rowboats, a rain plan and how to keep it secret.'
-  title: Proposal at the Lake in Central Park · proposal.photo
+  title: San Remo proposal in Central Park · proposal.photo
 surprise:
   ideas:
     - text: Boats run in season. Row, then walk along the shore while you are both relaxed.
@@ -91,7 +91,7 @@ surprise:
       title: The towers.
     - text: Tell your partner the bridge is the plan. The surprise comes before you get there.
       title: On the way to Bow Bridge.
-  intro: 'The Lake is a place to wander, which helps:'
+  intro: 'The shore of the Lake is a place to wander, which helps:'
 tagline: Water, trees and the twin towers of the San Remo.
 vibes:
   - iconic

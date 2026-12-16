@@ -1,6 +1,6 @@
 ---
 couple: "Justin & Anastasia"
-spot: the-lake
+spot: san-remo
 spot_label: "Central Park, Manhattan"
 photographer: eugene
 # [[Date: not confirmed]] Replace with the real proposal date.
@@ -26,7 +26,7 @@ sections:
       - type: text
         text: "Justin and Anastasia met on Tinder and had been together for six and a half years. The California couple had visited New York together about five years earlier. Justin had wanted to come back, and when he started thinking about where to propose, he chose New York."
       - type: text
-        text: "He picked a spot in [Central Park with views of the San Remo towers](/locations/central-park/the-lake/). They both enjoy being outdoors, and he liked having the park and city buildings in the same setting."
+        text: "He picked a spot in [Central Park with views of the San Remo towers](/locations/central-park/san-remo/). They both enjoy being outdoors, and he liked having the park and city buildings in the same setting."
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 2 alt]]" }

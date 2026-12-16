@@ -71,7 +71,7 @@ listed: true
 maps_query: Bethesda Terrace Central Park New York
 nearby:
   - bow-bridge
-  - the-lake
+  - san-remo
   - gapstow-bridge
 note: Tiled arches and grand stairs. Covered from rain.
 order: 3

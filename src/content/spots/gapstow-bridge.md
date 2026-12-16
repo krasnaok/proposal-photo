@@ -77,7 +77,7 @@ maps_query: Gapstow Bridge Central Park New York
 nearby:
   - bow-bridge
   - bethesda-terrace
-  - the-lake
+  - san-remo
 note: Stone bridge over the Pond, calm in the morning.
 order: 2
 permits_decor:

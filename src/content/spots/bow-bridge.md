@@ -80,7 +80,7 @@ honest: On a sunny weekend afternoon you will share the bridge with dozens of pe
 listed: true
 maps_query: Bow Bridge Central Park New York
 nearby:
-  - the-lake
+  - san-remo
   - gapstow-bridge
   - bethesda-terrace
   - wagner-cove

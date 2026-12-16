@@ -9,8 +9,8 @@ tile: {"src": "/images/draft/pier-proposal-skyline.webp", "alt": "Proposal by th
 order: 1
 hub: true
 home: true
-mosaic: ["bow-bridge", "the-lake", "bethesda-terrace"]
-most_chosen: ["the-lake", "gapstow-bridge", "bow-bridge", "bethesda-terrace"]
+mosaic: ["bow-bridge", "san-remo", "bethesda-terrace"]
+most_chosen: ["san-remo", "gapstow-bridge", "bow-bridge", "bethesda-terrace"]
 facts:
   - { title: "Go early", text: "The famous spots are calm in the first hours of the morning and busy by midday." }
   - { title: "Have a rain plan", text: "Bethesda Terrace is covered. We plan it as your backup, or move the date for free." }
