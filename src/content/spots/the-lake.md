@@ -3,7 +3,7 @@ name: The Lake
 page: true
 area: central-park
 cover:
-  src: /images/locations/ook_7933.webp
+  src: /images/locations/ook-7933.webp
   alt: Romantic engagement portrait by The Lake with The San Remo twin towers behind
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
