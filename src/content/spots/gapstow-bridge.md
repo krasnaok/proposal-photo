@@ -34,7 +34,7 @@ points:
   - title: 'Spot 3: The Pond North Shore'
     text: The quieter northern shore and stone steps near the base of the bridge’s arch, offering a closer view of the stone structure from the water’s edge
     photo:
-      src: /images/locations/ook27846.webp
+      src: /images/locations/ook29539.webp
       alt: '[[Spot 4 photo alt]]'
   - title: 'Spot 4: The Pond Shoreline & Lawns'
     text: The open areas along the pond, including the shoreline, nearby paths, and lawns, with views of the water and surrounding greenery.
