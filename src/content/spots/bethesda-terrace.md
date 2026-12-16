@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/locations/ook-8769-2.webp
   alt: Man on one knee in front of the arches at Bethesda Terrace
-cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/1.webp
     alt: Man on one knee in front of the arches at Bethesda Terrace
@@ -21,7 +20,6 @@ photos:
     alt: Proposal moment on the tiled floor of Bethesda Terrace Arcade
   - src: /images/locations/ook-4926.webp
     alt: Couple smiling together in front of the Grand Staircase after a proposal
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Bethesda Terrace photos in the admin]]'
 points:
   - title: 'Spot 1: The Arcade'
     text: A covered hall with stone arches and a colorful Minton tile ceiling.
@@ -34,7 +32,7 @@ points:
       src: /images/locations/ook24587-websize.webp
       alt: Couple sitting by Bethesda Fountain after a proposal in Central Park
   - title: 'Spot 3: The Grand Staircase'
-    text: Wide stone steps with carved balustrades leading to the upper terrace
+    text: Wide stone steps with carved balustrades leading to the upper terrace.
     photo:
       src: /images/locations/ook-9296-websize.webp
       alt: Couple walking down the Grand Staircase after a proposal in Central Park
