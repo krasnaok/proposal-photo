@@ -3,7 +3,7 @@ name: Gapstow Bridge
 page: true
 area: central-park
 cover:
-  src: /images/locations/ook_4821.webp
+  src: /images/locations/ook-4821.webp
   alt: A couple embracing among spring blossoms
 cover_note: '[[Draft: swap for photos taken at Gapstow Bridge]]'
 photos:
