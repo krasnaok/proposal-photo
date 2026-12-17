@@ -37,12 +37,12 @@ points:
   - title: 'Spot 3: Fulton Ferry Landing Pier'
     text: A historic pier with open views of the Brooklyn Bridge and Lower Manhattan across the East River.
     photo:
-      src: /images/locations/dsc00245.webp
+      src: /images/locations/ok3_5050.webp
       alt: '[[Spot 3 photo alt]]'
   - title: 'Spot 4: Jane’s Carousel'
     text: A waterfront boardwalk next to the historic carousel, with beautiful views of the Brooklyn Bridge and Manhattan skyline.
     photo:
-      src: /images/locations/ook20360-1.webp
+      src: /images/locations/dsc00865.webp
       alt: '[[Spot 4 photo alt]]'
   - title: 'Spot 5: Pebble Beach'
     text: A small rocky beach along the waterfront, offering close-up views of the Brooklyn Bridge and Manhattan skyline.
