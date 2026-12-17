@@ -4,38 +4,38 @@ page: true
 area: central-park
 cover:
   src: /images/locations/ook-7933.w800.webp
-  alt: Man proposing in a rowboat on The Lake in front of Bow Bridge
+  alt: Couple smiling with drinks after a proposal at The Lake, Central Park
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/3-3.webp
     alt: Summer proposal in a wooden rowboat on The Lake, Central Park
   - src: /images/locations/2-4.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Lake photo]]'
+    alt: Man proposing in a rowboat on The Lake in front of Bow Bridge
   - src: /images/locations/3-6.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Lake photo]]'
+    alt: Engagement portrait overlooking The Lake and Loeb Boathouse, Central Park
   - src: /images/locations/6-4.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Lake photo]]'
+    alt: Rowboat proposal on The Lake beneath Bow Bridge, Central Park
   - src: /images/locations/ok3-9575-2.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Lake photo]]'
+    alt: Smiling engaged couple showing off the ring in Central Park after a proposal
   - src: /images/locations/1-3.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Lake photo]]'
+    alt: Couple kissing with champagne by The Lake with The San Remo behind
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Lake photos in the admin]]'
 points:
   - title: 'Spot 1: Rowboat Shoreline'
     text: The shoreline with open views of the water and rowboats passing by. The San Remo towers can be seen in the distance
     photo:
       src: /images/locations/1-3.webp
-      alt: '[[Spot 1 photo alt]]'
+      alt: Couple kissing with champagne by The Lake with The San Remo behind
   - title: 'Spot 2: Rowboat on The Lake'
     text: A proposal taking place directly in a rowboat on the water
     photo:
       src: /images/locations/2-3.webp
-      alt: '[[Spot 2 photo alt]]'
+      alt: Rowboat proposal on The Lake beneath Bow Bridge, Central Park
   - title: 'Spot 3: Boathouse Dock'
     text: The waterfront area near Loeb Boathouse, with rowboats along the shore and a classic lakeside atmosphere.
     photo:
       src: /images/locations/3-7.webp
-      alt: '[[Spot 3 photo alt]]'
+      alt: Smiling couple celebrating their proposal by The Lake rowboats, Central Park
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
