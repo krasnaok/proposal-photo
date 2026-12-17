@@ -24,7 +24,7 @@ getting_there: "Enter at Central Park West and 81st Street, next to the B and C 
 maps_query: "Shakespeare Garden Central Park"
 nearby: ["belvedere-castle", "the-lake", "san-remo", "bow-bridge"]
 faq: [{"q": "When is Shakespeare Garden at its best?", "a": "In spring, when the garden is in bloom. Summer and early fall are lovely too."}, {"q": "Is it crowded?", "a": "It is one of the calmer spots in the park, especially on weekday mornings."}, {"q": "Do we need a permit to propose here?", "a": "Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park."}, {"q": "What if it rains?", "a": "Bethesda Terrace is a walk away and its arcade is covered. We plan it as your backup, or move the date for free."}, {"q": "Will my partner see the photographer?", "a": "No. We agree on the spot and a signal in advance, and we stay out of sight until the yes."}]
-seo: {"title": "Shakespeare Garden proposal in Central Park · proposal.photo", "description": "Proposing in Shakespeare Garden, a quiet corner of Central Park: the best season, the calmest hours, a covered rain plan and how to keep it a surprise."}
+seo: {"title": "Shakespeare Garden proposal, Central Park · proposal.photo", "description": "Proposing in Shakespeare Garden, a quiet corner of Central Park: the best season, the calmest hours, a covered rain plan and how to keep it a surprise."}
 order: 6
 cover: {"src": "/images/draft/spring-blossoms-embrace.webp", "alt": "[[Cover sample: swap for a Shakespeare Garden photo]]"}
 cover_note: "[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]"
