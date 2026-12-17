@@ -28,7 +28,7 @@ points:
       src: /images/locations/dsc09631.webp
       alt: '[[Spot 1 photo alt]]'
   - title: 'Spot 2: Brooklyn Bridge Walkway'
-    text: he pedestrian path across the Brooklyn Bridge, with its iconic wooden walkway, stone arches, and city views.
+    text: The pedestrian path across the Brooklyn Bridge, with its iconic wooden walkway, stone arches, and city views.
     photo:
       src: /images/locations/ok3-6000.webp
       alt: '[[Spot 2 photo alt]]'
