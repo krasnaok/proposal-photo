@@ -47,7 +47,7 @@ points:
   - title: 'Spot 5: Pebble Beach'
     text: A rocky beach along the waterfront, offering close-up views of the Brooklyn Bridge and Manhattan skyline.
     photo:
-      src: /images/locations/ok3_3215.webp
+      src: /images/locations/ok3-3215.webp
       alt: svvs
   - title: 'Spot 6: St. Ann’s Warehouse & Max Family Garden Archway'
     text: A brick archway in the garden near St. Ann’s Warehouse, creating a distinctive architectural backdrop for photos.
