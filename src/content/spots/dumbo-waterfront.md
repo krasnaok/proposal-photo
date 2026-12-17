@@ -10,16 +10,18 @@ cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/portfolio/old-portfolio-26.webp
     alt: Proposal by the Brooklyn Bridge with red roses on the pier
-  - src: /images/draft/flower-arch-setup-kiss.webp
+  - src: /images/locations/2-5.webp
     alt: '[[Gallery sample 1 (vertical): swap for a DUMBO photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
+  - src: /images/locations/1-4.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a DUMBO photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
+  - src: /images/locations/3-8.webp
     alt: '[[Gallery sample 3 (vertical): swap for a DUMBO photo]]'
-  - src: /images/draft/couple-skyline-view.webp
+  - src: /images/locations/4-4.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a DUMBO photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
+  - src: /images/locations/5-7.webp
     alt: '[[Gallery sample 5 (vertical): swap for a DUMBO photo]]'
+  - src: /images/locations/6-5.webp
+    alt: xscv
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for DUMBO photos in the admin]]'
 points:
   - title: 'Spot 1: Brooklyn Bridge Park'
