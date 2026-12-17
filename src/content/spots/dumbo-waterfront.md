@@ -14,7 +14,7 @@ photos:
     alt: '[[Gallery sample 1 (vertical): swap for a DUMBO photo]]'
   - src: /images/locations/3-8.webp
     alt: '[[Gallery sample 3 (vertical): swap for a DUMBO photo]]'
-  - src: /images/locations/ok3_7119.webp
+  - src: /images/locations/ok3-7119.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a DUMBO photo]]'
   - src: /images/locations/4-4.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a DUMBO photo]]'
