@@ -47,6 +47,11 @@ points:
     photo:
       src: /images/locations/ok3_0179.webp
       alt: svsv
+  - title: 'Spot 6: Pebble Beach'
+    text: A small rocky beach along the waterfront, offering close-up views of the Brooklyn Bridge and Manhattan skyline.
+    photo:
+      src: /images/locations/ok3_3355.webp
+      alt: svvs
 address: Brooklyn Bridge Park, Brooklyn, NY
 answer: DUMBO gives you the Brooklyn Bridge and the Manhattan skyline in one picture, and we have photographed more than 20 proposals around here. Go at sunrise for quiet. Go around sunset for color and city lights, and expect company. On a weekend, earlier is always better.
 badges:
