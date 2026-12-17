@@ -32,10 +32,10 @@ points:
     photo:
       src: /images/locations/ok3-6000.webp
       alt: '[[Spot 2 photo alt]]'
-  - title: '[[Spot 3: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
+  - title: 'Spot 3: Fulton Ferry Landing Pier'
+    text: A historic pier with open views of the Brooklyn Bridge and Lower Manhattan across the East River.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/dsc00245.webp
       alt: '[[Spot 3 photo alt]]'
   - title: '[[Spot 4: name]]'
     text: '[[What is in the frame and the best time, 1–2 lines]]'
