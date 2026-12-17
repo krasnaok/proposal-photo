@@ -55,7 +55,7 @@ points:
   - title: 'Spot 7: St. Ann’s Warehouse & Max Family Garden Archway'
     text: A brick archway in the garden near St. Ann’s Warehouse, creating a distinctive architectural backdrop for photos.
     photo:
-      src: /images/locations/ok3_8250.webp
+      src: /images/locations/ok3-8250.webp
       alt: svsv
 address: Brooklyn Bridge Park, Brooklyn, NY
 answer: DUMBO gives you the Brooklyn Bridge and the Manhattan skyline in one picture, and we have photographed more than 20 proposals around here. Go at sunrise for quiet. Go around sunset for color and city lights, and expect company. On a weekend, earlier is always better.
