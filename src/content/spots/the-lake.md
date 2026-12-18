@@ -3,7 +3,7 @@ name: The Lake
 page: true
 area: central-park
 cover:
-  src: /images/locations/ook-7933.w800.webp
+  src: /images/locations/ook-7933.webp
   alt: Couple smiling with drinks after a proposal at The Lake, Central Park
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
