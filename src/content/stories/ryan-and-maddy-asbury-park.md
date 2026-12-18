@@ -67,7 +67,7 @@ sections:
         text: Afterward, she kept looking at the ring and telling him how beautiful it was. It fit perfectly, which came as a relief to Ryan, too.
       - type: photos
         items:
-          - src: /images/stories/ok3_1520.webp
+          - src: /images/stories/ok3-1520.webp
             alt: '[[Photo 5 alt]]'
         caption: '[[PHOTO 5: close-up of the ring on Maddy’s hand]]'
       - type: text
