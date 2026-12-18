@@ -16,7 +16,7 @@ sections:
     blocks:
       - type: photos
         items:
-          - src: /images/stories/ok3-1088.webp
+          - src: /images/stories/ok3_1088.webp
             alt: '[[Photo 1 alt]]'
         caption: '[[PHOTO 1 (cover): Ryan proposing to Maddy, the beach visible.]]'
       - type: text
@@ -67,7 +67,7 @@ sections:
         text: Afterward, she kept looking at the ring and telling him how beautiful it was. It fit perfectly, which came as a relief to Ryan, too.
       - type: photos
         items:
-          - src: /images/draft/photo-placeholder-horizontal.webp
+          - src: /images/stories/ok3_1520.webp
             alt: '[[Photo 5 alt]]'
         caption: '[[PHOTO 5: close-up of the ring on Maddy’s hand]]'
       - type: text
