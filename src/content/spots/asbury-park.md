@@ -3,7 +3,7 @@ name: Asbury Park
 page: true
 area: new-jersey
 cover:
-  src: /images/locations/ook_8308.webp
+  src: /images/locations/ook-8308.webp
   alt: '[[Cover sample: swap for a Asbury Park photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -34,7 +34,7 @@ points:
   - title: 'Spot 3: Convention Hall'
     text: The brick exterior of Convention Hall, including its side arches, main entrance, and covered gallery.
     photo:
-      src: /images/locations/ook_7950_websize.webp
+      src: /images/locations/ook-7950-websize.webp
       alt: '[[Spot 3 photo alt]]'
   - title: 'Spot 4: Wall Murals'
     text: Colorful murals and street art painted on the walls of buildings and pavilions along the boardwalk.
