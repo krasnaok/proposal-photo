@@ -3,21 +3,21 @@ name: Asbury Park
 page: true
 area: new-jersey
 cover:
-  src: /images/locations/ook-8308.webp
+  src: /images/locations/ook_8308.webp
   alt: '[[Cover sample: swap for a Asbury Park photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
-  - src: /images/draft/flower-arch-setup-kiss.webp
+  - src: /images/locations/1-6.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Asbury Park photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Asbury Park photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
+  - src: /images/locations/3-9.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Asbury Park photo]]'
-  - src: /images/draft/couple-skyline-view.webp
+  - src: /images/locations/4-6.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Asbury Park photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
+  - src: /images/locations/2-7.webp
+    alt: '[[Gallery sample 2 (horizontal): swap for a Asbury Park photo]]'
+  - src: /images/locations/5-8.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Asbury Park photo]]'
-  - src: /images/draft/rooftop-skyline-couple.webp
+  - src: /images/locations/6-6.webp
     alt: '[[Gallery sample 6 (horizontal): swap for a Asbury Park photo]]'
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Asbury Park photos in the admin]]'
 points:
@@ -34,7 +34,7 @@ points:
   - title: 'Spot 3: Convention Hall'
     text: The brick exterior of Convention Hall, including its side arches, main entrance, and covered gallery.
     photo:
-      src: /images/locations/ook-7950-websize.webp
+      src: /images/locations/ook_7950_websize.webp
       alt: '[[Spot 3 photo alt]]'
   - title: 'Spot 4: Wall Murals'
     text: Colorful murals and street art painted on the walls of buildings and pavilions along the boardwalk.
