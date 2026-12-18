@@ -16,7 +16,7 @@ sections:
     blocks:
       - type: photos
         items:
-          - src: /images/stories/ok3_1088.webp
+          - src: /images/stories/ok3-1088.webp
             alt: '[[Photo 1 alt]]'
         caption: '[[PHOTO 1 (cover): Ryan proposing to Maddy, the beach visible.]]'
       - type: text
