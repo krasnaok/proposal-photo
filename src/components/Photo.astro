@@ -5,6 +5,7 @@
 //   <Photo img={...} eager />   ← first screen
 import { dims, srcset } from '../lib/images';
 import { isProduction } from '../lib/env.mjs';
+import { isHiddenHref } from '../lib/launch.mjs';
 import type { Image } from '../content/schemas/common';
 
 interface Props {
@@ -20,7 +21,8 @@ const { img, alt, eager = false, sizes = '100vw', class: className, style } = As
 const d = dims(img.src);
 if (!d) {
   const msg = `Photo: ${img.src} is missing from src/data/images.json — run npm run images.`;
-  if (isProduction()) throw new Error(msg);
+  // Live build: a broken photo fails the build, except on pages of hidden sections (deleted after the build).
+  if (isProduction() && !isHiddenHref(Astro.url.pathname)) throw new Error(msg);
   console.warn(msg);
 }
 const set = srcset(img.src);
