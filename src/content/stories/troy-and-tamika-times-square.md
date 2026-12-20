@@ -1,14 +1,15 @@
 ---
 couple: "Troy & Tamika"
+spot: times-square
 spot_label: "Times Square, Manhattan"
 photographer: eugene
 date: 2026-12-05
 cover: { src: "/images/draft/couple-night-city-lights.webp", alt: "Troy proposing to Tamika in Times Square" }
 title: "Troy & Tamika’s surprise proposal in Times Square"
-teaser: "Visiting from Chicago, Troy had a plan for Times Square. Tamika had suggested the same idea, then convinced herself he wouldn’t do it."
+teaser: "Right before their trip from Chicago, Tamika said it’d be cool if Troy proposed in New York. He’d had a plan for about three months."
 meta: "Winter · Visiting from Chicago"
 note: "[[Waiting for: 10–20 photos from this shoot. The cover and photo spots below are placeholders.]]"
-lede: "Tamika had told Troy that Times Square would be a good place to propose. Then she figured he wouldn’t choose it, since she’d already mentioned it."
+lede: "So right before the trip Tamika says something like, it'd be cool if he proposed while they're in New York, and Troy's sitting there with a plan he's had for about three months, since before he even bought the tickets. He actually thought about changing it for a minute, since she'd kind of called it, right? But he decided to stick to the plan."
 sections:
   - id: "intro"
     title: ""
@@ -16,70 +17,80 @@ sections:
       - type: text
         text: "[[Photo: main image of Troy proposing to Tamika, with Times Square visible behind them]]"
       - type: text
-        text: "Troy had been planning their Times Square proposal for about three months, before buying the tickets to New York. When she brought it up, he briefly considered changing his plan. He decided to keep it."
-      - type: text
-        text: "The couple had traveled from Chicago for a short visit. They’d been together a little over a year after meeting on Hinge, and they were leaving New York the next day."
-  - id: "signal"
-    title: "The phone was our signal"
+        text: "They came in from Chicago just for a few days, they met on Hinge and had been together a little over a year, and they were flying back the next day, so there wasn't really a second chance here."
+  - id: "plan"
+    title: "The plan, and what actually happened"
     blocks:
       - type: text
-        text: "Before they arrived, Troy and I agreed on a meeting point in Times Square. The plan was for him to approach me as though I were a stranger and ask me to take a picture of them on his phone."
+        text: "It was a weekend, in the evening, and the weather was dry and actually pretty comfortable for December, which in New York you don't always get."
       - type: text
-        text: "Once he handed me the phone, he knew I was ready to photograph the proposal."
+        text: "Troy and I had it all worked out. We'd meet at a certain spot in Times Square, he'd walk up to me like I was just some guy and ask me to take a picture of them on his phone. Phone in my hand, I'm ready."
       - type: text
-        text: "Troy got down on one knee."
+        text: "Didn't go like that."
       - type: text
-        text: "[[Photo: Troy handing over his phone, if available. Otherwise, the moment he kneels]]"
+        text: "First he couldn't find me. We're texting, I'm looking through the crowd, and when I finally saw him I started waving and pointing so he'd know where to go, and when he got there you could tell he was nervous, because instead of asking me for the photo like we said, he just starts taking selfies of the two of them."
       - type: text
-        text: "[[Photo: Tamika’s reaction and the couple together right afterward]]"
+        text: "So I just went up to them myself, like hey, want me to get one of you two together? He goes yeah, sure. I put them in the spot we'd picked, started taking pictures, and Troy was already going down on one knee."
+      - type: text
+        text: "[[Photo: Troy going down on one knee]]"
+      - type: text
+        text: "Tamika honestly looked a little confused at first, she didn't get what was going on. And then she did, and I don't know how else to say it, she just melted. She was so happy, it was all over her face."
+      - type: text
+        text: "[[Photo: Tamika's reaction in the first seconds]]"
+      - type: text
+        text: "By then the people standing around us knew what was going on, and when they kissed everybody started clapping. And it didn't really stop, the whole time we were shooting people kept walking by and congratulating them."
+      - type: text
+        text: "[[Photo: the kiss, with people around them clapping]]"
   - id: "ring"
-    title: "Tamika had helped choose the ring"
+    title: "Who picked the ring"
     blocks:
       - type: text
-        text: "Tamika had given Troy a few ring options and left the final choice to him. After the proposal, we asked how he’d done."
+        text: "We asked who chose the ring, and Tamika said she gave him a few options and he picked from those."
       - type: text
-        text: "“So he did a great job. Great job,” she said."
+        text: "\"So he did a great job. Great job,\" she said."
       - type: text
-        text: "“I wasn't sure, but that's good,” Troy replied."
+        text: "\"I wasn't sure, but that's good,\" Troy said."
       - type: text
-        text: "When we asked why he’d chosen to propose during their New York trip, Troy explained that he wanted Tamika to know how much she meant to him."
+        text: "[[Photo: close-up of the ring]]"
+      - type: text
+        text: "When we asked him why he wanted to do it on this trip, he didn't talk about New York at all really, it was all about her and wanting her to know how much she means to him."
       - type: quote
         text: "She's an amazing woman. I am so blessed to have her."
         who: "Troy"
       - type: text
-        text: "[[Photo: a close-up of the ring or a portrait of the couple together]]"
-  - id: "photoshoot"
-    title: "What Troy thought of the photoshoot"
+        text: "[[Photo: portrait of the couple together]]"
+  - id: "shoot"
+    title: "What Troy thought of the shoot"
     blocks:
       - type: text
-        text: "Afterward, Troy told us the photoshoot was even better than he’d expected. He liked that we photographed the reactions and excitement around the proposal, along with the moment he asked."
+        text: "Troy said it was even better than he expected. What he liked is we got not just the proposal itself but everything around it too, her reaction, people clapping, all that."
       - type: text
         text: "[[Photo: a candid moment of Troy and Tamika together after the proposal]]"
   - id: "after"
-    title: "A call home, then dinner and a play"
+    title: "Calling home (on the landline)"
     blocks:
       - type: text
-        text: "Troy’s daughter was the only person who knew about the proposal beforehand, and she was waiting for pictures."
+        text: "Only one person knew before, Troy's daughter, and she was waiting at home for us to send pictures."
       - type: text
-        text: "His first call afterward would be to his parents. He already knew which number he would dial."
+        text: "Tamika's first call was going to her parents, and she already knew exactly how:"
       - type: quote
         text: "I'm going to call the house phone, not a cell phone, and let them know."
-        who: "Troy"
+        who: "Tamika"
       - type: text
-        text: "Then they had dinner and a play planned before returning to Chicago the following day. They were already talking about the wedding, too. Tamika told us Troy was hoping to get married in early spring."
-      - type: text
-        text: "Thinking about a proposal somewhere busy? Read our tips on [planning a proposal in a public place](/blog/planning-a-proposal-in-a-public-place-read/)."
+        text: "After that they had dinner and a play, and then back to Chicago in the morning, and they were already talking about the wedding, Tamika told us Troy is hoping for early spring."
       - type: text
         text: "[[Photo: final portrait with the Times Square screens in the background]]"
+      - type: text
+        text: "If you're thinking about doing it somewhere busy too, we wrote some tips on [planning a proposal in a public place](/blog/planning-a-proposal-in-a-public-place-read/)."
   - id: "planning"
     title: "Planning a proposal in Times Square?"
     blocks:
       - type: text
-        text: "We can agree on a meeting point and a signal before you arrive, just as Troy and I did. Tell us your date and what you have in mind through our [booking form](#plan)."
+        text: "We'll pick a meeting point and a signal before you get here, same as with Troy. And if you get nervous and forget the signal, that's fine. We'll find you. Just send us your date and what you have in mind through the [booking form](#plan) and we'll take it from there."
 tags: ["out-of-town"]
 consent: true
 seo:
   title: "Troy & Tamika’s Times Square Proposal | proposal.photo"
-  description: "Tamika suggested Times Square, then thought Troy would choose somewhere else. See how he kept the surprise during their short trip from Chicago."
+  description: "Tamika said it’d be cool if Troy proposed in New York. He already had a Times Square plan. How the surprise went on their short trip from Chicago."
 draft: true
 ---
