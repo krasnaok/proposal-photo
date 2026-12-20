@@ -5,7 +5,7 @@ photographer: eugene
 # [[Date: not confirmed]] Replace with the real proposal date.
 date: 2026-01-01
 cover: { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "Chris proposing to Sharon at Center Bar in Columbus Circle" }
-title: "Chris & Sharon’s proposal at Center Bar, Columbus Circle"
+title: "A proposal at Center Bar, Columbus Circle"
 teaser: "They had tickets to their first opera together. Chris had also arranged flowers, a photographer, and a surprise beforehand."
 meta: "Winter · [[Package]]"
 note: "[[Waiting for: the date, the package and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is a portrait, change its alt to “Chris and Sharon together at Center Bar after their engagement”.]]"

@@ -1,6 +1,6 @@
 ---
 couple: Ryan & Maddy
-title: Ryan & Maddy’s anniversary proposal in Asbury Park
+title: An anniversary proposal in Asbury Park
 teaser: They met outside a college party on a freezing night. Nine years of dating later, Ryan proposed on the beach.
 meta: '[[Season]] · [[Package]]'
 cover:

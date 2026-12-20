@@ -6,7 +6,7 @@ photographer: eugene
 # [[Date: not confirmed]] Replace with the real proposal date.
 date: 2026-01-01
 cover: { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "Justin and Anastasia in Central Park with the San Remo towers behind them" }
-title: "Justin & Anastasia’s morning proposal in Central Park"
+title: "A morning proposal in Central Park"
 teaser: "An early start made Anastasia suspicious. Justin had been planning their return to New York for months."
 meta: "Morning · [[Season]] · [[Package]]"
 note: "[[Waiting for: the date, season and package, the exact spot, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is the proposal moment, change its alt to “Justin proposing to Anastasia in Central Park with the San Remo towers behind them”.]]"
