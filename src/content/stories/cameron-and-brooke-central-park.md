@@ -10,61 +10,71 @@ title: "A surprise proposal in Central Park"
 teaser: "Brooke thought an engagement was at least a year away. Cameron had already picked up the ring."
 meta: "Visiting from Texas · [[Season]] · [[Package]]"
 note: "[[Waiting for: the date, season and package, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is the proposal moment, change its alt to “Cameron proposing to Brooke in Central Park with the San Remo towers behind them”.]]"
-lede: "Cameron and Brooke had been together for two and a half years when he surprised her with a proposal in Central Park. She hadn’t expected them to get engaged for at least another year."
+lede: "Cameron and Brooke had been together two and a half years, and as far as Brooke knew, they were nowhere near getting engaged."
 sections:
   - id: "intro"
     blocks:
+      - type: text
+        text: "\"I thought we were waiting at least like another year,\" she told us."
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 1 alt]]" }
         caption: "[[PHOTO 1 (cover): the couple in Central Park with the San Remo towers behind them]]"
-      - type: text
-        text: "Cameron had picked up the ring about two and a half months earlier. Keeping it a secret until the proposal took some effort."
   - id: "servers"
-    title: "They met while working as servers"
+    title: "Met as servers"
     blocks:
       - type: text
-        text: "Brooke moved to College Station, Texas, and started working at a local restaurant where Cameron was already on the team."
+        text: "They met at a restaurant in College Station. Brooke had just moved there and started working, and Cameron was already on the team."
       - type: text
-        text: "He noticed her right away and thought she was cute. They got to know each other while working as servers and eventually started dating."
+        text: "\"Met at work, yeah. We met as servers,\" Cameron said. \"Thought she was cute. I first started working there and it kind of just worked out.\""
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 2 alt]]" }
         caption: "[[PHOTO 2: portrait of Cameron and Brooke after the proposal]]"
-  - id: "decision"
-    title: "He decided during a day at work"
+  - id: "random-day"
+    title: "A random day at work"
     blocks:
       - type: text
-        text: "When we asked Cameron when he’d decided to propose, he said the idea came to him during an ordinary day at work. He decided it was time and began making arrangements."
+        text: "We asked how he decided to propose, and there was no big story behind it, which honestly I kind of love."
       - type: text
-        text: "Brooke joked that Cameron hates keeping secrets and that she’s naturally curious. Even so, he kept the plan to himself and surprised her."
+        text: "\"Honestly, just a random day at work. A random day at work. I was like, let's do it,\" he said. \"And then I kind of started trying to find the pieces to put it together. And it came together pretty well. Trust me.\""
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 3 alt]]" }
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 4 alt]]" }
         caption: "[[PHOTO 3: the proposal moment · PHOTO 4: Brooke’s reaction or the hug right after the proposal]]"
+      - type: text
+        text: "He picked up the ring himself about two and a half months before, so that's a long time to be walking around with it. We asked if it was hard to keep the secret."
+      - type: text
+        text: "\"Yes, very hard,\" Cameron said."
+      - type: text
+        text: "\"He hates secrets,\" Brooke said."
+      - type: text
+        text: "\"And she's nosey.\""
+      - type: text
+        text: "\"I am nosey.\""
   - id: "san-remo"
-    title: "A view of the San Remo towers"
+    title: "Why San Remo?"
     blocks:
       - type: text
-        text: "The couple came from Texas, and both enjoy being outdoors. Cameron considered several locations before choosing a spot in [Central Park with views of the San Remo towers](/locations/central-park/san-remo/)."
+        text: "When Cameron was planning it with us, he reviewed several pictures of different spots in the park. This was the [location](/locations/central-park/san-remo/) he kept returning to because he thought it was really beautiful. For the two of them, Central Park was a natural choice."
       - type: text
-        text: "He liked the scenery and chose it as the place to ask Brooke to marry him."
+        text: "\"Especially being from Texas, we like nature a lot,\" he said."
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 5 alt]]" }
         caption: "[[PHOTO 5: wide shot of the couple with the San Remo towers in the frame]]"
       - type: text
-        text: "Brooke had been thinking they would wait another year. Cameron had spent the past few months preparing, and now she knew what he’d been keeping from her."
+        text: "Congrats, Cameron and Brooke, we're really glad we got to be there for this."
       - type: photos
         items:
           - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Photo 6 alt]]" }
         caption: "[[PHOTO 6: close-up of the ring or a final portrait of the couple]]"
   - id: "planning"
-    title: "Planning your own Central Park proposal?"
+    title: "Planning a proposal at San Remo?"
     blocks:
       - type: text
-        text: "Read [how to plan a secret proposal photoshoot](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/). If you have a date in mind, send it through our [booking form](#plan). We’ll help you choose a spot and work out the plan for the surprise."
+        text: "If you're like Cameron and you're certain you want to go ahead with your plan but still need some guidance, we're here to help. We can provide pictures of a few locations, help you determine where you'll stand, and plan how to get her there without giving away the surprise. Then, we’ll be there to capture the moment. Please share your date and any ideas you have, even if they’re not fully formed, through the [booking form](#plan)."
 photos:
   - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Gallery photo 1]]" }
   - { src: "/images/draft/photo-placeholder-horizontal.webp", alt: "[[Gallery photo 2]]" }
