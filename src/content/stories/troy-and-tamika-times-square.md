@@ -5,7 +5,7 @@ spot_label: "Times Square, Manhattan"
 photographer: eugene
 date: 2026-12-05
 cover: { src: "/images/draft/couple-night-city-lights.webp", alt: "Troy proposing to Tamika in Times Square" }
-title: "Troy & Tamika’s surprise proposal in Times Square"
+title: "A surprise proposal in Times Square"
 teaser: "Right before their trip from Chicago, Tamika said it’d be cool if Troy proposed in New York. He’d had a plan for about three months."
 meta: "Winter · Visiting from Chicago"
 note: "[[Waiting for: 10–20 photos from this shoot. The cover and photo spots below are placeholders.]]"
