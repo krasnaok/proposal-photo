@@ -3,7 +3,7 @@ name: Asbury Park
 page: true
 area: new-jersey
 cover:
-  src: /images/locations/ook_8308.webp
+  src: /images/locations/ook-8308.webp
   alt: '[[Cover sample: swap for a Asbury Park photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:

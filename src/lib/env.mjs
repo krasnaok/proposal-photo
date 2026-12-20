@@ -11,6 +11,9 @@
 
 export const PRODUCTION_BRANCH = 'main';
 
+/** Draft site address: share images point here on draft builds, so link previews work before launch. */
+export const DRAFT_URL = 'https://draft-proposal-photo.krasnaok.workers.dev';
+
 export function isProduction() {
   const branch = process.env.WORKERS_CI_BRANCH;
   if (branch) return branch === PRODUCTION_BRANCH;
