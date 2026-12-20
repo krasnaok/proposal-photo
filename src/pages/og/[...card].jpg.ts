@@ -9,7 +9,7 @@ import sharp from 'sharp';
 import { ogCards, ogKey, type OgCard } from '../../lib/og';
 
 const W = 1200, H = 630;
-const PINE = '#0f3b2e', INK = '#14201b', MUT = '#4a5a53', MIST = '#eef2ef', BRASS = '#b8893b', BRASS_SOFT = '#d9b776', LIGHT = '#e3eee8';
+const PINE = '#0f3b2e', INK = '#14201b', MIST = '#eef2ef', BRASS = '#b8893b', BRASS_SOFT = '#d9b776';
 const root = process.cwd();
 
 export const getStaticPaths = (async () =>
@@ -44,7 +44,7 @@ async function photo(f: string, w: number, h: number) {
 }
 
 const ring = (stroke: string) =>
-  `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="${stroke}" stroke-width="2.4"><circle cx="16" cy="19" r="9"/><path d="M16 4l4 5h-8z" fill="${BRASS}" stroke="none"/></svg>`).toString('base64')}`;
+  `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 32 32" fill="none" stroke="${stroke}" stroke-width="2.4"><circle cx="16" cy="19" r="9"/><path d="M16 4l4 5h-8z" fill="${BRASS}" stroke="none"/></svg>`).toString('base64')}`;
 
 type El = { type: string; props: Record<string, unknown> };
 const el = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): El => ({ type, props: { style, children, ...extra } });
@@ -83,17 +83,16 @@ async function render(c: OgCard) {
 
   const text = dark ? '#ffffff' : PINE;
   layers.push(
-    el('div', { position: 'absolute', top: 44, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 12, fontFamily: 'Newsreader', fontSize: 30, color: dark ? '#ffffff' : INK }, [
-      img(ring(dark ? '#ffffff' : PINE), { width: 34, height: 34 }),
+    el('div', { position: 'absolute', top: 40, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, fontFamily: 'Newsreader', fontSize: 46, color: dark ? '#ffffff' : INK }, [
+      img(ring(dark ? '#ffffff' : PINE), { width: 52, height: 52 }),
       'proposal.photo',
     ]),
   );
   layers.push(
-    el('div', abs({ flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '40px 290px 0' }), [
-      el('div', { fontFamily: 'Grotesk', fontWeight: 600, fontSize: 19, letterSpacing: 3.4, textTransform: 'uppercase', color: dark ? BRASS_SOFT : BRASS, marginBottom: 22 }, c.eyebrow),
+    el('div', abs({ flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '70px 285px 0' }), [
+      el('div', { fontFamily: 'Grotesk', fontWeight: 600, fontSize: 32, letterSpacing: 4, textTransform: 'uppercase', color: dark ? BRASS_SOFT : BRASS, marginBottom: 20 }, c.eyebrow),
       el('div', { fontFamily: 'Newsreader', fontWeight: 500, fontSize: titleSize(c.title, c.variant === 'photo'), lineHeight: 1.04, color: text, justifyContent: 'center', textAlign: 'center' }, c.title),
-      el('div', { width: 64, height: 3, backgroundColor: BRASS, marginTop: 26, marginBottom: c.sub ? 22 : 0 }),
-      ...(c.sub ? [el('div', { fontFamily: 'Grotesk', fontSize: 23, lineHeight: 1.35, color: dark ? LIGHT : MUT, justifyContent: 'center', textAlign: 'center' }, c.sub)] : []),
+      el('div', { width: 80, height: 4, backgroundColor: BRASS, marginTop: 28 }),
     ]),
   );
 
