@@ -6,7 +6,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource-variable/schibsted-grotesk/wght.css';
 import '../styles/global.css';
 import { isProduction, DRAFT_URL } from '../lib/env.mjs';
-import { ogCards, ogPath } from '../lib/og';
+import { ogCards, ogPath, ogVersion } from '../lib/og';
 import { settings } from '../lib/data';
 import Header from '../components/Header.astro';
 import MobileMenu from '../components/MobileMenu.astro';
@@ -58,7 +58,8 @@ if (description.length < 120 || description.length > 160) console.warn(`[SEO] ${
 // Share image: the page's own 1200×630 card from /og/ (src/lib/og.ts), else the home card.
 // On draft builds it points at the draft host, so link previews can be checked before launch.
 const ogCard = (await ogCards()).get(path);
-const ogImage = new URL(ogPath(ogCard ? path : '/'), isProduction() ? canonical : DRAFT_URL).href;
+const ogFor = ogCard ?? (await ogCards()).get('/');
+const ogImage = `${new URL(ogPath(ogCard ? path : '/'), isProduction() ? canonical : DRAFT_URL).href}?v=${ogVersion(ogFor)}`;
 const ogAlt = ogCard?.alt ?? title;
 // Google Analytics 4: the same tag as the old site (stream G-HXDWWB1MGK), on the live site only,
 // so draft visits don't count.

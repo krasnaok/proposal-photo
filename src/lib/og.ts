@@ -5,6 +5,7 @@
 // blog (light + two side photos), photo (any page with its own cover: spots, areas, stories, posts).
 import { getAreas, getSpots, getStories, getPosts, spotUrl, storyUrl, postUrl, areaUrl } from './content';
 import { isHiddenHref } from './launch.mjs';
+import { createHash } from 'node:crypto';
 import home from '../content/pages/home.json';
 import blog from '../content/pages/blog.json';
 
@@ -21,6 +22,11 @@ export type OgCard = {
 /** Page path → file under /og/: "/" → "home", "/locations/central-park/" → "locations/central-park". */
 export const ogKey = (path: string) => path.replace(/^\/|\/$/g, '') || 'home';
 export const ogPath = (path: string) => `/og/${ogKey(path)}.jpg`;
+
+/** Bump when the card design changes: messengers cache a preview image by its URL, so a new
+ *  ?v= makes them fetch it again. The card's own content is in the hash too (new cover → new URL). */
+export const OG_VERSION = 3;
+export const ogVersion = (card?: OgCard) => createHash('sha1').update(`${OG_VERSION}:${JSON.stringify(card ?? null)}`).digest('hex').slice(0, 8);
 
 let cache: Promise<Map<string, OgCard>> | undefined;
 
