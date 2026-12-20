@@ -44,7 +44,7 @@ async function photo(f: string, w: number, h: number) {
 }
 
 const ring = (stroke: string) =>
-  `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52" viewBox="0 0 32 32" fill="none" stroke="${stroke}" stroke-width="2.4"><circle cx="16" cy="19" r="9"/><path d="M16 4l4 5h-8z" fill="${BRASS}" stroke="none"/></svg>`).toString('base64')}`;
+  `data:image/svg+xml;base64,${Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="68" height="68" viewBox="0 0 32 32" fill="none" stroke="${stroke}" stroke-width="2.4"><circle cx="16" cy="19" r="9"/><path d="M16 4l4 5h-8z" fill="${BRASS}" stroke="none"/></svg>`).toString('base64')}`;
 
 type El = { type: string; props: Record<string, unknown> };
 const el = (type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): El => ({ type, props: { style, children, ...extra } });
@@ -52,10 +52,10 @@ const abs = (style: Record<string, unknown> = {}) => ({ position: 'absolute', to
 const img = (src: string, style: Record<string, unknown>) => el('img', style, undefined, { src });
 
 function titleSize(t: string, big: boolean) {
-  if (t.length <= 14) return big ? 88 : 72;
-  if (t.length <= 32) return 66;
-  if (t.length <= 52) return 56;
-  return 46;
+  if (t.length <= 14) return big ? 116 : 100;
+  if (t.length <= 32) return 84;
+  if (t.length <= 52) return 70;
+  return 58;
 }
 
 async function render(c: OgCard) {
@@ -83,15 +83,15 @@ async function render(c: OgCard) {
 
   const text = dark ? '#ffffff' : PINE;
   layers.push(
-    el('div', { position: 'absolute', top: 40, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 16, fontFamily: 'Newsreader', fontSize: 46, color: dark ? '#ffffff' : INK }, [
-      img(ring(dark ? '#ffffff' : PINE), { width: 52, height: 52 }),
+    el('div', { position: 'absolute', top: 34, left: 0, right: 0, display: 'flex', justifyContent: 'center', alignItems: 'center', gap: 18, fontFamily: 'Newsreader', fontSize: 62, color: dark ? '#ffffff' : INK }, [
+      img(ring(dark ? '#ffffff' : PINE), { width: 68, height: 68 }),
       'proposal.photo',
     ]),
   );
   layers.push(
-    el('div', abs({ flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '70px 285px 0' }), [
-      el('div', { fontFamily: 'Grotesk', fontWeight: 600, fontSize: 32, letterSpacing: 4, textTransform: 'uppercase', color: dark ? BRASS_SOFT : BRASS, marginBottom: 20 }, c.eyebrow),
-      el('div', { fontFamily: 'Newsreader', fontWeight: 500, fontSize: titleSize(c.title, c.variant === 'photo'), lineHeight: 1.04, color: text, justifyContent: 'center', textAlign: 'center' }, c.title),
+    el('div', abs({ flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '110px 270px 0' }), [
+      el('div', { fontFamily: 'Grotesk', fontWeight: 600, fontSize: 44, letterSpacing: 4, textTransform: 'uppercase', color: dark ? BRASS_SOFT : BRASS, marginBottom: 20 }, c.eyebrow),
+      el('div', { fontFamily: 'Newsreader', fontWeight: 500, fontSize: titleSize(c.title, c.variant === 'photo'), lineHeight: 1.02, color: text, justifyContent: 'center', textAlign: 'center' }, c.title),
       el('div', { width: 80, height: 4, backgroundColor: BRASS, marginTop: 28 }),
     ]),
   );
