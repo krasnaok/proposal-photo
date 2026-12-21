@@ -4,43 +4,43 @@ page: true
 area: new-jersey
 cover:
   src: /images/locations/ook-8308.webp
-  alt: '[[Cover sample: swap for a Asbury Park photo]]'
+  alt: Couple hugging and smiling on the beach at Asbury Park after a proposal
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
   - src: /images/locations/1-6.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Asbury Park photo]]'
+    alt: Man kissing woman's hand after proposing on Asbury Park beach
   - src: /images/locations/3-9.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Asbury Park photo]]'
+    alt: Romantic picnic proposal with wine and rose petals on Asbury Park beach
   - src: /images/locations/4-6.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Asbury Park photo]]'
+    alt: Engaged couple kissing softly behind a close-up of the ring at Asbury Park
   - src: /images/locations/2-7.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Asbury Park photo]]'
+    alt: Happy couple celebrating their proposal on Asbury Park beach
   - src: /images/locations/5-8.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Asbury Park photo]]'
+    alt: Romantic winter engagement portrait with waves and rocks at Asbury Park beach
   - src: /images/locations/6-6.webp
-    alt: '[[Gallery sample 6 (horizontal): swap for a Asbury Park photo]]'
+    alt: Romantic beach proposal celebration at Asbury Park
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Asbury Park photos in the admin]]'
 points:
   - title: 'Spot 1: Asbury Park Beach'
     text: The sandy beach and stone jetties along the ocean, with open views of the water and sky.
     photo:
       src: /images/locations/1-5.webp
-      alt: '[[Spot 1 photo alt]]'
+      alt: Beach proposal at Asbury Park with ocean waves in the background
   - title: 'Spot 2: Asbury Park Boardwalk'
     text: The wooden boardwalk with vintage-style lamps, benches, and open views along the coastline.
     photo:
       src: /images/locations/2-6.webp
-      alt: '[[Spot 2 photo alt]]'
+      alt: Post-proposal portrait on Asbury Park Boardwalk in front of Convention Hall
   - title: 'Spot 3: Convention Hall'
     text: The brick exterior of Convention Hall, including its side arches, main entrance, and covered gallery.
     photo:
-      src: /images/locations/ook_7950_websize.webp
-      alt: '[[Spot 3 photo alt]]'
+      src: /images/locations/ook-7950-websize.w800.webp
+      alt: Post-proposal ring moment on Asbury Park beach with Convention Hall in the background
   - title: 'Spot 4: Wall Murals'
     text: Colorful murals and street art painted on the walls of buildings and pavilions along the boardwalk.
     photo:
       src: /images/locations/4-5.webp
-      alt: '[[Spot 4 photo alt]]'
+      alt: Smiling engaged couple posing in front of a colorful numbers wall mural in Asbury Park
 address: Asbury Park Boardwalk, Asbury Park, NJ
 answer: Asbury Park gives you a wide beach, the boardwalk and the ocean, with much more space than any spot in the city. Off season the beach is almost empty. In summer, come early in the morning or near sunset, when the beach clears out.
 badges:
