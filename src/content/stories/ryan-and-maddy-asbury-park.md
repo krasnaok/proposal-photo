@@ -53,7 +53,7 @@ sections:
         text: He found that spot in Asbury Park. On their anniversary, he got down on one knee and asked Maddy to marry him.
       - type: photos
         items:
-          - src: /images/stories/ok3_2035.webp
+          - src: /images/stories/ok3-2035.webp
             alt: '[[Photo 3 alt]]'
           - src: /images/stories/ok3-1798.webp
             alt: '[[Photo 4 alt]]'
