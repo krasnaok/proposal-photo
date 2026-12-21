@@ -53,7 +53,7 @@ sections:
         text: He found that spot in Asbury Park. On their anniversary, he got down on one knee and asked Maddy to marry him.
       - type: photos
         items:
-          - src: /images/stories/ok3_2035.webp
+          - src: /images/stories/ok3-2035.w800.webp
             alt: '[[Photo 3 alt]]'
           - src: /images/stories/ok3-1798.webp
             alt: '[[Photo 4 alt]]'
@@ -92,23 +92,23 @@ sections:
 photos:
   - src: /images/stories/1.webp
     alt: '[[Gallery photo 1]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/2-1.webp
     alt: '[[Gallery photo 2]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/3-1.webp
     alt: '[[Gallery photo 3]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/3-2.webp
     alt: '[[Gallery photo 4]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/6.webp
     alt: '[[Gallery photo 5]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/5.webp
     alt: '[[Gallery photo 6]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/9.webp
     alt: '[[Gallery photo 7]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/7.webp
     alt: '[[Gallery photo 8]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/10.webp
     alt: '[[Gallery photo 9]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/4.webp
     alt: '[[Gallery photo 10]]'
 note: '[[Waiting for: the date, season and package, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix or a link.]]'
 seo:
