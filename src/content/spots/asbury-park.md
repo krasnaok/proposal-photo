@@ -34,7 +34,7 @@ points:
   - title: 'Spot 3: Convention Hall'
     text: The brick exterior of Convention Hall, including its side arches, main entrance, and covered gallery.
     photo:
-      src: /images/locations/ook-7950-websize.w800.webp
+      src: /images/locations/ook-7950-websize.webp
       alt: Post-proposal ring moment on Asbury Park beach with Convention Hall in the background
   - title: 'Spot 4: Wall Murals'
     text: Colorful murals and street art painted on the walls of buildings and pavilions along the boardwalk.
