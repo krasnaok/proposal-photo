@@ -81,7 +81,7 @@ sections:
         text: Their friends were arriving the next day to celebrate the engagement.
       - type: photos
         items:
-          - src: /images/stories/ok3_1903.webp
+          - src: /images/stories/ok3-1903.webp
             alt: '[[Photo 6 alt]]'
         caption: '[[PHOTO 6: final portrait of the couple on the beach]]'
   - title: Planning a beach proposal in Asbury Park?
