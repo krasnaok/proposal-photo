@@ -4,7 +4,7 @@ title: An anniversary proposal in Asbury Park
 teaser: They met outside a college party on a freezing night. Nine years of dating later, Ryan proposed on the beach.
 meta: '[[Season]] · [[Package]]'
 cover:
-  src: /images/draft/photo-placeholder-horizontal.webp
+  src: /images/stories/романтическое-предложение-на-пляже.webp
   alt: Ryan proposing to Maddy on the beach in Asbury Park
 date: 2026-01-01
 spot: asbury-park
@@ -16,7 +16,7 @@ sections:
     blocks:
       - type: photos
         items:
-          - src: /images/stories/ok3_1088.webp
+          - src: /images/stories/ok3-1088.w800.webp
             alt: '[[Photo 1 alt]]'
         caption: '[[PHOTO 1 (cover): Ryan proposing to Maddy, the beach visible.]]'
       - type: text
