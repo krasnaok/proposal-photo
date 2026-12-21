@@ -32,7 +32,7 @@ sections:
         text: Ryan wanted to feel settled in his career before proposing. By the time their anniversary came around, he was ready to ask.
       - type: photos
         items:
-          - src: /images/draft/photo-placeholder-horizontal.webp
+          - src: /images/stories/ok3_1786.webp
             alt: '[[Photo 2 alt]]'
         caption: '[[PHOTO 2: the couple together by the water after the proposal]]'
   - title: Maddy had a few suspicions
