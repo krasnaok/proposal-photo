@@ -53,9 +53,9 @@ sections:
         text: He found that spot in Asbury Park. On their anniversary, he got down on one knee and asked Maddy to marry him.
       - type: photos
         items:
-          - src: /images/stories/ok3_2059.webp
+          - src: /images/stories/ok3-2059.webp
             alt: '[[Photo 3 alt]]'
-          - src: /images/stories/ok3_1798.webp
+          - src: /images/stories/ok3-1798.webp
             alt: '[[Photo 4 alt]]'
         caption: '[[PHOTO 3: wide shot of the proposal with the shoreline · PHOTO 4: Maddy’s reaction or the hug right after]]'
   - title: The ring fit perfectly
