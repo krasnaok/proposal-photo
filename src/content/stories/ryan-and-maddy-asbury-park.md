@@ -81,7 +81,7 @@ sections:
         text: Their friends were arriving the next day to celebrate the engagement.
       - type: photos
         items:
-          - src: /images/draft/photo-placeholder-horizontal.webp
+          - src: /images/stories/ok3_1903.webp
             alt: '[[Photo 6 alt]]'
         caption: '[[PHOTO 6: final portrait of the couple on the beach]]'
   - title: Planning a beach proposal in Asbury Park?
@@ -90,7 +90,7 @@ sections:
       - type: text
         text: Tell us your date and what you have in mind through our [booking form](#plan). We’ll help you choose a spot, work out the plan, and photograph the proposal.
 photos:
-  - src: /images/draft/photo-placeholder-horizontal.webp
+  - src: /images/stories/1.webp
     alt: '[[Gallery photo 1]]'
   - src: /images/draft/photo-placeholder-horizontal.webp
     alt: '[[Gallery photo 2]]'
