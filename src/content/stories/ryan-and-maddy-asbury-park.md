@@ -16,7 +16,7 @@ sections:
     blocks:
       - type: photos
         items:
-          - src: /images/stories/ok3_1088-редакт.webp
+          - src: /images/stories/ok3-1088-redakt.webp
             alt: '[[Photo 1 alt]]'
         caption: '[[PHOTO 1 (cover): Ryan proposing to Maddy, the beach visible.]]'
       - type: text
@@ -90,7 +90,7 @@ sections:
       - type: text
         text: Tell us your date and what you have in mind through our [booking form](#plan). We’ll help you choose a spot, work out the plan, and photograph the proposal.
 photos:
-  - src: /images/stories/ok3_1124-редакт.webp
+  - src: /images/stories/ok3-1124-redakt.webp
     alt: '[[Gallery photo 1]]'
   - src: /images/stories/2-1.webp
     alt: '[[Gallery photo 2]]'
@@ -98,7 +98,7 @@ photos:
     alt: '[[Gallery photo 3]]'
   - src: /images/stories/3-2.webp
     alt: '[[Gallery photo 4]]'
-  - src: /images/stories/ok3_1136-редакт.webp
+  - src: /images/stories/ok3-1136-redakt.webp
     alt: '[[Gallery photo 5]]'
   - src: /images/stories/5.webp
     alt: '[[Gallery photo 6]]'
@@ -108,7 +108,7 @@ photos:
     alt: '[[Gallery photo 8]]'
   - src: /images/stories/10.webp
     alt: '[[Gallery photo 9]]'
-  - src: /images/stories/ok3_1266-редакт.webp
+  - src: /images/stories/ok3-1266-redakt.webp
     alt: '[[Gallery photo 10]]'
 note: '[[Waiting for: the date, season and package, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix or a link.]]'
 seo:
