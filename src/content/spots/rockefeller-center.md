@@ -7,18 +7,20 @@ cover:
   alt: '[[Cover sample: swap for a Rockefeller Center photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
-  - src: /images/draft/flower-arch-setup-kiss.webp
+  - src: /images/locations/1ook22365.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Rockefeller Center photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
+  - src: /images/locations/2-8.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Rockefeller Center photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
+  - src: /images/locations/3-10.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Rockefeller Center photo]]'
-  - src: /images/draft/couple-skyline-view.webp
+  - src: /images/locations/4-7.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Rockefeller Center photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
+  - src: /images/locations/5-9.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Rockefeller Center photo]]'
-  - src: /images/draft/rooftop-skyline-couple.webp
+  - src: /images/locations/6-7.webp
     alt: '[[Gallery sample 6 (horizontal): swap for a Rockefeller Center photo]]'
+  - src: /images/locations/7-3.webp
+    alt: nm,
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Rockefeller Center photos in the admin]]'
 points:
   - title: 'Spot 1: Channel Gardens'
