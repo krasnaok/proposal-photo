@@ -41,7 +41,7 @@ points:
   - title: 'Spot 4: Radio City Music Hall & 6th Avenue'
     text: The area around Radio City Music Hall, known for its bright neon sign, seasonal decorations, and iconic Art Deco facade.
     photo:
-      src: /images/locations/ook22947.webp
+      src: /images/locations/dsc01898.webp
       alt: '[[Spot 4 photo alt]]'
 address: Rockefeller Center, New York, NY
 answer: 'Rockefeller Center is New York at its most famous: the Channel Gardens, the gold Prometheus statue and, in winter, the tree and the rink. It is one of the busiest places in the city, so come early in the morning for a moment that feels like yours.'
