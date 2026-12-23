@@ -37,17 +37,17 @@ points:
   - title: 'Spot 3: Fulton Ferry Landing Pier'
     text: A historic pier with open views of the Brooklyn Bridge and Lower Manhattan across the East River.
     photo:
-      src: /images/locations/ok3-5050.w800.webp
+      src: /images/locations/ok3-5050.webp
       alt: '[[Spot 3 photo alt]]'
   - title: 'Spot 4: Jane’s Carousel'
     text: A waterfront boardwalk next to the historic carousel, with beautiful views of the Brooklyn Bridge and Manhattan skyline.
     photo:
-      src: /images/locations/dsc00865.w800.webp
+      src: /images/locations/dsc00865.webp
       alt: '[[Spot 4 photo alt]]'
   - title: 'Spot 5: Pebble Beach'
     text: A rocky beach along the waterfront, offering close-up views of the Brooklyn Bridge and Manhattan skyline.
     photo:
-      src: /images/locations/ok3-3215.w800.webp
+      src: /images/locations/ok3-3215.webp
       alt: svvs
   - title: 'Spot 6: St. Ann’s Warehouse & Max Family Garden Archway'
     text: A brick archway in the garden near St. Ann’s Warehouse, creating a distinctive architectural backdrop for photos.
