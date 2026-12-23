@@ -3,7 +3,7 @@ name: Rockefeller Center
 page: true
 area: manhattan
 cover:
-  src: /images/draft/couple-night-city-lights.webp
+  src: /images/locations/ook26972.webp
   alt: '[[Cover sample: swap for a Rockefeller Center photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -24,22 +24,22 @@ points:
   - title: 'Spot 1: Channel Gardens'
     text: A landscaped walkway with fountains, seasonal flowers, and a symmetrical view of the 30 Rockefeller Plaza building
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/ook22388.webp
       alt: '[[Spot 1 photo alt]]'
   - title: 'Spot 2: The Rink & Prometheus Plaza'
     text: The famous lower plaza with the golden Prometheus statue, surrounding flags, and the ice rink in winter
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/ook20022.webp
       alt: '[[Spot 2 photo alt]]'
   - title: 'Spot 3: Rockefeller Center Christmas Tree'
     text: The iconic Christmas tree above the Prometheus statue, with proposal photo spots around the plaza and near the ice rink.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/dsc01847.webp
       alt: '[[Spot 3 photo alt]]'
   - title: 'Spot 4: Radio City Music Hall & 6th Avenue'
     text: The area around Radio City Music Hall, known for its bright neon sign, seasonal decorations, and iconic Art Deco facade.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/ook22947.webp
       alt: '[[Spot 4 photo alt]]'
 address: Rockefeller Center, New York, NY
 answer: 'Rockefeller Center is New York at its most famous: the Channel Gardens, the gold Prometheus statue and, in winter, the tree and the rink. It is one of the busiest places in the city, so come early in the morning for a moment that feels like yours.'
