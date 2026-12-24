@@ -3,7 +3,7 @@ name: Shakespeare Garden
 page: true
 area: central-park
 cover:
-  src: /images/locations/ook_190405.webp
+  src: /images/locations/ook-190405.webp
   alt: '[[Cover sample: swap for a Shakespeare Garden photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -24,17 +24,17 @@ points:
   - title: 'Spot 1: Shakespeare Garden Entrance & Lower Steps'
     text: The lower entrance with its wooden fence and winding stone steps, surrounded by flowers and greenery on the hillside below Belvedere Castle.
     photo:
-      src: /images/locations/ook_190309.webp
+      src: /images/locations/ook-190309.webp
       alt: '[[Spot 1 photo alt]]'
   - title: 'Spot 2: Swedish Cottage'
     text: A charming 19th-century wooden cottage just west of Shakespeare Garden, with a detailed facade and flower beds nearby
     photo:
-      src: /images/locations/ok3_2471.webp
+      src: /images/locations/ok3-2471.webp
       alt: '[[Spot 2 photo alt]]'
   - title: 'Spot 3: Belvedere Summerhouse & The Ramble Trails'
     text: A quiet wooden gazebo and nearby stone arches tucked away among the wooded paths of The Ramble.
     photo:
-      src: /images/locations/ok3_1848.webp
+      src: /images/locations/ok3-1848.webp
       alt: '[[Spot 3 photo alt]]'
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
