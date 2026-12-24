@@ -7,18 +7,20 @@ cover:
   alt: '[[Cover sample: swap for a Top of the Rock photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
-  - src: /images/draft/flower-arch-setup-kiss.webp
+  - src: /images/locations/1-7.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Top of the Rock photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
+  - src: /images/locations/2-9.webp
     alt: '[[Gallery sample 2 (horizontal): swap for a Top of the Rock photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
+  - src: /images/locations/3-2-1.webp
     alt: '[[Gallery sample 3 (vertical): swap for a Top of the Rock photo]]'
-  - src: /images/draft/couple-skyline-view.webp
+  - src: /images/locations/3-11.webp
     alt: '[[Gallery sample 4 (horizontal): swap for a Top of the Rock photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
+  - src: /images/locations/4-8.webp
     alt: '[[Gallery sample 5 (vertical): swap for a Top of the Rock photo]]'
-  - src: /images/draft/rooftop-skyline-couple.webp
+  - src: /images/locations/5-10.webp
     alt: '[[Gallery sample 6 (horizontal): swap for a Top of the Rock photo]]'
+  - src: /images/locations/6-8.webp
+    alt: н
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Top of the Rock photos in the admin]]'
 points:
   - title: 'Spot 1: 70th Floor Open-Air Deck'
