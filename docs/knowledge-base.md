@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 - 2026-12-14 — Gapstow Bridge and Bethesda Terrace laid out like Bow Bridge (owner): sample gallery photos (vertical and horizontal) with a yellow note, 4 Spots placeholders. Bethesda keeps no rain block, it is the covered backup itself.
+- 2026-12-24 — Home title "Surprise Proposal Photographer NYC | proposal.photo" (best query by impressions, agreed in the SEO chat as the owner asked). Every post links to /pricing/ once in the text, with varied link texts.
 - 2026-12-24 — Owner's answers to the pre-launch list: 300+ proposals everywhere; permits are arranged by us and paid by the client; decor, tickets (also the photographer's) and fines caused by the client are extra; Zelle, Venmo, cash, credit cards; galleries kept at least 1 year; no fixed deletion date for client data; calls answered 24/7; no studio visits line; no separate legal name, "Kaple Photo & Video" stays; launch in January.
 - 2026-12-24 — Lateness rule (owner): the photographer comes 10 minutes early and waits until the end time in the contract while the client is in touch; no contact for 15 minutes after the start = the session is missed.
 - 2026-12-24 — Pricing extras move with the selected package (owner). Changes the 2026-12-05 rule "a switch affects only its own card": extras now sit on the selected card only.

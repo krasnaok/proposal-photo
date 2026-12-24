@@ -39,7 +39,7 @@ blocks:
     id: 3-get-a-photographer-to-capture-the-prop
     h2: "3. Get a Photographer to capture the Proposal"
     md: |
-      You’ll want to remember this moment forever, and let’s face it, memories fade, but pictures do not. A professional photographer can discreetly capture the moment without you having to stress. Plus, they’ll make sure the lighting and angles are just right, and trust me, it’s worth it.
+      You’ll want to remember this moment forever, and let’s face it, memories fade, but pictures do not. A professional photographer can discreetly capture the moment without you having to stress. Plus, they’ll make sure the lighting and angles are just right, and trust me, it’s worth it. Here are [our proposal photography packages and prices](/pricing/).
   - type: photos
     items:
       - src: /images/blog/gallery/rooftop-empire-state-proposal.webp

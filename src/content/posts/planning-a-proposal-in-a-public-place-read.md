@@ -41,7 +41,7 @@ blocks:
     id: 3-photographer
     h2: "3. Photographer"
     md: |
-      Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have a tremendous experience in proposal photography and planning services.
+      Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have a tremendous experience in proposal photography and planning services. Compare our [NYC proposal packages](/pricing/) to see what fits.
   - type: photos
     items:
       - src: /images/blog/gallery/night-skyline-candles-setup.webp

@@ -81,7 +81,7 @@ blocks:
         alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     md: |
-      Consider hiring a professional photographer to capture the moment discreetly. If you have any questions, please fill out our [contact form](/about/#contact) or give us a call. We will be happy to help you!
+      Consider hiring a professional photographer to capture the moment discreetly. Here is [how much a proposal photographer costs in NYC](/pricing/). If you have any questions, please fill out our [contact form](/about/#contact) or give us a call. We will be happy to help you!
   - type: text
     id: 6-personal-touches
     h2: "6. Personal Touches"

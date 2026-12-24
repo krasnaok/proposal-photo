@@ -32,7 +32,7 @@ blocks:
     id: freezing-something-you-can-t-repeat
     h2: "Freezing Something You Can’t Repeat"
     md: |
-      What people want today isn’t just the proposal. It’s the ability to relive it. A good proposal photographer in NYC doesn’t just take pictures — they understand timing. They stay invisible until the exact second matters. They capture the hesitation, the surprise, the shift in expression when everything clicks. Later, those photos become more than images. They become proof that the moment was real — not rushed, not staged. It was yours.
+      What people want today isn’t just the proposal. It’s the ability to relive it. A good proposal photographer in NYC doesn’t just take pictures — they understand timing. They stay invisible until the exact second matters. They capture the hesitation, the surprise, the shift in expression when everything clicks. Later, those photos become more than images. They become proof that the moment was real — not rushed, not staged. It was yours. If you’re comparing options, here is [how much a proposal photographer costs in NYC](/pricing/).
   - type: photos
     items:
       - src: /images/blog/gallery/night-ring-kiss.webp

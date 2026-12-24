@@ -18,7 +18,7 @@ blocks:
     id: proposal-photographer
     h2: "Proposal photographer"
     md: |
-      Planning a proposal can feel overwhelming, but it doesn’t have to be. We’re here to make the process simple and stress-free. No need to think. We’ve got you covered. Just fill out the [Contact Us](/about/#contact) form or check out our [Instagram page](https://www.instagram.com/proposal.photo/). Still, it’s important to choose a professional who truly understands this moment and has real experience in capturing it with care and quality.
+      Planning a proposal can feel overwhelming, but it doesn’t have to be. We’re here to make the process simple and stress-free. No need to think. We’ve got you covered. Just fill out the [Contact Us](/about/#contact) form or check out our [Instagram page](https://www.instagram.com/proposal.photo/). Still, it’s important to choose a professional who truly understands this moment and has real experience in capturing it with care and quality. Here are [our proposal photography packages and prices](/pricing/).
   - type: text
     id: location
     h2: "Location"

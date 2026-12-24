@@ -36,7 +36,7 @@ blocks:
     id: dumbo-and-brooklyn-bridge-park-waterfron
     h2: "DUMBO and Brooklyn Bridge Park: Waterfront Charm and Cobblestone Romance"
     md: |
-      The waterfront neighborhoods of [DUMBO](/locations/brooklyn/dumbo-waterfront/) and Brooklyn Bridge Park exude a charming and historic ambiance. Cobblestone streets, scenic views of Manhattan, and the iconic Brooklyn and Manhattan Bridges create a romantic backdrop for your proposal. Hire a photographer to capture the surprise as your loved one strolls through the picturesque streets. You can **[contact us](/about/#contact)** to find out more.
+      The waterfront neighborhoods of [DUMBO](/locations/brooklyn/dumbo-waterfront/) and Brooklyn Bridge Park exude a charming and historic ambiance. Cobblestone streets, scenic views of Manhattan, and the iconic Brooklyn and Manhattan Bridges create a romantic backdrop for your proposal. Hire a photographer to capture the surprise as your loved one strolls through the picturesque streets. You can [see what’s included in each package](/pricing/). You can **[contact us](/about/#contact)** to find out more.
   - type: text
     id: grand-central-terminal-a-grandiose-setti
     h2: "Grand Central Terminal: A Grandiose Setting for a Grand Gesture"

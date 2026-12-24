@@ -24,6 +24,6 @@ blocks:
       4. **High-Quality Images:** We use top-of-the-line equipment and techniques to deliver a collection of high-resolution images of your marriage proposal.
       5. **Packages:** We’ve made it easy for you. Our proposal photography packages are “Ready to go” and can also be customizable to meet the specific preferences and needs of each couple. Whether you prefer a discreet documentary style or a staged and artistic approach.
 
-      Elevate your engagement proposal to a tremendous memory with our professional proposal photography services. [Contact us](/about/#contact) today to discuss your ideas, receive a personalized quote, and book a photographer who will capture your special day!
+      Elevate your engagement proposal to a tremendous memory with our professional proposal photography services. [Contact us](/about/#contact) today to discuss your ideas, receive a personalized quote, and book a photographer who will capture your special day! You can also compare our [NYC proposal packages](/pricing/) first.
   - type: cta
 ---

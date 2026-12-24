@@ -152,7 +152,7 @@ blocks:
     id: should-i-hire-a-photographer-for-a-surpr
     h2: "Should I hire a photographer for a surprise proposal?"
     md: |
-      A professional NYC proposal photographer can discreetly document the moment without spoiling the surprise. They can also help you plan the timing, location, and photographs afterward.
+      A professional NYC proposal photographer can discreetly document the moment without spoiling the surprise. They can also help you plan the timing, location, and photographs afterward. You can [see what’s included in each package](/pricing/).
   - type: text
     id: how-far-in-advance-should-i-book-a-chris
     h2: "How far in advance should I book a Christmas proposal photographer in NYC?"

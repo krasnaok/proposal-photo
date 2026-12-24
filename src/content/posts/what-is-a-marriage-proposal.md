@@ -64,7 +64,7 @@ blocks:
         alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     md: |
-      At [**Proposal.Photo**](/), we witness these moments from the inside. We help shape the experience, anticipate the emotions, and quietly document the instant when two lives shift into a new chapter. Not by scripting love — but by honoring it.
+      At [**Proposal.Photo**](/), we witness these moments from the inside. We help shape the experience, anticipate the emotions, and quietly document the instant when two lives shift into a new chapter. Not by scripting love — but by honoring it. You can [see what’s included in each package](/pricing/).
   - type: photos
     items:
       - src: /images/blog/gallery/bow-bridge-proposal.webp

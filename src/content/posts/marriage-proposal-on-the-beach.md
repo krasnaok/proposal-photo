@@ -84,7 +84,7 @@ blocks:
         alt: "Man on one knee on a boat at sunset"
   - type: text
     md: |
-      Having a professional photographer is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends.
+      Having a professional photographer is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends. Take a look at [our proposal photography packages and prices](/pricing/).
   - type: text
     id: final-thoughts
     h2: "Final Thoughts"

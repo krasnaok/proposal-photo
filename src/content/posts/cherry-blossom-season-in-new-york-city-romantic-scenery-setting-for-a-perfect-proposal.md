@@ -51,7 +51,7 @@ blocks:
     md: |
       **Less Control:**Couples have less control over the location and timing of the proposal. Don’t worry, the photographer will blend in and capture the moment discreetly.
 
-      **Some stress can occur:**Proposing in front of a hidden photographer can add stress to the proposer, especially if they are not able to see the photographer. It won’t happen if you will hire professional photographer.
+      **Some stress can occur:**Proposing in front of a hidden photographer can add stress to the proposer, especially if they are not able to see the photographer. It won’t happen if you will hire professional photographer. Every one of our [NYC proposal packages](/pricing/) includes planning help.
 
       Whether you choose a staged or surprise proposal, hiring a professional photographer is an investment in capturing the most precious moments of your life. By carefully considering the advantages and disadvantages of each option, you can make an informed decision that aligns with your unique style and preferences. Remember, the most important aspect is to create a memorable and meaningful experience that you will cherish forever.
 

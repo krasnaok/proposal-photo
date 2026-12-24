@@ -25,7 +25,7 @@ blocks:
     id: selecting-the-ideal-photographer
     h2: "Selecting the Ideal Photographer"
     md: |
-      Choosing a photographer specializing in proposals is essential to capturing your proposal’s most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to delivering high-quality and best service ensures your satisfaction, documenting the journey of your relationship.
+      Choosing a photographer specializing in proposals is essential to capturing your proposal’s most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to delivering high-quality and best service ensures your satisfaction, documenting the journey of your relationship. Here are [our proposal photography packages and prices](/pricing/).
   - type: text
     id: find-the-right-location
     h2: "Find The Right Location"

@@ -50,7 +50,7 @@ blocks:
     id: photographer
     h2: "PHOTOGRAPHER"
     md: |
-      For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you to fully immerse in the moment without feeling intruded upon. If you’re looking for a proposal photographer, I can help with that. Send us some information through[**request form**](/about/#contact)and we will get back to you!
+      For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you to fully immerse in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through[**request form**](/about/#contact)and we will get back to you!
   - type: text
     id: outfit
     h2: "OUTFIT"

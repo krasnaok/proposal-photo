@@ -68,7 +68,7 @@ blocks:
     id: how-to-arrange-a-secret-proposal-photo-s
     h2: "How to arrange a secret proposal photo session?"
     md: |
-      Simply fill out the [**application**](/about/#contact), and we’ll efficiently organize the shoot of your marriage proposal quickly and qualitatively. Even if you’re planning to propose today, rest assured that we can secure a photographer.
+      Simply fill out the [**application**](/about/#contact), and we’ll efficiently organize the shoot of your marriage proposal quickly and qualitatively. Even if you’re planning to propose today, rest assured that we can secure a photographer. Before you write, [see what’s included in each package](/pricing/).
 
       However, we recommend allowing a week for calm preparation 🙂
 
