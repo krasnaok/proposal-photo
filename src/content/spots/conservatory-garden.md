@@ -3,7 +3,7 @@ name: Conservatory Garden
 page: true
 area: central-park
 cover:
-  src: /images/locations/ok3_0370.webp
+  src: /images/locations/ok3-0370.webp
   alt: '[[Cover sample: swap for a Conservatory Garden photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -29,7 +29,7 @@ points:
   - title: 'Spot 2: South Garden & Burnett Fountain'
     text: A quiet English-style garden tucked behind tall hedges, with colorful flower beds, a lily pond, and a bronze fountain.
     photo:
-      src: /images/locations/ok3_0255.webp
+      src: /images/locations/ok3-0255.webp
       alt: '[[Spot 2 photo alt]]'
   - title: 'Spot 3: North Garden & Untermyer Fountain'
     text: A formal French-style garden with geometric flower beds, a circular walkway, and the bronze Three Dancing Maidens fountain.
