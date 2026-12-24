@@ -28,16 +28,16 @@ points:
     photo:
       src: /images/locations/ook22388.webp
       alt: '[[Spot 1 photo alt]]'
-  - title: 'Spot 2: The Rink & Prometheus Plaza'
-    text: The famous lower plaza with the golden Prometheus statue, surrounding flags, and the ice rink in winter
-    photo:
-      src: /images/locations/ook20022.webp
-      alt: '[[Spot 2 photo alt]]'
-  - title: 'Spot 3: Rockefeller Center Christmas Tree'
+  - title: 'Spot 2: Rockefeller Center Christmas Tree'
     text: The iconic Christmas tree above the Prometheus statue, with proposal photo spots around the plaza and near the ice rink.
     photo:
       src: /images/locations/dsc01847.webp
       alt: '[[Spot 3 photo alt]]'
+  - title: 'Spot 3: The Rink & Prometheus Plaza'
+    text: The famous lower plaza with the golden Prometheus statue, surrounding flags, and the ice rink in winter
+    photo:
+      src: /images/locations/ook20022.webp
+      alt: '[[Spot 2 photo alt]]'
   - title: 'Spot 4: Radio City Music Hall & 6th Avenue'
     text: The area around Radio City Music Hall, known for its bright neon sign, seasonal decorations, and iconic Art Deco facade.
     photo:
