@@ -28,16 +28,16 @@ points:
     photo:
       src: /images/locations/ook23969.webp
       alt: '[[Spot 1 photo alt]]'
-  - title: 'Spot 2: South Garden & Burnett Fountain'
-    text: A quiet English-style garden tucked behind tall hedges, with colorful flower beds, a lily pond, and a bronze fountain.
-    photo:
-      src: /images/locations/ok3_0255.webp
-      alt: '[[Spot 2 photo alt]]'
-  - title: 'Spot 3: North Garden & Untermyer Fountain'
+  - title: 'Spot 2: North Garden & Untermyer Fountain'
     text: A formal French-style garden with geometric flower beds, a circular walkway, and the bronze Three Dancing Maidens fountain.
     photo:
       src: /images/locations/ook21220.webp
       alt: '[[Spot 3 photo alt]]'
+  - title: 'Spot 3: South Garden & Burnett Fountain'
+    text: A quiet English-style garden tucked behind tall hedges, with colorful flower beds, a lily pond, and a bronze fountain.
+    photo:
+      src: /images/locations/ok3_0255.webp
+      alt: '[[Spot 2 photo alt]]'
   - title: "Spot 4: Harlem Meer Overlook (Fort Clinton / McGown's Pass)"
     text: A rocky lookout on the south shore of Harlem Meer, with rustic wooden railings and log benches. It offers panoramic views of the lake, Central Park North, and nearby Fifth Avenue buildings.
     photo:
