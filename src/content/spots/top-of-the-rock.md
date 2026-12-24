@@ -26,13 +26,13 @@ points:
   - title: 'Spot 1: 70th Floor Open-Air Deck'
     text: The top-level terrace offers 360-degree city views with low stone railings and no glass panels.
     photo:
-      src: /images/locations/ook-8115.webp
-      alt: '[[Spot 1 photo alt]]'
-  - title: 'Spot 2: 67th & 69th Floor South Terraces'
-    text: The south-facing terraces feature glass railings and views of the Empire State Building and the Downtown skyline
-    photo:
       src: /images/locations/ook-3213-websize.webp
       alt: '[[Spot 2 photo alt]]'
+  - title: 'Spot 2: 67th & 69th Floor South Terraces'
+    text: The south-facing terraces feature glass railings and views of the Empire State Building and the Downtown skyline.
+    photo:
+      src: /images/locations/ook-8115.webp
+      alt: '[[Spot 1 photo alt]]'
 address: 30 Rockefeller Plaza, New York, NY
 answer: Top of the Rock is the observation deck on top of 30 Rockefeller Plaza. From the open-air top level you see the Empire State Building to the south and all of Central Park to the north. Sunset is the classic time. You need a ticket to go up.
 badges:
