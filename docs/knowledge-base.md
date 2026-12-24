@@ -69,7 +69,8 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 - Owner guide: [how-to-upload-photos.md](how-to-upload-photos.md).
 
 ### Inquiry form
-Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inquiry` (Worker) → three independent channels → redirect to `/thank-you/`.
+Flow: form `#plan` (`src/components/PlanModal.astro`, 4 steps: spot → date → where to reply → optional questions) or the short form on spot pages (`SpotPlanForm.astro`) → `POST /api/inquiry` (Worker) → three independent channels → `/thanks/`.
+Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit), `SendError.astro` (message with text, call and email links). Answers of the big form stay in `sessionStorage` (this tab only) until sent. `src/lib/layer-history.ts` makes the phone's Back button close the form, photo viewer or video instead of leaving the page.
 
 | Channel | What | Needs |
 |---|---|---|
@@ -112,6 +113,13 @@ Flow: form `#book` (`src/components/BookForm.astro`, 2 steps) → `POST /api/inq
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 - 2026-12-14 — Gapstow Bridge and Bethesda Terrace laid out like Bow Bridge (owner): sample gallery photos (vertical and horizontal) with a yellow note, 4 Spots placeholders. Bethesda keeps no rain block, it is the covered backup itself.
+- 2026-12-24 — Owner's answers to the pre-launch list: 300+ proposals everywhere; permits are arranged by us and paid by the client; decor, tickets (also the photographer's) and fines caused by the client are extra; Zelle, Venmo, cash, credit cards; galleries kept at least 1 year; no fixed deletion date for client data; calls answered 24/7; no studio visits line; no separate legal name, "Kaple Photo & Video" stays; launch in January.
+- 2026-12-24 — Lateness rule (owner): the photographer comes 10 minutes early and waits until the end time in the contract while the client is in touch; no contact for 15 minutes after the start = the session is missed.
+- 2026-12-24 — Pricing extras move with the selected package (owner). Changes the 2026-12-05 rule "a switch affects only its own card": extras now sit on the selected card only.
+- 2026-12-24 — Contacts come before the optional questions; the client chooses Text, Email or Call (Email by default, the safest for the secret) and /thanks/ repeats that choice.
+- 2026-12-24 — "From $450 + travel" on New Jersey and Long Island spot pages (owner; `outside` in `locations/[area]/[spot].astro`).
+- 2026-12-24 — Proposal counts on spot pages: `src/content/shoot-counts.json`, numbers from the content DB without names, shown from 5 up. Update them by hand when the DB grows.
+- 2026-12-24 — "Change" in the form's package line keeps removing the package (owner said no to changing it).
 - 2026-12-16 — Bethesda Terrace is final (owner): own photos, cover and 4 named spots entered in the admin; draft notes removed.
 - 2026-12-16 — Spot "The Lake" renamed "San Remo" (owner): URL `/locations/central-park/san-remo/`, file `spots/san-remo.md`. No redirect: location pages are not live yet.
 - 2026-12-16 — San Remo stays its own page (its photos are of the San Remo view); The Lake gets a new separate page about the water and rowboats; DUMBO laid out like Bow Bridge (owner). Both have sample gallery photos and Spots placeholders until the owner fills them in the admin.

@@ -54,7 +54,8 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
     />
     <div class="pk-notes">
       <p>{pk.rain_note}</p>
-      <p><button type="button" class="link-btn" data-plan>{pk.idea_link}</button></p>
+      <p>{settings.setups_line}</p>
+      <p><button type="button" class="link-btn" data-plan>{pk.idea_link}</button> · <a href={`sms:${settings.phone_e164}`} class="link-btn">{pk.text_link}</a> · <a href={`tel:${settings.phone_e164}`} class="link-btn">{pk.call_link}</a></p>
     </div>
   </section>
 

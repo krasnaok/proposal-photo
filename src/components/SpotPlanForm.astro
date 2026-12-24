@@ -2,18 +2,19 @@
 // Short inline request form on spot pages (handoff static/spot.html, "Plan your proposal at …").
 // Posts the same fields as the modal form to /api/inquiry (worker/index.js): honeypot + fill-time
 // check, page URL and UTM tags; on success → /thanks/ with name, email and spot (SPEC 5).
-import { formText, settings } from '../lib/data';
+import { formText } from '../lib/data';
+import SendError from './SendError.astro';
 
 interface Props {
   labels: {
-    spot_label: string; date_label: string; date_placeholder: string; first_name: string; phone: string;
+    spot_label: string; date_label: string; first_name: string; phone: string;
     phone_placeholder: string; email: string; idea_label: string; idea_optional: string; submit: string; sending: string;
   };
   /** Select options: value sent as `spot` (intent "help" for the help option). */
   options: { label: string; value: string; help?: boolean }[];
 }
 const { labels: t, options } = Astro.props;
-const errors = { ...formText.errors, send: formText.errors.send.replace('{email}', settings.email) };
+const { errors, contact } = formText;
 ---
 
 <form class="pform" action="/api/inquiry" method="post" novalidate data-spot-form data-errors={JSON.stringify(errors)}>
@@ -22,10 +23,19 @@ const errors = { ...formText.errors, send: formText.errors.send.replace('{email}
       {options.map((o, i) => <option value={o.value} data-help={o.help ? '' : undefined} selected={i === 0}>{o.label}</option>)}
     </select>
   </label>
-  <label class="f">{t.date_label}<input type="text" name="date" placeholder={t.date_placeholder} maxlength="200" /></label>
+  <div class="f">
+    <label class="f">{t.date_label}<input type="date" name="date" /></label>
+    <label class="check"><input type="checkbox" name="date_unsure" value="yes" />{formText.step2.not_sure}</label>
+    <span class="err" data-err="date" hidden></span>
+  </div>
   <label class="f">{t.first_name}<input type="text" name="first_name" autocomplete="given-name" required maxlength="200" /><span class="err" data-err="first_name" hidden></span></label>
   <label class="f">{t.phone}<input type="tel" name="phone" autocomplete="tel" placeholder={t.phone_placeholder} required maxlength="200" /><span class="err" data-err="phone" hidden></span></label>
   <label class="f">{t.email}<input type="email" name="email" autocomplete="email" required maxlength="200" /><span class="err" data-err="email" hidden></span></label>
+  <label class="f">{contact.method_label}
+    <select name="contact_method">{contact.methods.map((m) => <option value={m} selected={m === contact.default_method}>{m}</option>)}</select>
+  </label>
+  <label class="f"><span>{contact.time_label} <span class="opt">{contact.optional}</span></span><input type="text" name="contact_time" placeholder={contact.time_placeholder} maxlength="200" /></label>
+  <p class="promise full">{contact.promise}</p>
   <label class="f full">{t.idea_label} <span class="opt">{t.idea_optional}</span><textarea name="idea" rows="3" maxlength="2000"></textarea></label>
   <input type="hidden" name="intent" value="know" />
   <input type="hidden" name="spot" />
@@ -36,7 +46,7 @@ const errors = { ...formText.errors, send: formText.errors.send.replace('{email}
   <input type="hidden" name="elapsed_ms" />
   <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
   <button type="submit" class="btn btn-primary full" data-label={t.submit} data-sending={t.sending}>{t.submit}</button>
-  <p class="err full" data-err="send" role="alert" hidden></p>
+  <SendError />
 </form>
 
 <style>
@@ -49,6 +59,9 @@ const errors = { ...formText.errors, send: formText.errors.send.replace('{email}
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brass); box-shadow: var(--ring-brass); }
   [aria-invalid='true'] { border-color: var(--error); }
   .err { font-size: 14px; font-weight: 400; color: var(--error); }
+  .check { display: flex; align-items: center; gap: 10px; font-weight: 400; color: var(--mut); }
+  .check input { width: 18px; min-height: 0; height: 18px; padding: 0; flex: none; }
+  .promise { font-size: 15px; color: var(--mut); }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 767px) {
     .pform { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
@@ -56,6 +69,8 @@ const errors = { ...formText.errors, send: formText.errors.send.replace('{email}
 </style>
 
 <script>
+  import { dateOk, sendLead, today } from '../lib/lead-form';
+
   document.querySelectorAll<HTMLFormElement>('[data-spot-form]').forEach((form) => {
     const E = JSON.parse(form.dataset.errors!) as Record<string, string>;
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
@@ -66,23 +81,30 @@ const errors = { ...formText.errors, send: formText.errors.send.replace('{email}
       const input = form.elements.namedItem(k) as HTMLInputElement | null;
       if (input && 'setAttribute' in input) msg ? input.setAttribute('aria-invalid', 'true') : input.removeAttribute('aria-invalid');
     };
-    ['first_name', 'phone', 'email'].forEach((k) => field(k).addEventListener('input', () => showErr(k, null)));
+    const sendErr = form.querySelector<HTMLElement>('[data-send-err]')!;
+    const showSendErr = (why: 'fail' | 'slow' | null) => { sendErr.hidden = !why; sendErr.dataset.show = why ?? ''; };
+    const unsure = field('date_unsure');
+    field('date').min = today();
+    unsure.addEventListener('change', () => { field('date').disabled = unsure.checked; showErr('date', null); });
+    ['date', 'first_name', 'phone', 'email'].forEach((k) => field(k).addEventListener('input', () => showErr(k, null)));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      showErr('send', null);
+      showSendErr(null);
       const name = field('first_name').value.trim();
       const email = field('email').value.trim();
+      const date = field('date').value;
       const checks: [string, boolean][] = [
+        ['date', dateOk(date, unsure.checked)],
         ['first_name', name.length > 0],
         ['phone', field('phone').value.replace(/\D/g, '').length >= 7],
         ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],
       ];
       let bad: string | null = null;
-      for (const [k, ok] of checks) { showErr(k, ok ? null : E[k]); if (!ok && !bad) bad = k; }
+      for (const [k, ok] of checks) { showErr(k, ok ? null : E[k === 'date' && date ? 'date_past' : k]); if (!ok && !bad) bad = k; }
       if (bad) return field(bad).focus();
 
-      const sel = form.querySelector('select')!;
+      const sel = form.querySelector<HTMLSelectElement>('[name="spot_choice"]')!;
       const opt = sel.selectedOptions[0];
       const help = opt?.hasAttribute('data-help');
       field('intent').value = help ? 'help' : 'know';
@@ -99,17 +121,12 @@ const errors = { ...formText.errors, send: formText.errors.send.replace('{email}
       const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
       btn.disabled = true;
       btn.textContent = btn.dataset.sending!;
-      let ok = false;
-      try {
-        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-        // Local Astro dev server has no /api: still go to /thanks/ so the flow can be checked
-        ok = res.ok || (res.status === 404 && /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
-      } catch { ok = false; }
+      const result = await sendLead(form);
       btn.disabled = false;
       btn.textContent = btn.dataset.label!;
-      if (!ok) return showErr('send', E.send);
+      if (result !== 'ok') return showSendErr(result);
       const spot = field('spot').value;
-      try { sessionStorage.setItem('lead', JSON.stringify({ first_name: name, email, spot })); } catch {}
+      try { sessionStorage.setItem('lead', JSON.stringify({ first_name: name, email, spot, method: form.querySelector<HTMLSelectElement>('[name="contact_method"]')!.value })); } catch {}
       const w = window as any;
       (w.dataLayer = w.dataLayer || []).push({ event: 'lead_submit', intent: field('intent').value, spot });
       location.href = '/thanks/';

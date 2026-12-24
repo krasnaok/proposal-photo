@@ -1,0 +1,18 @@
+---
+// "We couldn't send it" message of both inquiry forms: try again, or text, call or email us.
+// The form script shows it with data-why="fail" or "slow" (no answer in 15 seconds).
+import { formText as t, settings } from '../lib/data';
+---
+
+<p class="err full" data-send-err role="alert" hidden>
+  <span data-why="fail">{t.errors.send_fail}</span><span data-why="slow">{t.errors.send_slow}</span>{' '}
+  {t.errors.send_ways} <a href={`sms:${settings.phone_e164}`}>text</a> or <a href={`tel:${settings.phone_e164}`}>call {settings.phone}</a>, or <a href={`mailto:${settings.email}`}>email us</a>.
+</p>
+
+<style>
+  .err { margin: 0; font-size: 15px; color: var(--error); }
+  .full { grid-column: 1 / -1; }
+  .err[hidden], [data-why] { display: none; }
+  .err[data-show='fail'] [data-why='fail'], .err[data-show='slow'] [data-why='slow'] { display: inline; }
+  a { color: inherit; }
+</style>

@@ -34,7 +34,7 @@ best_time: Weekday mornings
 coords:
   lat: 40.7762
   lng: -73.9715
-cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Calmer than the bridges, busier on weekends
 faq:
   - a: The San Remo, an apartment building on Central Park West. Its twin towers are the background in many Central Park photos.

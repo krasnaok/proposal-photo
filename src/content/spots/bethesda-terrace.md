@@ -51,7 +51,7 @@ best_time: Early morning, any day of the week
 coords:
   lat: 40.774
   lng: -73.9708
-cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Very busy from late morning
 faq:
   - a: The terrace is open, but the fountain has been turned off for restoration, which is expected to last into 2027. Check the Central Park Conservancy’s alerts page before your date.

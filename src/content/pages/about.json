@@ -17,7 +17,7 @@
     "facts": [
       { "label": "Proposals in New York since", "value": "2020" },
       { "label": "Behind the camera", "value": "{years} years, since 2009" },
-      { "label": "Proposals photographed", "value": "[[real number]]" }
+      { "label": "Proposals photographed", "value": "300+" }
     ]
   },
   "founder": {
@@ -45,9 +45,9 @@
     "email_label": "Email",
     "email_note": "We reply by email. On weekdays from 8 a.m. to 5 p.m. New York time, usually within minutes; evenings and weekends can take longer.",
     "phone_label": "Phone",
-    "phone_note": "[[Hours when calls are answered]]",
+    "phone_note": "We answer calls 24/7.",
     "studio_label": "Studio",
-    "studio_note": "[[Visits by appointment? Nearest subway?]]",
+    "studio_note": "",
     "cta": "Plan my proposal",
     "cta_note": "The fastest way: tell us your date and idea, and we’ll write back with a plan."
   },

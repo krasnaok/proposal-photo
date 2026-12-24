@@ -47,7 +47,7 @@ rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at the arches of Bethesda Terrace, the rain backup
 address: Bow Bridge, Central Park, New York, NY
-answer: Bow Bridge is busiest on weekend afternoons. For a quiet moment, come on a weekday before 9am or in winter. If it rains, Bethesda Terrace is a short covered walk away.
+answer: Bow Bridge is busiest on weekend afternoons. For a quiet moment, come on a weekday before 9am or in winter. If it rains, it’s a short walk to the covered Bethesda Terrace Arcade.
 badges:
   - Iconic New York
   - By the water
@@ -56,7 +56,7 @@ best_time: Early weekday mornings, or the hour before sunset
 coords:
   lat: 40.7756
   lng: -73.9719
-cost: A secret proposal here starts at {from} for {duration}. Most couples choose an hour, so there is time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. Most couples choose an hour, so there is time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Busy at midday and on weekends
 crowds:
   fall: Busy on weekends, calm on weekday mornings.

@@ -14,7 +14,6 @@ interface Props {
     updated_label: string;
     updated: string;
     toc_title: string;
-    legal_name: string;
     note?: string;
     sections: { id: string; title: string; blocks: Block[] }[];
   };
@@ -27,7 +26,7 @@ function inline(s: string): string {
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
     .replace(/\n/g, '<br>');
   const email = `<a href="mailto:${settings.email}">${settings.email}</a>`;
-  html = html.replace(/\{email\}/g, email).replace(/\{address\}/g, rich(addressLine)).replace(/\{legal\}/g, rich(page.legal_name));
+  html = html.replace(/\{email\}/g, email).replace(/\{address\}/g, rich(addressLine)).replace(/\{legal\}/g, rich(settings.legal_name));
   return html;
 }
 ---

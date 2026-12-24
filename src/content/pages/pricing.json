@@ -1,13 +1,14 @@
 {
   "seo": {
-    "title": "Pricing · proposal.photo",
-    "description": "Proposal photography prices in New York: packages from 30 minutes to 1.5 hours, extras like video and flowers, and what changes the price. No hidden fees."
+    "title": "Proposal Photography Packages & Prices in NYC",
+    "description": "Proposal photography prices in New York: packages from 30 minutes to 1.5 hours, extras like video and flowers. Your exact price before you sign."
   },
   "breadcrumb": "Pricing",
   "hero": {
     "title": "Proposal photography pricing in New York",
     "lead": "Every package includes planning help and a secret photographer. Packages start at {from}.",
     "points": [
+      "No deposit. Pay after the shoot.",
       "Rain? Free reschedule",
       "Shh. Your secret is safe with us",
       "The price is confirmed in your plan before you pay"
@@ -20,6 +21,8 @@
     "extras_title": "Add extras",
     "rain_note": "Edited photos in 5 days, or in 24 hours for $100 (included in Best Value). Rain? Free reschedule.",
     "idea_link": "Not sure? Tell us your idea",
+    "text_link": "Text us",
+    "call_link": "Call",
     "included_label": "included",
     "sum_cta": "Plan this"
   },
@@ -83,7 +86,7 @@
       },
       {
         "q": "What isn’t included?",
-        "a": "Permit fees, if your spot needs one, and travel outside New York City. [[Confirm what else is extra]]"
+        "a": "Permit fees, if your spot needs one, travel outside New York City, decor and setups, and tickets for spots that need them, including your photographer’s. We apply for the permit for you."
       },
       {
         "q": "What if it rains?",
@@ -95,7 +98,7 @@
       },
       {
         "q": "How do I pay?",
-        "a": "[[Accepted payment methods]]"
+        "a": "Zelle, Venmo, cash or credit card, after the shoot."
       }
     ]
   },

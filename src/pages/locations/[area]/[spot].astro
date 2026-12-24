@@ -14,6 +14,7 @@ import SpotPlanForm from '../../../components/SpotPlanForm.astro';
 import { getSpots, getStories, spotHref, spotUrl, areaUrl, type Spot } from '../../../lib/content';
 import { fill, rich, money, fromPrice, packagesIn, packagesData, settings } from '../../../lib/data';
 import { faqSchema, abs, clean } from '../../../lib/schema';
+import shootCounts from '../../../content/shoot-counts.json';
 import { page, richLinks, pickSpots, allAreas, allSpots } from '../_shared';
 
 export async function getStaticPaths() {
@@ -28,7 +29,9 @@ const area = (await allAreas()).find((a) => a.id === d.area.id);
 const areaName = area?.data.name ?? '';
 const t = page.spot;
 const cheapest = packagesIn(packagesData.tabs[0].id).find((p) => p.price === fromPrice);
-const vars = { spot: d.name, area: areaName, from: money(fromPrice), duration: cheapest?.duration ?? cheapest?.name ?? '', secret: settings.secret_line };
+/** Travel outside New York City costs extra (owner 2026-12-24). */
+const outside = ['new-jersey', 'long-island'].includes(d.area.id);
+const vars = { spot: d.name, area: areaName, from: outside ? `${money(fromPrice)} + travel` : money(fromPrice), duration: cheapest?.duration ?? cheapest?.name ?? '', secret: settings.secret_line };
 const title = d.seo.title || fill(t.seo_title, vars);
 const description = d.seo.description || fill(t.seo_description, vars);
 const path = spotUrl(spot);
@@ -56,6 +59,7 @@ const nearby = pickSpots(spotsAll, d.nearby).slice(0, 4);
 const faqItems = d.faq.map((i) => ({ q: i.q, a: rich(i.a) }));
 const mapsQuery = d.maps_query ?? d.address ?? `${d.name} ${areaName} New York`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
+const shootCount = (shootCounts as Record<string, unknown>)[spot.id];
 /** `?? []`: an older cached content store on the build server may not have the field yet. */
 const points = d.points ?? [];
 const toc = [
@@ -119,6 +123,7 @@ const placeSchema = clean({
     <div class="guide">
       <div class="lead-col">
         {d.answer && <p class="answer" set:html={rich(d.answer)} />}
+        {typeof shootCount === 'number' && <p class="shoots">{fill(t.shoots, { n: String(shootCount) })}</p>}
         {toc.length > 0 && (
           <nav aria-label={t.on_page} class="onpage">{toc.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}</nav>
         )}
@@ -171,6 +176,18 @@ const placeSchema = clean({
         </section>
       )}
 
+      <!-- Short form: high on the page, right after the photos (owner 2026-12-24) -->
+      <section id="plan-here" class="formband">
+        <div class="fgrid">
+          <div>
+            <h2 class="fb-title">{fill(t.form.title, vars)}</h2>
+            <p class="fb-text">{t.form.text}</p>
+            <p class="fb-note">{fill(t.form.note, vars)}</p>
+          </div>
+          <SpotPlanForm labels={t.form} options={formOptions} />
+        </div>
+      </section>
+
       {(d.surprise || d.cost) && (
         <div class="pair">
           <div>
@@ -192,7 +209,7 @@ const placeSchema = clean({
               <section id="cost" class="ps">
                 <h2 class="h2p">{t.cost_title}</h2>
                 <div class="ps-body">
-                  <p set:html={rich(fill(d.cost, vars))} />
+                  <p set:html={rich(fill(d.cost, outside ? { ...vars, from: money(fromPrice), duration: `${vars.duration}, plus travel` } : vars))} />
                   <div class="cost-acts">
                     <a href="#plan-here" class="btn btn-primary">{t.plan_here}</a>
                     <a href="/pricing/" class="strong">{t.cost_link}</a>
@@ -296,17 +313,6 @@ const placeSchema = clean({
         </div>
       </section>
     )}
-
-    <section id="plan-here" class="formband">
-      <div class="fgrid">
-        <div>
-          <h2 class="fb-title">{fill(t.form.title, vars)}</h2>
-          <p class="fb-text">{t.form.text}</p>
-          <p class="fb-note">{fill(t.form.note, vars)}</p>
-        </div>
-        <SpotPlanForm labels={t.form} options={formOptions} />
-      </div>
-    </section>
   </div>
   <Lightbox />
 </BaseLayout>

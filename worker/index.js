@@ -27,6 +27,7 @@
 // Stable field keys (the 4-step form, src/components/PlanModal.astro) — mapped to a CRM later.
 const FIELDS = [
   'first_name', 'phone', 'email',
+  'contact_method', 'contact_time',
   'intent', 'spot', 'spot_other', 'date', 'date_unsure', 'idea',
   'visiting', 'booking_for', 'privacy', 'budget', 'package', 'extras',
   'page_url', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',

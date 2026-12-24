@@ -43,12 +43,12 @@ best_time: Sunset, then the city lights
 coords:
   lat: 40.7593
   lng: -73.9794
-cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Busy, especially at sunset
 faq:
   - a: The Empire State Building and Lower Manhattan to the south, and all of Central Park to the north.
     q: What can we see from Top of the Rock?
-  - a: 'Yes, you need a ticket to go up. [[Owner: confirm how tickets work for the photographer]]'
+  - a: 'Yes, you need a ticket to go up. You also pay for the photographer’s ticket.'
     q: Do we need tickets?
   - a: Both. We start at sunset and stay for the city lights, so you get the two looks in one shoot.
     q: Sunset or after dark?

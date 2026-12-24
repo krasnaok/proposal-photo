@@ -51,7 +51,7 @@ best_time: Early morning, or the hour before sunset
 coords:
   lat: 40.2205
   lng: -73.9985
-cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Quiet off season, busy on summer weekends
 faq:
   - a: Any time outside summer. In summer, early morning and around sunset.

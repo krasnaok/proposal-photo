@@ -48,6 +48,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
           <button type="button" class="link-btn" data-video-open>{hero.video_cta}</button>
         </div>
         <p class="from">{fill(hero.from_note, { from: money(fromPrice) })} <a href="#reviews"><span class="stars" aria-hidden="true">★★★★★</span> {fill(hero.reviews_link, reviewVars)}</a></p>
+        <p class="pay">{settings.pay_line}</p>
       </div>
       <div class="hero-img">
         <Photo img={hero.image_main} eager sizes="(min-width: 1024px) 460px, 100vw" class="img-main" />
@@ -117,7 +118,9 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
       includedLabel={pricing.included_label}
     />
     <div class="pk-notes">
+      <p><strong>{settings.pay_line}</strong></p>
       <p>{pricing.rain_note}</p>
+      <p>{settings.setups_line}</p>
       <p><button type="button" class="link-btn small" data-plan>{pricing.idea_link}</button> · <a href="/pricing/" class="link-strong">{pricing.compare_link}</a></p>
     </div>
   </section>
@@ -196,6 +199,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   /* Hero */
   .hero-wrap { padding-top: 40px; padding-bottom: 96px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px 72px; align-items: end; }
   .hero-copy { display: flex; flex-direction: column; gap: 28px; padding-bottom: 8px; }
+  .pay { margin-top: -16px; font-weight: 600; color: var(--pine); }
   .hero-lead { max-width: 470px; font-size: 22px; line-height: 1.5; color: var(--mut); }
   .ticks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .ticks li { display: flex; gap: 12px; }
@@ -321,8 +325,11 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
 </style>
 
 <script>
+  import { backLayer } from '../lib/layer-history';
+
   const dlg = document.querySelector<HTMLDialogElement>('.video-dialog');
-  document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', () => dlg?.showModal()));
+  const layer = backLayer(() => dlg?.close()); // phone Back closes the video
+  document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', () => { dlg?.showModal(); layer.opened(); }));
   // YouTube loads only when the dialog opens (no third-party requests on page load).
   const frame = dlg?.querySelector<HTMLElement>('.vd-frame');
   const play = () => {
@@ -335,6 +342,6 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     frame.replaceChildren(f);
   };
   document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', play));
-  dlg?.addEventListener('close', () => frame?.replaceChildren());
+  dlg?.addEventListener('close', () => { frame?.replaceChildren(); layer.closed(); });
   dlg?.addEventListener('click', (e) => e.target === dlg && dlg.close());
 </script>

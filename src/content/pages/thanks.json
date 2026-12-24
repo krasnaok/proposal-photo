@@ -11,6 +11,8 @@
     "title_start": "Thank you",
     "title_end": "Your request is in.",
     "lead_email": "We’ll email you at {email} {reply}.",
+    "lead_text": "We’ll text you {reply}.",
+    "lead_call": "We’ll call you {reply}.",
     "lead_no_email": "We’ll email you {reply}.",
     "reply_fallback": "[[reply time]]",
     "reply_hours": { "days": [1, 2, 3, 4, 5], "from": 8, "to": 17, "holidays": ["01-01", "memorial-day", "07-04", "labor-day", "thanksgiving", "12-25"], "note": "Weekdays 8 a.m.–5 p.m. New York time: the reply_time from settings. Outside those hours and on holidays (MM-DD; memorial-day = last Monday of May, labor-day = 1st Monday of September, thanksgiving = 4th Thursday of November) the page shows one of the texts below." },
@@ -25,12 +27,12 @@
       "src": "/images/draft/museum-bench-couple.webp",
       "alt": ""
     },
-    "video_note": "Watch this before our email arrives: how we plan it, what it costs and what we’ll ask you.",
+    "video_note": "Watch this before we get in touch: how we plan it, what it costs and what we’ll ask you.",
     "spam_note": "Don’t see our email? Check Promotions or Spam, and add {email} to your contacts."
   },
   "next": {
     "kicker": "What happens next",
-    "text": "First **we email you** to confirm your date. Then **we send 2–3 spot ideas** with the best time and a rain plan for each. When one feels right, **you pick and we hold the date**.",
+    "text": "First **we get in touch** to confirm your date. Then **we send 2–3 spot ideas** with the best time and a rain plan for each. When one feels right, **you pick and we hold the date**.",
     "deposit_fallback": "[[Deposit terms]]"
   },
   "articles": {

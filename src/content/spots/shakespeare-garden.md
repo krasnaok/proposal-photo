@@ -49,7 +49,7 @@ best_time: Weekday mornings
 coords:
   lat: 40.7804
   lng: -73.9702
-cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: One of the calmer spots in the park
 faq:
   - a: In spring, when the garden is in bloom. Summer and early fall are lovely too.

@@ -38,6 +38,9 @@ const settingsSchema = z.object({
   deposit_terms: z.string(),
   secret_line: z.string(),
   from_price_note: z.string(),
+  /** Under the main button and by the prices. The under-24-hours exception is in the pricing FAQ and Terms. */
+  pay_line: z.string(),
+  setups_line: z.string(),
 });
 export const settings = settingsSchema.parse(settingsRaw);
 export const addressLine = `${settings.address.street}, ${settings.address.city}, ${settings.address.region} ${settings.address.postal}`;

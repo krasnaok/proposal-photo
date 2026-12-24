@@ -64,7 +64,7 @@ best_time: Around sunrise, or after sunset for the lights
 coords:
   lat: 40.704
   lng: -73.9905
-cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Packed at sunset and on weekends
 faq:
   - a: Around sunrise, especially on weekdays. Sunset on a weekend is the busiest time.

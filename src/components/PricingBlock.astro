@@ -3,7 +3,8 @@
 // - Photo only / Photo + setup tabs (a tab with `hidden: true` is skipped; with one tab left there is no switcher); 3 cards on desktop, tier picker + one card ≤1023 px.
 // - Clicking a card selects it (green ring, dark button). Best Seller always has the brass frame.
 // - Every card has its own "Add extras" switches (same list in every card). A switch changes only
-//   its own card's price and selects that card (owner 2026-12-05, QA). Extra prices can differ per
+//   its own card's price and selects that card (owner 2026-12-05, QA). Picking another package takes
+//   the chosen extras along, so the total never drops by surprise (owner 2026-12-24). Extra prices can differ per
 //   package (video); an extra listed in a package's `included_extras` shows on, muted, "included".
 // - No extra line under the price: only the price changes (and flashes), so the card does not jump.
 // - Emits `pk:change` on window with the current tab's selected package (for the /pricing/ sum bar).
@@ -166,8 +167,13 @@ const tabs = visibleTabs;
 <script>
   const money = (n: number) => `$${n.toLocaleString('en-US')}`;
   document.querySelectorAll<HTMLElement>('[data-pk]').forEach((root) => {
-    const onOf = new Map<HTMLElement, Set<string>>(); // extras switched on, per card
-    const on = (card: HTMLElement) => onOf.get(card) ?? onOf.set(card, new Set()).get(card)!;
+    const chosen = new Map<HTMLElement, Set<string>>(); // extras switched on, per tab; they sit on the selected card
+    const none = new Set<string>();
+    const setOf = (panel: HTMLElement) => chosen.get(panel) ?? chosen.set(panel, new Set()).get(panel)!;
+    const on = (card: HTMLElement) => {
+      const panel = card.closest<HTMLElement>('[data-pk-panel]')!;
+      return card.dataset.pkCard === panel.dataset.sel ? setOf(panel) : none;
+    };
     const panels = [...root.querySelectorAll<HTMLElement>('[data-pk-panel]')];
     const current = () => panels.find((p) => p.dataset.pkPanel === root.dataset.tab)!;
 
@@ -214,8 +220,10 @@ const tabs = visibleTabs;
       panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
         card.addEventListener('click', (e) => {
           const x = (e.target as HTMLElement).closest<HTMLElement>('[data-pk-x]');
-          const set = on(card);
-          if (x && !x.classList.contains('inc')) set.has(x.dataset.pkX!) ? set.delete(x.dataset.pkX!) : set.add(x.dataset.pkX!);
+          const set = setOf(panel);
+          // On a card that is not selected yet the switches show "off": a tap there only adds
+          const wasSelected = card.dataset.pkCard === panel.dataset.sel;
+          if (x && !x.classList.contains('inc')) wasSelected && set.has(x.dataset.pkX!) ? set.delete(x.dataset.pkX!) : set.add(x.dataset.pkX!);
           select(panel, Number(card.dataset.pkCard));
         });
       });

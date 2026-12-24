@@ -18,7 +18,7 @@ sections:
         text: "[[Photo: main image of Troy proposing to Tamika, with Times Square visible behind them]]"
       - type: text
         text: "They came in from Chicago just for a few days, they met on Hinge and had been together a little over a year, and they were flying back the next day, so there wasn't really a second chance here."
-  - id: "plan"
+  - id: "the-plan"
     title: "The plan, and what actually happened"
     blocks:
       - type: text

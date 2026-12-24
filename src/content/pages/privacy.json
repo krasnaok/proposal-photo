@@ -6,7 +6,7 @@
   "title": "Privacy Policy",
   "lead": "What we collect when you visit or contact us, how we use it and how to ask us to change or delete it.",
   "updated_label": "Last updated:",
-  "updated": "[[Last updated date]]",
+  "updated": "December 24, 2026",
   "toc_title": "On this page",
   "sections": [
     { "id": "who", "title": "Who we are", "blocks": [
@@ -29,7 +29,7 @@
       { "p": "We do not sell your personal information." }
     ] },
     { "id": "messages", "title": "Texts and calls", "blocks": [
-      { "p": "When you send a request with your phone number, you agree that we can contact you about that request by text message or phone. Message and data rates may apply. We don’t send marketing texts. If you want us to stop, reply STOP or tell us in any message." }
+      { "p": "When you send a request with your phone number, you agree that we can contact you about that request by text message or phone, the way you choose in the form. Message and data rates may apply. We don’t send marketing texts. If you want us to stop, reply STOP or tell us in any message." }
     ] },
     { "id": "share", "title": "Who we share it with", "blocks": [
       { "p": "We share your information only with services that help us run the studio, and only what they need:" },
@@ -45,7 +45,7 @@
       { "p": "We use cookies to keep the site working, to count visits and to measure our ads. You can block or delete cookies in your browser settings. The site will still work, but some measurements will not." }
     ] },
     { "id": "keep", "title": "How long we keep it", "blocks": [
-      { "p": "We keep request details for as long as we need them to plan and deliver your session, and for our business records after that. [[Retention period, e.g. 3 years]] You can ask us to delete your information sooner (see Your choices)." }
+      { "p": "We keep request details for as long as we need them to plan and deliver your session, and for our business records after that. We don’t set a fixed deletion date. You can ask us to delete your information sooner (see Your choices)." }
     ] },
     { "id": "rights", "title": "Your choices", "blocks": [
       { "p": "You can ask us to show you the information we hold about you, correct it or delete it. Write to us and we’ll reply within 30 days. Depending on where you live, for example in California, you may have additional rights under local law, and we will honor them." }
@@ -63,6 +63,5 @@
       { "p": "{legal}\n{address}\n{email}" }
     ] }
   ],
-  "legal_name": "[[Legal company name]]",
   "note": "[[Draft written for proposal.photo. Have a lawyer review it before launch]]"
 }

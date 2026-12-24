@@ -56,7 +56,7 @@ best_time: Weekday mornings
 coords:
   lat: 40.7669
   lng: -73.9738
-cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. No hidden fees.
+cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Busy from midday, especially on weekends
 faq:
   - a: On weekday mornings, and on cold days in winter. Weekend afternoons are the busiest.

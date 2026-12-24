@@ -33,12 +33,15 @@ import Icon from './Icon.astro';
 </style>
 
 <script>
+  import { backLayer } from '../lib/layer-history';
+
   const dlg = document.querySelector<HTMLDialogElement>('dialog.lb');
   if (dlg) {
     const img = dlg.querySelector('img')!;
     const cap = dlg.querySelector('figcaption')!;
     let items: HTMLAnchorElement[] = [];
     let i = 0;
+    const layer = backLayer(() => dlg.close()); // phone Back closes the viewer
     const show = (n: number) => {
       i = (n + items.length) % items.length;
       const a = items[i];
@@ -53,9 +56,10 @@ import Icon from './Icon.astro';
       items = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox="${a.dataset.lightbox}"]`)];
       show(items.indexOf(a));
       dlg.showModal();
+      layer.opened();
       document.body.classList.add('no-scroll');
     });
-    dlg.addEventListener('close', () => document.body.classList.remove('no-scroll'));
+    dlg.addEventListener('close', () => { document.body.classList.remove('no-scroll'); layer.closed(); });
     dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
     dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
     dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));

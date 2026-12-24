@@ -132,7 +132,7 @@ const people = photographers.map((p) => personSchema({
         <Icon name="pin" size={24} />
         <p class="c-label">{contact.studio_label}</p>
         <p class="c-value"><a href={settings.maps_url} rel="noopener">{addressLine}</a></p>
-        <p class="c-note" set:html={rich(contact.studio_note)} />
+        {contact.studio_note && <p class="c-note" set:html={rich(contact.studio_note)} />}
       </div>
     </div>
     <div class="ctas">

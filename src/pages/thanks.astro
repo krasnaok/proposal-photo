@@ -43,6 +43,7 @@ const leadEmail = rich(fill(hero.lead_email, { email: '\u0001', reply: '\u0002' 
 const leadNoEmail = rich(fill(hero.lead_no_email, { reply: '\u0002' })).replace('\u0002', `<span data-reply>${rich(reply)}</span>`);
 // Reply time depends on the time in New York (owner 2026-12-14): the script swaps the text outside working hours.
 const replyHours = JSON.stringify({ ...hero.reply_hours, after: hero.reply_after_hours, weekend: hero.reply_weekend, holiday: hero.reply_holiday });
+const leadBy = (s: string) => rich(fill(s, { reply: '\u0002' })).replace('\u0002', `<span data-reply>${rich(reply)}</span>`);
 const spam = rich(fill(hero.spam_note, { email: '\u0001' })).replace('\u0001', `<a href="mailto:${settings.email}">${settings.email}</a>`);
 const nextHtml = rich(next.text).replace(/\*\*(.+?)\*\*/g, '<span class="hl">$1</span>');
 const deposit = settings.deposit_terms || next.deposit_fallback;
@@ -58,7 +59,7 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
       </div>
       <p class="lead">
         <span data-reply-hours={replyHours} hidden></span>
-        <span data-lead-with-email hidden set:html={leadEmail} /><span data-lead-no-email set:html={leadNoEmail} /> {hero.secret}
+        <span data-lead-with-email hidden set:html={leadEmail} /><span data-lead-no-email set:html={leadNoEmail} /><span data-lead-by="Text" hidden set:html={leadBy(hero.lead_text)} /><span data-lead-by="Call" hidden set:html={leadBy(hero.lead_call)} /> {hero.secret}
       </p>
       <div class="vsl" data-vsl={hero.video_url || undefined}>
         <Photo img={hero.video_poster} sizes="(min-width: 1024px) 880px, 100vw" class="vsl-poster" />
@@ -106,7 +107,7 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
 </BaseLayout>
 
 <script>
-  type Lead = { first_name?: string; email?: string; spot?: string };
+  type Lead = { first_name?: string; email?: string; spot?: string; method?: string };
   let lead: Lead = {};
   try { lead = JSON.parse(sessionStorage.getItem('lead') || '{}') || {}; } catch {}
 
@@ -120,6 +121,12 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
     document.querySelector<HTMLElement>('[data-lead-email]')!.textContent = email;
     document.querySelector<HTMLElement>('[data-lead-with-email]')!.hidden = false;
     document.querySelector<HTMLElement>('[data-lead-no-email]')!.hidden = true;
+  }
+  // Text or Call chosen in the form: say that instead of "We'll email you"
+  const by = document.querySelector<HTMLElement>(`[data-lead-by="${lead.method === 'Text' || lead.method === 'Call' ? lead.method : ''}"]`);
+  if (by) {
+    document.querySelectorAll<HTMLElement>('[data-lead-with-email], [data-lead-no-email], .spam').forEach((el) => (el.hidden = true));
+    by.hidden = false;
   }
 
   // Reply time: within minutes on weekdays 8–17 New York time, otherwise a longer-wait text.
