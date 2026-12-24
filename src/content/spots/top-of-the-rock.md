@@ -3,7 +3,7 @@ name: Top of the Rock
 page: true
 area: manhattan
 cover:
-  src: /images/draft/rooftop-skyline-couple.webp
+  src: /images/locations/ook_3258.webp
   alt: '[[Cover sample: swap for a Top of the Rock photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -24,23 +24,13 @@ points:
   - title: 'Spot 1: 70th Floor Open-Air Deck'
     text: The top-level terrace offers 360-degree city views with low stone railings and no glass panels.
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/ook_8115.webp
       alt: '[[Spot 1 photo alt]]'
   - title: 'Spot 2: 67th & 69th Floor South Terraces'
     text: The south-facing terraces feature glass railings and views of the Empire State Building and the Downtown skyline
     photo:
-      src: /images/draft/photo-placeholder-vertical.webp
+      src: /images/locations/ook_3213_websize.webp
       alt: '[[Spot 2 photo alt]]'
-  - title: '[[Spot 3: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
-    photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 3 photo alt]]'
-  - title: '[[Spot 4: name]]'
-    text: '[[What is in the frame and the best time, 1–2 lines]]'
-    photo:
-      src: /images/draft/photo-placeholder-vertical.webp
-      alt: '[[Spot 4 photo alt]]'
 address: 30 Rockefeller Plaza, New York, NY
 answer: Top of the Rock is the observation deck on top of 30 Rockefeller Plaza. From the open-air top level you see the Empire State Building to the south and all of Central Park to the north. Sunset is the classic time. You need a ticket to go up.
 badges:
