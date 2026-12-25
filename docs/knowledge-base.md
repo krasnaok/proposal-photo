@@ -66,7 +66,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 ### Photos
 - `npm run images`: `images-src/` → `public/images/` as WebP, 1600 px long side + 800 px copy, quality 78, Latin names, no EXIF/GPS.
 - The GitHub Action does the same automatically for photos pushed to `draft`.
-- Owner guide: [how-to-upload-photos.md](how-to-upload-photos.md).
+- Owner guide: [how-to-upload-photos.md](how-to-upload-photos.md). File names and alt texts (manager): [how-to-name-photos.md](how-to-name-photos.md).
 
 ### Inquiry form
 Flow: form `#plan` (`src/components/PlanModal.astro`, 4 steps: spot → date → where to reply → optional questions) or the short form on spot pages (`SpotPlanForm.astro`) → `POST /api/inquiry` (Worker) → three independent channels → `/thanks/`.
@@ -112,6 +112,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-25 — Photo names and alts: the manager renames new files before upload (place, what happens, number) and writes the alt by a formula; photos already on the site keep their names. Guide `docs/how-to-name-photos.md` — owner asked for it.
 - 2026-12-14 — Gapstow Bridge and Bethesda Terrace laid out like Bow Bridge (owner): sample gallery photos (vertical and horizontal) with a yellow note, 4 Spots placeholders. Bethesda keeps no rain block, it is the covered backup itself.
 - 2026-12-25 — Photo rules on spot pages: we state the place's official rule with a link when it was read there, and how we work (one handheld camera, no setup). The owner's experience is that nobody stops us at these places, but the pages do not say "no permit needed" where the official rule asks for one. Conservatory Garden: the Conservancy's FAQ asks for a wedding permit for a proposal. The Met and the Public Library: the proposal is on the steps, not inside.
 - 2026-12-25 — Telegram copies of requests stay on until the CRM is ready (owner); Telegram is named in Privacy.

@@ -32,6 +32,7 @@ If you forget your password: ask Claude. Claude sets a new admin secret, then yo
 ## Photos
 
 - **Add a photo:** in the article (**Article**) or story (**Story sections → Content**) click **Add block → Photos**, then **Browse → Upload**. Any JPG, PNG or WebP from your computer works; at least 2000 px on the long side is best.
+- **Rename the file before uploading**, e.g. `bow-bridge-proposal-one-knee-1.jpg`. Rules and examples for names and alts: [how-to-name-photos.md](how-to-name-photos.md).
 - **Always fill in "Photo description (alt)"**: what is in the photo, in English, e.g. "Troy proposing to Tamika in Times Square". Google reads it.
 - **Move a photo:** drag the block by the ≡ handle to another place between paragraphs.
 - **Main photo:** upload a horizontal photo if you have one. If you only have a vertical photo, upload it and set **Crop** under it (usually Top or Upper part): the stories list cuts photos to fit its tiles, Crop says which part stays. The story page always shows the whole photo.
