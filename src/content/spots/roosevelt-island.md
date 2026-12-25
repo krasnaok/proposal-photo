@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Cherry blossoms on 
 honest: "The riverside paths are windy. The sun sets behind Manhattan, so the skyline can be backlit at sunset and glows after dark."
 surprise: {"intro": "The tram makes the trip feel like an outing:", "ideas": [{"title": "A tram ride.", "text": "Suggest riding the Roosevelt Island Tram “for the view.” It crosses the East River above the water."}, {"title": "A walk by the river.", "text": "Walk the waterfront path with the skyline across the water."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a skyline photo of you both."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm Roosevelt Island’s rules for a hired photographer, incl. Four Freedoms Park]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the island’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "On most of the island a handheld camera needs [no permit](https://www.rioc.ny.gov/community/permits/filming-guidelines). [Four Freedoms Park](https://www.fdrfourfreedomspark.org/visit/planning-your-visit/) is a state park and asks for one for commercial shoots.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the island’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the Roosevelt Island Tram from Second Avenue and 59th Street, or the F train to Roosevelt Island."
 maps_query: "Roosevelt Island New York"
 nearby: ["long-island-city", "the-met"]

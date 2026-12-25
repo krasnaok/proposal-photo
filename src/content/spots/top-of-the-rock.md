@@ -52,13 +52,13 @@ faq:
     q: Do we need tickets?
   - a: Both. We start at sunset and stay for the city lights, so you get the two looks in one shoot.
     q: Sunset or after dark?
-  - a: 'We can move the date for free. [[Owner: plan for a rainy or cloudy day]]'
+  - a: 'Rain itself is fine. If clouds hide the view, we can move the date for free.'
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
 form_chip: true
 getting_there: Take the B, D, F or M train to 47–50 Sts–Rockefeller Center. The entrance is on 50th Street between Fifth and Sixth Avenues.
-honest: 'Sunset is the most popular time, so the deck gets crowded. It is windy and cold up top in winter. You need a ticket. [[Owner: confirm the deck’s rules for a hired photographer]]'
+honest: 'Sunset is the most popular time, so the deck gets crowded. It is windy and cold up top in winter. You need a ticket.'
 listed: true
 maps_query: Top of the Rock
 nearby:
@@ -71,8 +71,8 @@ order: 40
 permits_decor:
   decor: Flowers and setups depend on the deck’s rules. Tell us what you have in mind before you book.
   decor_badge: Ask first
-  permit: 'A ticket is needed to go up. [[Owner: confirm Top of the Rock’s rules for a hired photographer, cameras and a proposal on the deck]]'
-rain_short: '[[Owner: what happens on a rainy or cloudy day]]'
+  permit: "A ticket is needed to go up. Tripods aren’t allowed, so we work with one handheld camera."
+rain_short: 'Rain is fine. If clouds hide the view, we move the date'
 season: All year
 seasons_intro: The view is the same all year. The light, the crowds and the wind change.
 seasons:

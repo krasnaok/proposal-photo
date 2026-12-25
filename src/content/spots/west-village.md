@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Blossoms and fresh 
 honest: "These are homes, so the stoops are private and residents come and go. We keep to the sidewalk, keep it short and stay polite. Some famous corners draw photo crowds on weekends."
 surprise: {"intro": "The neighborhood is made for an unplanned walk:", "ideas": [{"title": "Brunch or dinner nearby.", "text": "Book a table in the Village and take a slow walk before or after."}, {"title": "A coffee walk.", "text": "Suggest a morning coffee and a stroll through the side streets “to see the houses.”"}, {"title": "A walk to the river.", "text": "Hudson River Park is a few blocks west. Head that way and stop on a quiet street."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the rules for a hired photographer on West Village sidewalks]]", "decor_badge": "Ask first", "decor": "Sidewalks are public, but the stoops and gates belong to residents. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "On city sidewalks, a handheld camera or a tripod needs [no permit](https://www.nyc.gov/site/mome/permits/when-permit-required.page), as long as people can walk past.", "decor_badge": "Ask first", "decor": "Sidewalks are public, but the stoops and gates belong to residents. Tell us what you have in mind before you book."}
 getting_there: "Take the 1 train to Christopher St–Stonewall and walk a few blocks west to Perry or Bank Street."
 maps_query: "Perry Street West Village New York"
 nearby: ["little-island", "pier-25", "union-square"]

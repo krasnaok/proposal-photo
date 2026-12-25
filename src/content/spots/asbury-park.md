@@ -75,7 +75,7 @@ order: 30
 permits_decor:
   decor: Flowers and setups on the beach depend on the city’s rules. Tell us what you have in mind before you book.
   decor_badge: Ask first
-  permit: '[[Owner: confirm the beach and boardwalk rules for a hired photographer in Asbury Park]]'
+  permit: "The city asks for a [permit for commercial shoots](https://www.cityofasburypark.com/344/Film-Photo-Permits) on the beach and the boardwalk. We work with one handheld camera and no setup. We go over it with you before you book."
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
 season: All year. Best in late spring and early fall
 seasons_intro: On the ocean the wind and the light matter more than anything. The beach is busiest in summer.

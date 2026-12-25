@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Soft light and comf
 honest: "This is one of the busiest walkways in New York. After mid-morning it is full of people, so we plan for an early start. It is also exposed and windy."
 surprise: {"intro": "Walking the bridge is something every visitor wants to do:", "ideas": [{"title": "A sunrise walk.", "text": "Suggest watching the sunrise from the bridge. It is a classic New York plan."}, {"title": "Breakfast in DUMBO.", "text": "Walk over from Manhattan and promise breakfast on the Brooklyn side."}, {"title": "Photos for the trip.", "text": "If you are visiting, a bridge photo is on every list. Nobody will wonder why."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the rules for a hired photographer on the Brooklyn Bridge walkway]]", "decor_badge": "Ask first", "decor": "The walkway is narrow and busy, so setups are hard here. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "On the walkway, a handheld camera or a tripod needs [no permit](https://www.nyc.gov/site/mome/permits/when-permit-required.page), as long as people can walk past.", "decor_badge": "Ask first", "decor": "The walkway is narrow and busy, so setups are hard here. Tell us what you have in mind before you book."}
 getting_there: "Start in Manhattan at the 4, 5 or 6 train to Brooklyn Bridge–City Hall, or in Brooklyn near the A or C train at High St, and walk onto the bridge."
 maps_query: "Brooklyn Bridge pedestrian walkway"
 nearby: ["dumbo-waterfront", "washington-street", "pebble-beach", "brooklyn-heights-promenade"]

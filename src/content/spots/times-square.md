@@ -13,10 +13,10 @@ season: "All year. Bright at night"
 answer: "Times Square is the bright heart of Midtown, with giant billboards on every side. The red glass steps above the TKTS booth are the classic place to stand and look over it all. After dark the lights make it glow. It is never empty, so this is a proposal for couples who love the energy."
 seasons_intro: "The lights are the same all year. The crowds and the weather change."
 seasons: [{"name": "Spring", "months": "Mar–May", "text": "Mild evenings and the lights after sunset."}, {"name": "Summer", "months": "Jun–Aug", "text": "Warm nights and big crowds."}, {"name": "Fall", "months": "Sep–Nov", "text": "Comfortable evenings and earlier dark."}, {"name": "Winter", "months": "Dec–Feb", "text": "Dark early, so the lights shine sooner. December is the busiest time."}]
-honest: "Times Square is crowded almost all the time, and strangers will be in the frame. Early morning and late night are calmer. [[Owner: confirm city rules for a hired photographer in Times Square]]"
+honest: "Times Square is crowded almost all the time, and strangers will be in the frame. Early morning and late night are calmer."
 surprise: {"intro": "Everyone ends up in Times Square sooner or later:", "ideas": [{"title": "A Broadway show.", "text": "Book a show nearby and walk through the square on the way."}, {"title": "A night out in Midtown.", "text": "Dinner nearby, then a walk to see the lights."}, {"title": "A visitor’s must-see.", "text": "If your partner is new to New York, it is the obvious first stop."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm city rules for a hired photographer in Times Square]]", "decor_badge": "Ask first", "decor": "Flowers and setups in a crowded public square need a check first. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "On city sidewalks, a handheld camera or a tripod needs [no permit](https://www.nyc.gov/site/mome/permits/when-permit-required.page), as long as people can walk past.", "decor_badge": "Ask first", "decor": "Flowers and setups in a crowded public square need a check first. Tell us what you have in mind before you book."}
 getting_there: "Take the 1, 2, 3, 7, N, Q, R, W or S train to Times Sq–42 St. The red steps are at 47th Street."
 maps_query: "TKTS red steps Times Square"
 nearby: ["bryant-park", "rockefeller-center", "top-of-the-rock", "new-york-public-library"]

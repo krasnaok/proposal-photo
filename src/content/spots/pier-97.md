@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Fresh green on the 
 honest: "The pier has a playground, so families come on warm weekends. It is windy over the water. A weekday evening is the calmest."
 surprise: {"intro": "The river is a natural place for an evening walk:", "ideas": [{"title": "Dinner in Midtown West.", "text": "Book a table nearby and suggest a walk to the river first."}, {"title": "A walk along the Hudson.", "text": "Walk the riverside path in Hudson River Park and stop on the pier."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both by the water."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm Hudson River Park’s rules for a hired photographer]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "Hudson River Park asks for a permit for commercial shoots and for tripods. We work with one handheld camera. We go over it with you before you book.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the A, B, C, D or 1 train to 59 St–Columbus Circle, then walk west to the Hudson River at 57th Street."
 maps_query: "Pier 97 Hudson River Park"
 nearby: ["pier-25", "little-island", "weehawken", "rockefeller-center"]

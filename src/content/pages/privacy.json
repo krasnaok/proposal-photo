@@ -34,11 +34,10 @@
       { "p": "We share your information only with services that help us run the studio, and only what they need:" },
       { "ul": [
         "Cloudflare, which hosts this site and stores your request;",
-        "our own client system, where we keep your request and booking;",
-        "the email and messaging services that bring your request to our team;",
+        "our own client system, where we keep your request, your booking and your contract;",
+        "Telegram, which sends our team a copy of your request, and our email service;",
         "Pic-Time, which hosts your photo gallery;",
         "Google Analytics, which counts visits and requests without your name, phone or email;",
-        "the service where you sign your contract;",
         "the photographer or planner assigned to your session."
       ] },
       { "p": "We may also share information if the law requires it." }

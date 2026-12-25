@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Clear views and fre
 honest: "The open piers are windy, and on warm weekend evenings many people come for the sunset. A weekday is calmer."
 surprise: {"intro": "The waterfront is a natural place for an evening walk:", "ideas": [{"title": "Dinner in Hoboken.", "text": "Book a table nearby and suggest a walk by the water first “to see the view.”"}, {"title": "A ferry ride.", "text": "Take the ferry across the Hudson from Manhattan. The skyline is the reason for the trip."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both for a gift."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm Hoboken’s rules for a hired photographer in its parks]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "We work here with one handheld camera and no setup. The city has its own rules for bigger shoots, so tell us early if you want more than that.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the PATH to Hoboken, or the ferry across the Hudson, then walk along the waterfront."
 maps_query: "Pier A Park Hoboken"
 nearby: []

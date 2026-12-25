@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Clear views and fre
 honest: "The waterfront is open to the wind. Walkers, joggers and other photographers come for the sunset on warm weekend evenings, so a weekday is calmer."
 surprise: {"intro": "The skyline view is reason enough for an evening out:", "ideas": [{"title": "A ferry ride.", "text": "Take the ferry across the Hudson from Manhattan. The skyline is the reason for the trip."}, {"title": "Dinner on the waterfront.", "text": "Book a table nearby and suggest a walk by the water first “to see the view.”"}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both with the skyline."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm Weehawken’s rules for a hired photographer on the waterfront and in Hamilton Park]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the town’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "The township has its own rules for shoots in its parks and on the waterfront. We work with one handheld camera and no setup.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the town’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the NY Waterway ferry from Midtown to Lincoln Harbor or Port Imperial, or the Hudson-Bergen Light Rail to Lincoln Harbor, then walk along the waterfront."
 maps_query: "Weehawken Waterfront Park"
 nearby: ["hamilton-park", "hoboken", "pier-a-park"]

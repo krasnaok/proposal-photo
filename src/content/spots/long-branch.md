@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Cool air and an emp
 honest: "It is a trip: plan on about an hour and a half each way from Manhattan. The ocean wind is real, even in summer, so think about hair and a warm layer."
 surprise: {"intro": "A day at the shore is an easy plan to suggest:", "ideas": [{"title": "A beach day.", "text": "“Let’s get out of the city for a day.” Lunch at Pier Village, then a walk on the sand."}, {"title": "Dinner by the ocean.", "text": "Book a table at Pier Village and suggest a walk on the beach before dinner."}, {"title": "An anniversary trip.", "text": "A weekend at the shore for your anniversary is a reason to dress up without suspicion."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the beach and promenade rules for a hired photographer in Long Branch]]", "decor_badge": "Ask first", "decor": "Flowers and setups on the beach depend on the city’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "The city asks for a [permit](https://longbranch.org/DocumentCenter/View/4041/Long-Branch-Film-Permit-Application) for film and advertising shoots. We work with one handheld camera and no setup.", "decor_badge": "Ask first", "decor": "Flowers and setups on the beach depend on the city’s rules. Tell us what you have in mind before you book."}
 getting_there: "NJ Transit’s North Jersey Coast Line runs to Long Branch station, then walk east to the ocean. By car, about an hour and a half from Manhattan without traffic."
 maps_query: "Pier Village Long Branch"
 nearby: ["asbury-park"]

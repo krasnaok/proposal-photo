@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Cool air and empty 
 honest: "It is a long trip from Manhattan, so plan a weekend rather than a day. The ocean wind is strong on the bluffs, so think about hair and a warm layer."
 surprise: {"intro": "A weekend at the end of Long Island is an easy plan to suggest:", "ideas": [{"title": "A weekend away.", "text": "A weekend in Montauk for your anniversary or a birthday raises no questions."}, {"title": "A visit to the lighthouse.", "text": "Suggest a walk to see the lighthouse and the ocean from the bluff."}, {"title": "Sunrise at the end of the island.", "text": "Getting up early to see the sunrise at the tip of Long Island is a plan in itself."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the rules for a hired photographer at Montauk Point State Park and the lighthouse grounds]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "We usually shoot on the beach. Montauk Point State Park asks for a [permit for engagement shoots](https://parks.ny.gov/sites/default/files/2025-11/2026%20PARK%20USE%20APPLICATION%20-%20Fillable%20pdf.pdf) at least 14 days ahead, and the lighthouse has its own rules.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the LIRR from Penn Station or Grand Central to Montauk station at the end of the line. A car helps to get around once you are there."
 maps_query: "Montauk Point Lighthouse"
 nearby: ["fire-island"]

@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Clear views and fre
 honest: "On warm weekend evenings many people come for the sunset, and the piers are open to the wind. A weekday is calmer."
 surprise: {"intro": "The waterfront is a natural place for an evening walk:", "ideas": [{"title": "Dinner in Long Island City.", "text": "Book a table nearby and suggest a walk by the water first “to see the view.”"}, {"title": "A ferry ride.", "text": "Take the ferry along the East River. The skyline is the reason for the trip."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both for a gift."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the rules for a hired photographer at Gantry Plaza State Park and Hunters Point South]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "Hunters Point South is a city park: a handheld camera or a tripod needs [no permit](https://www.nycgovparks.org/permits/film-and-photo-guidelines) there. Gantry Plaza is a state park and [may ask for one](https://www.parks.ny.gov/documents/parks/GantryPlazaFilmPhotoPermits.pdf).", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the 7 train to Vernon Blvd–Jackson Av and walk a few blocks to the water, or take the NYC Ferry to Hunters Point South."
 maps_query: "Gantry Plaza State Park"
 nearby: ["roosevelt-island"]

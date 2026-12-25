@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Clear views and fre
 honest: "The pier is small and open to the wind. On warm weekend evenings joggers and walkers pass along the waterfront walkway."
 surprise: {"intro": "The waterfront is an easy place for an evening walk:", "ideas": [{"title": "Dinner in Jersey City.", "text": "Book a table nearby and suggest a walk to the water first “to see the view.”"}, {"title": "A walk along the Hudson.", "text": "Walk the waterfront walkway from Exchange Place and stop at the end of the pier."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both with the skyline."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm Jersey City’s rules for a hired photographer on its waterfront]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the city’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "Jersey City needs [no permit](https://filmjc.org/index.php/pre-roll) for up to 3 people with a handheld camera. That is the two of you and your photographer.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the city’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the PATH to Exchange Place, then walk south along the waterfront to the pier."
 maps_query: "Paulus Hook Pier Jersey City"
 nearby: ["exchange-place", "liberty-state-park", "hoboken"]

@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Fresh green lawns a
 honest: "The promenade is open to the wind and has little shade. The park is large, so plan where to meet; walking from one end to the other takes time."
 surprise: {"intro": "The Statue of Liberty is a natural reason to come here:", "ideas": [{"title": "A walk to see the Statue.", "text": "Suggest a walk along the water to see the Statue of Liberty up close without the tourist boats."}, {"title": "A bike ride.", "text": "Ride along the waterfront and stop at the promenade “for a photo of the skyline.”"}, {"title": "Photos for friends.", "text": "Tell your partner a friend asked for a photo of you both with the Statue behind."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the state park’s rules for a hired photographer in Liberty State Park]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "The state park asks for a [permit for commercial shoots](https://dep.nj.gov/wp-content/uploads/parksandforests/lsp-sup-guidelines-ver-26.02.17-r1.pdf). We work with one handheld camera and no setup. We go over it with you before you book.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the Hudson-Bergen Light Rail to Liberty State Park station, then walk east to the water. By car, the park has its own parking lots."
 maps_query: "Liberty State Park Jersey City"
 nearby: ["paulus-hook-pier", "exchange-place", "hoboken"]

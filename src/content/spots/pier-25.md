@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Fresh air and clear
 honest: "The pier has a playground, sports courts and mini golf, so it is busy with families on warm weekends. The end of the pier is calmer. It is windy over the water."
 surprise: {"intro": "The river is a natural place for an evening walk:", "ideas": [{"title": "Dinner in Tribeca.", "text": "Book a table nearby and suggest a walk to the river first."}, {"title": "A walk along the Hudson.", "text": "Walk the riverside path in Hudson River Park and stop at the end of the pier."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both by the water."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm Hudson River Park’s rules for a hired photographer]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "Hudson River Park asks for a permit for commercial shoots and for tripods. We work with one handheld camera. We go over it with you before you book.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the 1 train to Franklin St, then walk west to the Hudson River at North Moore Street."
 maps_query: "Pier 25 Hudson River Park"
 nearby: ["pier-97", "little-island", "one-world-trade-center", "west-village"]

@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Fresh evenings and 
 honest: "On warm weekend evenings the park fills with people, and the waterfront walk is a popular place for photos. A weekday sunset is calmer."
 surprise: {"intro": "Williamsburg is made for an evening out:", "ideas": [{"title": "Dinner in Williamsburg.", "text": "Book a table nearby and suggest a walk by the water before dinner."}, {"title": "A ferry ride.", "text": "Take the ferry and get off in Williamsburg. The river view is the reason."}, {"title": "A weekend stroll.", "text": "Coffee, shops and the waterfront. A plan your partner will not question."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "Domino Park has its own rules. [[Owner: confirm the park’s rules for a hired photographer]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s approval. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "The park asks photographers to [get approval ahead of time](https://dominopark.com/footer/film-and-photography) for commercial and wedding shoots. We work with one handheld camera. We go over it with you before you book.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the park’s approval. Tell us what you have in mind before you book."}
 getting_there: "Take the J, M or Z to Marcy Av, or the L to Bedford Av, then walk to the river. The ferry stops in Williamsburg too."
 maps_query: "Domino Park Brooklyn"
 nearby: ["dumbo-waterfront"]

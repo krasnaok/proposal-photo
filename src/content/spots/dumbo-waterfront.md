@@ -91,7 +91,7 @@ order: 8
 permits_decor:
   decor: Flowers and setups depend on the exact place and the park’s approval. Tell us what you have in mind before you book.
   decor_badge: Ask first
-  permit: 'This is not a city-run park, and [Brooklyn Bridge Park issues its own permits](https://brooklynbridgepark.org/plan-your-visit/get-a-permit/film-and-photography-permits/). It says non-commercial engagement photos need none for up to 20 people with handheld gear. [[Owner: confirm how the park treats a hired photographer]]'
+  permit: "This is not a city-run park, and [Brooklyn Bridge Park issues its own permits](https://brooklynbridgepark.org/plan-your-visit/get-a-permit/film-and-photography-permits/). It says non-commercial engagement photos need none for up to 20 people with handheld gear. We go over it with you before you book."
 rain_short: The covered Archway under the Manhattan Bridge
 season: All year
 seasons_intro: There is little shade or shelter on the water, so wind and the hour matter more than the month.

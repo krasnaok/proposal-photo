@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Fresh green on the 
 honest: "The promenade is above a highway, so there is traffic noise below. At weekend sunsets many people stop at the railing for the view."
 surprise: {"intro": "Brooklyn Heights is made for an evening walk:", "ideas": [{"title": "A walk through Brooklyn Heights.", "text": "Stroll the old streets and end at the promenade “for the view.”"}, {"title": "Dinner nearby.", "text": "Book a table in the neighborhood and suggest a walk first."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both for a gift."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the rules for a hired photographer on the Brooklyn Heights Promenade]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the place’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "For a small shoot with a handheld camera or a tripod, [NYC Parks](https://www.nycgovparks.org/permits/film-and-photo-guidelines) doesn’t ask for a permit, as long as we don’t block the way.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the place’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the 2 or 3 train to Clark St, or the A or C to High St, and walk a few blocks west to the promenade."
 maps_query: "Brooklyn Heights Promenade"
 nearby: ["pier-1", "brooklyn-bridge", "dumbo-waterfront", "pebble-beach"]

@@ -16,7 +16,7 @@ seasons: [{"name": "Spring", "months": "Mar–May", "text": "Fresh air and clear
 honest: "It is a long ride from Manhattan, and the path next to the water is open and windy. There is a highway between the path and the neighborhood."
 surprise: {"intro": "A walk by the water is an easy plan:", "ideas": [{"title": "Dinner in Bay Ridge.", "text": "Book a table in the neighborhood and suggest a walk to see the bridge first."}, {"title": "A bike ride.", "text": "The waterfront path is popular for biking. Stop under the bridge for a break."}, {"title": "Sunset photos for friends.", "text": "Tell your partner a friend wants a sunset photo of you both with the bridge."}]}
 rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
-permits_decor: {"permit": "[[Owner: confirm the rules for a hired photographer on the Shore Road waterfront]]", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the place’s rules. Tell us what you have in mind before you book."}
+permits_decor: {"permit": "For a small shoot with a handheld camera or a tripod, [NYC Parks](https://www.nycgovparks.org/permits/film-and-photo-guidelines) doesn’t ask for a permit, as long as we don’t block the way.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the place’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the R train to the end of the line at Bay Ridge–95 St and walk toward the water and the bridge."
 maps_query: "Shore Road Promenade Verrazzano Bridge Bay Ridge"
 nearby: ["staten-island-boardwalk"]

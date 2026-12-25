@@ -56,7 +56,7 @@ const shown = d.photos.slice(0, 3);
 const more = d.photos.length - shown.length;
 const stories = (await getStories()).filter((s) => s.data.spot?.id === spot.id).slice(0, 3);
 const nearby = pickSpots(spotsAll, d.nearby).slice(0, 4);
-const faqItems = d.faq.map((i) => ({ q: i.q, a: rich(i.a) }));
+const faqItems = d.faq.map((i) => ({ q: i.q, a: richLinks(i.a) }));
 const mapsQuery = d.maps_query ?? d.address ?? `${d.name} ${areaName} New York`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
 const shootCount = (shootCounts as Record<string, unknown>)[spot.id];
@@ -96,7 +96,7 @@ const placeSchema = clean({
   image={d.cover?.src}
   preload={d.cover?.src}
   crumbs={crumbs}
-  schema={[placeSchema, faqSchema(d.faq.map((i) => ({ q: i.q, a: i.a.replace(/\[\[|\]\]/g, '') })))]}
+  schema={[placeSchema, faqSchema(d.faq.map((i) => ({ q: i.q, a: i.a.replace(/\[\[|\]\]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') })))]}
   formSpot={d.name}
   mobileBarLabel={t.mobile_bar}
   headerCta={{ label: t.plan_here, href: '#plan-here' }}
