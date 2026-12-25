@@ -74,7 +74,10 @@
     "phone_placeholder": "e.g. 347 357 8018",
     "email": "Email",
     "email_placeholder": "For your plan and photo board",
-    "submit": "Plan my proposal"
+    "submit": "Send my request",
+    "privacy": "We only use this to plan your proposal.",
+    "privacy_link": "Privacy Policy",
+    "email_hint": "Did you mean {email}?"
   },
   "back": "Back",
   "errors": {

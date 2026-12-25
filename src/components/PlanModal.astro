@@ -9,7 +9,7 @@
 // Answers stay until the request is sent (sessionStorage, this tab only), so closing the form or
 // leaving the page loses nothing. The phone's Back button closes the form (lib/layer-history.ts).
 // Sends to /api/inquiry (worker/index.js). On success → /thanks/ (name, email, spot via
-// sessionStorage — never in the URL), analytics event `lead_submit`.
+// sessionStorage — never in the URL), analytics event `generate_lead` (no personal data).
 import { formText as t, settings, money, fromPrice, fill } from '../lib/data';
 import { getSpots } from '../lib/content';
 import SendError from './SendError.astro';
@@ -72,6 +72,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
         <p class="err" id="err-phone" data-err="phone" hidden></p>
         <label class="field">{t.step4.email}<input type="email" name="email" autocomplete="email" required maxlength="200" placeholder={t.step4.email_placeholder} aria-describedby="err-email" /></label>
         <p class="err" id="err-email" data-err="email" hidden></p>
+        <div role="status"><button type="button" class="hint" data-email-hint data-text={t.step4.email_hint} hidden></button></div>
         <div role="group" aria-label={t.contact.method_label} class="group" data-group="contact_method">
           <span class="group-q">{t.contact.method_label}</span>
           <div class="chips">{t.contact.methods.map((o) => <button type="button" class="qchip" data-value={o} aria-pressed="false">{o}</button>)}</div>
@@ -92,7 +93,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
         ))}
         <div class="row"><button type="button" class="qbtn" data-back>{t.back}</button><button type="submit" class="qbtn primary grow" data-label={t.step4.submit} data-sending={t.sending}>{t.step4.submit}</button></div>
         <SendError />
-        <p class="secret">{settings.secret_line}</p>
+        <p class="secret">{t.step4.privacy} <a href="/privacy/" target="_blank" rel="noopener">{t.step4.privacy_link}</a></p>
       </fieldset>
 
       <!-- Answers from taps + context (filled by the script) -->
@@ -158,6 +159,9 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   .qbtn.grow { flex: 1; }
   .qbtn:disabled { opacity: 0.6; cursor: wait; }
   .err { margin: -8px 0 0; font-size: 15px; color: var(--error); }
+  .hint { font: inherit; font-size: 15px; min-height: 44px; margin-top: -8px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
+  .hint[hidden] { display: none; }
+  div:has(> .hint[hidden]) { display: contents; }
   .secret { font-size: var(--caption); color: var(--mut); text-align: center; }
   .qz-foot { padding-top: 12px; border-top: 1px solid var(--mist); font-size: var(--small); color: var(--mut); }
   .trap { position: absolute; left: -9999px; }
@@ -169,7 +173,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
 
 <script>
   import { backLayer } from '../lib/layer-history';
-  import { dateOk, sendLead, today } from '../lib/lead-form';
+  import { dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
 
   type Intent = '' | 'know' | 'help';
   const overlay = document.querySelector<HTMLElement>('.qz-overlay')!;
@@ -378,7 +382,8 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     }
     return step === 3 ? validate() : true;
   }
-  const next = () => { if (stepOk()) go(step + 1); };
+  const pauseForEmail = emailHint(field('email'), form.querySelector<HTMLButtonElement>('[data-email-hint]')!);
+  const next = () => { if (stepOk() && !(step === 3 && pauseForEmail())) go(step + 1); };
   form.querySelectorAll<HTMLButtonElement>('[data-next]').forEach((b) => b.addEventListener('click', next));
   form.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => go(Math.max(1, step - 1))));
   dateUnsure.addEventListener('change', () => setUnsure(dateUnsure.checked));
@@ -437,8 +442,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
       sessionStorage.removeItem(DRAFT);
     } catch {}
     sent = true;
-    const w = window as any;
-    (w.dataLayer = w.dataLayer || []).push({ event: 'lead_submit', intent, spot });
+    trackLead('plan');
     location.replace('/thanks/'); // takes the place of the form's history entry, so Back returns to the page
   });
 

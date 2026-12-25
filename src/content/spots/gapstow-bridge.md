@@ -65,7 +65,7 @@ faq:
     q: Should we propose on the bridge or beside it?
   - a: Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park.
     q: Do we need a permit to propose here?
-  - a: We move to the covered arcade at Bethesda Terrace, or change the date for free.
+  - a: We shoot in the rain, with umbrellas. If you’d rather stay dry, we move to the covered arcade at Bethesda Terrace.
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?

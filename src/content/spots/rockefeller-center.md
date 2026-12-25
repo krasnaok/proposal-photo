@@ -62,7 +62,7 @@ faq:
     q: Can we propose by the Christmas tree?
   - a: '[[Owner: confirm how we work at the rink]]'
     q: Can we propose on the ice?
-  - a: 'We can move the date for free. [[Owner: covered backup nearby]]'
+  - a: "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
@@ -78,7 +78,7 @@ permits_decor:
   decor: Decor needs the property’s approval. Tell us what you have in mind before you book.
   decor_badge: Ask first
   permit: 'Rockefeller Center is private property with its own rules. [[Owner: confirm the rules for a hired photographer]]'
-rain_short: '[[Owner: a covered backup nearby]]'
+rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
 season: All year. Most famous at Christmas
 seasons_intro: Winter is the famous season here. The rest of the year it is calmer and the gardens change with the months.
 seasons:

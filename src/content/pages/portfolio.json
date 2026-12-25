@@ -13,5 +13,9 @@
     "text": "Tell us your date and what you have in mind. We’ll suggest 2–3 places for free.",
     "button": "Find a proposal spot"
   },
-  "more": "Show more"
+  "more": "Show more",
+  "viewer": {
+    "cta": "Plan one like this",
+    "idea": "I like this photo from your portfolio: {photo}"
+  }
 }

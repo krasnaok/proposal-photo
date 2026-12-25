@@ -60,7 +60,7 @@ faq:
     q: Do we need beach badges?
   - a: If you want the ocean and space, yes. It feels nothing like the city, and you can make a day of it.
     q: Is it worth the trip from New York?
-  - a: 'We can move the date for free. [[Owner: covered backup nearby]]'
+  - a: "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
@@ -76,7 +76,7 @@ permits_decor:
   decor: Flowers and setups on the beach depend on the city’s rules. Tell us what you have in mind before you book.
   decor_badge: Ask first
   permit: '[[Owner: confirm the beach and boardwalk rules for a hired photographer in Asbury Park]]'
-rain_short: '[[Owner: a covered backup nearby, e.g. inside Convention Hall]]'
+rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
 season: All year. Best in late spring and early fall
 seasons_intro: On the ocean the wind and the light matter more than anything. The beach is busiest in summer.
 seasons:

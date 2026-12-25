@@ -5,6 +5,9 @@ cover:
   src: /images/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2.webp
   alt: "Woman among pink cherry blossoms in spring"
 excerpt: "When the spring cherry blossom is just around the corner! Seize the opportunity between mid-March to late April to immerse yourself in this significant period…"
+home: true
+home_order: 1
+home_months: [3, 4]
 published_at: 2024-03-27
 seo:
   title: "Cherry Blossom Proposal in New York City · proposal.photo"

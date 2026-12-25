@@ -142,6 +142,10 @@
         "a": "We’ll plan a cover story that fits your stop, like a walk or brunch nearby. Your photographer stays out of sight."
       },
       {
+        "q": "How will we find the photographer?",
+        "a": "You don’t have to look. We agree on the place in advance, and you send us a Google Maps pin of where you plan to propose. Your photographer gets there early. If you like, they text you once they’re in place, or you share your locations with each other."
+      },
+      {
         "q": "Do I need to choose my proposal spot before booking?",
         "a": "No. We’ll help you choose a spot and time."
       },
@@ -159,7 +163,7 @@
       },
       {
         "q": "What happens if it rains on my proposal day?",
-        "a": "In light rain, we shoot as planned with umbrellas, often getting beautiful, unusual photos. Heavy rain or a storm means a free date change. Other requests to reschedule are discussed individually."
+        "a": "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
       },
       {
         "q": "What if we’re running late?",

@@ -7,6 +7,7 @@ cover:
 excerpt: "The most romantic places to propose in NYC at Christmas 2026, from the Rockefeller Center tree to quiet corners of Central Park, plus timing and tips."
 home: true
 home_order: 1
+home_months: [11, 12]
 published_at: 2026-11-05
 seo:
   title: "Where to Propose in NYC at Christmas 2026 · proposal.photo"

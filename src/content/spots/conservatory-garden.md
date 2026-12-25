@@ -62,7 +62,7 @@ faq:
     q: Is it crowded?
   - a: 'Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park. [[Owner: confirm Conservatory Garden’s own rules for photo sessions]]'
     q: Do we need a permit to propose here?
-  - a: 'We can move the date for free. [[Owner: covered backup nearby]]'
+  - a: "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
@@ -81,7 +81,7 @@ permits_decor:
   decor: Props and setups are a different case and need a check with the park first. Tell us what you have in mind before you book.
   decor_badge: Photo only
   permit: For photos with a handheld camera or a tripod, the [Central Park Conservancy](https://centralparknyc.org/film) says you don’t need a permit.
-rain_short: '[[Owner: a covered backup near the north end of the park]]'
+rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
 season: Spring to fall. Best in spring
 seasons_intro: This is a garden, so it looks different in every season.
 seasons:

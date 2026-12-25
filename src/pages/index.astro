@@ -11,7 +11,7 @@ import Faq from '../components/Faq.astro';
 import SliderArrows from '../components/SliderArrows.astro';
 import Slider from '../components/Slider.astro';
 import ArticleCard from '../components/ArticleCard.astro';
-import { yearsBehindCamera } from '../lib/years.mjs';
+import { nyDate, yearsBehindCamera } from '../lib/years.mjs';
 import page from '../content/pages/home.json';
 import { ideas, fill, money, fromPrice, settings } from '../lib/data';
 import { getAreas, getReviews, getPosts } from '../lib/content';
@@ -22,7 +22,9 @@ const [bigArea, ...otherAreas] = areas;
 const reviews = await getReviews();
 const cards = reviews;
 // Guides row: posts pinned to the home page first, then the newest (up to 10).
-const posts = await getPosts();
+// Seasonal posts (`home_months`) are pinned in their months and left out of the row in the others.
+const month = nyDate().m;
+const posts = (await getPosts()).filter((p) => !p.data.home_months.length || p.data.home_months.includes(month));
 // Up to 3 pinned (by home_order), the rest are the newest (SPEC update 2 §5).
 const pinnedAll = posts.filter((p) => p.data.home).sort((a, b) => a.data.home_order - b.data.home_order);
 if (pinnedAll.length > 3) console.warn(`[home] ${pinnedAll.length} posts are pinned to the home page; only the first 3 by home_order are shown.`);

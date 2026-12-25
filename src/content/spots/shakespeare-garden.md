@@ -58,7 +58,7 @@ faq:
     q: Is it crowded?
   - a: Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park.
     q: Do we need a permit to propose here?
-  - a: Bethesda Terrace is a walk away and its arcade is covered. We plan it as your backup, or move the date for free.
+  - a: Bethesda Terrace is a walk away and its arcade is covered. We can plan it as your backup, and we shoot in the rain too, with umbrellas.
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?

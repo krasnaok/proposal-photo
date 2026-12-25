@@ -30,7 +30,7 @@ const { errors, contact } = formText;
   </div>
   <label class="f">{t.first_name}<input type="text" name="first_name" autocomplete="given-name" required maxlength="200" /><span class="err" data-err="first_name" hidden></span></label>
   <label class="f">{t.phone}<input type="tel" name="phone" autocomplete="tel" placeholder={t.phone_placeholder} required maxlength="200" /><span class="err" data-err="phone" hidden></span></label>
-  <label class="f">{t.email}<input type="email" name="email" autocomplete="email" required maxlength="200" /><span class="err" data-err="email" hidden></span></label>
+  <label class="f">{t.email}<input type="email" name="email" autocomplete="email" required maxlength="200" /><span class="err" data-err="email" hidden></span><button type="button" class="hint" data-email-hint data-text={formText.step4.email_hint} hidden></button></label>
   <label class="f">{contact.method_label}
     <select name="contact_method">{contact.methods.map((m) => <option value={m} selected={m === contact.default_method}>{m}</option>)}</select>
   </label>
@@ -47,6 +47,7 @@ const { errors, contact } = formText;
   <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
   <button type="submit" class="btn btn-primary full" data-label={t.submit} data-sending={t.sending}>{t.submit}</button>
   <SendError />
+  <p class="promise full">{formText.step4.privacy} <a href="/privacy/" target="_blank" rel="noopener">{formText.step4.privacy_link}</a></p>
 </form>
 
 <style>
@@ -62,6 +63,8 @@ const { errors, contact } = formText;
   .check { display: flex; align-items: center; gap: 10px; font-weight: 400; color: var(--mut); }
   .check input { width: 18px; min-height: 0; height: 18px; padding: 0; flex: none; }
   .promise { font-size: 15px; color: var(--mut); }
+  .hint { font: 400 15px/1.4 var(--sans); min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
+  .hint[hidden] { display: none; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   @media (max-width: 767px) {
     .pform { grid-template-columns: minmax(0, 1fr); padding: 20px 16px; }
@@ -69,7 +72,7 @@ const { errors, contact } = formText;
 </style>
 
 <script>
-  import { dateOk, sendLead, today } from '../lib/lead-form';
+  import { dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
 
   document.querySelectorAll<HTMLFormElement>('[data-spot-form]').forEach((form) => {
     const E = JSON.parse(form.dataset.errors!) as Record<string, string>;
@@ -88,6 +91,7 @@ const { errors, contact } = formText;
     unsure.addEventListener('change', () => { field('date').disabled = unsure.checked; showErr('date', null); });
     ['date', 'first_name', 'phone', 'email'].forEach((k) => field(k).addEventListener('input', () => showErr(k, null)));
 
+    const pauseForEmail = emailHint(field('email'), form.querySelector<HTMLButtonElement>('[data-email-hint]')!);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       showSendErr(null);
@@ -103,6 +107,7 @@ const { errors, contact } = formText;
       let bad: string | null = null;
       for (const [k, ok] of checks) { showErr(k, ok ? null : E[k === 'date' && date ? 'date_past' : k]); if (!ok && !bad) bad = k; }
       if (bad) return field(bad).focus();
+      if (pauseForEmail()) return;
 
       const sel = form.querySelector<HTMLSelectElement>('[name="spot_choice"]')!;
       const opt = sel.selectedOptions[0];
@@ -127,8 +132,7 @@ const { errors, contact } = formText;
       if (result !== 'ok') return showSendErr(result);
       const spot = field('spot').value;
       try { sessionStorage.setItem('lead', JSON.stringify({ first_name: name, email, spot, method: form.querySelector<HTMLSelectElement>('[name="contact_method"]')!.value })); } catch {}
-      const w = window as any;
-      (w.dataLayer = w.dataLayer || []).push({ event: 'lead_submit', intent: field('intent').value, spot });
+      trackLead('spot');
       location.href = '/thanks/';
     });
   });

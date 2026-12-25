@@ -70,7 +70,7 @@ faq:
     q: Do we need a permit to propose here?
   - a: The bridge is narrow and people cross it all day, so we plan it photo only. Decor elsewhere in the park needs a check with the park first.
     q: Can we bring flowers or a setup?
-  - a: Bethesda Terrace is a short walk away and its arcade is covered. We plan it as your backup, or move the date for free.
+  - a: Bethesda Terrace is a short walk away and its arcade is covered. We can plan it as your backup, and we shoot in the rain too, with umbrellas.
     q: What if it rains?
   - a: No. We stay out of sight until the yes. Shh, your secret is safe with us.
     q: Will my partner see the photographer?
@@ -92,7 +92,7 @@ permits_decor:
   permit: For photos with a handheld camera or a tripod, the [Central Park Conservancy](https://centralparknyc.org/film) says you don’t need a permit.
 rain_plan: bethesda-terrace
 rain_short: Bethesda Terrace, covered, a short walk away
-rain_text: A short walk away, and its arcade is covered. We plan it as your backup, or move the date for free.
+rain_text: A short walk away, and its arcade is covered. We can plan it as your backup, and we shoot in the rain too, with umbrellas.
 season: All year. Best in spring and fall
 seasons_intro: Early weekday mornings are the calmest all year. The hour before sunset gives warm light, with more people around.
 seasons:

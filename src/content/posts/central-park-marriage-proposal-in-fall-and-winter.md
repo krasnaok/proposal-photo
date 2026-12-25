@@ -9,6 +9,7 @@ excerpt: "Where to propose from October through February, how to time it, and wh
 short_answer: "Fall and winter both work for a marriage proposal in Central Park if you plan around daylight and weather. We’d start with Bow Bridge or the Lake for fall color, and Bethesda Terrace or Gapstow Bridge for winter. Choose a weekday morning for a better chance of space, or arrive well before sunset if afternoon light matters more to you."
 home: true
 home_order: 2
+home_months: [9, 10, 11, 12, 1, 2]
 published_at: 2025-11-03
 updated_at: 2026-12-03
 significant_update: true
@@ -91,9 +92,9 @@ blocks:
     toc: "Rain and snow"
     id: rain-or-snow
     md: |
-      In light rain, we shoot as planned with umbrellas. Wet paths and reflections can give us photographs you wouldn’t get on a dry day, and we can keep the walk short. If rain is forecast, bring umbrellas you’re happy to have in the photos and shoes you can walk in. We’ll discuss the approach before you leave for the park.
+      We shoot in the rain, with umbrellas. Wet paths and reflections can give us photographs you wouldn’t get on a dry day, and we can keep the walk short. If rain is forecast, bring umbrellas you’re happy to have in the photos and shoes you can walk in. We’ll discuss the approach before you leave for the park.
 
-      Heavy rain or a storm means we move the date for free. Other requests to reschedule are discussed individually. If you’re visiting and have fixed travel dates, tell us early so we can discuss what’s possible within your stay.
+      Only a dangerous storm is a reason to stop, and then we move the date for free. Other requests to reschedule are discussed individually. If you’re visiting and have fixed travel dates, tell us early so we can discuss what’s possible within your stay.
 
       Snow needs a separate decision. Falling snow can work for photos, but ice or slush may make the chosen path a poor place to stop. We’d check access and conditions before settling on the final position. The same applies to wind around an open stretch of water. A covered spot can reduce exposure, but you’ll still need warm clothes. Keep the proposal plan flexible enough to move a short distance, and avoid relying on a particular snow-covered view before there’s snow in the forecast.
   - type: text

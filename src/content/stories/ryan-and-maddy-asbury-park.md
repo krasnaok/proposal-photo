@@ -17,8 +17,7 @@ sections:
       - type: photos
         items:
           - src: /images/stories/ok3-1088-redakt.webp
-            alt: '[[Photo 1 alt]]'
-        caption: '[[PHOTO 1 (cover): Ryan proposing to Maddy, the beach visible.]]'
+            alt: Ryan on one knee with the ring box in front of Maddy at the water’s edge
       - type: text
         text: He’d been thinking about it for a long time. More than a year and a half earlier, he had asked Maddy’s parents for their blessing.
   - title: It started outside a college party
@@ -33,8 +32,7 @@ sections:
       - type: photos
         items:
           - src: /images/stories/ok3-1786.webp
-            alt: '[[Photo 2 alt]]'
-        caption: '[[PHOTO 2: the couple together by the water after the proposal]]'
+            alt: Maddy laughing and showing her ring next to Ryan on the beach
   - title: Maddy had a few suspicions
     id: suspicions
     blocks:
@@ -53,11 +51,10 @@ sections:
         text: He found that spot in Asbury Park. On their anniversary, he got down on one knee and asked Maddy to marry him.
       - type: photos
         items:
-          - src: /images/stories/ok3-2035.w800.webp
-            alt: '[[Photo 3 alt]]'
+          - src: /images/stories/ok3-2035.webp
+            alt: Ryan and Maddy kissing in the beach grass on the dunes
           - src: /images/stories/ok3-1798.webp
-            alt: '[[Photo 4 alt]]'
-        caption: '[[PHOTO 3: wide shot of the proposal with the shoreline · PHOTO 4: Maddy’s reaction or the hug right after]]'
+            alt: Maddy’s hand with the engagement ring, the couple behind it
   - title: The ring fit perfectly
     id: ring
     blocks:
@@ -68,8 +65,7 @@ sections:
       - type: photos
         items:
           - src: /images/stories/ok3-1520.webp
-            alt: '[[Photo 5 alt]]'
-        caption: '[[PHOTO 5: close-up of the ring on Maddy’s hand]]'
+            alt: Close-up of the ring on Maddy’s hand held by Ryan
       - type: text
         text: Thinking about a beach proposal of your own? See our [beach proposal ideas](/blog/marriage-proposal-on-the-beach/).
   - title: A call to her parents, then a celebration with friends
@@ -81,9 +77,8 @@ sections:
         text: Their friends were arriving the next day to celebrate the engagement.
       - type: photos
         items:
-          - src: /images/stories/ok3-1903.w800.webp
-            alt: '[[Photo 6 alt]]'
-        caption: '[[PHOTO 6: final portrait of the couple on the beach]]'
+          - src: /images/stories/ok3-1903.webp
+            alt: Ryan and Maddy sitting together on the sand in sunglasses
   - title: Planning a beach proposal in Asbury Park?
     id: planning
     blocks:
@@ -91,26 +86,26 @@ sections:
         text: Tell us your date and what you have in mind through our [booking form](#plan). We’ll help you choose a spot, work out the plan, and photograph the proposal.
 photos:
   - src: /images/stories/ok3-1124-redakt.webp
-    alt: '[[Gallery photo 1]]'
+    alt: Maddy holding Ryan’s shoulders while he is still on one knee
   - src: /images/stories/2-1.webp
-    alt: '[[Gallery photo 2]]'
+    alt: Maddy hugging Ryan from behind and showing the ring
   - src: /images/stories/3-1.webp
-    alt: '[[Gallery photo 3]]'
+    alt: Ryan and Maddy by the railing in front of the dunes
   - src: /images/stories/3-2.webp
-    alt: '[[Gallery photo 4]]'
+    alt: Ryan kissing Maddy on the forehead on the beach
   - src: /images/stories/ok3-1136-redakt.webp
-    alt: '[[Gallery photo 5]]'
+    alt: Ryan and Maddy hugging by the ocean, the ring box in her hand
   - src: /images/stories/5.webp
-    alt: '[[Gallery photo 6]]'
+    alt: Maddy smiling with her ring hand up, Ryan leaning in
   - src: /images/stories/9.webp
-    alt: '[[Gallery photo 7]]'
+    alt: Ryan and Maddy walking hand in hand along the water
   - src: /images/stories/7.webp
-    alt: '[[Gallery photo 8]]'
+    alt: Ryan and Maddy face to face by the ocean
   - src: /images/stories/10.webp
-    alt: '[[Gallery photo 9]]'
+    alt: Ryan and Maddy kissing on the beach
   - src: /images/stories/ok3-1266-redakt.webp
-    alt: '[[Gallery photo 10]]'
-note: '[[Waiting for: the date, season and package, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix or a link.]]'
+    alt: Ryan giving two thumbs up while Maddy covers her mouth in surprise
+note: '[[Ready except the proposal date, the season and the package. The owner is sending a new text.]]'
 seo:
   title: Ryan & Maddy’s Asbury Park Beach Proposal | proposal.photo
   description: Ryan proposed to Maddy on their ninth anniversary at a quiet beach in Asbury Park. Read how they met and how family helped keep the surprise.

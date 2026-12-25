@@ -64,6 +64,9 @@ export const postSchema = z.object({
   home: z.boolean().default(false),
   /** Order among pinned posts on the home page (lower first). Up to 3 pinned posts are shown. */
   home_order: z.number().default(0),
+  /** Seasonal post: months (1–12) when it may be on the home page. Pinned then, not shown there in other
+   *  months. Empty = all year. Read at build time (New York date). */
+  home_months: z.array(z.number().int().min(1).max(12)).default([]),
   published_at: z.coerce.date(),
   updated_at: z.coerce.date().optional(),
   /** Show "Updated …" instead of "Published …" (SPEC 8). */

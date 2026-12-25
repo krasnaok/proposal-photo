@@ -9,7 +9,7 @@
     "lead": "Every package includes planning help and a secret photographer. Packages start at {from}.",
     "points": [
       "No deposit. Pay after the shoot.",
-      "Rain? Free reschedule",
+      "Rain? We still shoot",
       "Shh. Your secret is safe with us",
       "The price is confirmed in your plan before you pay"
     ]
@@ -19,7 +19,7 @@
     "included": "What’s included",
     "cta": "Plan my proposal",
     "extras_title": "Add extras",
-    "rain_note": "Edited photos in 5 days, or in 24 hours for $100 (included in Best Value). Rain? Free reschedule.",
+    "rain_note": "Edited photos in 5 days, or in 24 hours for $100 (included in Best Value). We shoot in the rain too.",
     "idea_link": "Not sure? Tell us your idea",
     "text_link": "Text us",
     "call_link": "Call",
@@ -82,7 +82,7 @@
     "items": [
       {
         "q": "How do I hold my date?",
-        "a": "You sign the contract, and that holds your date. No deposit: you pay after the shoot. The only exception is a shoot less than 24 hours away, then we ask for a deposit."
+        "a": "You sign the contract, and that holds your date. No deposit: you pay after the shoot. We ask for a deposit in two cases only: the shoot is less than 24 hours away, or you move your date."
       },
       {
         "q": "What isn’t included?",
@@ -90,11 +90,11 @@
       },
       {
         "q": "What if it rains?",
-        "a": "We help you move to a covered spot or a new date at no extra cost."
+        "a": "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
       },
       {
         "q": "Can I add video later?",
-        "a": "Yes, until [[how many days]] before your date, if a videographer is free."
+        "a": "Yes. A phone video can be added even on the day. For a videographer and a nicely edited film, tell us at least 2 days before the shoot."
       },
       {
         "q": "How do I pay?",

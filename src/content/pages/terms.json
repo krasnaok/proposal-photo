@@ -16,13 +16,14 @@
       { "p": "We plan and photograph marriage proposals and related sessions in New York and nearby areas. Services can include help choosing a spot and time, a hidden photographer, video, a decorated setup and portraits after the proposal. What’s included in your session is listed in your booking confirmation." }
     ] },
     { "id": "booking", "title": "Booking and payment", "blocks": [
-      { "p": "Your date is held once you sign the contract. No deposit is needed, except when the shoot is less than 24 hours away. Payment is due after the shoot. You can pay by Zelle, Venmo, cash or credit card. Prices on the site start “from” and the final price depends on the spot, date and options you choose." }
+      { "p": "Your date is held once you sign the contract. No deposit is needed, except when the shoot is less than 24 hours away or when you move your date (see Rescheduling and weather). Payment is due after the shoot. You can pay by Zelle, Venmo, cash or credit card. Prices on the site start “from” and the final price depends on the spot, date and options you choose." }
     ] },
     { "id": "changes", "title": "Rescheduling and weather", "blocks": [
-      { "p": "If the weather makes the plan unsafe or impossible, we’ll help you move to a covered spot or a new date at no extra cost. [[Your rules: how much notice, how many reschedules]]" }
+      { "p": "We shoot in the rain. If the weather makes the plan unsafe or impossible, we’ll help you move to a covered spot or a new date at no extra cost." },
+      { "p": "You can move your session to another date once for free if you tell us at least 2 days before it. When you move the date, we ask for a deposit to hold the new one. [[Deposit amount, and whether it is returned if you cancel later]]" }
     ] },
     { "id": "cancel", "title": "Cancellations", "blocks": [
-      { "p": "[[Your cancellation policy: refundable or not, deadlines, what happens to the deposit]]" },
+      { "p": "You can cancel for free if you tell us at least 5 days before your session. If you cancel less than 24 hours before it, a cancellation fee applies. [[Fee amount, and what applies between 5 days and 24 hours]]" },
       { "p": "If we have to cancel for reasons on our side, we will offer a new date or a full refund of what you paid." }
     ] },
     { "id": "day", "title": "On the day", "blocks": [

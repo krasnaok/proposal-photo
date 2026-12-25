@@ -279,6 +279,7 @@ collections:
       - { name: category, label: Category (not shown yet), widget: string, required: false }
       - { name: home, label: Pin to the home page, widget: boolean, default: false, required: false }
       - { name: home_order, label: Order on the home page, widget: number, value_type: int, default: 0, required: false }
+      - { name: home_months, label: Months on the home page, widget: select, multiple: true, required: false, options: [{ label: January, value: 1 }, { label: February, value: 2 }, { label: March, value: 3 }, { label: April, value: 4 }, { label: May, value: 5 }, { label: June, value: 6 }, { label: July, value: 7 }, { label: August, value: 8 }, { label: September, value: 9 }, { label: October, value: 10 }, { label: November, value: 11 }, { label: December, value: 12 }], hint: "For seasonal articles: shown on the home page only in these months. Empty = all year." }
       - { name: read_minutes, label: Read time override (minutes), widget: number, value_type: int, required: false }
       - { name: note, label: Draft note (draft site only), widget: string, required: false }
       - { name: draft, label: Draft (hidden on the live site), widget: boolean, default: false, required: false }

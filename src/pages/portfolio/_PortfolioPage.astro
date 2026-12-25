@@ -11,6 +11,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
+import Lightbox from '../../components/Lightbox.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import page from '../../content/pages/portfolio.json';
 import { portfolio, PORTFOLIO_BATCH } from '../../lib/data';
@@ -35,12 +36,14 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
       <div class="pf-grid" data-batch={PORTFOLIO_BATCH}>
         {portfolio.map((s, i) => (
           <div class="cell" data-r={ratio(s.photo.src)} hidden={i >= PORTFOLIO_BATCH ? true : undefined}>
-            <PortfolioCard
-              shoot={s}
-              eager={i < 4}
-              ratio={String(ratio(s.photo.src))}
-              sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 50vw"
-            />
+            <a href={s.photo.src} data-lightbox="portfolio" data-alt={s.photo.alt} data-place={s.place} class="open">
+              <PortfolioCard
+                shoot={s}
+                eager={i < 4}
+                ratio={String(ratio(s.photo.src))}
+                sizes="(min-width: 1024px) 400px, (min-width: 768px) 33vw, 50vw"
+              />
+            </a>
           </div>
         ))}
       </div>
@@ -51,6 +54,7 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
       <div class="help"><CtaBand title={page.help.title} text={page.help.text} button={page.help.button} /></div>
     </div>
   </section>
+  <Lightbox cta={page.viewer.cta} ideaText={page.viewer.idea} />
 </BaseLayout>
 
 <style>
@@ -63,6 +67,7 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
   /* --cols is read by the script; CSS columns are the no-JS fallback */
   .pf-grid { --cols: 3; --gap: 12px; columns: var(--cols); column-gap: var(--gap); }
   .cell { break-inside: avoid; margin-bottom: var(--gap); }
+  .open { display: block; border-radius: var(--r-card); cursor: zoom-in; }
   .cell[hidden] { display: none; }
   .pf-grid.js { columns: auto; display: flex; gap: var(--gap); align-items: flex-start; }
   .pf-grid :global(.col) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }

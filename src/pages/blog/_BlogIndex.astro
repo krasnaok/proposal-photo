@@ -43,7 +43,7 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
     <section>
       <div class="container sec">
         <div class="head"><h2 class="h2">{page.stories.title}</h2><a href="/portfolio/" class="link-strong">{page.stories.all_link}</a></div>
-        <div class="sgrid4">
+        <div class="sgrid4" role="region" aria-label={page.stories.title} tabindex="0">
           {stories.map((s) => <PortfolioCard shoot={s} ratio="2 / 3" sizes="(min-width: 1024px) 285px, 62vw" />)}
         </div>
       </div>

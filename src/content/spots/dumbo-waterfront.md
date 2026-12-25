@@ -71,7 +71,7 @@ faq:
     q: What time is DUMBO least crowded?
   - a: Sunrise is quiet and soft. Sunset puts the sun behind Manhattan, with the city lights right after. Choose quiet or color; we plan either.
     q: Sunrise or sunset?
-  - a: The Archway under the Manhattan Bridge is covered and close. We can also move the date for free.
+  - a: The Archway under the Manhattan Bridge is covered and close. We shoot in the rain too, with umbrellas.
     q: What if it rains?
   - a: Stay in DUMBO for dinner, or take the ferry across the river. If family is waiting nearby, we time the portraits around them.
     q: Where can we go after the yes?

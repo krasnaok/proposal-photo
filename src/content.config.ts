@@ -2,7 +2,7 @@
 // Adding a file creates its page and cards everywhere — no template edits needed.
 // NOTE: the dev server caches parsed content keyed on THIS file. After changing a schema in
 // ./content/schemas/, bump SCHEMA_VERSION so `npm run dev` re-reads everything.
-export const SCHEMA_VERSION = 3;
+export const SCHEMA_VERSION = 4;
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
 import { areaSchema } from './content/schemas/areas';

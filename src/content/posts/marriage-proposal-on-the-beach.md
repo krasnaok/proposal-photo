@@ -5,6 +5,9 @@ cover:
   src: /images/blog/marriage-proposal-on-the-beach.webp
   alt: "Man on one knee on a beach with a flower setup"
 excerpt: "Who hasn't dreamed of their beloved proposing at the beach by getting down on one knee? It's a very romantic tradition that still appeals to all couples."
+home: true
+home_order: 1
+home_months: [6, 7, 8]
 published_at: 2024-07-01
 seo:
   title: "A Beautiful Beach Proposal · proposal.photo"

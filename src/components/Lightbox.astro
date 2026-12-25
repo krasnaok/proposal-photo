@@ -1,8 +1,13 @@
 ---
 // Photo viewer (SPEC 5): any link with [data-lightbox="<group>"] opens it; arrows, swipe, Esc.
 // Put the links around photos: <a href={img.src} data-lightbox="spot" data-alt={img.alt}>…</a>
+// data-place = place shown instead of the alt. <Lightbox cta="…" /> adds a button that opens the plan form
+// with the photo (and its place, when known) already mentioned.
 // Include <Lightbox /> once on a page that has such links.
 import Icon from './Icon.astro';
+
+interface Props { cta?: string; ideaText?: string }
+const { cta, ideaText = '' } = Astro.props;
 ---
 
 <dialog class="lb" aria-label="Photo viewer">
@@ -11,6 +16,7 @@ import Icon from './Icon.astro';
   <figure>
     <img alt="" />
     <figcaption aria-live="polite"></figcaption>
+    {cta && <button type="button" class="btn btn-light lb-cta" data-lb-cta data-idea-text={ideaText}>{cta}</button>}
   </figure>
   <button type="button" class="lb-nav next" aria-label="Next photo" data-lb-next><Icon name="arrow-right" stroke="var(--white)" width={2} size={28} /></button>
 </dialog>
@@ -22,6 +28,7 @@ import Icon from './Icon.astro';
   figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: calc(100vw - 140px); }
   img { max-width: 100%; max-height: calc(100dvh - 120px); width: auto; height: auto; border-radius: var(--r-btn); }
   figcaption { font-size: var(--caption); color: var(--lg); text-align: center; }
+  .lb:has(.lb-cta) img { max-height: calc(100dvh - 200px); }
   .lb-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 1px solid var(--border-on-dark); border-radius: var(--r-btn); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.12); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .prev { left: 16px; }
@@ -47,7 +54,8 @@ import Icon from './Icon.astro';
       const a = items[i];
       img.src = a.getAttribute('href')!;
       img.alt = a.dataset.alt ?? '';
-      cap.textContent = `${a.dataset.alt ? `${a.dataset.alt} · ` : ''}${i + 1} / ${items.length}`;
+      const label = a.dataset.place || a.dataset.alt;
+      cap.textContent = `${label ? `${label} · ` : ''}${i + 1} / ${items.length}`;
     };
     document.addEventListener('click', (e) => {
       const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
@@ -63,6 +71,17 @@ import Icon from './Icon.astro';
     dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
     dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
     dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+    const cta = dlg.querySelector<HTMLButtonElement>('[data-lb-cta]');
+    cta?.addEventListener('click', () => {
+      // The form can't show above an open dialog: close the viewer, then open the form like any [data-plan] button
+      const { alt = '', place = '' } = items[i].dataset;
+      const opener = document.createElement('a');
+      opener.dataset.plan = '';
+      opener.dataset.planIdea = cta.dataset.ideaText!.replace('{photo}', [alt, place].filter(Boolean).join(', '));
+      opener.hidden = true;
+      dlg.addEventListener('close', () => { items[i].after(opener); opener.click(); opener.remove(); }, { once: true });
+      dlg.close();
+    });
     dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
     dlg.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') show(i - 1);

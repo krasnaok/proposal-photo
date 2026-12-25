@@ -8,7 +8,7 @@ export const CAMERA_SINCE = 2009;
 export const PROPOSALS_SINCE = 2020;
 
 /** Today's date in New York as { y, m, d }. */
-function nyDate(now = new Date()) {
+export function nyDate(now = new Date()) {
   const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: 'numeric', day: 'numeric' }).formatToParts(now);
   const get = (t) => Number(parts.find((p) => p.type === t).value);
   return { y: get('year'), m: get('month'), d: get('day') };

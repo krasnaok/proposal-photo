@@ -99,7 +99,7 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
   {storyCards.length > 0 && (
     <section class="container band band-last">
       <div class="row-head"><h2 class="h2">{stories.title}</h2><a href="/portfolio/" class="link-strong">{stories.all_link}</a></div>
-      <div class="sgrid4">
+      <div class="sgrid4" role="region" aria-label={stories.title} tabindex="0">
         {storyCards.map((s) => <PortfolioCard shoot={s} ratio="2 / 3" sizes="(min-width: 1024px) 285px, 62vw" />)}
       </div>
     </section>
