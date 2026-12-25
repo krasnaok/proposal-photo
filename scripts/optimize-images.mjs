@@ -27,8 +27,12 @@ import sharp from 'sharp';
 
 const MAX_SIDE = 1600; // px, long side: anything larger is downscaled
 const MIN_SIDE = 1200; // px, long side: anything smaller is rejected (looks blurry on screen)
-// Folders where small images are allowed (logo, icons)
-const SMALL_OK = [/^\/images\/site\//];
+// Where small images are allowed (logo, icons), plus temporary exceptions
+const SMALL_OK = [
+  /^\/images\/site\//,
+  // 1149 px, in use on the DUMBO page: remove this line when a larger original is uploaded (TODO.md)
+  /^\/images\/locations\/dumbo-brooklyn-bridge-proposal\.webp$/,
+];
 // Folders left exactly as they are (the logo PNG for schema.org and icons)
 const KEEP_AS_IS = [/^\/images\/brand\//];
 const QUALITY = 78; // WebP quality (0–100)
