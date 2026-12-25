@@ -1,6 +1,6 @@
 // Area (SPEC 6): name, slug (= file name), intro, cover, order.
 // A page /locations/<slug>/ is generated only when `hub: true` (it has real content);
-// other areas still show as tiles (their links 404 until the hub exists, SPEC 3).
+// other areas still show as tiles (they link to the filtered list).
 import { z } from 'astro/zod';
 import { reference } from 'astro:content';
 import { image, faq, seo, draft } from './common';

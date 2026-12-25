@@ -3,7 +3,7 @@ name: Conservatory Garden
 page: true
 area: central-park
 cover:
-  src: /images/locations/ok3-0370.w800.webp
+  src: /images/locations/ok3-0370.webp
   alt: '[[Cover sample: swap for a Conservatory Garden photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -36,7 +36,7 @@ points:
   - title: 'Spot 3: South Garden & Burnett Fountain'
     text: A quiet English-style garden tucked behind tall hedges, with colorful flower beds, a lily pond, and a bronze fountain.
     photo:
-      src: /images/locations/ok3-0255.w800.webp
+      src: /images/locations/ok3-0255.webp
       alt: '[[Spot 2 photo alt]]'
   - title: "Spot 4: Harlem Meer Overlook (Fort Clinton / McGown's Pass)"
     text: A rocky lookout on the south shore of Harlem Meer, with rustic wooden railings and log benches. It offers panoramic views of the lake, Central Park North, and nearby Fifth Avenue buildings.

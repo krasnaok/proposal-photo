@@ -1,16 +1,17 @@
 ---
 couple: Ryan & Maddy
-title: An anniversary proposal in Asbury Park
+title: A Surprise Proposal at Asbury Park Beach
 teaser: They met outside a college party on a freezing night. Nine years of dating later, Ryan proposed on the beach.
-meta: '[[Season]] · [[Package]]'
+meta: 'November · [Best Seller, 1 hour](/pricing/)'
 cover:
   src: /images/stories/romanticheskoe-predlozhenie-na-plyazhe.webp
   alt: Ryan proposing to Maddy on the beach in Asbury Park
-date: 2026-01-01
+# Month from the owner (November); the year and day are not confirmed. Only the month is shown.
+date: 2026-11-01
 spot: asbury-park
 spot_label: Asbury Park, New Jersey
 photographer: eugene
-lede: Ryan and Maddy had known each other for ten years and been together for nine when he proposed on their anniversary. For his [Asbury Park beach proposal](/locations/new-jersey/asbury-park/), Ryan wanted somewhere quiet where they could spend the moment together, away from a crowd.
+lede: "Ryan had asked Maddy’s parents for permission to propose over a year and a half before the proposal at [Asbury Park Beach](/locations/new-jersey/asbury-park/). By then, her dad was already asking Ryan what was taking so long, and Maddy had started texting Ryan’s sisters to see if anything was coming up that might call for a haircut or a manicure."
 sections:
   - id: intro
     blocks:
@@ -19,71 +20,62 @@ sections:
           - src: /images/stories/ok3-1088-redakt.webp
             alt: Ryan on one knee with the ring box in front of Maddy at the water’s edge
       - type: text
-        text: He’d been thinking about it for a long time. More than a year and a half earlier, he had asked Maddy’s parents for their blessing.
-  - title: It started outside a college party
-    id: college
+        text: "Quite a few people knew about the proposal before Maddy did, and somehow they all managed to keep it a secret."
+  - id: party
+    title: "It all started outside a party"
     blocks:
       - type: text
-        text: They met during their freshman year of college. It was freezing outside the party, and they ended up huddling together to keep warm. They started spending time together afterward and, as Ryan put it, “kind of never looked back.”
+        text: "Ryan and Maddy met ten years ago, outside a party during freshman year. It was freezing out, so the two of them ended up huddled together, and after the party, they started hanging out more and more."
       - type: text
-        text: Their nine years together included three years at school, three years of long distance, and three years living together.
-      - type: text
-        text: Ryan wanted to feel settled in his career before proposing. By the time their anniversary came around, he was ready to ask.
+        text: "They spent three years together at school, followed by three years of long distance, and then another three years living together. Ryan proposed on their ninth dating anniversary."
       - type: photos
         items:
           - src: /images/stories/ok3-1786.webp
             alt: Maddy laughing and showing her ring next to Ryan on the beach
-  - title: Maddy had a few suspicions
-    id: suspicions
+  - id: question
+    title: "The hair and nails question"
     blocks:
       - type: text
-        text: Family and friends knew what Ryan was planning. Maddy suspected something, too, but she didn’t know when it would happen.
+        text: "Maddy had a little bit of an idea that a proposal might be coming, just not on that particular day. While trying to decide whether to get a haircut, Maddy texted Ryan’s sisters to see if they knew of anything coming up that might make a fresh haircut and a manicure a good idea."
       - type: text
-        text: She had even asked Ryan’s sisters whether she should do anything with her hair or nails. They helped keep the surprise, although Ryan admitted he’d wanted to tell her for a while.
-      - type: text
-        text: Friends were coming to celebrate the following day, so the couple would have more time with them after the proposal.
-  - title: A quiet spot on the beach
-    id: beach
+        text: "They knew, of course, and told her nothing! And Maddy seemed pretty happy with how well they’d lied to her."
+  - id: beach
+    title: "A quiet beach in Asbury Park"
     blocks:
       - type: text
-        text: When we asked Ryan why he’d chosen this location, he said he wanted a quiet beach where they could enjoy the proposal together.
+        text: "The beach is a favorite for both Ryan and Maddy, and Ryan wanted somewhere quiet enough for a little time together, away from other people. Both families and quite a few friends were in on the secret, and the friends were coming the following day."
       - type: text
-        text: He found that spot in Asbury Park. On their anniversary, he got down on one knee and asked Maddy to marry him.
+        text: "Keeping a straight face around Maddy hadn’t been much of a problem for Ryan. The harder part was having so much to tell her and having to wait until the proposal was over!"
       - type: photos
         items:
           - src: /images/stories/ok3-2035.webp
             alt: Ryan and Maddy kissing in the beach grass on the dunes
           - src: /images/stories/ok3-1798.webp
             alt: Maddy’s hand with the engagement ring, the couple behind it
-  - title: The ring fit perfectly
-    id: ring
+  - id: ring
+    title: "The ring"
     blocks:
       - type: text
-        text: Maddy had sent Ryan examples of rings she liked and had tried on a few styles. He made the final choice.
+        text: "As soon as the ring was out, Maddy kept looking at it and commenting on how pretty it was. Ryan was just glad it fit."
       - type: text
-        text: Afterward, she kept looking at the ring and telling him how beautiful it was. It fit perfectly, which came as a relief to Ryan, too.
+        text: "Maddy had sent Ryan a few rings to look at and had even tried some on, but Ryan picked this one out without Maddy’s help. Even with the ring on, it still hadn’t quite hit Maddy that they were engaged."
       - type: photos
         items:
           - src: /images/stories/ok3-1520.webp
             alt: Close-up of the ring on Maddy’s hand held by Ryan
       - type: text
-        text: Thinking about a beach proposal of your own? See our [beach proposal ideas](/blog/marriage-proposal-on-the-beach/).
-  - title: A call to her parents, then a celebration with friends
-    id: after
-    blocks:
-      - type: text
-        text: Ryan thought Maddy’s first call would be to her parents. They had known he was planning to propose, and he imagined they were waiting to hear how it had gone.
-      - type: text
-        text: Their friends were arriving the next day to celebrate the engagement.
+        text: "Congrats, Ryan and Maddy! Hope you had an amazing time celebrating with family and friends."
       - type: photos
         items:
           - src: /images/stories/ok3-1903.webp
             alt: Ryan and Maddy sitting together on the sand in sunglasses
-  - title: Planning a beach proposal in Asbury Park?
-    id: planning
+  - id: planning
+    title: "Planning a Beach Proposal in Asbury Park?"
     blocks:
       - type: text
-        text: Tell us your date and what you have in mind through our [booking form](#plan). We’ll help you choose a spot, work out the plan, and photograph the proposal.
+        text: "Asbury Park is a great place for a [beach proposal](/blog/marriage-proposal-on-the-beach/), especially for couples looking for a quiet spot by the water like Ryan and Maddy. The team can help pick a spot, work out the details, and photograph the moment."
+      - type: text
+        text: "Tell us about your plans and the date you have in mind through our [booking form](#plan), and we’ll help you get started."
 photos:
   - src: /images/stories/ok3-1124-redakt.webp
     alt: Maddy holding Ryan’s shoulders while he is still on one knee
@@ -105,11 +97,10 @@ photos:
     alt: Ryan and Maddy kissing on the beach
   - src: /images/stories/ok3-1266-redakt.webp
     alt: Ryan giving two thumbs up while Maddy covers her mouth in surprise
-note: '[[Ready except the proposal date, the season and the package. The owner is sending a new text.]]'
 seo:
   title: Ryan & Maddy’s Asbury Park Beach Proposal | proposal.photo
   description: Ryan proposed to Maddy on their ninth anniversary at a quiet beach in Asbury Park. Read how they met and how family helped keep the surprise.
 consent: true
 featured: false
-draft: true
+draft: false
 ---

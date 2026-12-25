@@ -33,9 +33,9 @@ const HUBS = new Set(
 export const hasHub = (slug: string) => HUBS.has(slug);
 /** Area link: its page, or the all-locations list filtered to it (never a 404). */
 export const areaHref = (slug: string) => (HUBS.has(slug) ? areaUrl(slug) : `/locations/?area=${slug}#spots`);
-/** Spot link: its own page, else its area page; null when neither exists (the card is shown without a link). */
+/** Spot link: its own page; null when it has none (the card is shown without a link, owner 2026-12-25). */
 export const spotHref = (s: Spot): string | null =>
-  s.data.page ? spotUrl(s) : HUBS.has(s.data.area.id) ? areaUrl(s.data.area.id) : null;
+  s.data.page ? spotUrl(s) : null;
 export const storyUrl = (s: Story) => `/stories/${s.id}/`;
 export const postUrl = (p: Post) => `/blog/${p.id}/`;
 export const authorUrl = (slug: string) => `/blog/authors/${slug}/`;

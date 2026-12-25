@@ -32,7 +32,7 @@
     "by_idea": "By idea",
     "help": {
       "title": "Need help picking a spot?",
-      "text": "Tell us your date and what you have in mind. We’ll suggest 2–3 places for free.",
+      "text": "Tell us your date and what you have in mind. We’ll recommend a spot for free.",
       "button": "Find a proposal spot"
     }
   },
@@ -81,7 +81,7 @@
       {
         "when": "Next",
         "title": "Start with a free mini-plan.",
-        "text": "We suggest 2–3 places for your date and help you choose a time."
+        "text": "Already have a place? We choose the best time for it. If not, we recommend one that fits your date."
       },
       {
         "when": "When you’re ready",

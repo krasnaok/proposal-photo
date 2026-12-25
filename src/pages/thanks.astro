@@ -91,7 +91,6 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
         </div>
         {fixed.map((f) => <div class="slot"><ArticleCard post={f.post} meta={f.label} /></div>)}
       </div>
-      {articles.note && <p class="note" set:html={rich(articles.note)} />}
     </section>
   )}
 

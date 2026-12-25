@@ -1,6 +1,7 @@
 // Helpers for the stories pages (files starting with "_" are not routes).
 import { getStories, getSpots, getAreas, spotHref, type Story, type Spot } from '../../lib/content';
 import { rich } from '../../lib/data';
+import { isHiddenHref } from '../../lib/launch.mjs';
 import { isPortrait } from '../../lib/images';
 import type { Image } from '../../content/schemas/common';
 import page from '../../content/pages/stories.json';
@@ -11,9 +12,9 @@ export type Filter = (typeof page.filters)[number];
 /** Text without [[ ]] markers (meta tags, alt, JSON-LD). */
 export const plain = (s: string) => s.replace(/\[\[(.+?)\]\]/g, '$1');
 
-/** rich() + inline links written as [text](/url). Use with set:html. */
+/** rich() + inline links written as [text](/url). A link into a section hidden on the live site stays as text. Use with set:html. */
 export const md = (s: string) =>
-  rich(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t: string, href: string) => `<a href="${href}"${href === '#plan' ? ' data-plan' : ''}>${t}</a>`);
+  rich(s).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t: string, href: string) => isHiddenHref(href) ? t : `<a href="${href}"${href === '#plan' ? ' data-plan' : ''}>${t}</a>`);
 
 /** Stories plus their spot/area lookups. */
 export async function loadStories() {

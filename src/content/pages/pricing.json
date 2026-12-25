@@ -31,7 +31,7 @@
     "items": [
       {
         "title": "Help choosing the spot and time",
-        "text": "We suggest 2–3 places that fit your story, with the best hour for each."
+        "text": "Have a place in mind? We find the best hour for it. If not, we recommend one that fits your story."
       },
       {
         "title": "A cover story",
@@ -85,6 +85,10 @@
         "a": "You sign the contract, and that holds your date. No deposit: you pay after the shoot. We ask for a deposit in two cases only: the shoot is less than 24 hours away, or you move your date."
       },
       {
+        "q": "Who will photograph us?",
+        "a": "Eugene or one of our photographers. We tell you who it will be before the day."
+      },
+      {
         "q": "What isn’t included?",
         "a": "Permit fees, if your spot needs one, travel outside New York City, decor and setups, and tickets for spots that need them, including your photographer’s. We apply for the permit for you."
       },
@@ -104,7 +108,7 @@
   },
   "cta": {
     "title": "Need help picking a spot?",
-    "text": "Tell us your date and what you have in mind. We’ll suggest 2–3 places for free.",
+    "text": "Tell us your date and what you have in mind. We’ll recommend a spot for free.",
     "button": "Find a proposal spot"
   }
 }

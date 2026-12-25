@@ -23,8 +23,7 @@
         "To answer your request and plan your proposal with you.",
         "To text, call or email you about your request. Shh. Your secret is safe with us.",
         "To send your photos and video after the session.",
-        "To understand which pages help people and improve the site.",
-        "To measure our ads, so we know which ones bring requests."
+        "To understand which pages help people and improve the site."
       ] },
       { "p": "We do not sell your personal information." }
     ] },
@@ -36,15 +35,16 @@
       { "ul": [
         "Cloudflare, which hosts this site and stores your request;",
         "our own client system, where we keep your request and booking;",
-        "Telegram, which notifies our team about new requests, and our email service;",
+        "the email and messaging services that bring your request to our team;",
         "Pic-Time, which hosts your photo gallery;",
-        "analytics and advertising tools, such as Google and Meta;",
+        "Google Analytics, which counts visits and requests without your name, phone or email;",
+        "the service where you sign your contract;",
         "the photographer or planner assigned to your session."
       ] },
-      { "p": "We may also share information if the law requires it. [[Contract signing service; which ads you run, if any]]" }
+      { "p": "We may also share information if the law requires it." }
     ] },
     { "id": "cookies", "title": "Cookies", "blocks": [
-      { "p": "We use cookies to keep the site working, to count visits and to measure our ads. You can block or delete cookies in your browser settings. The site will still work, but some measurements will not." }
+      { "p": "We use cookies to keep the site working and to count visits. You can block or delete cookies in your browser settings. The site will still work, but some measurements will not." }
     ] },
     { "id": "keep", "title": "How long we keep it", "blocks": [
       { "p": "We keep request details for as long as we need them to plan and deliver your session, and for our business records after that. We don’t set a fixed deletion date. You can ask us to delete your information sooner (see Your choices)." }

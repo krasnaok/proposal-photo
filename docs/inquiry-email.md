@@ -1,13 +1,13 @@
 # Email to the client right after a request (draft)
 
 Not built yet: waits for the CRM (owner 2026-12-24). Owner's notes 2026-12-25:
-- Sender name: not "Kaple Photo"; the owner suggests something like "PP Manager". Final name to confirm.
+- Sender name: not "Kaple Photo"; the owner suggested something like "PP Manager". Using "Eugene, PP Studio" (Claude's suggestion, the owner did not object).
 - No promise of 2–3 ideas: we answer the client's own request, discuss the details, then sign the contract.
-- Signed by Eugene with a title (creative director or owner, to confirm).
+- Signed "Eugene, Founder" (owner).
 - No words "proposal" or "engagement" (the partner may see the phone).
 - The owner should be able to edit the text in the admin.
 
-**From:** [[sender name]]
+**From:** Eugene, PP Studio
 **Subject:** We got your request
 
 Hi {first_name},
@@ -24,4 +24,4 @@ Can't wait? Call or text 347 357 8018.
 
 Talk soon,
 Eugene
-[[title]]
+Founder

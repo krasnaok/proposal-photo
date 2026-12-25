@@ -3,7 +3,7 @@ name: DUMBO waterfront
 page: true
 area: brooklyn
 cover:
-  src: /images/locations/романтическое-предложение-у-бруклинского-моста.webp
+  src: /images/locations/dumbo-brooklyn-bridge-proposal.webp
   alt: Proposal by the Brooklyn Bridge with red roses on the pier
   position: 50% 25%
 cover_note: '[[Draft: more of our own photos from this spot needed]]'

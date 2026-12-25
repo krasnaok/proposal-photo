@@ -113,8 +113,12 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 ## 7. Decision log
 Newest first. One line: date — decision — why.
 - 2026-12-14 — Gapstow Bridge and Bethesda Terrace laid out like Bow Bridge (owner): sample gallery photos (vertical and horizontal) with a yellow note, 4 Spots placeholders. Bethesda keeps no rain block, it is the covered backup itself.
+- 2026-12-25 — Spot ideas (owner): we do not promise "2–3 places" to everyone. The client brings a place or picks one on the site; if they ask, we recommend one. Applied to all pages and the form.
+- 2026-12-25 — Every area with spot pages has its own hub now (`hub: true`), so breadcrumbs no longer lead to a 404. Spots without a page (`page: false`) are cards without a link (`spotHref` returns null). On the live site, story links into hidden sections become plain text.
+- 2026-12-25 — Phone hero shows one photo (250 px high) so the title is on the first screen (owner). Reviews stay below pricing until the lead data says otherwise.
+- 2026-12-25 — Privacy: no ads are running (owner), so ads are not mentioned; add them back before starting any. Request copies go through "email and messaging services" (Telegram bot, if it stays on).
 - 2026-12-25 — Rain (owner): rain is not a reason to move a proposal; we shoot in it with umbrellas, a covered place is only a plan B. Free date change only when a storm makes it unsafe. Spot pages say this instead of naming a backup we have not checked. Observation decks and Citi Field still need their own answer.
-- 2026-12-25 — Changes by the client (owner): cancel free 5 days ahead, a fee within 24 hours (amount open); one free move with 2 days' notice, with a deposit when the date moves. Phone video can be added on the day, a videographer with an edited film at least 2 days ahead.
+- 2026-12-25 — Changes by the client (owner): cancel free 5 days ahead, later the fee is 50% of the package; one free move with 2 days' notice, with a 50% deposit when the date moves, not returned if they cancel after that. Phone video can be added on the day, a videographer with an edited film at least 2 days ahead.
 - 2026-12-25 — Finding each other (owner): the place is agreed in advance, the client sends a Google Maps pin, the photographer comes early and can text or share location. We do not promise a photo of the spot.
 - 2026-12-25 — GA lead event is `generate_lead` with only the form name (`plan` / `spot`), sent by `trackLead()` in `src/lib/lead-form.ts`; it replaces the unused `lead_submit`. GA runs on the live site only.
 - 2026-12-25 — Seasonal posts: `home_months` in the post (also in the admin) sets when it may be on the home page. Decided at build time, so the live site needs the daily rebuild (TODO, Next).

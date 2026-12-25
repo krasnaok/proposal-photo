@@ -1,6 +1,7 @@
 ---
 // /stories/<slug>/ — a couple's story (handoff static/story.html): hero, interview sections,
 // "All photos" gallery (docs/article-photo-rules.md), More stories. Copy: story file + pages/stories.json.
+import { isHiddenHref } from '../../lib/launch.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Photo from '../../components/Photo.astro';
@@ -19,6 +20,7 @@ export async function getStaticPaths() {
   return stories.map((s) => ({ params: { slug: s.id }, props: { id: s.id } }));
 }
 
+/** Live site before /locations/ opens: no links to spot guides. */
 const { stories, placeOf, spotOf, spotHref } = await loadStories();
 const story = stories.find((s) => s.id === Astro.props.id) as Story;
 const d = story.data;
@@ -79,7 +81,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
           <div class="meta">
             {d.meta && <span class="muted" set:html={md(d.meta)} />}
             <span class="meta-links">
-              {(spot || d.place.href) && <a href={card.href}>{card.link}</a>}
+              {(spot || d.place.href) && !isHiddenHref(card.href) && <a href={card.href}>{card.link}</a>}
               {rows.length > 0 && <a href="#gallery">{fill(t.see_all, { count })}</a>}
             </span>
           </div>
@@ -99,7 +101,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
       </aside>
 
       <div class="prose">
-        {d.lede && <p class="lede" set:html={rich(d.lede)} />}
+        {d.lede && <p class="lede" set:html={md(d.lede)} />}
 
         {sections.map((s) => (
           <>
@@ -118,7 +120,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
                   {b.who && <p class="q-who" set:html={rich(b.who)} />}
                 </blockquote>
               );
-              if (b.type === 'place') return (
+              if (b.type === 'place') return isHiddenHref(card.href) ? null : (
                 <a href={card.href} class="place">
                   <Photo img={card.image} alt="" sizes="120px" />
                   <span>

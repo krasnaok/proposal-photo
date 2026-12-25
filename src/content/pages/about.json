@@ -35,7 +35,7 @@
     "title": "How we work",
     "items": [
       { "title": "There before you arrive", "text": "Your photographer is in position before you walk up, dressed like any other visitor with a camera." },
-      { "title": "Help choosing the spot", "text": "Not sure where yet? Tell us your date and what you both love, and we’ll send 2–3 spots that fit, free." },
+      { "title": "Help choosing the spot", "text": "Not sure where yet? Tell us your date and what you both love, and we’ll recommend a spot that fits, free." },
       { "title": "Help with posing", "text": "After the yes we tell you where to stand, where to look and how to move, and help you choose what to wear for the spot." },
       { "title": "Photos in 5 days", "text": "Your edited gallery arrives in 5 days. Need it sooner? We can deliver within 24 hours for $100, and it’s included in Best Value." }
     ]
@@ -53,7 +53,7 @@
   },
   "cta": {
     "title": "Need help picking a spot?",
-    "text": "Tell us your date and what you have in mind. We’ll suggest 2–3 places for free.",
+    "text": "Tell us your date and what you have in mind. We’ll recommend a spot for free.",
     "button": "Find a proposal spot"
   }
 }

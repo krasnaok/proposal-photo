@@ -20,10 +20,10 @@
     ] },
     { "id": "changes", "title": "Rescheduling and weather", "blocks": [
       { "p": "We shoot in the rain. If the weather makes the plan unsafe or impossible, we’ll help you move to a covered spot or a new date at no extra cost." },
-      { "p": "You can move your session to another date once for free if you tell us at least 2 days before it. When you move the date, we ask for a deposit to hold the new one. [[Deposit amount, and whether it is returned if you cancel later]]" }
+      { "p": "You can move your session to another date once for free if you tell us at least 2 days before it. When you move the date, we ask for a deposit of 50% of your package price to hold the new one. It counts toward your final payment. If you cancel after moving the date, the deposit is not returned." }
     ] },
     { "id": "cancel", "title": "Cancellations", "blocks": [
-      { "p": "You can cancel for free if you tell us at least 5 days before your session. If you cancel less than 24 hours before it, a cancellation fee applies. [[Fee amount, and what applies between 5 days and 24 hours]]" },
+      { "p": "You can cancel for free if you tell us at least 5 days before your session. If you cancel later than that, the cancellation fee is 50% of your package price." },
       { "p": "If we have to cancel for reasons on our side, we will offer a new date or a full refund of what you paid." }
     ] },
     { "id": "day", "title": "On the day", "blocks": [
