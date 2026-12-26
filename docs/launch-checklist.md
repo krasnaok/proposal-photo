@@ -35,21 +35,30 @@ Fallback: Claude can hide the team photo or the portraits for launch and bring t
 - [x] Telegram copy of requests in production (tested 2026-11-29)
 
 ## 4. Domain, together (Namecheap → Cloudflare)
-- [ ] Add proposal.photo to Cloudflare; copy every DNS record, including mail (MX, SPF, DKIM) and both Google verification records
+- [ ] Owner: full copy of the old site from cPanel ([steps](how-to-backup.md))
+- [ ] Add proposal.photo to Cloudflare (free plan). Copy **every** DNS record from Namecheap, compare with the full list there. Seen from outside on 2026-12-26: A `68.65.122.210` (site, mail, webmail, smtp, ftp, autodiscover, autoconfig, cpanel); MX `1 smtp.google.com`, `5 mx1`, `10 mx2`, `20 mx3-hosting.jellyfish.systems`; SPF; DKIM `default._domainkey`; two `google-site-verification`
+- [ ] Mail hosts stay "DNS only" (gray cloud), or mail breaks
 - [ ] Owner changes the nameservers at Namecheap. The old site keeps working at this point
 - [ ] Email Service in Cloudflare, `INQUIRY_TO` and `INQUIRY_FROM`, owner confirms the mailbox. Optional: Telegram works without it
+- [ ] Settings: Always Use HTTPS on; Email Address Obfuscation **off**; AI crawlers allowed (owner's decision), then check that the live robots.txt has no added blocks
 
-## 5. Launch day
-- [ ] Owner's explicit "yes"
-- [ ] Pull request `draft` → `main`, live build passes
-- [ ] Connect the domain to the new site; https and `www` lead to one address
-- [ ] Live site is open to Google, the draft stays closed
-- [ ] Owner sends one request from a phone; check the database, Telegram and GA4, then delete the test
-- [ ] Owner looks through the site on their iPhone, and on an Android if possible
-- [ ] GA4: mark `generate_lead` as a key event, unmark `first_visit` and `scroll`
-- [ ] Google Search Console and Bing: submit the sitemap
+## 5. Launch day, in order
+1. [ ] Owner's explicit "yes"
+2. [ ] `bash scripts/backup.sh`; write down the old DNS values
+3. [ ] Pull request `draft` → `main`, live build passes
+4. [ ] Connect the domain to the Worker (Custom Domain, replaces the old A record). `www`: proxied A `192.0.2.0` + Redirect Rule `http*://www.*` → `https://${2}`, 301, keep the query string
+5. [ ] http, https and www all end at `https://proposal.photo/`; live pages have no noindex; robots.txt is open; workers.dev stays closed
+6. [ ] All old addresses from `public/_redirects` on the real domain: 301, then 200
+7. [ ] Owner sends one request from a phone; check the database, Telegram and GA4, then delete the test. A letter to and from any @proposal.photo mailbox
+8. [ ] Owner looks through the site on their iPhone (Safari was not tested), and on an Android if possible
+9. [ ] Rich Results Test: home, pricing, one post, the story. Link previews in iMessage, WhatsApp, Telegram
+10. [ ] GA4: mark `generate_lead` as a key event, unmark `first_visit` and `scroll`
+11. [ ] Search Console: submit `https://proposal.photo/sitemap-index.xml`, remove the old one, Request indexing for home, pricing, portfolio, the hiring guide, the Central Park post. Bing Webmaster Tools: the same sitemap
+12. [ ] Daily rebuild ([steps](how-to-daily-rebuild.md))
 
-Rollback: point the domain back to the old hosting. Keep the old hosting for a month after launch if possible: it may end around January 19, 2027 (owner, to be checked). Mail on @proposal.photo may live on the same hosting.
+Rollback: Cloudflare → proposal-photo → Deployments → Rollback for a bad build; the old A record back for a bad move. Keep the old hosting for a month after launch if possible: it may end around January 19, 2027 (owner, to be checked). Mail on @proposal.photo may live on the same hosting.
+
+First week: days 1, 3 and 7 look at Search Console → Pages and clicks. Some movement for a few weeks is normal; don't change titles or addresses then. Act at once only on 404s, noindex or a wrong canonical. Baseline: home 55 clicks and 9,639 impressions in the last 90 days, average position 29.
 
 ## 6. After launch, not blocking
 - [ ] Manager's tasks: review photos, DUMBO photo and alts ([list](manager-tasks.md))

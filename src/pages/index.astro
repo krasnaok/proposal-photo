@@ -248,7 +248,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   .video { position: relative; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--white); }
   .video :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-card); }
   .play { position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px 12px 12px; background: var(--white); color: var(--pine); border-radius: var(--r-btn); font-size: 17px; font-weight: 600; }
-  .play-dot { width: 32px; height: 32px; border-radius: 50%; background: var(--pine); display: inline-flex; align-items: center; justify-content: center; }
+  .play-dot { color: var(--white); width: 32px; height: 32px; border-radius: 50%; background: var(--pine); display: inline-flex; align-items: center; justify-content: center; }
   .side { text-decoration: none; display: flex; flex-direction: column; gap: 12px; font-size: var(--body); font-weight: 600; }
   .side :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
 
@@ -305,6 +305,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     .areas { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: 200px; }
     .areas :global(.t-big) { grid-column: 1 / -1; grid-row: auto; min-height: 320px; }
     .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .idea:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .sec { padding-top: 80px; padding-bottom: 80px; }
   }
   /* Phone */

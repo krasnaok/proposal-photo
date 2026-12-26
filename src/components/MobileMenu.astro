@@ -50,7 +50,7 @@ const instagram = settings.socials.find((s) => s.icon === 'instagram');
   .areas { padding: 24px 20px 0; }
   .areas-title { margin: 0 0 10px; font-size: 15px; font-weight: 600; color: var(--lg); }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .chips a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--border-on-dark); border-radius: var(--r-pill); color: var(--white); text-decoration: none; font-size: 15px; }
+  .chips a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1px solid var(--border-on-dark); border-radius: var(--r-pill); color: var(--white); text-decoration: none; font-size: 15px; }
   .bottom { margin-top: auto; padding: 28px 20px 24px; }
   .plan { width: 100%; height: 56px; border: 0; border-radius: var(--r-btn); background: var(--white); color: var(--pine); font: 600 18px/1 var(--sans); cursor: pointer; }
   .secret { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--lg); }
@@ -71,7 +71,15 @@ const instagram = settings.socials.find((s) => s.icon === 'instagram');
   openBtn?.addEventListener('click', () => setOpen(true));
   menu.querySelectorAll('[data-menu-close]').forEach((b) => b.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !menu.hidden) setOpen(false);
+    if (menu.hidden) return;
+    if (e.key === 'Escape') setOpen(false);
+    if (e.key === 'Tab') {
+      // keep focus inside the open menu
+      const items = [...menu.querySelectorAll<HTMLElement>('a[href], button')].filter((el) => el.offsetParent !== null);
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
   });
   // Close when resized to desktop
   matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && !menu.hidden && setOpen(false));

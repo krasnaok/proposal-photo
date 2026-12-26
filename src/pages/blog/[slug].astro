@@ -87,7 +87,7 @@ const schema = [
             </p>
           </div>
         </div>
-        <div class="ph2i"><Photo img={d.cover} eager sizes="(min-width: 1024px) 500px, 100vw" /></div>
+        <div class="ph2i"><Photo img={d.cover} eager sizes="(min-width: 1024px) 660px, (min-width: 768px) 50vw, 100vw" /></div>
       </header>
     </div></div>
 
@@ -222,9 +222,9 @@ const schema = [
   .sgrid :global(h3) { font-size: 24px; }
 
   @media (max-width: 1023px) {
-    .ph2 { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .ph2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; min-height: 0; }
     .ph2i { min-height: 0; aspect-ratio: 4 / 5; }
-    .ph2p { padding: 28px 24px; }
+    .ph2p { padding: 16px 0 8px; }
     .art { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .prose.no-toc { grid-column: 1; }
     .toc { display: none; }
@@ -233,6 +233,7 @@ const schema = [
   }
   @media (max-width: 767px) {
     .phb { padding-top: 20px; }
+    .ph2 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
     .ph2p { padding: 24px 0 8px; }
     .ph2i { aspect-ratio: 1 / 1; }
     .art { padding-top: 28px; padding-bottom: 56px; }

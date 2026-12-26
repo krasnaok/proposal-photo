@@ -86,13 +86,13 @@ const people = photographers.map((p) => personSchema({
   </section>
 
   <!-- Photographers -->
-  <section id="team" class="container band">
+  <section id="team" class:list={['container', 'band', { few: photographers.length <= 2 }]}>
     <div class="row-head"><h2 class="h2">{team.title}</h2><p class="muted row-lead">{team.lead}</p></div>
     <div class="team">
       {photographers.map((p) => (
         <article class="tm" id={p.id}>
           {p.data.portrait
-            ? <Photo img={p.data.portrait} sizes="(min-width: 1024px) 282px, 50vw" class="tm-img" />
+            ? <Photo img={p.data.portrait} sizes="(min-width: 1024px) 370px, 50vw" class="tm-img" />
             : <div class="tm-img ph-box"><span set:html={rich(team.portrait_note)} /></div>}
           <h3 class="tm-name" set:html={rich(p.data.name)} />
           <p class="muted tm-role" set:html={rich(p.data.role + shootsIn(p.data.areas))} />
@@ -159,6 +159,10 @@ const people = photographers.map((p) => personSchema({
   .who-text { line-height: 1.7; }
   .facts { margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 16px 0; }
   .fact { padding-right: 28px; margin-right: 28px; border-right: 1px solid var(--line); }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .facts { flex-wrap: nowrap; }
+    .fact { padding-right: 18px; margin-right: 18px; }
+  }
   .fact:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
   .fact dt { font-size: 15px; color: var(--mut); }
   .fact dd { margin: 4px 0 0; font-weight: 600; }
@@ -188,6 +192,12 @@ const people = photographers.map((p) => personSchema({
   .c-note { font-size: 15px; color: var(--mut); }
   .band-last .ctas { margin-top: 32px; }
   .band-last .ctas p { font-size: 17px; }
+  /* One or two people: heading on the left, bigger cards on the right, like "Who we are" */
+  @media (min-width: 1024px) {
+    .few { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
+    .few .row-head { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
+    .few .team { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 1023px) {
     .hero-grid, .two, .contact { grid-template-columns: minmax(0, 1fr); }
     .hero-photo { max-height: none; aspect-ratio: 16 / 10; }

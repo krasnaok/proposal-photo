@@ -123,17 +123,18 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   .qz-overlay { position: fixed; inset: 0; z-index: 100; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 48px 16px; overflow-y: auto; }
   .qz-overlay[hidden] { display: none; }
   .qz-card { width: 100%; max-width: 480px; background: var(--white); color: var(--ink); border-radius: var(--r-band); padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-modal); font-size: var(--body); }
-  .qz-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .qz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .spot-line { overflow-wrap: anywhere; }
   .qz-head h2 { font-size: 32px; line-height: 1.15; }
   .qz-meta { display: inline-flex; align-items: center; gap: 12px; }
   .qz-step { font-size: var(--small); color: var(--mut); white-space: nowrap; }
-  .qz-close { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink); }
+  .qz-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink); }
   .qz-bar { height: 3px; background: var(--mist); border-radius: 3px; }
   .qz-progress { height: 3px; border-radius: 3px; background: var(--brass); transition: width 200ms; }
-  .qz-package { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--small); background: var(--mist); border-radius: 8px; padding: 10px 14px; }
+  .qz-package { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--small); background: var(--mist); border-radius: 8px; padding: 4px 10px 4px 14px; }
   .qz-package[hidden] { display: none; }
   .qz-package strong { font-weight: 600; }
-  .qz-package button { margin-left: auto; padding: 0; border: 0; background: none; cursor: pointer; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .qz-package button { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
   fieldset[hidden], .know[hidden], .other[hidden], .err[hidden] { display: none; }
   .q { padding: 0; font-size: var(--body); font-weight: 600; margin-bottom: 16px; }
@@ -151,7 +152,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   .field input, .field textarea { border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 17px; font-weight: 400; min-height: var(--input-h); }
   .field textarea { resize: vertical; }
   .field input[aria-invalid='true'] { border-color: var(--error); }
-  .check { display: flex; align-items: center; gap: 10px; font-size: var(--small); color: var(--mut); }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--small); color: var(--mut); cursor: pointer; }
   .group { display: flex; flex-direction: column; gap: 8px; }
   .group-q { font-size: var(--small); font-weight: 600; }
   .row { display: flex; gap: 8px; }
@@ -166,6 +167,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   .secret { font-size: var(--caption); color: var(--mut); text-align: center; }
   .qz-foot { padding-top: 12px; border-top: 1px solid var(--mist); font-size: var(--small); color: var(--mut); }
   .trap { position: absolute; left: -9999px; }
+  @media (max-height: 500px) { .qz-overlay { padding-block: 8px; } }
   @media (max-width: 767px) {
     .qz-overlay { padding: 0; }
     .qz-card { max-width: none; min-height: 100vh; min-height: 100dvh; border-radius: 0; padding: 20px; }
@@ -212,8 +214,8 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     progress.style.width = `${(n / 4) * 100}%`;
     if (n === 2) {
       const line = form.querySelector<HTMLElement>('.spot-line')!;
-      const s = field('spot').value;
-      line.textContent = intent === 'know' && s && s !== OTHER ? line.dataset.known!.replace('{spot}', s) : line.dataset.help!;
+      const s = field('spot').value === OTHER ? field('spot_other').value.trim() : field('spot').value;
+      line.textContent = intent === 'know' && s ? line.dataset.known!.replace('{spot}', s) : line.dataset.help!;
     }
     save();
     form.querySelector<HTMLElement>(`[data-step="${n}"] button, [data-step="${n}"] input`)?.focus({ preventScroll: true });
@@ -346,7 +348,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     if (e.key === 'Escape') close();
     if (e.key === 'Tab') {
       // keep focus inside the modal
-      const items = [...overlay.querySelectorAll<HTMLElement>('button, input, textarea, a[href]')].filter((el) => el.offsetParent !== null);
+      const items = [...overlay.querySelectorAll<HTMLElement>('button, input, textarea, a[href]')].filter((el) => el.offsetParent !== null && el.tabIndex >= 0 && !(el as HTMLButtonElement).disabled);
       const first = items[0], last = items[items.length - 1];
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }

@@ -60,7 +60,7 @@ const { errors, contact } = formText;
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--brass); box-shadow: var(--ring-brass); }
   [aria-invalid='true'] { border-color: var(--error); }
   .err { font-size: 14px; font-weight: 400; color: var(--error); }
-  .check { display: flex; align-items: center; gap: 10px; font-weight: 400; color: var(--mut); }
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 400; color: var(--mut); cursor: pointer; }
   .check input { width: 18px; min-height: 0; height: 18px; padding: 0; flex: none; }
   .promise { font-size: 15px; color: var(--mut); }
   .hint { font: 400 15px/1.4 var(--sans); min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }

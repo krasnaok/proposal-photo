@@ -14,8 +14,8 @@ const { label = 'Plan my proposal' } = Astro.props;
 </div>
 
 <style>
-  .mbar { display: none; position: sticky; bottom: 0; z-index: 3; gap: 8px; padding: 10px 16px; background: var(--white); border-top: 1px solid var(--line); }
-  .main { flex: 1; min-width: 0; padding-inline: 8px; white-space: nowrap; }
+  .mbar { display: none; flex-wrap: wrap; position: sticky; bottom: 0; z-index: 3; gap: 8px; padding: 10px 16px; background: var(--white); border-top: 1px solid var(--line); }
+  .main { flex: 1; min-width: min-content; padding-inline: 8px; white-space: nowrap; }
   .side { flex: none; padding-inline: 14px; white-space: nowrap; }
   .icon { flex: none; width: 52px; padding-inline: 0; display: inline-flex; align-items: center; justify-content: center; }
   @media (max-width: 767px) { .mbar { display: flex; } }

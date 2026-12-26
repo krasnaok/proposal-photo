@@ -112,6 +112,11 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-26 — Night pass before launch (owner asked for everything: SEO, buyer's eyes, phone and tablet, design, motion, security, backups). Texts that contradicted the owner's rules were corrected on the site; Terms were not touched, the owner is agreeing them.
+- 2026-12-26 — /thanks/ repeats the safe time the client typed ("We'll call you at the time you chose: …") instead of "within a few minutes": the partner may be next to them.
+- 2026-12-26 — "Keep reading" under a post: 3 posts chosen by topic (`related` in the post), not the newest (SEO chat).
+- 2026-12-26 — Form protection: 5 requests a minute from one address (`ratelimits` in `wrangler.jsonc`), on top of the hidden field and the 3-second rule. Pages send a Content-Security-Policy (base-uri, object-src, frame-ancestors), Permissions-Policy, and HSTS on live. The admin script has an integrity hash: update both when the version changes.
+- 2026-12-26 — Backups: `scripts/backup.sh` ([guide](how-to-backup.md)). `private/` had no copy anywhere before; Time Machine is not set up on the Mac mini.
 - 2026-12-26 — Photographers' cards and alts show the first name only; the surname goes only into the photo's file name (owner). Portraits are cropped to the chest, 4:5.
 - 2026-12-25 — Service area (owner: NY, NJ and CT): said once on the home page (new FAQ), in the hero line and in the business markup. New Jersey: open its area page early (38 shoots in the catalog). Connecticut: no page until there are shoots and places there.
 - 2026-12-25 — Articles (owner OK): first rewrite the old ones Google already shows, new topics after. Same address, new text, the owner reads each one before launch. First: "How to Find and Hire a Proposal Photographer in NYC".

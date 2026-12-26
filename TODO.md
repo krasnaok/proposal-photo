@@ -41,7 +41,7 @@ _Updated 2026-12-26._
 1. [ ] Bing (ChatGPT and Copilot search use Bing; ChatGPT is already our #2 search source). Owner thinks the site may already be in Bing Webmaster Tools — check first:
    - [ ] Bing Webmaster Tools: site present and verified (else "Import from Google Search Console"); sitemap submitted; look at Bing queries and index errors
    - [ ] Bing Places: import the Google Business Profile (address, hours, photos, reviews)
-   - [ ] At launch: Cloudflare Crawler Hints (IndexNow) on, so new pages reach Bing in hours
+   - [ ] Later: a small IndexNow ping after each publish, so new pages reach Bing in hours (Cloudflare Crawler Hints does not cover our setup: SEO check 2026-12-26)
    - [ ] After launch: submit the new sitemap in Bing, check the old-URL redirects there
 2. [ ] Google reviews campaign: past clients from the content DB (35 reviews now, competitors 114–500+)
 3. [ ] Google Business Profile: categories, services with prices, photos, weekly posts

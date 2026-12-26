@@ -46,7 +46,7 @@ const sections: { id: string; title: string; toc?: string; blocks: StoryBlock[] 
     ? [{ id: 'interview', title: '', blocks: d.interview.map((i) => ({ type: 'qa' as const, ...i })) }]
     : [];
 const rows = galleryRows(d.photos);
-const count = String(d.photos.length);
+const count = String(rows.flat().length); // the photos really shown
 const toc = [
   ...sections.filter((s) => s.title).map((s) => ({ id: s.id, label: plain(s.toc ?? s.title) })),
   ...(rows.length ? [{ id: 'gallery', label: t.gallery_title }] : []),
@@ -97,7 +97,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
             <ol>{toc.map((i) => <li><a href={`#${i.id}`}>{i.label}</a></li>)}</ol>
           </>
         )}
-        {d.photos.length > 0 && <p class="toc-count">{fill(t.photos_count, { count })}</p>}
+        {rows.length > 0 && <p class="toc-count">{fill(t.photos_count, { count })}</p>}
       </aside>
 
       <div class="prose">
@@ -199,7 +199,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
   .note { padding-top: 16px; font-size: 14px; }
 
   /* Hero */
-  .hero { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; background: var(--mist); border-block: 1px solid var(--line); }
+  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; background: var(--mist); border-bottom: 1px solid var(--line); }
   @media (min-width: 1024px) {
     .hero.wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
     .hero.wide .hero-text { padding-top: 24px; padding-bottom: 32px; gap: 24px; }

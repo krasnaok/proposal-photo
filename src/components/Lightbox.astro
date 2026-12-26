@@ -27,7 +27,7 @@ const { cta, ideaText = '' } = Astro.props;
   .lb::backdrop { background: transparent; }
   figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-width: calc(100vw - 140px); }
   img { max-width: 100%; max-height: calc(100dvh - 120px); width: auto; height: auto; border-radius: var(--r-btn); }
-  figcaption { font-size: var(--caption); color: var(--lg); text-align: center; }
+  figcaption { padding-inline: 16px; font-size: var(--caption); color: var(--lg); text-align: center; }
   .lb:has(.lb-cta) img { max-height: calc(100dvh - 200px); }
   .lb-close { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; border: 1px solid var(--border-on-dark); border-radius: var(--r-btn); background: rgb(20 19 17 / 0.6); z-index: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.12); cursor: pointer; display: flex; align-items: center; justify-content: center; }

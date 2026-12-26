@@ -9,7 +9,7 @@
   },
   "hero": {
     "title_start": "Thank you",
-    "title_end": "Your request is in.",
+    "title_end": "Your request is in.",
     "lead_email": "We’ll email you at {email} {reply}.",
     "lead_text": "We’ll text you {reply}.",
     "lead_call": "We’ll call you {reply}.",

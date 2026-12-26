@@ -22,7 +22,8 @@ const { items, title, titleClass = 'h2' } = Astro.props;
 
 <style>
   h2 { margin-bottom: 8px; }
-  details { border-bottom: 1px solid var(--line); padding: 18px 0; }
-  summary { font-size: var(--body); font-weight: 600; cursor: pointer; }
-  details p { margin: 10px 0 0; color: var(--mut); }
+  details { border-bottom: 1px solid var(--line); }
+  /* The whole row opens the answer; the second line starts under the text, not under the arrow */
+  summary { padding: 18px 0 18px 1.1em; text-indent: -1.1em; font-size: var(--body); font-weight: 600; cursor: pointer; }
+  details p { margin: -8px 0 18px; color: var(--mut); }
 </style>
