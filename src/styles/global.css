@@ -1,6 +1,11 @@
 /* Base styles shared by every page. Values come from tokens.css only. */
 @import './tokens.css';
 
+/* System fonts stretched to the width of ours: shown for the moment our fonts load, so lines don't
+   re-wrap and the page doesn't jump. Widths measured on our own texts (2026-12-26). */
+@font-face { font-family: 'Newsreader Fallback'; src: local('Georgia'); size-adjust: 95%; ascent-override: 77%; descent-override: 28%; line-gap-override: 0%; }
+@font-face { font-family: 'Schibsted Fallback'; src: local('Arial'); size-adjust: 103.5%; ascent-override: 94%; descent-override: 24%; line-gap-override: 0%; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { scrollbar-gutter: stable; /* no page shift when a modal hides the scrollbar */ -webkit-text-size-adjust: 100%; accent-color: var(--pine); caret-color: var(--pine); scroll-padding-top: 88px; }
 body {

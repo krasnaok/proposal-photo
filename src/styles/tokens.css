@@ -35,8 +35,8 @@
   --card-overlay-height: 65%;
 
   /* Fonts (self-hosted, see BaseLayout) */
-  --serif: 'Newsreader Variable', 'Newsreader', Georgia, serif;
-  --sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+  --serif: 'Newsreader Variable', 'Newsreader', 'Newsreader Fallback', Georgia, serif;
+  --sans: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', 'Schibsted Fallback', system-ui, sans-serif;
 
   /* Type scale */
   --h1-home: clamp(52px, 6.2vw, 90px);
