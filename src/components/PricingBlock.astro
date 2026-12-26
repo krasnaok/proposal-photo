@@ -218,6 +218,16 @@ const tabs = visibleTabs;
 
     panels.forEach((panel) => {
       panel.querySelectorAll<HTMLElement>('[data-pk-tier]').forEach((b) => b.addEventListener('click', () => select(panel, Number(b.dataset.pkTier))));
+      // Keyboard: arrows move between the packages, like in any radio group
+      panel.querySelector('.tiers')?.addEventListener('keydown', (e) => {
+        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[(e as KeyboardEvent).key];
+        if (!step) return;
+        e.preventDefault();
+        const tiers = [...panel.querySelectorAll<HTMLElement>('[data-pk-tier]')];
+        const i = (Number(panel.dataset.sel) + step + tiers.length) % tiers.length;
+        select(panel, i);
+        tiers[i].focus();
+      });
       panel.querySelectorAll<HTMLElement>('[data-pk-card]').forEach((card) => {
         card.addEventListener('click', (e) => {
           const x = (e.target as HTMLElement).closest<HTMLElement>('[data-pk-x]');
