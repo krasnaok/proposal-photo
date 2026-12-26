@@ -70,6 +70,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 
 ### Inquiry form
 Flow: form `#plan` (`src/components/PlanModal.astro`, 4 steps: spot → date → where to reply → optional questions) or the short form on spot pages (`SpotPlanForm.astro`) → `POST /api/inquiry` (Worker) → three independent channels → `/thanks/`.
+Phone: `PhoneField.astro` + `src/lib/phone-field.ts` (country list, check) + `src/lib/phone.ts` (codes and formats, also used by the Worker). `GET /api/country` gives the visitor's country from Cloudflare to preselect the code; nothing is stored. The Worker saves `phone` in international form, plus `phone_typed` and `phone_country` when it isn't a US-style number. A number that doesn't fit its country is questioned once; sent again, it is accepted.
 Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit), `SendError.astro` (message with text, call and email links). Answers of the big form stay in `sessionStorage` (this tab only) until sent. `src/lib/layer-history.ts` makes the phone's Back button close the form, photo viewer or video instead of leaving the page.
 
 | Channel | What | Needs |
@@ -115,6 +116,7 @@ Newest first. One line: date — decision — why.
 - 2026-12-26 — Night pass before launch (owner asked for everything: SEO, buyer's eyes, phone and tablet, design, motion, security, backups). Texts that contradicted the owner's rules were corrected on the site; Terms were not touched, the owner is agreeing them.
 - 2026-12-26 — /thanks/ repeats the safe time the client typed ("We'll call you at the time you chose: …") instead of "within a few minutes": the partner may be next to them.
 - 2026-12-26 — "Keep reading" under a post: 3 posts chosen by topic (`related` in the post), not the newest (SEO chat).
+- 2026-12-26 — Phone numbers from abroad (owner: tourists leave them without the country code): a country code in front of the number in both forms, preselected by where the visitor is. No phone library: a short list of codes and our own rules.
 - 2026-12-26 — Form, step 1 (owner): after "Yes, I have a spot" the visitor types a place or address in one optional field; the list of spots is gone (their spot may not be in it). `form_chip` removed from the spot files. The Worker still understands the old "Somewhere else" value.
 - 2026-12-26 — Home video (owner OK): the cover is a frame of the video itself, and it starts muted.
 - 2026-12-26 — Jessica is on the team (owner): `photographers/jessica.json`, `draft: true` until her portrait is in, so she does not hold the launch.

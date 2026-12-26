@@ -73,7 +73,6 @@
     "title": "Where should we send your plan?",
     "first_name": "First name",
     "phone": "Phone",
-    "phone_placeholder": "e.g. 212 555 0123 or +44 7700 900123",
     "email": "Email",
     "email_placeholder": "For your plan",
     "submit": "Send my request",
@@ -81,10 +80,16 @@
     "privacy_link": "Privacy Policy",
     "email_hint": "Did you mean {email}?"
   },
+  "phone": {
+    "country_label": "Country code",
+    "placeholder": "e.g. 212 555 0123",
+    "placeholder_abroad": "As you dial it at home",
+    "note": "We’ll use {phone}"
+  },
   "back": "Back",
   "errors": {
     "first_name": "Please add your first name so we know how to address you.",
-    "phone": "Please add a phone number. Outside the US, start with your country code (e.g. +44).",
+    "phone": "Please check the number and the country code in front of it.",
     "email": "Please check your email: it should look like name@example.com.",
     "date": "Pick a date, or tick “Not sure yet”.",
     "date_past": "This date has passed. Pick a later one, or tick “Not sure yet”.",

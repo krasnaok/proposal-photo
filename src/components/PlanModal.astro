@@ -13,6 +13,7 @@
 // Sends to /api/inquiry (worker/index.js). On success → /thanks/ (name, email, spot via
 // sessionStorage — never in the URL), analytics event `generate_lead` (no personal data).
 import { formText as t, settings, money, fromPrice, fill } from '../lib/data';
+import PhoneField from './PhoneField.astro';
 import SendError from './SendError.astro';
 
 interface Props { spot?: string }
@@ -62,7 +63,7 @@ const { spot: pageSpot } = Astro.props;
         <legend class="q">{t.step4.title}</legend>
         <label class="field">{t.step4.first_name}<input type="text" name="first_name" autocomplete="given-name" required maxlength="80" aria-describedby="err-first_name" /></label>
         <p class="err" id="err-first_name" data-err="first_name" hidden></p>
-        <label class="field">{t.step4.phone}<input type="tel" name="phone" autocomplete="tel" required maxlength="40" placeholder={t.step4.phone_placeholder} aria-describedby="err-phone" /></label>
+        <PhoneField id="qz-phone" label={t.step4.phone} describedby="err-phone" />
         <p class="err" id="err-phone" data-err="phone" hidden></p>
         <label class="field">{t.step4.email}<input type="email" name="email" autocomplete="email" required maxlength="200" placeholder={t.step4.email_placeholder} aria-describedby="err-email" /></label>
         <p class="err" id="err-email" data-err="email" hidden></p>
@@ -168,6 +169,7 @@ const { spot: pageSpot } = Astro.props;
 
 <script>
   import { backLayer } from '../lib/layer-history';
+  import { phoneField } from '../lib/phone-field';
   import { dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
 
   type Intent = '' | 'know' | 'help';
@@ -228,12 +230,13 @@ const { spot: pageSpot } = Astro.props;
 
   // Answers kept until the request is sent. This tab only: gone when the tab is closed.
   const DRAFT = 'plan-draft';
-  const KEEP = ['intent', 'spot', 'date', 'idea', 'visiting', 'booking_for', 'privacy', 'budget', 'first_name', 'phone', 'email', 'contact_method', 'contact_time', 'package', 'extras'];
+  const KEEP = ['intent', 'spot', 'date', 'idea', 'visiting', 'booking_for', 'privacy', 'budget', 'first_name', 'phone', 'phone_country', 'email', 'contact_method', 'contact_time', 'package', 'extras'];
   type Draft = { step: number; openedAt: number; unsure: boolean; preset: string; presetIdea: string; v: Record<string, string> };
   let preset = '';
   let presetIdea = '';
   let started = false;
   let sent = false;
+  let phone: ReturnType<typeof phoneField>; // made on the first open
 
   function save() {
     if (!started || sent) return;
@@ -261,6 +264,8 @@ const { spot: pageSpot } = Astro.props;
     presetIdea = d?.presetIdea ?? '';
     const v = d?.v ?? {};
     for (const k of ['spot', 'date', 'idea', 'first_name', 'phone', 'email', 'contact_time']) field(k).value = v[k] ?? '';
+    phone = phoneField(form);
+    if (v.phone && v.phone_country) phone.set(v.phone_country);
     for (const k of ['visiting', 'booking_for', 'privacy', 'budget']) setGroup(k, v[k] ?? '');
     setGroup('contact_method', v.contact_method || T.method);
     setUnsure(d?.unsure ?? false);
@@ -372,11 +377,10 @@ const { spot: pageSpot } = Astro.props;
   // Validation messages say what's wrong and how to fix it (SPEC 5)
   function contactChecks(): [string, boolean][] {
     const name = field('first_name').value.trim();
-    const phone = field('phone').value.replace(/[^\d+]/g, '');
     const email = field('email').value.trim();
     return [
       ['first_name', name.length > 0],
-      ['phone', phone.replace(/\D/g, '').length >= 7],
+      ['phone', phone.ok()],
       ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],
     ];
   }

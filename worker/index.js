@@ -24,9 +24,11 @@
 // Locally (`wrangler dev`) emails are not sent: they are printed to the console.
 // Telegram works locally if both values are in .dev.vars.
 
+import { DIAL, countryName, countryOf, toIntl } from '../src/lib/phone.ts';
+
 // Stable field keys (the 4-step form, src/components/PlanModal.astro) — mapped to a CRM later.
 const FIELDS = [
-  'first_name', 'phone', 'email',
+  'first_name', 'phone', 'phone_typed', 'phone_country', 'email',
   'contact_method', 'contact_time',
   'intent', 'spot', 'spot_other', 'date', 'date_unsure', 'idea',
   'visiting', 'booking_for', 'privacy', 'budget', 'package', 'extras',
@@ -44,6 +46,8 @@ export default {
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
       return inquiry(request, env, ctx, url);
     }
+    // The form preselects the phone code of the country the visitor is in. Nothing is stored.
+    if (url.pathname === '/api/country') return json({ country: request.cf?.country ?? '' });
     return env.ASSETS.fetch(request);
   },
 
@@ -93,6 +97,13 @@ async function inquiry(request, env, ctx, url) {
     const values = form.getAll(key).map((v) => v.toString().trim().slice(0, MAX_LEN)).filter(Boolean);
     data[key] = key === 'extras' ? values.join(', ') : (values[0] ?? '');
   }
+  // International form for calls and texts; what the client typed is kept when the country isn't the US
+  const typed = data.phone;
+  const country = DIAL[data.phone_country] ? data.phone_country : 'US';
+  data.phone = toIntl(typed, country) ?? typed;
+  const abroad = data.phone.startsWith('+') && !data.phone.startsWith('+1 ');
+  data.phone_typed = abroad ? typed : '';
+  data.phone_country = abroad ? countryName(countryOf(data.phone, country)) : '';
   const missing = REQUIRED.filter((k) => !data[k]);
   if (missing.length || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
     const message = 'Please fill in your first name, a valid email and phone, then send the form again.';

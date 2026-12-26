@@ -3,12 +3,13 @@
 // Posts the same fields as the modal form to /api/inquiry (worker/index.js): honeypot + fill-time
 // check, page URL and UTM tags; on success → /thanks/ with name, email and spot (SPEC 5).
 import { formText } from '../lib/data';
+import PhoneField from './PhoneField.astro';
 import SendError from './SendError.astro';
 
 interface Props {
   labels: {
     spot_label: string; date_label: string; first_name: string; phone: string;
-    phone_placeholder: string; email: string; idea_label: string; idea_optional: string; submit: string; sending: string;
+    email: string; idea_label: string; idea_optional: string; submit: string; sending: string;
   };
   /** Select options: value sent as `spot` (intent "help" for the help option). */
   options: { label: string; value: string; help?: boolean }[];
@@ -29,7 +30,7 @@ const { errors, contact } = formText;
     <span class="err" data-err="date" hidden></span>
   </div>
   <label class="f">{t.first_name}<input type="text" name="first_name" autocomplete="given-name" required maxlength="200" /><span class="err" data-err="first_name" hidden></span></label>
-  <label class="f">{t.phone}<input type="tel" name="phone" autocomplete="tel" placeholder={t.phone_placeholder} required maxlength="200" /><span class="err" data-err="phone" hidden></span></label>
+  <div class="f"><PhoneField id="spot-phone" label={t.phone} describedby="spot-err-phone" /><span class="err" id="spot-err-phone" data-err="phone" hidden></span></div>
   <label class="f">{t.email}<input type="email" name="email" autocomplete="email" required maxlength="200" /><span class="err" data-err="email" hidden></span><button type="button" class="hint" data-email-hint data-text={formText.step4.email_hint} hidden></button></label>
   <label class="f">{contact.method_label}
     <select name="contact_method">{contact.methods.map((m) => <option value={m} selected={m === contact.default_method}>{m}</option>)}</select>
@@ -53,7 +54,7 @@ const { errors, contact } = formText;
 <style>
   .pform { background: var(--white); color: var(--ink); border-radius: var(--r-tile); padding: 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
   .full { grid-column: 1 / -1; }
-  .f { display: grid; gap: 6px; font-size: 15px; font-weight: 600; align-content: start; }
+  .f { --ph-label: 15px; --ph-gap: 6px; display: grid; gap: 6px; font-size: 15px; font-weight: 600; align-content: start; }
   .opt { font-weight: 400; color: var(--mut); }
   input, select, textarea { font: 400 17px/1.4 var(--sans); padding: 13px 14px; border: 1px solid var(--line); border-radius: 8px; width: 100%; min-height: var(--input-h); }
   textarea { resize: vertical; }
@@ -72,12 +73,14 @@ const { errors, contact } = formText;
 </style>
 
 <script>
+  import { phoneField } from '../lib/phone-field';
   import { dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
 
   document.querySelectorAll<HTMLFormElement>('[data-spot-form]').forEach((form) => {
     const E = JSON.parse(form.dataset.errors!) as Record<string, string>;
     const field = (n: string) => form.elements.namedItem(n) as HTMLInputElement;
     const started = Date.now();
+    const phone = phoneField(form);
     const showErr = (k: string, msg: string | null) => {
       const el = form.querySelector<HTMLElement>(`[data-err="${k}"]`);
       if (el) { el.textContent = msg ?? ''; el.hidden = !msg; }
@@ -101,7 +104,7 @@ const { errors, contact } = formText;
       const checks: [string, boolean][] = [
         ['date', dateOk(date, unsure.checked)],
         ['first_name', name.length > 0],
-        ['phone', field('phone').value.replace(/\D/g, '').length >= 7],
+        ['phone', phone.ok()],
         ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],
       ];
       let bad: string | null = null;
