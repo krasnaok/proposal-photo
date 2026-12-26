@@ -4,7 +4,8 @@ author: eugene
 cover:
   src: /images/blog/why-hire-a-professional-photographer-for-a-marriage-proposal.webp
   alt: "Man in a blue suit on one knee outside a white building"
-excerpt: "A professional photographer can turn one of the most meaningful moments of your life into something truly unforgettable. What if your proposal could be…"
+excerpt: "Why hire a professional proposal photographer: what a secret photo session includes, how location and outfit help works, and why it beats phone photos."
+related: ["how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "what-is-proposal-photography", "how-to-plan-the-perfect-secret-proposal-photoshoot"]
 published_at: 2024-01-31
 seo:
   title: "Why Hire a Proposal Photographer? · proposal.photo"
@@ -19,9 +20,9 @@ blocks:
     md: |
       Have you ever noticed that for the most momentous events, you can spend months preparing, envisioning how it will unfold, where, and with whom? Then comes the moment of truth, and everything, much like in the movie “Interstellar,” flashes by in split seconds.
 
-      Picture the scenario – a slightly excited voice, the surprise and joy on your loved one’s face, tears of happiness, the long-awaited “YES!”, soft touch of hands and a kiss. These few minutes encapsulate a new life, a new chapter in your family’s story, a moment separates “before” and “after.”
+      Picture the scenario – a slightly excited voice, the surprise and joy on your loved one’s face, tears of happiness, the long-awaited “YES!”, soft touch of hands and a kiss. These few minutes encapsulate a new life, a new chapter in your family’s story, a moment that separates “before” and “after.”
 
-      While these emotions endure indefinitely, what if you could immerse yourself in these memories years later? Be the main director and scriptwriter of this unforgettable event, with the professional photographer captures it all on camera. So this story remains vividly illustrated for you, your loved ones, and generations to come.
+      While these emotions endure indefinitely, what if you could immerse yourself in these memories years later? Be the main director and scriptwriter of this unforgettable event, while a professional photographer captures it all on camera. So this story remains vividly illustrated for you, your loved ones, and generations to come.
   - type: text
     id: what-a-marriage-proposal-photo-session-w
     h2: "What a marriage proposal photo session with a professional photographer includes:"
@@ -38,7 +39,7 @@ blocks:
     id: selecting-a-location
     h2: "Selecting a location:"
     md: |
-      If you haven’t decided where to propose yet, we’ll suggest a map of the most picturesque locations. This way, it will eliminate the hassle for a location search, and you’ll be confident that the shots will turn out splendidly.
+      If you haven’t decided where to propose yet, we’ll recommend a spot that fits your date. This way, you don’t have to search for a location, and you’ll be confident in the photos.
   - type: text
     id: choosing-an-outfit
     h2: "Choosing an outfit:"
@@ -53,7 +54,7 @@ blocks:
     id: shooting-process-and-results-of-the-phot
     h2: "Shooting process and results of the photo session"
     md: |
-      - An hour of dedicated shooting for the couple or an inclusive photo session with family and friends.
+      - 30, 60 or 90 minutes of shooting, depending on your package, for the couple or with family and friends.
       - 5 unedited photos that you’ll receive immediately after the photo shoot to share with close ones (Best Seller and Best Value packages).
       - 15 to 60 edited photos in 5 days, depending on your package, presented in a high-quality digital gallery format. These can be used for a wedding website, invitations, card printing, and prints.
   - type: text
@@ -69,7 +70,7 @@ blocks:
     id: how-to-arrange-a-secret-proposal-photo-s
     h2: "How to arrange a secret proposal photo session?"
     md: |
-      Simply fill out the [**application**](/about/#contact), and we’ll efficiently organize the shoot of your marriage proposal quickly and qualitatively. Even if you’re planning to propose today, rest assured that we can secure a photographer. Before you write, [see what’s included in each package](/pricing/).
+      Simply fill out the [**application**](/about/#contact), and we’ll organize the shoot of your marriage proposal. Even if you’re planning to propose today, ask us. If a photographer is free, we can do it, with a deposit for shoots less than 24 hours away. Before you write, [see what’s included in each package](/pricing/).
 
       However, we recommend allowing a week for calm preparation 🙂
 

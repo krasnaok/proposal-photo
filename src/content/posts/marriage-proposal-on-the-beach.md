@@ -8,6 +8,7 @@ excerpt: "Who hasn't dreamed of their beloved proposing at the beach by getting 
 home: true
 home_order: 1
 home_months: [6, 7, 8]
+related: ["unique-proposal-ideas-in-new-york", "how-to-plan-the-perfect-secret-proposal-photoshoot", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice"]
 published_at: 2024-07-01
 seo:
   title: "A Beautiful Beach Proposal · proposal.photo"

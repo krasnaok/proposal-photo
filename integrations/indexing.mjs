@@ -19,7 +19,9 @@ https://:version.:subdomain.workers.dev/*
 ${prod ? '' : '  X-Robots-Tag: noindex, nofollow\n'}  X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
-
+  Content-Security-Policy: base-uri 'self'; object-src 'none'; frame-ancestors 'self'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+${prod ? '  Strict-Transport-Security: max-age=31536000\n' : ''}
 # Long-term caching for files with a hash in the name (CSS/JS from Astro)
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable

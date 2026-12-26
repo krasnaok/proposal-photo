@@ -19,6 +19,8 @@
     // The Worker is invoked only for the form
     "run_worker_first": ["/api/*"]
   },
+  // Flood protection for the form: 5 requests a minute from one address, per Cloudflare location
+  "ratelimits": [{ "name": "INQUIRY_LIMIT", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } }],
   // Sending inquiry emails (Cloudflare Email Service). The recipient is the
   // INQUIRY_TO variable set in the dashboard (kept out of the public repo).
   "send_email": [{ "name": "EMAIL" }],
@@ -34,6 +36,7 @@
   // Draft inquiries go to the same database (they are real copies of form submissions).
   "previews": {
     "observability": { "enabled": true },
+    "ratelimits": [{ "name": "INQUIRY_LIMIT", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } }],
     "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "102da239-f6e3-445e-81ec-4e0ab5b4cd4c", "migrations_dir": "migrations" }],
     "send_email": [{ "name": "EMAIL" }]
   }

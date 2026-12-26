@@ -131,7 +131,7 @@ const { errors, contact } = formText;
       btn.textContent = btn.dataset.label!;
       if (result !== 'ok') return showSendErr(result);
       const spot = field('spot').value;
-      try { sessionStorage.setItem('lead', JSON.stringify({ first_name: name, email, spot, method: form.querySelector<HTMLSelectElement>('[name="contact_method"]')!.value })); } catch {}
+      try { sessionStorage.setItem('lead', JSON.stringify({ first_name: name, email, spot, method: form.querySelector<HTMLSelectElement>('[name="contact_method"]')!.value, time: field('contact_time').value.trim() })); } catch {}
       trackLead('spot');
       location.href = '/thanks/';
     });

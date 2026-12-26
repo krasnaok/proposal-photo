@@ -4,7 +4,8 @@
 //   data-plan="help"     → straight into "help me choose" mode
 //   data-plan="help" data-plan-idea="Brooklyn" → help mode, the area/idea prefilled in "Your idea"
 //   data-plan-spot="Bow Bridge" → spot preselected (spot pages pass it via BaseLayout `formSpot`)
-//   data-plan-package="Photo only · 1 hour" + data-plan-extras="video,flowers" → package line
+//   data-plan-package="Best Seller · $1,010" + data-plan-extras="video,bouquet" → package line
+//   data-plan-booking="Someone I’m booking for" → that answer already chosen in the last step
 // Steps: spot → date → where to reply → optional questions (owner 2026-12-24).
 // Answers stay until the request is sent (sessionStorage, this tab only), so closing the form or
 // leaving the page loses nothing. The phone's Back button closes the form (lib/layer-history.ts).
@@ -290,6 +291,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     started = true;
     // What the clicked button says wins over the draft; everything else the visitor entered stays.
     if (trigger?.dataset.planPackage) setPackage(trigger.dataset.planPackage, trigger.dataset.planExtras ?? '');
+    if (trigger?.dataset.planBooking) setGroup('booking_for', trigger.dataset.planBooking);
     const idea = trigger?.dataset.planIdea;
     if (idea) {
       const now = field('idea').value.trim();
@@ -438,7 +440,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     if (result !== 'ok') return showSendErr(result);
     const spot = field('spot').value === OTHER ? field('spot_other').value.trim() : field('spot').value;
     try {
-      sessionStorage.setItem('lead', JSON.stringify({ first_name: field('first_name').value.trim(), email: field('email').value.trim(), spot, method: field('contact_method').value }));
+      sessionStorage.setItem('lead', JSON.stringify({ first_name: field('first_name').value.trim(), email: field('email').value.trim(), spot, method: field('contact_method').value, time: field('contact_time').value.trim() }));
       sessionStorage.removeItem(DRAFT);
     } catch {}
     sent = true;

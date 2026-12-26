@@ -19,7 +19,7 @@ interface Props {
   lead: string;
   stories: Story[];
   placeOf: (s: Story) => string | undefined;
-  /** Filter chips: href is /stories/<id>/ when the filter has stories, else /stories/. */
+  /** Filter chips: only filters that have stories; empty while there is a single story. */
   chips: { label: string; href: string; active: boolean }[];
   filtersLabel: string;
   draftNote?: string;
@@ -42,9 +42,11 @@ const showNote = draftNote && stories.some((s) => s.data.draft);
           <h1 class="h1">{title}</h1>
           <p class="lead">{lead}</p>
         </div>
-        <nav aria-label={filtersLabel} class="chips">
-          {chips.map((c) => <a href={c.href} class="chip" aria-current={c.active ? 'page' : undefined}>{c.label}</a>)}
-        </nav>
+        {chips.length > 0 && (
+          <nav aria-label={filtersLabel} class="chips">
+            {chips.map((c) => <a href={c.href} class="chip" aria-current={c.active ? 'page' : undefined}>{c.label}</a>)}
+          </nav>
+        )}
       </div>
     </div>
   </section>

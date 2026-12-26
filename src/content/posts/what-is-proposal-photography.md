@@ -4,7 +4,8 @@ author: eugene
 cover:
   src: /images/blog/what-is-proposal-photography.webp
   alt: "Close-up of a diamond ring on her hand"
-excerpt: "Our proposal photography services are designed to discreetly capture the surprise and genuine reactions of the couple during this significant moment. You can…"
+excerpt: "What is proposal photography? How a photographer stays unnoticed, captures the real reaction and helps with the location, and what a package can include."
+related: ["how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "why-hire-a-professional-photographer-for-a-marriage-proposal", "cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal"]
 published_at: 2024-01-31
 seo:
   title: "What is proposal photography? · proposal.photo"

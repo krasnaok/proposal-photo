@@ -21,7 +21,7 @@ const crumbs = current === 1 ? [{ name: 'Home', href: '/' }, { name: page.crumb 
 const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page: String(current) });
 ---
 
-<BaseLayout title={title} description={page.seo.description} crumbs={crumbs}>
+<BaseLayout title={title} description={current === 1 ? page.seo.description : `Page ${current}. ${page.seo.description}`} crumbs={crumbs}>
   <section class="bg-mist">
     <div class="container top">
       <Breadcrumbs crumbs={crumbs} />

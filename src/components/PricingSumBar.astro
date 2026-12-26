@@ -2,7 +2,7 @@
 // /pricing/ on phones: sticky total instead of the shared mobile bar (SPEC update 2 §3).
 // Shows the selected package + number of extras + total, and "Plan this" opens the form
 // with that package. Filled from the `pk:change` event of PricingBlock.
-import { packagesData, packagesIn, money } from '../lib/data';
+import { packagesData, packagesIn, visibleTabs, money } from '../lib/data';
 
 interface Props { cta: string }
 const first = packagesIn(packagesData.tabs[0].id);
@@ -14,7 +14,7 @@ const start = first.find((p) => p.popular) ?? first[0];
     <span class="sum-short" data-sum-short>{start.name}</span>
     <span class="sum-total" data-sum-total>{money(start.price)}</span>
   </div>
-  <a href="#plan" data-plan data-plan-package={`${packagesData.tabs[0].label} · ${start.name}`} class="btn btn-primary" data-sum-plan>{Astro.props.cta}</a>
+  <a href="#plan" data-plan data-plan-package={`${visibleTabs.length > 1 ? `${packagesData.tabs[0].label} · ` : ''}${start.name} · ${money(start.price)}`} class="btn btn-primary" data-sum-plan>{Astro.props.cta}</a>
 </div>
 
 <style>

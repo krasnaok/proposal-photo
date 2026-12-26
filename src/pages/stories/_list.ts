@@ -9,8 +9,8 @@ export async function listProps(opts: { pageNo?: number; filterId?: string }) {
   const filter = filters.find((f) => f.id === opts.filterId);
   const chips = [
     { label: ix.all_label, href: '/stories/', active: !filter },
-    ...filters.map((f) => ({ label: f.label, href: f.stories.length ? `/stories/${f.id}/` : '/stories/', active: f.id === filter?.id })),
-  ];
+    ...filters.filter((f) => f.stories.length).map((f) => ({ label: f.label, href: `/stories/${f.id}/`, active: f.id === filter?.id })),
+  ].slice(0, stories.length > 1 ? undefined : 0);
   const help = page.help;
   const draftNote = ix.draft_note;
   const filtersLabel = ix.filters_label;

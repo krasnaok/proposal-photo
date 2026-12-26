@@ -4,7 +4,8 @@ author: eugene
 cover:
   src: /images/blog/planning-engagement-proposal-photoshoot-in-nyc.webp
   alt: "Woman showing her ring and laughing next to her fianc\u00e9"
-excerpt: "If you reading this article that means you are ready to make a marriage proposal to your partner. You’ve been in relationships for quite some time, you…"
+excerpt: "A simple plan for your proposal in NYC: when to start, how to choose the ring, date and location, what to wear, and how to practice what you will say."
+related: ["how-to-plan-the-perfect-secret-proposal-photoshoot", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "new-york-city-of-dreams-the-most-beautiful-places-to-propose"]
 published_at: 2024-01-31
 seo:
   title: "How to Plan a Proposal in NYC: Step by Step"
@@ -12,7 +13,7 @@ seo:
 blocks:
   - type: text
     md: |
-      If you reading this article that means you are ready to make a marriage proposal to your partner. You’ve been in relationships for quite some time, you probably already noticed some hints from your partner, like showing cute wedding pictures or the ring she wants? Well, maybe it is time for the big step. Listen further andI’ll tell you 10 important steps needed to make this day a timeless memory.
+      If you’re reading this article, it means you are ready to make a marriage proposal to your partner. You’ve been in relationships for quite some time, you probably already noticed some hints from your partner, like showing cute wedding pictures or the ring she wants? Well, maybe it is time for the big step. Read on and I’ll tell you the important steps needed to make this day a timeless memory.
 
       **Let’s discuss the first steps:**
   - type: text
@@ -42,7 +43,7 @@ blocks:
 
       **Meaningful Setting**: Choose a place that holds significance for your relationship, such as where you first met, had your first date, or shared a special moment together.
 
-      **Scenic backdrop:**Opt for a picturesque spot to enhance the romantic atmosphere. Imagine – stunning natural landscape, a charming garden, or a breathtaking city skyline. Remember, a beautiful backdrop elevates the moment.
+      **Scenic backdrop:** Opt for a picturesque spot to enhance the romantic atmosphere. Imagine – stunning natural landscape, a charming garden, or a breathtaking city skyline. Remember, a beautiful backdrop elevates the moment.
 
       **Privacy vs. Public:** Decide if you prefer a private or public setting. Some people like the energy of busy city streets or crowded parks, while others prefer a more intimate, secluded spot.
 
@@ -51,7 +52,7 @@ blocks:
     id: photographer
     h2: "PHOTOGRAPHER"
     md: |
-      For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you to fully immerse in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through[**request form**](/about/#contact)and we will get back to you!
+      For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you to fully immerse in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
   - type: text
     id: outfit
     h2: "OUTFIT"

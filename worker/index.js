@@ -64,6 +64,17 @@ async function inquiry(request, env, ctx, url) {
   const origin = request.headers.get('Origin');
   if (origin && origin !== url.origin) return errorPage('This form can only be sent from our website.', 403);
 
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+
+  // Flood protection: at most 5 requests a minute from one address (wrangler.jsonc → ratelimits)
+  if (env.INQUIRY_LIMIT) {
+    const { success } = await env.INQUIRY_LIMIT.limit({ key: request.headers.get('CF-Connecting-IP') ?? 'unknown' });
+    if (!success) {
+      const message = 'Too many requests in a row. Please wait a minute and try again, or call us.';
+      return wantsJson ? json({ ok: false, error: message }, 429) : errorPage(message, 429);
+    }
+  }
+
   let form;
   try {
     form = await request.formData();
@@ -71,7 +82,6 @@ async function inquiry(request, env, ctx, url) {
     return errorPage('We could not read the form. Please try again.', 400);
   }
 
-  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const ok = () => (wantsJson ? json({ ok: true }) : redirect(url, '/thanks/'));
 
   // Spam: trap field filled in, or the form was filled in too fast -> pretend success, store nothing
@@ -133,7 +143,7 @@ async function email(env, data, meta) {
     from: { email: env.INQUIRY_FROM, name: 'Proposal.Photo website' },
     to: env.INQUIRY_TO.split(',').map((s) => s.trim()).filter(Boolean),
     replyTo: data.email, // "Reply" in the inbox answers the client directly
-    subject: `New inquiry: ${name}${data.date ? ` · ${data.date}` : ''}${where ? ` · ${where}` : data.intent === 'help' ? ' · help me choose' : ''}`,
+    subject: `New inquiry: ${oneLine(name)}${data.date ? ` · ${data.date}` : ''}${where ? ` · ${oneLine(where)}` : data.intent === 'help' ? ' · help me choose' : ''}`,
     text,
     html,
   });
@@ -178,6 +188,9 @@ async function telegram(env, data, meta) {
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+/** For the email subject: no line breaks, not endless. */
+const oneLine = (s) => String(s).replace(/\s+/g, ' ').slice(0, 80);
 
 function json(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });

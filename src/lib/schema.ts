@@ -55,7 +55,7 @@ export function serviceSchema(path: string): Json | null {
     areaServed: AREA_SERVED,
     offers: pkgs.map((p) => clean({
       '@type': 'Offer',
-      name: [p.name, p.duration].filter(Boolean).join(' · '),
+      name: p.name,
       description: p.includes.map((s) => s.replace(/<[^>]+>|\[\[|\]\]/g, '')).join('; '),
       price: p.price,
       priceCurrency: 'USD',

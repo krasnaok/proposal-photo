@@ -4,7 +4,8 @@ author: eugene
 cover:
   src: /images/blog/how-to-plan-the-perfect-secret-proposal-photoshoot.webp
   alt: "Proposal on the deck of a boat at sunset"
-excerpt: "Proposing to the person you love is both exciting and nerve-wracking. It marks the start of a new chapter filled with anticipation, love, and commitment. We…"
+excerpt: "How to plan a secret proposal photoshoot step by step: the photographer, the location, the best light, your words and the details that keep it a surprise."
+related: ["how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "important-words-what-to-say-when-making-a-marriage-proposal", "7-most-dangerous-mistakes-to-avoid"]
 published_at: 2024-05-29
 seo:
   title: "How to Plan a Secret Proposal Photoshoot · proposal.photo"
@@ -26,7 +27,7 @@ blocks:
     id: selecting-the-ideal-photographer
     h2: "Selecting the Ideal Photographer"
     md: |
-      Choosing a photographer specializing in proposals is essential to capturing your proposal’s most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to delivering high-quality and best service ensures your satisfaction, documenting the journey of your relationship. Here are [our proposal photography packages and prices](/pricing/).
+      Choosing a photographer specializing in proposals is essential to capturing the most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to high-quality photos and great service, documenting the journey of your relationship. Here are [our proposal photography packages and prices](/pricing/).
   - type: text
     id: find-the-right-location
     h2: "Find The Right Location"
@@ -40,7 +41,7 @@ blocks:
     md: |
       Alternatively, you may choose other places, such as the Brooklyn Bridge, Dumbo or Central Park, take a scenic sunset boat ride around Manhattan, visit a tranquil beach, or cozy restaurant for a romantic dinner. Also, consider the allure of the New York Bridge or the romantic ambiance of the shoreline at Battery Park for a unique experience together.
 
-      If you need more location inspiration, check out “[New York: The Most Romantic Proposal Destinations.](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)“
+      If you need more location inspiration, check out “[New York: The Most Romantic Proposal Destinations.](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)”
   - type: text
     id: perfect-timing
     h2: "Perfect Timing"
@@ -64,7 +65,7 @@ blocks:
     id: keep-it-as-a-secret
     h2: "Keep It as a Secret"
     md: |
-      Surprising your partner is critical to a memorable proposal. Keep your plans under wraps to avoid giving anything away—team up with your photographer to plan everything, especially when you pop the question. We will send you instructions the day before your proposal and a picture of the spot few minutes before you arrive. Remember we got you covered, no need to stress, just relax and enjoy your unique moment. This way, we can capture every moment without ruining the surprise.
+      Surprising your partner is critical to a memorable proposal. Keep your plans under wraps to avoid giving anything away—team up with your photographer to plan everything, especially when you pop the question. We agree on the plan before the day, and if you like, your photographer texts you once they’re in place. Remember, we’ve got you covered, no need to stress, just relax and enjoy your unique moment. This way, we can capture every moment without ruining the surprise.
   - type: photos
     items:
       - src: /images/blog/gallery/farmers-market-couple.webp

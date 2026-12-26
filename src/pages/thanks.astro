@@ -12,9 +12,13 @@ import PortfolioCard from '../components/PortfolioCard.astro';
 import page from '../content/pages/thanks.json';
 import { fill, rich, settings, portfolio } from '../lib/data';
 import { getPosts, getSpots, type Post } from '../lib/content';
+import { nyDate } from '../lib/years.mjs';
 
 const { hero, next, articles, stories } = page;
-const [posts, spots] = await Promise.all([getPosts(), getSpots()]);
+const [allPosts, spots] = await Promise.all([getPosts(), getSpots()]);
+// Out-of-season articles are left out, same as on the home page
+const month = nyDate().m;
+const posts = allPosts.filter((p) => !p.data.home_months.length || p.data.home_months.includes(month));
 const spotName = new Map(spots.map((s) => [s.id, s.data.name]));
 
 // Articles: slot 1 = guide for the chosen spot (picked in the browser), default = newest post.
@@ -59,8 +63,9 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
       </div>
       <p class="lead">
         <span data-reply-hours={replyHours} hidden></span>
-        <span data-lead-with-email hidden set:html={leadEmail} /><span data-lead-no-email set:html={leadNoEmail} /><span data-lead-by="Text" hidden set:html={leadBy(hero.lead_text)} /><span data-lead-by="Call" hidden set:html={leadBy(hero.lead_call)} /> {hero.secret}
+        <span data-lead-with-email hidden set:html={leadEmail} /><span data-lead-no-email set:html={leadNoEmail} /><span data-lead-by="Text" hidden set:html={leadBy(hero.lead_text)} /><span data-lead-by="Call" hidden set:html={leadBy(hero.lead_call)} />{[['Text', hero.lead_text_at], ['Call', hero.lead_call_at]].map(([by, s]) => <span data-lead-at={by} hidden set:html={rich(s.replace('{time}', '\u0003')).replace('\u0003', '<strong data-lead-time></strong>')} />)} {hero.secret}
       </p>
+      <p class="urgent" set:html={rich(hero.urgent).replace('{phone}', `<a href="tel:${settings.phone_e164}">${settings.phone}</a>`)} />
       {/* No video for now (owner 2026-12-25): the partner may be next to them. Set video_url in thanks.json to bring it back. */}
       {hero.video_url && <div class="vsl" data-vsl={hero.video_url}>
         <Photo img={hero.video_poster} sizes="(min-width: 1024px) 880px, 100vw" class="vsl-poster" />
@@ -70,6 +75,56 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
       <p class="spam" set:html={spam} />
     </div>
   </section>
+
+  {/* Runs before the first paint, so the greeting and the reply time don't jump into place */}
+  <script is:inline>
+  (() => {
+  let lead = {};
+  try { lead = JSON.parse(sessionStorage.getItem('lead') || '{}') || {}; } catch {}
+
+  const name = (lead.first_name || '').trim();
+  if (name) {
+    document.querySelector('[data-lead-name]').textContent = name;
+    document.querySelector('[data-lead-name-wrap]').hidden = false;
+  }
+  const email = (lead.email || '').trim();
+  if (email) {
+    document.querySelector('[data-lead-email]').textContent = email;
+    document.querySelector('[data-lead-with-email]').hidden = false;
+    document.querySelector('[data-lead-no-email]').hidden = true;
+  }
+  // Text or Call chosen in the form: say that instead of "We'll email you"
+  const by = document.querySelector(`[data-lead-by="${lead.method === 'Text' || lead.method === 'Call' ? lead.method : ''}"]`);
+  if (by) {
+    document.querySelectorAll('[data-lead-with-email], [data-lead-no-email], .spam').forEach((el) => (el.hidden = true));
+    // A time was typed: say that time, not "within a few minutes" (the partner may be next to them)
+    const time = (lead.time || '').trim().replace(/\.$/, ''); // the sentence has its own period
+    const at = time && document.querySelector(`[data-lead-at="${lead.method}"]`);
+    if (at) at.querySelector('[data-lead-time]').textContent = time;
+    (at || by).hidden = false;
+  }
+
+  // Reply time: within minutes on weekdays 8–17 New York time, otherwise a longer-wait text.
+  try {
+    const h = JSON.parse(document.querySelector('[data-reply-hours]')?.dataset.replyHours || '{}');
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: '2-digit', day: '2-digit', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+    const part = (t) => parts.find((p) => p.type === t)?.value || '';
+    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(part('weekday'));
+    const hour = Number(part('hour'));
+    const mmdd = `${part('month')}-${part('day')}`;
+    const m = part('month'), dd = Number(part('day'));
+    const floating = {
+      'memorial-day': m === '05' && day === 1 && dd >= 25, // last Monday of May
+      'labor-day': m === '09' && day === 1 && dd <= 7, // 1st Monday of September
+      thanksgiving: m === '11' && day === 4 && dd >= 22 && dd <= 28, // 4th Thursday of November
+    };
+    const holiday = (h.holidays || []).some((d) => d === mmdd || floating[d]);
+    const workday = h.days.includes(day);
+    const text = holiday ? h.holiday : !workday ? h.weekend : hour < h.from || hour >= h.to ? h.after : '';
+    if (text) document.querySelectorAll('[data-reply]').forEach((el) => (el.textContent = text));
+  } catch {}
+  })();
+  </script>
 
   <!-- What happens next -->
   <section class="container next">
@@ -106,50 +161,10 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
 </BaseLayout>
 
 <script>
-  type Lead = { first_name?: string; email?: string; spot?: string; method?: string };
-  let lead: Lead = {};
-  try { lead = JSON.parse(sessionStorage.getItem('lead') || '{}') || {}; } catch {}
-
-  const name = (lead.first_name || '').trim();
-  if (name) {
-    document.querySelector<HTMLElement>('[data-lead-name]')!.textContent = name;
-    document.querySelector<HTMLElement>('[data-lead-name-wrap]')!.hidden = false;
-  }
-  const email = (lead.email || '').trim();
-  if (email) {
-    document.querySelector<HTMLElement>('[data-lead-email]')!.textContent = email;
-    document.querySelector<HTMLElement>('[data-lead-with-email]')!.hidden = false;
-    document.querySelector<HTMLElement>('[data-lead-no-email]')!.hidden = true;
-  }
-  // Text or Call chosen in the form: say that instead of "We'll email you"
-  const by = document.querySelector<HTMLElement>(`[data-lead-by="${lead.method === 'Text' || lead.method === 'Call' ? lead.method : ''}"]`);
-  if (by) {
-    document.querySelectorAll<HTMLElement>('[data-lead-with-email], [data-lead-no-email], .spam').forEach((el) => (el.hidden = true));
-    by.hidden = false;
-  }
-
-  // Reply time: within minutes on weekdays 8–17 New York time, otherwise a longer-wait text.
-  try {
-    const h = JSON.parse(document.querySelector<HTMLElement>('[data-reply-hours]')?.dataset.replyHours || '{}');
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', month: '2-digit', day: '2-digit', hour: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
-    const part = (t: string) => parts.find((p) => p.type === t)?.value || '';
-    const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(part('weekday'));
-    const hour = Number(part('hour'));
-    const mmdd = `${part('month')}-${part('day')}`;
-    const m = part('month'), dd = Number(part('day'));
-    const floating: Record<string, boolean> = {
-      'memorial-day': m === '05' && day === 1 && dd >= 25, // last Monday of May
-      'labor-day': m === '09' && day === 1 && dd <= 7, // 1st Monday of September
-      thanksgiving: m === '11' && day === 4 && dd >= 22 && dd <= 28, // 4th Thursday of November
-    };
-    const holiday = (h.holidays as string[] || []).some((d) => d === mmdd || floating[d]);
-    const workday = (h.days as number[]).includes(day);
-    const text = holiday ? h.holiday : !workday ? h.weekend : hour < h.from || hour >= h.to ? h.after : '';
-    if (text) document.querySelectorAll<HTMLElement>('[data-reply]').forEach((el) => (el.textContent = text));
-  } catch {}
-
   // First guide: the one about the chosen spot, if any.
-  const spot = (lead.spot || '').trim().toLowerCase();
+  let chosen = '';
+  try { chosen = JSON.parse(sessionStorage.getItem('lead') || '{}')?.spot || ''; } catch {}
+  const spot = chosen.trim().toLowerCase();
   if (spot) {
     const match = [...document.querySelectorAll<HTMLElement>('[data-first-for]')].find((el) =>
       (JSON.parse(el.dataset.firstFor || '[]') as string[]).some((n) => n.toLowerCase() === spot),
@@ -186,6 +201,8 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
   [hidden] { display: none; }
   .lead { margin: 24px auto 0; font-size: 23px; line-height: 1.5; color: var(--mut); max-width: 680px; }
   .lead :global(strong) { color: var(--ink); font-weight: 600; }
+  .urgent { margin: 14px auto 0; font-size: 17px; }
+  .urgent :global(a) { font-weight: 600; white-space: nowrap; }
   .vsl { margin: 40px auto 0; max-width: 880px; position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-tile); overflow: hidden; background: var(--ink); }
   .vsl :global(.vsl-poster) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
   .vsl :global(.vsl-video) { position: absolute; inset: 0; width: 100%; height: 100%; background: var(--ink); }
@@ -217,7 +234,7 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
     .t-head { justify-content: flex-start; align-items: flex-start; gap: 14px; }
     .t-icon { width: 40px; height: 40px; margin-top: 4px; }
     .t-icon :global(svg) { width: 20px; height: 20px; }
-    .lead, .vsl-note, .spam { text-align: left; margin-left: 0; }
+    .lead, .urgent, .vsl-note, .spam { text-align: left; margin-left: 0; }
     .next { padding-top: 56px; padding-bottom: 0; }
     .band { padding-top: 56px; padding-bottom: 0; }
     .band-last { padding-bottom: 56px; }

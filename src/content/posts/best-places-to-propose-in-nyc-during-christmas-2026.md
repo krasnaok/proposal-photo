@@ -8,6 +8,7 @@ excerpt: "The most romantic places to propose in NYC at Christmas 2026, from the
 home: true
 home_order: 1
 home_months: [11, 12]
+related: ["central-park-marriage-proposal-in-fall-and-winter", "new-york-city-of-dreams-the-most-beautiful-places-to-propose", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice"]
 published_at: 2026-11-05
 seo:
   title: "Where to Propose in NYC at Christmas 2026 · proposal.photo"
@@ -127,7 +128,7 @@ blocks:
 
       At **Proposal.photo**, we specialize in surprise proposals and engagement photography in New York City. Whether you’re planning a Rockefeller Center Christmas proposal, a romantic moment in Central Park, or a private rooftop experience, we can help you coordinate the perfect moment and capture it naturally.
 
-      **Planning to propose in NYC this Christmas?**[**Contact Proposal.photo**](/about/#contact)**to book your proposal photographer and start planning your unforgettable moment.**
+      **Planning to propose in NYC this Christmas?** [**Contact Proposal.photo**](/about/#contact) **to book your proposal photographer and start planning your unforgettable moment.**
   - type: text
     id: frequently-asked-questions-about-christm
     h2: "Frequently Asked Questions About Christmas Proposals in NYC"

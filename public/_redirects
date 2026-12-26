@@ -11,6 +11,14 @@
 /services      /blog/   301
 /services/     /blog/   301
 
+/how-it-works     /   301
+/how-it-works/    /   301
+
+# Old sitemap addresses and blog categories
+/sitemap.xml          /sitemap-index.xml   301
+/sitemap_index.xml    /sitemap-index.xml   301
+/category/*           /blog/               301
+
 # Thin review pages → portfolio
 /review    /portfolio/   301
 /review/   /portfolio/   301

@@ -4,7 +4,8 @@ author: eugene
 cover:
   src: /images/blog/what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc.webp
   alt: "Couple at a farmers market, she shows her ring"
-excerpt: "When it comes to love, romance and planning, New York stands tall. Just think of the legendary romantic movies and TV series filmed in New York - this city…"
+excerpt: "What to know before your proposal photos in NYC: choosing a photographer and location, the best light, outfits, props and staged or surprise photos."
+related: ["how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "how-to-plan-the-perfect-secret-proposal-photoshoot", "cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal"]
 published_at: 2024-01-31
 seo:
   title: "Proposal Photos in NYC: What to Know · proposal.photo"
@@ -24,12 +25,12 @@ blocks:
     id: location
     h2: "Location"
     md: |
-      No less important and stressful than choosing the photographer. If you are in doubt and not sure whether if this is the right place for a marriage proposal, don’t worry. We will help you choose the best option for you and your beloved half.
+      No less important and stressful than choosing the photographer. If you are in doubt and not sure whether this is the right place for a marriage proposal, don’t worry. We will help you choose the best option for you and your beloved half.
   - type: text
     id: timing
     h2: "Timing"
     md: |
-      Timing is everything! Plan your marriage proposal with good lightening conditions. The “golden hour” (early morning or late afternoon) often provides warm and soft light, creating a romantic atmosphere. NYC commute can be tricky, try to arrive earlier to the spot.
+      Timing is everything! Plan your marriage proposal with good lighting conditions. The “golden hour” (early morning or late afternoon) often provides warm and soft light, creating a romantic atmosphere. NYC commute can be tricky, try to arrive earlier to the spot.
   - type: text
     id: outfit-coordination
     h2: "Outfit Coordination"
@@ -39,7 +40,7 @@ blocks:
     id: props-and-signage
     h2: "Props and Signage"
     md: |
-      If you want to incorporate props or signage, just click [Contact us](/about/#contact). Let us know what you need and We can add a personalized touch to your engagement photos.
+      If you want to incorporate props or signage, just click [Contact us](/about/#contact). Let us know what you need and we can add a personalized touch to your engagement photos.
   - type: text
     id: stage-vs-surprise-photos
     h2: "Stage vs. Surprise photos"

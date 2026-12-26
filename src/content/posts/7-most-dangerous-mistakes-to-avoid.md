@@ -5,6 +5,7 @@ cover:
   src: /images/blog/7-most-dangerous-mistakes-to-avoid.webp
   alt: "Two men hugging and smiling after a proposal, one wearing a ring"
 excerpt: "Seven common proposal mistakes that can spoil the moment, and how to avoid each one when you plan your proposal in New York City."
+related: ["how-to-plan-the-perfect-secret-proposal-photoshoot", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "planning-engagement-proposal-photoshoot-in-nyc"]
 published_at: 2024-12-23
 seo:
   title: "7 Most Dangerous Proposal Mistakes to Avoid · proposal.photo"
@@ -21,7 +22,7 @@ blocks:
     id: 1-keep-it-secret
     h2: "1. Keep it Secret"
     md: |
-      I know, it’s so tempting to share your excitement, but trust me, keep it to yourself. Even the most trustworthy people, like family or friends, can accidentally slip up. If your partner finds out beforehand, the surprise is ruined and for some, it’s crucial to have this as a surprise. Just imagine how they’d feel knowing others knew about the engagement before they did. Not so great. So, keep it in secret—it’ll be worth it.
+      I know, it’s so tempting to share your excitement, but trust me, keep it to yourself. Even the most trustworthy people, like family or friends, can accidentally slip up. If your partner finds out beforehand, the surprise is ruined and for some, it’s crucial to have this as a surprise. Just imagine how they’d feel knowing others knew about the engagement before they did. Not so great. So, keep it a secret—it’ll be worth it.
   - type: photos
     items:
       - src: /images/blog/gallery/central-park-rowboat-proposal.webp
@@ -62,7 +63,7 @@ blocks:
     id: 6-hide-the-ring-box-better
     h2: "6. Hide the Ring Box Better"
     md: |
-      Okay, those traditional ring boxes? They’re bulky and kind of obvious to spot. If it’s sticking out of your pocket, the surprise could be ruined. Cause your partner can figure out that it is. Look for a slim ring box or come up with a creative way to keep it hidden. Pro tip: jackets or bags can be lifesavers here.
+      Okay, those traditional ring boxes? They’re bulky and kind of obvious to spot. If it’s sticking out of your pocket, the surprise could be ruined. Your partner can figure out what it is. Look for a slim ring box or come up with a creative way to keep it hidden. Pro tip: jackets or bags can be lifesavers here.
   - type: photos
     items:
       - src: /images/blog/gallery/holiday-lights-couple.webp

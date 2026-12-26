@@ -4,10 +4,11 @@ author: eugene
 cover:
   src: /images/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2.webp
   alt: "Woman among pink cherry blossoms in spring"
-excerpt: "When the spring cherry blossom is just around the corner! Seize the opportunity between mid-March to late April to immerse yourself in this significant period…"
+excerpt: "Where to propose under the cherry blossoms in New York: Brooklyn Botanic Garden, Central Park and more, when the trees bloom, and tips for the crowds."
 home: true
 home_order: 1
 home_months: [3, 4]
+related: ["new-york-city-of-dreams-the-most-beautiful-places-to-propose", "central-park-marriage-proposal-in-fall-and-winter", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice"]
 published_at: 2024-03-27
 seo:
   title: "Cherry Blossom Proposal in New York City · proposal.photo"
@@ -19,7 +20,7 @@ blocks:
 
       Let’s appreciate the splendor of these natural wonders…
 
-      Back in 1912 Japan gifted cherry trees seeds to the people of United States as a symbol of friendship.
+      Back in 1912, Japan gave cherry trees to the people of the United States as a symbol of friendship.
 
       The pink-blossomed Okame cherry trees start to flower around mid-to-late March. However, the ones that capture my heart are the Yoshino cherry trees, with their white to pale pink blooms, and the opulent pink Kwanzan cherry trees, typically flourishing in April.
   - type: photos
@@ -39,7 +40,7 @@ blocks:
     md: |
       This is one of my “Top 3 places to go” when it’s Cherry blossom season. There are 200 trees and varieties of cherry trees. They typically bloom in April. Brooklyn Botanic Garden located near Prospect Park in Brooklyn have a tree [**map**](https://www.bbg.org/collections/cherries)  on their website where you can track when it’s time for cherry trees to bloom and where each type of Sakura grows.
 
-      **Please note, entrance to the park is around $12.**
+      **Please note, the garden charges admission. Check the current price on its website.**
   - type: photos
     items:
       - src: /images/blog/gallery/pink-cherry-blossoms.webp
@@ -66,12 +67,12 @@ blocks:
     id: here-are-the-spots-where-you-can-find-ch
     h2: "Here are the spots where you can find Cherry trees:"
     md: |
-      - **Dene Slope**(East Side from 65th to 67th Street)
-      - **Pilgrim Hill**(72nd Street East)
-      - **Cherry Hill**(Mid-Park at 72nd Street)
-      - **Shakespeare Garden**(West Side from 79th to 80th Street)
-      - **The Reservoir**(from 85th Street to 96th Street)
-      - **Conservatory Garden**(East Side from 104th to 106th Street)
+      - **Dene Slope** (East Side from 65th to 67th Street)
+      - **Pilgrim Hill** (72nd Street East)
+      - **Cherry Hill** (Mid-Park at 72nd Street)
+      - **Shakespeare Garden** (West Side from 79th to 80th Street)
+      - **The Reservoir** (from 85th Street to 96th Street)
+      - **Conservatory Garden** (East Side from 104th to 106th Street)
   - type: text
     id: new-york-botanical-garden
     h2: "NEW YORK BOTANICAL GARDEN"

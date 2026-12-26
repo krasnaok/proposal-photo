@@ -10,6 +10,7 @@ short_answer: "Fall and winter both work for a marriage proposal in Central Park
 home: true
 home_order: 2
 home_months: [9, 10, 11, 12, 1, 2]
+related: ["new-york-city-of-dreams-the-most-beautiful-places-to-propose", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "best-places-to-propose-in-nyc-during-christmas-2026"]
 published_at: 2025-11-03
 updated_at: 2026-12-03
 significant_update: true
@@ -48,7 +49,7 @@ blocks:
         alt: "Man kneeling by Bow Bridge in Central Park"
   - type: text
     md: |
-      The Lake is another option if you want water and the San Remo towers behind you. Send us the photo you like, and we’ll work out where it was taken and whether that position is accessible for your date. The park’s current alerts list Cherry Hill as closed, so we wouldn’t promise that particular approach without checking access again.
+      The Lake is another option if you want water and the San Remo towers behind you. Send us the photo you like, and we’ll work out where it was taken and whether that position is accessible for your date. We check the park’s alerts before your date, because paths around the Lake sometimes close.
   - type: photos
     items:
       - src: /images/blog/gallery/central-park-lake-proposal.webp
@@ -80,7 +81,7 @@ blocks:
     md: |
       For fewer people, we’d choose a weekday morning. Bow Bridge and Bethesda Terrace are popular stops, so a weekend afternoon calls for more flexibility about the exact position. An early start improves your chances of space, but the location remains open to everyone. Tell us which matters more to you, the background or having fewer people close by.
 
-      If you want warm afternoon light, check sunset for the actual date. In early October 2026, sunset is roughly 6:30 p.m., compared with around 4:30 p.m. in December. Trees and surrounding buildings can block direct sunlight earlier, so we plan to have you in position with time for the proposal and portraits before sunset.
+      If you want warm afternoon light, check sunset for the actual date. In early October, sunset is roughly 6:30 p.m., compared with around 4:30 p.m. in December. Trees and surrounding buildings can block direct sunlight earlier, so we plan to have you in position with time for the proposal and portraits before sunset.
 
       We suggest reaching the agreed park entrance about 20–30 minutes before the proposal, with the walk included in your schedule. We’ll adjust that timing to your route. Your Central Park proposal photographer arrives ahead of you and waits where the agreed view is clear. We can look like another visitor taking pictures as you approach. You’ll know where to stop and what signal we’ve agreed on before you kneel.
   - type: photos
@@ -94,7 +95,7 @@ blocks:
     md: |
       We shoot in the rain, with umbrellas. Wet paths and reflections can give us photographs you wouldn’t get on a dry day, and we can keep the walk short. If rain is forecast, bring umbrellas you’re happy to have in the photos and shoes you can walk in. We’ll discuss the approach before you leave for the park.
 
-      Only a dangerous storm is a reason to stop, and then we move the date for free. Other requests to reschedule are discussed individually. If you’re visiting and have fixed travel dates, tell us early so we can discuss what’s possible within your stay.
+      Only a dangerous storm is a reason to stop, and then we move the date for free. You can also move the date once for free with at least 2 days’ notice. We ask for a 50% deposit to hold the new date. If you’re visiting and have fixed travel dates, tell us early so we can discuss what’s possible within your stay.
 
       Snow needs a separate decision. Falling snow can work for photos, but ice or slush may make the chosen path a poor place to stop. We’d check access and conditions before settling on the final position. The same applies to wind around an open stretch of water. A covered spot can reduce exposure, but you’ll still need warm clothes. Keep the proposal plan flexible enough to move a short distance, and avoid relying on a particular snow-covered view before there’s snow in the forecast.
   - type: text

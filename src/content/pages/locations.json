@@ -98,7 +98,7 @@
       "date_label": "Date",
       "first_name": "First name",
       "phone": "Phone",
-      "phone_placeholder": "e.g. 347 357 8018",
+      "phone_placeholder": "e.g. 212 555 0123 or +44 7700 900123",
       "email": "Email",
       "idea_label": "Anything we should know?",
       "idea_optional": "(optional)",

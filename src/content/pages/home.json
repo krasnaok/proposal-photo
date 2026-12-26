@@ -9,7 +9,7 @@
     "points": [
       "We help you pick the spot and time",
       "Know where to stop and when to kneel",
-      "Your photographer stays out of sight until you ask."
+      "Your photographer stays out of sight until you ask"
     ],
     "cta": "Plan my proposal",
     "video_cta": "Watch a proposal unfold",
@@ -27,7 +27,7 @@
   },
   "where": {
     "title": "Where to propose in New York",
-    "lead": "Browse places you know, or find a spot that fits the proposal you have in mind.",
+    "lead": "Tap a place or an idea, and we’ll recommend a spot for your date.",
     "by_area": "By area",
     "by_idea": "By idea",
     "help": {
@@ -75,8 +75,8 @@
     "steps": [
       {
         "when": "First",
-        "title": "We reply by email or phone.",
-        "text": "Tell us your date and what you have in mind."
+        "title": "We reply the way you choose.",
+        "text": "Tell us your date and what you have in mind. Text, email or call, it’s up to you."
       },
       {
         "when": "Next",
@@ -86,11 +86,11 @@
       {
         "when": "When you’re ready",
         "title": "Book your date.",
-        "text": "We’ll walk you through the next steps."
+        "text": "You sign the contract and the date is yours. You pay after the shoot."
       },
       {
         "when": "A week before",
-        "title": "We plan your route and cover story",
+        "title": "We plan your route and cover story.",
         "text": "Including where to stop and the signal before you kneel."
       }
     ]
@@ -101,13 +101,14 @@
       {
         "title": "Visiting New York?",
         "text": "We’ll choose your spot and time with you by email or phone, then plan where to walk and stop.",
-        "link": "How it works from afar",
+        "link": "Plan it from afar",
         "idea": "We’re visiting New York and want to plan the proposal from afar."
       },
       {
         "title": "Helping your son, sister or friend?",
         "text": "Tell us who’s proposing and who should hear from us. We’ll work out the plan together.",
-        "link": "How a gift booking works",
+        "link": "Plan it for someone else",
+        "booking_for": "Someone I’m booking for",
         "idea": "I’m booking this proposal for someone else."
       }
     ]
@@ -179,11 +180,11 @@
       },
       {
         "q": "How far ahead should I book a proposal photographer?",
-        "a": "As soon as you have a date. Only a few days left? Yes, if a photographer is free. Text us and we’ll tell you right away."
+        "a": "As soon as you have a date. Only a few days left? We can still do it if a photographer is free. Call us, day or night, and we’ll tell you right away."
       },
       {
         "q": "Do I need a permit to propose in Central Park?",
-        "a": "For photography alone, you don’t need a permit. A proposal setup with decor does require one. Without it, you could arrive to find another setup in your spot or someone with a permit for the same time."
+        "a": "For photos with a handheld camera, you don’t need a permit in most of the park. Conservatory Garden is the exception and asks for its own. A proposal setup with decor also requires a permit. Without it, you could arrive to find another setup in your spot or someone with a permit for the same time."
       }
     ]
   },

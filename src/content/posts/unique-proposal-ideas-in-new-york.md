@@ -5,6 +5,7 @@ cover:
   src: /images/blog/unique-proposal-ideas-in-new-york.webp
   alt: "Couple taking a selfie at night with string lights behind"
 excerpt: "Explore unique New York proposal ideas, from a quiet moment on the Brooklyn Bridge to a surprise setup with flowers, candles, and a discreet photographer."
+related: ["new-york-city-of-dreams-the-most-beautiful-places-to-propose", "how-to-plan-the-perfect-secret-proposal-photoshoot", "marriage-proposal-on-the-beach"]
 published_at: 2026-05-04
 seo:
   title: "Unique Proposal Ideas in New York · proposal.photo"
@@ -73,7 +74,7 @@ blocks:
     id: let-s-create-your-moment
     h2: "Let’s Create Your Moment"
     md: |
-      If you’re thinking about planning a proposal in New York and want it to feel effortless, natural, and truly yours — [Contact us](/about/#contact) to start planning Or give us a call +1 347-357-8018 and we’ll walk you through the best locations, timing, and setup. We’ll help you create something that doesn’t just look good — it feels right.
+      If you’re thinking about planning a proposal in New York and want it to feel effortless, natural, and truly yours — [Contact us](/about/#contact) to start planning, or give us a call at +1 347-357-8018, and we’ll walk you through the best locations, timing, and setup. We’ll help you create something that doesn’t just look good — it feels right.
 
       Read more about [New York Proposals](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)
   - type: cta

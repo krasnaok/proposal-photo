@@ -20,7 +20,7 @@
     "not_sure": "Not sure yet",
     "idea_label": "Your idea or wishes",
     "idea_optional": "(optional)",
-    "idea_placeholder": "Anything we should know: the story, flowers, a surprise for after",
+    "idea_placeholder": "Anything we should know: the days you’re in town, the story, flowers, a surprise for after",
     "spot_line_known": "Spot: {spot}. We’ll check the light and the crowds for your date.",
     "spot_line_help": "We’ll suggest spots that work best on your date.",
     "next": "Next: where to reply"
@@ -35,7 +35,8 @@
         "options": [
           "I live here",
           "Visiting"
-        ]
+        ],
+        "optional": true
       },
       {
         "key": "booking_for",
@@ -43,7 +44,8 @@
         "options": [
           "Me",
           "Someone I’m booking for"
-        ]
+        ],
+        "optional": true
       },
       {
         "key": "privacy",
@@ -71,9 +73,9 @@
     "title": "Where should we send your plan?",
     "first_name": "First name",
     "phone": "Phone",
-    "phone_placeholder": "e.g. 347 357 8018",
+    "phone_placeholder": "e.g. 212 555 0123 or +44 7700 900123",
     "email": "Email",
-    "email_placeholder": "For your plan and photo board",
+    "email_placeholder": "For your plan",
     "submit": "Send my request",
     "privacy": "We only use this to plan your proposal.",
     "privacy_link": "Privacy Policy",
@@ -82,7 +84,7 @@
   "back": "Back",
   "errors": {
     "first_name": "Please add your first name so we know how to address you.",
-    "phone": "Please add a phone number, digits only is fine (e.g. 347 357 8018).",
+    "phone": "Please add a phone number. Outside the US, start with your country code (e.g. +44).",
     "email": "Please check your email: it should look like name@example.com.",
     "spot": "Pick a spot, or choose “Somewhere else”.",
     "date": "Pick a date, or tick “Not sure yet”.",
@@ -101,7 +103,7 @@
     "default_method": "Email",
     "time_label": "Best time",
     "optional": "(optional)",
-    "time_placeholder": "e.g. weekdays after 6 p.m.",
+    "time_placeholder": "e.g. weekdays after 6 p.m., London time",
     "promise": "We only contact you the way you choose.",
     "next": "Next: about you"
   },

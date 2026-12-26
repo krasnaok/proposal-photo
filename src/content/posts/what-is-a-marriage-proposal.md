@@ -5,6 +5,7 @@ cover:
   src: /images/blog/what-is-a-marriage-proposal.webp
   alt: "Couple on a museum bench beneath a large ceiling painting"
 excerpt: "Learn what a marriage proposal means, how traditions like the ring and getting down on one knee evolved, and what makes the moment personal."
+related: ["important-words-what-to-say-when-making-a-marriage-proposal", "planning-engagement-proposal-photoshoot-in-nyc", "unique-proposal-ideas-in-new-york"]
 published_at: 2026-01-29
 seo:
   title: "What Is a Marriage Proposal? · proposal.photo"
@@ -30,7 +31,7 @@ blocks:
         alt: "Proposal in a rowboat on the Central Park lake"
   - type: text
     md: |
-      As society shifted toward personal choice and romantic partnership, proposals became more intimate and emotional. By the early 20th century, popular culture and cinema shaped the image we now recognize — one person kneeling, presenting a ring, asking its partner to marry him. What feels like ancient tradition today is, in many ways, a modern love story written by culture, media, and evolving ideals.
+      As society shifted toward personal choice and romantic partnership, proposals became more intimate and emotional. By the early 20th century, popular culture and cinema shaped the image we now recognize — one person kneeling, presenting a ring, asking their partner to marry them. What feels like ancient tradition today is, in many ways, a modern love story written by culture, media, and evolving ideals.
   - type: photos
     items:
       - src: /images/blog/gallery/night-skyline-candles-setup.webp
@@ -73,7 +74,7 @@ blocks:
     md: |
       In the end, a marriage proposal is not just a tradition. It is not just a ring. It is not just a question.
 
-      It is a story turning point. A promise spoken out loud. A single moment that becomes part of a lifetime.
+      It is a turning point in your story. A promise spoken out loud. A single moment that becomes part of a lifetime.
 
       Read more about [New York Proposals](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)
   - type: cta

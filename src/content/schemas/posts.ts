@@ -71,6 +71,8 @@ export const postSchema = z.object({
   updated_at: z.coerce.date().optional(),
   /** Show "Updated …" instead of "Published …" (SPEC 8). */
   significant_update: z.boolean().default(false),
+  /** "Keep reading": 3 post ids chosen by topic. Empty = the 3 newest posts. */
+  related: z.array(reference('posts')).max(3).default([]),
   /** Spot slugs this post is about (used e.g. on /thanks/ to pick an article). */
   spots: z.array(reference('spots')).default([]),
   faq,

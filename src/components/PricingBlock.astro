@@ -62,7 +62,7 @@ const tabs = visibleTabs;
         </div>
         <div class="cards">
           {pkgs.map((pk, i) => (
-            <div class:list={['card', { pop: pk.popular, sel: i === sel }]} data-pk-card={i} data-base={pk.price} data-name={pk.name} data-label={`${t.label} · ${pk.name}`}>
+            <div class:list={['card', { pop: pk.popular, sel: i === sel }]} data-pk-card={i} data-base={pk.price} data-name={pk.name} data-label={tabs.length > 1 ? `${t.label} · ${pk.name}` : pk.name}>
               <p class="name">{pk.name}</p>
               <p class="price" aria-live="polite">{t.price_prefix && <span class="pre">{t.price_prefix}</span>}<span data-pk-price>{money(pk.price)}</span></p>
               <p class="incl-title">{p.included}</p>
@@ -79,7 +79,7 @@ const tabs = visibleTabs;
                   );
                 })}
               </div>
-              <a href="#plan" data-plan data-plan-package={`${t.label} · ${pk.name}`} class:list={['btn', 'btn-sm', 'btn-block', i === sel ? 'btn-primary' : 'btn-secondary']}>{p.cta}</a>
+              <a href="#plan" data-plan data-plan-package={`${tabs.length > 1 ? `${t.label} · ` : ''}${pk.name} · ${money(pk.price)}`} class:list={['btn', 'btn-sm', 'btn-block', i === sel ? 'btn-primary' : 'btn-secondary']}>{p.cta}</a>
             </div>
           ))}
         </div>
@@ -196,6 +196,7 @@ const tabs = visibleTabs;
           card.querySelectorAll<HTMLElement>('[data-pk-x]:not(.inc)').forEach((x) => x.setAttribute('aria-checked', String(on(card).has(x.dataset.pkX!))));
           const btn = card.querySelector<HTMLElement>('[data-plan]')!;
           btn.dataset.planExtras = adds.map((x) => x.dataset.short).join(',');
+          btn.dataset.planPackage = `${card.dataset.label} · ${money(priceOf(card))}`;
           btn.classList.toggle('btn-primary', i === sel);
           btn.classList.toggle('btn-secondary', i !== sel);
           const tierPrice = panel.querySelector<HTMLElement>(`[data-pk-tier-price="${i}"]`);
@@ -208,7 +209,7 @@ const tabs = visibleTabs;
       window.dispatchEvent(new CustomEvent('pk:change', { detail: {
         short: card.dataset.name + (n ? ` + ${n} ${n === 1 ? 'extra' : 'extras'}` : ''),
         total: (current().querySelector('.pre')?.textContent ? `${current().querySelector('.pre')!.textContent} ` : '') + money(priceOf(card)),
-        label: card.dataset.label,
+        label: `${card.dataset.label} · ${money(priceOf(card))}`,
         extras: charged(card).map((x) => x.dataset.short).join(','),
       } }));
     }

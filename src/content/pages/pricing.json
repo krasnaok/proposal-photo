@@ -11,7 +11,7 @@
       "No deposit. Pay after the shoot.",
       "Rain? We still shoot",
       "Shh. Your secret is safe with us",
-      "The price is confirmed in your plan before you pay"
+      "Your exact price before you sign"
     ]
   },
   "packages": {
@@ -64,7 +64,7 @@
       },
       {
         "title": "The time you need",
-        "text": "30, 60 or 90 minutes. Longer sessions add portraits after the yes and a second location."
+        "text": "30, 60 or 90 minutes. Longer sessions mean more photos, more portraits and more locations."
       },
       {
         "title": "The extras",
@@ -87,6 +87,10 @@
       {
         "q": "Who will photograph us?",
         "a": "Eugene or one of our photographers. We tell you who it will be before the day."
+      },
+      {
+        "q": "What if I need to cancel or move the date?",
+        "a": "Cancel for free up to 5 days before the shoot. Later than that, the fee is 50% of your package price. You can move the date once for free with at least 2 days’ notice. We ask for a 50% deposit to hold the new date, and it counts toward your final payment."
       },
       {
         "q": "What isn’t included?",

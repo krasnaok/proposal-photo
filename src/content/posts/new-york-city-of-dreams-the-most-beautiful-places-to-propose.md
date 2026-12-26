@@ -4,7 +4,8 @@ author: eugene
 cover:
   src: /images/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose.webp
   alt: "The Brooklyn Bridge walkway and its stone arches"
-excerpt: "Proposal destinations in New York City.."
+excerpt: "The most romantic places to propose in New York City, from Central Park to DUMBO."
+related: ["central-park-marriage-proposal-in-fall-and-winter", "unique-proposal-ideas-in-new-york", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice"]
 published_at: 2024-01-31
 seo:
   title: "Most Romantic Places to Propose in NYC · proposal.photo"
@@ -17,12 +18,12 @@ blocks:
     id: central-park-oasis-of-romance
     h2: "Central Park: Oasis of Romance"
     md: |
-      [Central Park](/locations/central-park/), the green heart of Manhattan, is a sanctuary of tranquility and romance. With over 20 picturesque spots to choose from, you can tailor your proposal to your unique style. Embark on a romantic boat ride on the serene *Central Park Lake*, or propose amidst the grandeur of *Bethesda Terrace*. The iconic* Bow Bridge*, adorned with intricate ironwork, offers a breathtaking backdrop for a heartfelt declaration of love. For a touch of springtime magic, propose beneath the delicate blooms of *the cherry blossom trees*.
+      [Central Park](/locations/central-park/), the green heart of Manhattan, is a sanctuary of tranquility and romance. With over 20 picturesque spots to choose from, you can tailor your proposal to your unique style. Embark on a romantic boat ride on the serene *Central Park Lake*, or propose amidst the grandeur of *Bethesda Terrace*. The iconic *Bow Bridge*, adorned with intricate ironwork, offers a breathtaking backdrop for a heartfelt declaration of love. For a touch of springtime magic, propose beneath the delicate blooms of *the cherry blossom trees*.
   - type: text
     id: observation-decks-a-bird-s-eye-view
     h2: "Observation Decks: A Bird’s-Eye View"
     md: |
-      Soar above the city skyline on one of New York’s iconic observation decks. The Empire State Building Observatory, One World Observatory, and Top of the Rock at Rockefeller Center provide panoramic views that will leave you breathless. The Edge at Hudson Yards offers a thrilling glass-bottomed experience, while The Williamsburg Hotel in Brooklyn boasts stunning vistas of the Manhattan skyline. Great places to have your photographer capture THE MOMENT.
+      Soar above the city skyline on one of New York’s iconic observation decks. The Empire State Building Observatory, One World Observatory, and Top of the Rock at Rockefeller Center provide panoramic views that will leave you breathless. The Edge at Hudson Yards offers a thrilling glass-bottomed experience, while Arlo Williamsburg in Brooklyn boasts stunning vistas of the Manhattan skyline. Great places to have your photographer capture THE MOMENT.
   - type: text
     id: brooklyn-bridge-a-symbol-of-love-and-res
     h2: "Brooklyn Bridge: A Symbol of Love and Resilience"

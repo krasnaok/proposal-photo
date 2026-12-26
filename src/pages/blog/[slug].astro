@@ -39,8 +39,10 @@ const toc = d.blocks.flatMap((b) => {
   return [];
 });
 
-// Keep reading: the 3 newest other posts (SITE-V0 §5).
-const more = (await getPosts()).filter((p) => p.id !== post.id).slice(0, 3);
+// Keep reading: posts chosen by topic (`related`), else the 3 newest.
+const others = (await getPosts()).filter((p) => p.id !== post.id);
+const chosen = d.related.map((r) => others.find((p) => p.id === r.id)).filter((p) => !!p);
+const more = [...chosen, ...others.filter((p) => !chosen.includes(p))].slice(0, 3);
 
 const crumbs = [
   { name: 'Home', href: '/' },

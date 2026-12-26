@@ -4,7 +4,8 @@ author: eugene
 cover:
   src: /images/blog/important-words-what-to-say-when-making-a-marriage-proposal.webp
   alt: "Man proposing in a rowboat on the lake in Central Park"
-excerpt: "Making a marriage proposal is a significant event that you and your partner will remember for many years. By being true to yourself and expressing your…"
+excerpt: "What to say when you propose: six simple ideas for your speech, from the day you met to the big question, plus advice on nerves and showing emotion."
+related: ["how-to-plan-the-perfect-secret-proposal-photoshoot", "planning-engagement-proposal-photoshoot-in-nyc", "7-most-dangerous-mistakes-to-avoid"]
 published_at: 2024-02-06
 seo:
   title: "What to Say When You Propose · proposal.photo"
@@ -13,8 +14,6 @@ blocks:
   - type: text
     md: |
       Making a marriage proposal is a significant event that you and your partner will remember for many years. By being true to yourself and expressing your genuine feelings, you can definitely make your speech perfect. You don’t need fancy words or something rehearsed. Just speak from the heart. The most meaningful part is the love behind the moment, not the script.
-
-      See below for a few simple examples of what you can say during the proposal.
 
       **See below for a few simple examples of what you can say during the proposal.**
   - type: text
@@ -27,8 +26,11 @@ blocks:
     h2: "2. Share the exact moment you realized it was forever."
     md: |
       This unique point in a relationship signifies the recognition of your partner as the one you want to spend your life with. Whether it was love at first sight, a friendship that blossomed, or a memorable date, incorporate this special moment into your proposal speech. Describe when you knew they were the one and how you’ve looked forward to proposing since then.
-
-      3. Discuss what you love most about her during the proposal, highlighting the traits that made you fall in love.
+  - type: text
+    id: 3-discuss-what-you-love-most
+    h2: "3. Discuss what you love most about your partner."
+    md: |
+      Highlight the traits that made you fall in love.
 
       This moment allows for heartfelt expressions of your feelings and appreciation for her unique qualities. Sharing these sentiments will undoubtedly make the proposal emotionally impactful and memorable. **It’s a chance to tell her exactly why she is the person you want to build a life with.**
   - type: text
