@@ -57,7 +57,7 @@ blocks:
       - src: /images/portfolio/old-portfolio-50.webp
         alt: "Proposal on stone steps in Central Park with a clear umbrella"
       - src: /images/portfolio/old-portfolio-32.webp
-        alt: "Man on one knee on a wooden pier as she reacts"
+        alt: "Man on one knee on the Brooklyn Bridge walkway as she reacts"
   - type: text
     h2: "What should you ask before you book?"
     toc: "10 questions"
