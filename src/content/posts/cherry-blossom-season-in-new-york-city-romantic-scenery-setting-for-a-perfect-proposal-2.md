@@ -102,8 +102,6 @@ blocks:
     md: |
       One day, in two decades, when sharing photos from the day of your marriage proposal, your children or friends will be very surprised that it’s happened in the cemetery. How exotic, right?
 
-      [**Here**](https://gothamtogo.com/spring-in-full-swing-at-green-wood-cemetery-new-york-city-parks/) is the information on Cherry Blossom in Green-Wood Cemetery.
-
       Don’t miss out on the chance to make your proposal truly special. Take a look at our exclusive [**packages**](/pricing/) to plan your dream engagement amidst the enchanting cherry blossoms of New York City.
   - type: cta
 ---

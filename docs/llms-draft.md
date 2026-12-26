@@ -12,7 +12,7 @@ from `settings.json` and `packages.json`, so prices never go out of date.
 ## Facts
 - Where: New York City and nearby (New Jersey, Long Island). Studio: 21 E 61 St, New York, NY 10065
 - Proposals in New York since 2020, 300+ photographed. Founder Eugene, photographer since 2009
-- Packages: Basic $450 (up to 30 min, 15 photos), Best Seller $650 (up to 60 min, 30 photos), Best Value $950 (up to 90 min, 60 photos)
+- Packages: Basic $450 (up to 30 min, 15 photos), Best Seller $650 (up to 60 min, 30 photos, 5 unedited right after the shoot), Best Value $950 (up to 90 min, 60 photos, 5 unedited right after the shoot)
 - Edited photos in 5 days, or in 24 hours for $100 (included in Best Value)
 - No deposit: signing the contract holds the date, payment after the shoot
 - We shoot in the rain

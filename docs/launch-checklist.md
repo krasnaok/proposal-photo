@@ -16,6 +16,7 @@ Fallback: Claude can hide the team photo or the portraits for launch and bring t
 
 ## 2. Owner: check before launch
 - [ ] Prices of extras: video $55 / $110 / $180, bouquet $150, champagne $80, musician $400, photos in 24 hours $100 (entered as test values on 2026-12-02)
+- [ ] Sample photos from the design (`/images/draft/`): are they all the studio's own? The home hero is (2026-12-25)
 - [ ] Texts of the 18 old articles (moved as they were)
 - [ ] Terms: cancellation, moving the date, deposit
 - [ ] The same cancellation and deposit rules are in the contract clients sign
@@ -25,7 +26,7 @@ Fallback: Claude can hide the team photo or the portraits for launch and bring t
 - [ ] `llms.txt`: [draft](llms-draft.md) waits for the owner's OK
 - [x] Structured data and link previews on all 28 live pages (SEO chat, 2026-12-25). After the domain moves: Rich Results Test and real messages in iMessage, WhatsApp, Telegram
 - [x] Mobile speed (Lighthouse on the draft, 2026-12-25): home 98–99, pricing, portfolio and a post 100. Nothing to fix
-- [x] Home page against Search Console queries (SEO chat): title and H1 stay; text suggestions wait for the owner's OK
+- [x] Home page against Search Console queries (SEO chat): title and H1 stay; pricing H1 changed; home texts, NJ / CT wording and the "Proposal Scenario" title are being discussed with the owner
 - [~] Daily rebuild: code ready, turn it on after launch ([steps](how-to-daily-rebuild.md))
 - [x] Full test pass on the live page set, 2026-12-25: 35 pages at 4 widths, form, menu, viewer, links. Repeat the form on launch day
 - [x] Old addresses redirect to the new ones (checked on the draft 2026-12-25)

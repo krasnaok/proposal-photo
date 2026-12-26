@@ -112,6 +112,9 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-25 — Sneak peek (owner): 5 unedited photos right after the shoot in Best Seller and Best Value, not in Basic.
+- 2026-12-25 — The home hero photo is the studio's own (owner), moved to `/images/home/`. The other photos in `/images/draft/` still wait for his confirmation. It is 934×1400, enough for its size on the page.
+- 2026-12-25 — /pricing/ H1 "Proposal photography packages and prices in NYC" (SEO chat, owner OK).
 - 2026-12-25 — No video on /thanks/ (owner): the partner may be next to them when it starts to play. Set `video_url` in `thanks.json` to bring it back.
 - 2026-12-25 — Photographers: Eugene and Vlad; portraits are uploaded in the admin (Photographers). A new file there adds a card on /about/.
 - 2026-12-25 — Daily rebuild: cron in `wrangler.jsonc` + `scheduled()` in the Worker call a Cloudflare deploy hook (`DEPLOY_HOOK_URL`, live only). Guide [how-to-daily-rebuild.md](how-to-daily-rebuild.md).
