@@ -54,7 +54,8 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
 ---
 
 <BaseLayout title={page.seo.title} description={page.seo.description} noindex headerCta={page.header_cta} mobileBar={false}>
-  <!-- Thank you + VSL -->
+  <!-- Thank you + VSL. Text stays invisible for the split second until the script below fills it in -->
+  <script is:inline>document.documentElement.classList.add('lead-wait');</script>
   <section class="hero bg-mist">
     <div class="container hero-in">
       <div class="t-head">
@@ -79,6 +80,7 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
   {/* Runs before the first paint, so the greeting and the reply time don't jump into place */}
   <script is:inline>
   (() => {
+  document.documentElement.classList.remove('lead-wait');
   let lead = {};
   try { lead = JSON.parse(sessionStorage.getItem('lead') || '{}') || {}; } catch {}
 
@@ -201,6 +203,7 @@ const deposit = settings.deposit_terms || next.deposit_fallback;
   [hidden] { display: none; }
   .lead { margin: 24px auto 0; font-size: 23px; line-height: 1.5; color: var(--mut); max-width: 680px; }
   .lead :global(strong) { color: var(--ink); font-weight: 600; }
+  :global(.lead-wait) .hero-in { visibility: hidden; }
   .urgent { margin: 14px auto 0; font-size: 17px; }
   .urgent :global(a) { font-weight: 600; white-space: nowrap; }
   .vsl { margin: 40px auto 0; max-width: 880px; position: relative; aspect-ratio: 16 / 9; border-radius: var(--r-tile); overflow: hidden; background: var(--ink); }
