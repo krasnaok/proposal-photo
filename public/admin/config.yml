@@ -340,7 +340,41 @@ collections:
         hint: 'Photo for the "If it rains" box (usually the covered backup spot). Empty = the backup spot’s main photo.'
         fields: *image
 
+  # Cards in "Our photographers" on /about/. Stories pick a photographer from this list.
+  - name: photographers
+    label: Photographers
+    label_singular: photographer
+    folder: src/content/photographers
+    extension: json
+    format: json
+    create: true
+    delete: false
+    identifier_field: name
+    slug: { template: '{{name}}' }
+    media_folder: /public/images/photographers
+    public_folder: /images/photographers
+    preview_path: 'about/#{{slug}}'
+    summary: '{{name}}'
+    description: 'The team on the About page. Open a photographer, upload the portrait and click Save: the photo appears on the draft site in about 3 minutes.'
+    fields:
+      - { name: name, label: Name, widget: string }
+      - name: portrait
+        label: Portrait
+        widget: object
+        required: false
+        hint: 'A vertical photo, face clearly visible, 1200 px or more on the long side. Rename the file first, e.g. vlad-proposal-photographer-nyc.jpg.'
+        fields: *image
+      - { name: role, label: Role, widget: string, required: false, default: Proposal photographer }
+      - name: areas
+        label: Where they shoot mostly
+        label_singular: place
+        widget: list
+        required: false
+        hint: 'One place per line, e.g. Central Park, DUMBO. Shown on the card after the role. Leave empty to hide it.'
+      - { name: order, label: Order on the page, widget: number, value_type: int, default: 100 }
+      - { name: draft, label: Draft (hidden on the live site), widget: boolean, default: false, required: false }
+
   # Lists used by the fields above (read only here).
   - { name: spots, label: Locations (read only), folder: src/content/spots, extension: md, format: frontmatter, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }
   - { name: authors, label: Authors, folder: src/content/authors, extension: json, format: json, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }
-  - { name: photographers, label: Photographers, folder: src/content/photographers, extension: json, format: json, create: false, delete: false, hide: true, identifier_field: name, fields: [{ name: name, label: Name, widget: string }] }
+

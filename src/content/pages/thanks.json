@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Thank you · proposal.photo",
-    "description": "Your proposal request is in. Watch a short video on how we plan it, see what happens next and read our guides before we get in touch."
+    "description": "Your proposal request is in. See what happens next, when we get in touch and which guides are worth reading before we talk about your plan."
   },
   "header_cta": {
     "label": "Real stories",
@@ -21,7 +21,6 @@
     "reply_weekend": "as soon as we can. It’s the weekend in New York, so it may take a little longer (on weekdays from 8 a.m. to 5 p.m. we reply within minutes)",
     "secret": "Shh. Your secret is safe with us.",
     "video_label": "Play the video from Eugene",
-    "video_placeholder": "[[VSL from Eugene, 2–3 min]]",
     "video_url": "",
     "video_poster": {
       "src": "/images/draft/museum-bench-couple.webp",

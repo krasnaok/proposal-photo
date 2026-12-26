@@ -24,6 +24,9 @@
   "send_email": [{ "name": "EMAIL" }],
   // Copy of every inquiry (Cloudflare D1). The table is created by the Worker on first use.
   "d1_databases": [{ "binding": "DB", "database_name": "proposal-photo-inquiries", "database_id": "102da239-f6e3-445e-81ec-4e0ab5b4cd4c", "migrations_dir": "migrations" }],
+  // Daily rebuild of the live site at 5:10 UTC (after midnight in New York), see scheduled() in worker/index.js.
+  // Needs the secret DEPLOY_HOOK_URL (docs/how-to-daily-rebuild.md).
+  "triggers": { "crons": ["10 5 * * *"] },
   // Worker logs in the dashboard (Workers → proposal-photo → Observability)
   "observability": { "enabled": true },
   // Drafts (`wrangler preview`, URL <branch>-proposal-photo.krasnaok.workers.dev).

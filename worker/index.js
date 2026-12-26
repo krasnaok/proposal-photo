@@ -46,6 +46,17 @@ export default {
     }
     return env.ASSETS.fetch(request);
   },
+
+  // Once a day (wrangler.jsonc → triggers): rebuild the live site, so what depends on the date changes
+  // by itself (seasonal articles on the home page, years behind the camera). Cloudflare runs this only
+  // for the live Worker, not for previews. Without DEPLOY_HOOK_URL it does nothing.
+  async scheduled(event, env) {
+    if (!env.DEPLOY_HOOK_URL) return console.log('Daily rebuild: DEPLOY_HOOK_URL is not set, skipped');
+    const res = await fetch(env.DEPLOY_HOOK_URL, { method: 'POST' });
+    // The URL itself is the key to start builds: never log it
+    if (!res.ok) throw new Error(`Daily rebuild: deploy hook answered ${res.status}`);
+    console.log('Daily rebuild started');
+  },
 };
 
 async function inquiry(request, env, ctx, url) {
