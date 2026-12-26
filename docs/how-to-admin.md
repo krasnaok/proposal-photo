@@ -74,3 +74,12 @@ Admin → **Location photos** lists the location guides that have a page (Gapsto
 5. **Rain plan photo:** optional, the photo in the “If it rains” box.
 6. When the photos are yours, clear **Draft note under the main photo** and **Draft note under the gallery**.
 7. Save. The draft site updates in 1–2 minutes.
+
+## Photographers (About page)
+
+1. Open **Photographers** and choose the name (Eugene, Vlad).
+2. **Portrait → Photo → Browse → Upload**. A vertical photo, face clearly visible, 1200 px or more.
+3. Fill in **Photo description (alt)**, e.g. "Vlad, proposal photographer in New York". Click **Save**.
+4. In about 3 minutes the photo is on the draft About page.
+
+New photographer: **Create New**, name, portrait, Save. The card appears by itself.

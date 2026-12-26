@@ -8,6 +8,7 @@ excerpt: "When it comes to love, romance and planning, New York stands tall. Jus
 published_at: 2024-01-31
 seo:
   title: "Proposal Photos in NYC: What to Know · proposal.photo"
+  description: "What to know before your proposal photos in NYC: choosing a photographer and location, the best light, outfits, props and staged or surprise photos."
 blocks:
   - type: text
     md: |

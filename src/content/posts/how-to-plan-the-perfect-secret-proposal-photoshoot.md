@@ -8,6 +8,7 @@ excerpt: "Proposing to the person you love is both exciting and nerve-wracking. 
 published_at: 2024-05-29
 seo:
   title: "How to Plan a Secret Proposal Photoshoot · proposal.photo"
+  description: "How to plan a secret proposal photoshoot step by step: the photographer, the location, the best light, your words and the details that keep it a surprise."
 blocks:
   - type: text
     md: |

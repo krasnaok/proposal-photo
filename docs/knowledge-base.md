@@ -112,6 +112,10 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-25 — No video on /thanks/ (owner): the partner may be next to them when it starts to play. Set `video_url` in `thanks.json` to bring it back.
+- 2026-12-25 — Photographers: Eugene and Vlad; portraits are uploaded in the admin (Photographers). A new file there adds a card on /about/.
+- 2026-12-25 — Daily rebuild: cron in `wrangler.jsonc` + `scheduled()` in the Worker call a Cloudflare deploy hook (`DEPLOY_HOOK_URL`, live only). Guide [how-to-daily-rebuild.md](how-to-daily-rebuild.md).
+- 2026-12-25 — Pre-launch SEO check (SEO chat): sample photos are not given to Google as ours, stories have the studio as author, 12 old posts got full search descriptions (`seo.description`), a site icon was added. Report: `private/analytics/research/2026-12-26-prelaunch-seo.md`. Speed is changed only after a talk with the owner.
 - 2026-12-25 — Photo names and alts: the manager renames new files before upload (place, what happens, number) and writes the alt by a formula; photos already on the site keep their names. Guide `docs/how-to-name-photos.md` — owner asked for it.
 - 2026-12-14 — Gapstow Bridge and Bethesda Terrace laid out like Bow Bridge (owner): sample gallery photos (vertical and horizontal) with a yellow note, 4 Spots placeholders. Bethesda keeps no rain block, it is the covered backup itself.
 - 2026-12-25 — Photo rules on spot pages: we state the place's official rule with a link when it was read there, and how we work (one handheld camera, no setup). The owner's experience is that nobody stops us at these places, but the pages do not say "no permit needed" where the official rule asks for one. Conservatory Garden: the Conservancy's FAQ asks for a wedding permit for a proposal. The Met and the Public Library: the proposal is on the steps, not inside.

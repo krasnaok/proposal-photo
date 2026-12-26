@@ -8,6 +8,7 @@ excerpt: "Proposal destinations in New York City.."
 published_at: 2024-01-31
 seo:
   title: "Most Romantic Places to Propose in NYC · proposal.photo"
+  description: "The most romantic places to propose in New York City: Central Park, observation decks, the Brooklyn Bridge, the High Line, DUMBO and Grand Central."
 blocks:
   - type: text
     md: |

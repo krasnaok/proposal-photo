@@ -10,7 +10,7 @@ home_order: 3
 published_at: 2025-11-05
 seo:
   title: "How to Find a Proposal Photographer · proposal.photo"
-  description: "Congrats! You're taking the plunge and proposing to your partner. Now comes the exciting (and maybe a bit scary) part: planning the perfect proposal."
+  description: "How to choose a proposal photographer: what to decide first, what to look for in a portfolio and reviews, and how packages and planning help compare."
 blocks:
   - type: text
     id: your-guide-to-the-perfect-choice-steps

@@ -8,6 +8,7 @@ excerpt: "Everyone knows that New York City is a magical place, brimming with ic
 published_at: 2025-11-01
 seo:
   title: "Is New York City Good for a Proposal? · proposal.photo"
+  description: "Is New York City a good place to propose? See what makes it special: famous landmarks, quiet romantic corners, unusual spots and a backdrop for every season."
 blocks:
   - type: text
     md: |

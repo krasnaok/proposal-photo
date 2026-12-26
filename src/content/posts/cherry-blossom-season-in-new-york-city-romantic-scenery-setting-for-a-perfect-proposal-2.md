@@ -11,6 +11,7 @@ home_months: [3, 4]
 published_at: 2024-03-27
 seo:
   title: "Cherry Blossom Proposal in New York City · proposal.photo"
+  description: "Where to propose under the cherry blossoms in New York: Brooklyn Botanic Garden, Central Park and more, when the trees bloom, and tips for the crowds."
 blocks:
   - type: text
     md: |

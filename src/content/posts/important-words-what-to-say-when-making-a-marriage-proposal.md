@@ -8,6 +8,7 @@ excerpt: "Making a marriage proposal is a significant event that you and your pa
 published_at: 2024-02-06
 seo:
   title: "What to Say When You Propose · proposal.photo"
+  description: "What to say when you propose: six simple ideas for your speech, from the day you met to the big question, plus advice on nerves and showing emotion."
 blocks:
   - type: text
     md: |

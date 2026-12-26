@@ -8,6 +8,7 @@ excerpt: "If you reading this article that means you are ready to make a marriag
 published_at: 2024-01-31
 seo:
   title: "Proposal Scenario · proposal.photo"
+  description: "A simple plan for your proposal in NYC: when to start, how to choose the ring, date and location, what to wear, and how to practice what you will say."
 blocks:
   - type: text
     md: |

@@ -8,7 +8,7 @@ excerpt: "Planning a public proposal takes more work, but it can be unforgettabl
 published_at: 2024-07-18
 seo:
   title: "Planning a Proposal in a Public Place · proposal.photo"
-  description: "Planning a public proposal takes more work, but it can be unforgettable. Plan your perfect engagement with US! Proposal Photo & Video in NYC."
+  description: "Planning a proposal in a public place? How to choose the location and time, work with a photographer, prepare for surprises and stay calm. With a checklist."
 blocks:
   - type: text
     md: |

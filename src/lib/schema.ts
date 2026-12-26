@@ -93,7 +93,8 @@ export function businessSchema(full = true, image?: string): Json {
     description: settings.tagline,
     url: SITE_URL,
     logo: { '@type': 'ImageObject', url: abs(settings.logo), width: 512, height: 512 },
-    image: image ? abs(image) : null,
+    // Sample photos (/images/draft/) are never given to Google as ours, same rule as imageObjects()
+    image: image && !image.startsWith('/images/draft/') ? abs(image) : null,
     email: settings.email,
     telephone: settings.phone_e164,
     address: {
@@ -147,6 +148,7 @@ export function articleSchema(a: {
   image?: string;
   datePublished: Date;
   dateModified?: Date;
+  /** Without a person (stories have no byline) the studio is the author. */
   author?: { id: string; name: string; url: string };
 }): Json {
   return clean({
@@ -158,7 +160,7 @@ export function articleSchema(a: {
     image: a.image ? abs(a.image) : null,
     datePublished: a.datePublished.toISOString(),
     dateModified: (a.dateModified ?? a.datePublished).toISOString(),
-    author: a.author ? { '@type': 'Person', '@id': personId(a.author.id), name: a.author.name, url: abs(a.author.url) } : null,
+    author: a.author ? { '@type': 'Person', '@id': personId(a.author.id), name: a.author.name, url: abs(a.author.url) } : { '@type': 'Organization', '@id': ORG_ID, name: settings.brand, url: abs('/') },
     publisher: { '@id': ORG_ID },
     inLanguage: 'en',
   });

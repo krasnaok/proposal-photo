@@ -8,6 +8,7 @@ excerpt: "A professional photographer can turn one of the most meaningful moment
 published_at: 2024-01-31
 seo:
   title: "Why Hire a Proposal Photographer? · proposal.photo"
+  description: "Why hire a professional proposal photographer: what a secret photo session includes, how location and outfit help works, and why it beats phone photos."
 blocks:
   - type: text
     md: |

@@ -57,7 +57,7 @@ const title = d.title ?? fill(t.default_title, { place });
 const seoTitle = d.seo.title ?? plain(fill(t.seo_title, { couple }));
 const seoDesc = d.seo.description ?? plain(fill(t.seo_description, { couple, place }));
 const crumbs = [{ name: 'Home', href: '/' }, { name: t.crumb, href: '/stories/' }, { name: couple }];
-const photoLd = imageObjects([d.cover, ...sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === 'photos' ? b.items : []))), ...d.photos]);
+const photoLd = imageObjects([d.cover, ...sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === 'photos' ? b.items : []))), ...rows.flat()]);
 const schema = articleSchema({ headline: plain(title), description: seoDesc, path: storyUrl(story), image: d.cover.src, datePublished: d.date });
 const portrait = (p: { src: string }) => isPortrait(p.src);
 /** Hero follows the cover: a vertical cover sits narrow on the left, a horizontal one wide. Never cropped. */

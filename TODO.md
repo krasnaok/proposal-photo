@@ -4,7 +4,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
 ## ▶ Now / Next
-_Updated 2026-12-25._
+_Updated 2026-12-26._
 
 **Now**
 - **Launch checklist: [docs/launch-checklist.md](docs/launch-checklist.md)** (2026-12-25), the one list of what is left before the site goes live. The owner is going through it on a private page and may cancel items: https://claude.ai/artifact/MuoBFyXomH8qcHyQo934cE (temporary, delete after applying).

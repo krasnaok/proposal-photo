@@ -8,6 +8,7 @@ excerpt: "Our proposal photography services are designed to discreetly capture t
 published_at: 2024-01-31
 seo:
   title: "What is proposal photography? · proposal.photo"
+  description: "What is proposal photography? How a photographer stays unnoticed, captures the real reaction and helps with the location, and what a package can include."
 blocks:
   - type: text
     md: |

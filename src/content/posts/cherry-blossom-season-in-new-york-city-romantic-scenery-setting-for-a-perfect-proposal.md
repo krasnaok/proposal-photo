@@ -8,6 +8,7 @@ excerpt: "Planning a proposal with the involvement of a professional photographe
 published_at: 2024-02-08
 seo:
   title: "Staged vs. Surprise Proposal · proposal.photo"
+  description: "Staged or surprise proposal? Compare the pros and cons of both, from control over outfits and timing to real reactions, before you book a photographer."
 blocks:
   - type: text
     md: |
