@@ -34,7 +34,7 @@ blocks:
     md: |
       **Less Spontaneity:** Staged proposals lack the element of surprise, which can be a key part of the romantic experience for you or for your partner.
 
-      Before choosing between staged and surprise proposals, make sure she likes your choice.
+      Before choosing between staged and surprise proposals, think about which one your partner would like.
   - type: text
     id: surprise-proposal
     h2: "SURPRISE PROPOSAL"

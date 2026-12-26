@@ -32,7 +32,7 @@ blocks:
     md: |
       Highlight the traits that made you fall in love.
 
-      This moment allows for heartfelt expressions of your feelings and appreciation for her unique qualities. Sharing these sentiments will undoubtedly make the proposal emotionally impactful and memorable. **It’s a chance to tell her exactly why she is the person you want to build a life with.**
+      This moment allows for heartfelt expressions of your feelings and appreciation for their unique qualities. Sharing these sentiments will undoubtedly make the proposal emotionally impactful and memorable. **It’s a chance to tell them exactly why they are the person you want to build a life with.**
   - type: text
     id: 4-when-making-a-proposal-don-t-be-afraid
     h2: "4. When making a proposal, don’t be afraid to show emotion."
@@ -40,9 +40,9 @@ blocks:
       It’s okay to be nervous or emotional. Take your time, breathe deeply, and express your love sincerely. Your partner is likely to be just as emotional, and your genuine feelings will make the proposal truly unforgettable. Expressing these emotions can powerfully convey your commitment and love.
   - type: text
     id: 5-explain-how-your-life-has-improved-wit
-    h2: "5. Explain how your life has improved with her."
+    h2: "5. Explain how your life has improved with your partner."
     md: |
-      The essence of a marriage proposal is to articulate why your partner should accept. Express how she enriches your life, making it evident why you’re perfect together. This reflection helps reinforce the mutual benefits of your bond, likely securing a positive response to your proposal.
+      The essence of a marriage proposal is to articulate why your partner should accept. Express how they enrich your life, making it evident why you’re perfect together. This reflection helps reinforce the mutual benefits of your bond, likely securing a positive response to your proposal.
   - type: text
     id: 6-conclude-your-proposal-with-the-most-i
     h2: "6. Conclude your proposal with the most important question: “Will you marry me?”"

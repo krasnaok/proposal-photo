@@ -47,7 +47,6 @@ faq:
     q: Do we need a permit to propose here?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: 'Enter at Central Park West and 72nd Street, next to the B and C trains at 72 St. [[Owner: confirm the exact meeting point on the shore]]'
 honest: The shore is natural, with rock, roots and mud after rain. Heels are a bad idea, and the best rocks may be taken when you arrive. We agree on a second place to stand nearby before the day.
 listed: true

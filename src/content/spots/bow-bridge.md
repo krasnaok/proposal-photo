@@ -74,7 +74,6 @@ faq:
     q: What if it rains?
   - a: No. We stay out of sight until the yes. Shh, your secret is safe with us.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: Mid-park at about 74th Street. The closest entrance is Central Park West at 72nd Street, a few minutes from the B and C trains at 72 St.
 honest: On a sunny weekend afternoon you will share the bridge with dozens of people, and some will stop to watch. If you want it to feel private, come early or pick a quieter spot nearby, like Wagner Cove.
 listed: true

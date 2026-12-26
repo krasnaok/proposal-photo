@@ -66,8 +66,6 @@ export const spotSchema = z.object({
   page: z.boolean().default(false),
   /** Show in the "All spots" list on /locations/ and the area hub. */
   listed: z.boolean().default(true),
-  /** Offer in the form's "Yes, I have a spot" chips. */
-  form_chip: z.boolean().default(false),
   order: z.number().default(100),
   draft,
 });

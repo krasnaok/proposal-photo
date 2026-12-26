@@ -66,7 +66,6 @@ faq:
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: Take the B, D, F or M to 47–50 Sts–Rockefeller Ctr, then walk to the plaza from Fifth Avenue through the Channel Gardens.
 honest: In the holiday season this is one of the most crowded places in New York, all day and night. We can find an angle, but it will not be private. Early morning is your best chance.
 listed: true

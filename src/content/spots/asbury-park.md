@@ -64,7 +64,6 @@ faq:
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: NJ Transit’s North Jersey Coast Line runs to Asbury Park station, then walk east to the ocean. By car, about an hour and a half from Manhattan without traffic.
 honest: 'It is a trip: plan on about an hour and a half each way from Manhattan. The ocean wind is real, even in summer, so think about hair and a warm layer.'
 listed: true

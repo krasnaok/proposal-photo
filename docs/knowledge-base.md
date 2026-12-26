@@ -115,6 +115,12 @@ Newest first. One line: date — decision — why.
 - 2026-12-26 — Night pass before launch (owner asked for everything: SEO, buyer's eyes, phone and tablet, design, motion, security, backups). Texts that contradicted the owner's rules were corrected on the site; Terms were not touched, the owner is agreeing them.
 - 2026-12-26 — /thanks/ repeats the safe time the client typed ("We'll call you at the time you chose: …") instead of "within a few minutes": the partner may be next to them.
 - 2026-12-26 — "Keep reading" under a post: 3 posts chosen by topic (`related` in the post), not the newest (SEO chat).
+- 2026-12-26 — Form, step 1 (owner): after "Yes, I have a spot" the visitor types a place or address in one optional field; the list of spots is gone (their spot may not be in it). `form_chip` removed from the spot files. The Worker still understands the old "Somewhere else" value.
+- 2026-12-26 — Home video (owner OK): the cover is a frame of the video itself, and it starts muted.
+- 2026-12-26 — Jessica is on the team (owner): `photographers/jessica.json`, `draft: true` until her portrait is in, so she does not hold the launch.
+- 2026-12-26 — Google reviews (owner): not importing them, the count is kept by hand (37). Findings for later: all reviews come only through the Business Profile API (access request, up to 14 days); Places API gives 5 at most and forbids storing them; review stars in search are not shown for a business's own site.
+- 2026-12-26 — Sales tax is not mentioned on the site (owner: a service). The studio is insured (owner): one line in the pricing FAQ. Press: in progress; no awards.
+- 2026-12-26 — Articles and About say "your partner", not "she" (owner OK). Photo alts still describe who is in the photo.
 - 2026-12-26 — Form protection: 5 requests a minute from one address (`ratelimits` in `wrangler.jsonc`), on top of the hidden field and the 3-second rule. Pages send a Content-Security-Policy (base-uri, object-src, frame-ancestors), Permissions-Policy, and HSTS on live. The admin script has an integrity hash: update both when the version changes.
 - 2026-12-26 — Backups: `scripts/backup.sh` ([guide](how-to-backup.md)). `private/` had no copy anywhere before; Time Machine is not set up on the Mac mini.
 - 2026-12-26 — Photographers' cards and alts show the first name only; the surname goes only into the photo's file name (owner). Portraits are cropped to the chest, 4:5.

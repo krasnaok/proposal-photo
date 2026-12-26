@@ -40,9 +40,8 @@
     "all_link": "See our portfolio",
     "video_label": "Watch the reaction",
     "video": {
-      "src": "/images/draft/two-men-hugging-proposal.webp",
-      "alt": "Two men hugging and laughing right after a proposal",
-      "position": "40% 30%"
+      "src": "/images/home/rose-setup-proposal-manhattan-skyline.webp",
+      "alt": "Man on one knee among red roses and candles, the Manhattan skyline behind"
     },
     "side_title": "A proposal at the museum",
     "side_href": "/portfolio/",
@@ -89,7 +88,7 @@
         "text": "You sign the contract and the date is yours. You pay after the shoot."
       },
       {
-        "when": "A week before",
+        "when": "Before the day",
         "title": "We plan your route and cover story.",
         "text": "Including where to stop and the signal before you kneel."
       }

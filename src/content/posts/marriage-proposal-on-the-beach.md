@@ -31,7 +31,7 @@ blocks:
     id: picnic
     h2: "Picnic"
     md: |
-      This scenario involves organizing a romantic picnic on the beach. First, the day before the proposal come to the beach and find the best scenic spot for a picnic. On the day of a marriage proposal, bring a setup, such as light snacks such as wine or champagne, cheese, and fruits (prepared in advance). After pouring a drink and having a little snack, tell your partner how you see your future together. Take a ring box from the bottom of the picnic basket and place it on the blanket in front of her. Tell her how you feel about her, about your dreams of a life together, and ask the main question, “Will you marry me?”
+      This scenario involves organizing a romantic picnic on the beach. First, the day before the proposal come to the beach and find the best scenic spot for a picnic. On the day of a marriage proposal, bring a setup, such as light snacks such as wine or champagne, cheese, and fruits (prepared in advance). After pouring a drink and having a little snack, tell your partner how you see your future together. Take a ring box from the bottom of the picnic basket and place it on the blanket in front of your partner. Tell them how you feel, about your dreams of a life together, and ask the main question, “Will you marry me?”
 
       The romantic picnic on the beach can also be organized by our team of professional event planners. Just leave us a [message](/about/#contact) and we will get back to you!
   - type: text
@@ -72,7 +72,7 @@ blocks:
     id: treasure-hunt
     h2: "Treasure Hunt"
     md: |
-      If you want to make a proposal that truly matches the setting, consider placing the engagement ring in a small treasure chest and burying it in the sand in a secluded area of the beach. It’s best to ask a friend to do this and keep an eye on the spot until you arrive. Make sure the edge of the treasure chest sticks out a little from the ground so you can notice it and ask your partner what she thinks of it. Suggest she dig it out of the sand and open it. When she finds the ring, tell her that she is your true treasure, and then propose to her.
+      If you want to make a proposal that truly matches the setting, consider placing the engagement ring in a small treasure chest and burying it in the sand in a secluded area of the beach. It’s best to ask a friend to do this and keep an eye on the spot until you arrive. Make sure the edge of the treasure chest sticks out a little from the ground so you can notice it and ask your partner what they think of it. Suggest they dig it out of the sand and open it. When they find the ring, tell them that they are your true treasure, and then propose.
 
       The professional photographer will capture the moments of pure emotion between you and your partner when the treasure is found or the letter is read.
 

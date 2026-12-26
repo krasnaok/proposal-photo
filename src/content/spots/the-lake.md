@@ -62,7 +62,6 @@ faq:
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: 'Enter at Fifth Avenue and 72nd Street and walk west to the Loeb Boathouse. [[Owner: confirm the meeting point]]'
 honest: A rowboat proposal depends on the boathouse season and on the weather, and the boat moves, so we shoot it from the shore with a long lens. If the boats are not running, we plan it on the shore instead.
 listed: true

@@ -13,7 +13,7 @@ seo:
 blocks:
   - type: text
     md: |
-      If you’re reading this article, it means you are ready to make a marriage proposal to your partner. You’ve been in relationships for quite some time, you probably already noticed some hints from your partner, like showing cute wedding pictures or the ring she wants? Well, maybe it is time for the big step. Read on and I’ll tell you the important steps needed to make this day a timeless memory.
+      If you’re reading this article, it means you are ready to make a marriage proposal to your partner. You’ve been in relationships for quite some time, you probably already noticed some hints from your partner, like showing cute wedding pictures or the ring they want? Well, maybe it is time for the big step. Read on and I’ll tell you the important steps needed to make this day a timeless memory.
 
       **Let’s discuss the first steps:**
   - type: text
@@ -25,7 +25,7 @@ blocks:
     id: ring-or-not
     h2: "RING (OR NOT)"
     md: |
-      It’s an ancient tradition to seal the marriage intentions, as you know it is still observed today. There are ways to find out what kind of ring to propose with, such as asking your partner’s best friend or close family member, or maybe she showed it herself. Last but certainly not least, find out the ring size. Check her jewelry collection and compare it with the size chart, or ask for help from one of the family members. Before you buy it, make sure you can bring it back to the store to adjust the size.
+      It’s an ancient tradition to seal the marriage intentions, as you know it is still observed today. There are ways to find out what kind of ring to propose with, such as asking your partner’s best friend or close family member, or maybe your partner has already shown you one. Last but certainly not least, find out the ring size. Check your partner’s jewelry collection and compare it with the size chart, or ask for help from one of the family members. Before you buy it, make sure you can bring it back to the store to adjust the size.
 
       Keep the ring hidden. Nothing can ruin the big day than a ring box peeking out from the back pocket of your pants.
   - type: text

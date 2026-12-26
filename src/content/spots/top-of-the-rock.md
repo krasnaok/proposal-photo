@@ -56,7 +56,6 @@ faq:
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: Take the B, D, F or M train to 47–50 Sts–Rockefeller Center. The entrance is on 50th Street between Fifth and Sixth Avenues.
 honest: 'Sunset is the most popular time, so the deck gets crowded. It is windy and cold up top in winter. You need a ticket.'
 listed: true

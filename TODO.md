@@ -7,7 +7,7 @@ How the project works, where things are, and why decisions were made: [docs/know
 _Updated 2026-12-26._
 
 **Now**
-- **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. 30 points wait for the owner on the launch page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
+- **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: Jessica's portrait, partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
 - **Launch checklist: [docs/launch-checklist.md](docs/launch-checklist.md)** (2026-12-25), the one list of what is left before the site goes live. The owner is going through it on a private page and may cancel items: https://claude.ai/artifact/MuoBFyXomH8qcHyQo934cE (temporary, delete after applying).
 - 2026-12-24: pre-launch check of the whole site, 75 points answered by the owner. **Done on draft:** form (keeps answers until sent, phone Back, Enter, date check, 15 s timeout, contacts before the optional questions, contact method and time, no second question about the spot), pricing extras follow the package, Text us / Call on phones, "No deposit" by the main button and prices, one wording for prices, reply time, permits, tickets, payment, lateness and gallery storage, form higher on spot pages, proposal counts on 11 spot pages, Troy & Tamika form. Launch planned for January.
   - **Waiting on the owner (launch blockers):** team photos and Eugene's portrait (later), photographers' names and portraits (will send), thanks page video (will record), where Eugene shoots mostly, lawyer review (decide later).
@@ -34,7 +34,7 @@ _Updated 2026-12-26._
 
 **Next**
 - Portfolio: add month, couple and place to the photos (from the content DB, status `pub`)
-- Daily rebuild of the live site (Cloudflare deploy hook + cron) so the "behind the camera" years counter changes on January 31 and seasonal articles on the home page switch by month, and auto-update of the Google rating and review count (5.0 / 35, entered by hand in `settings.json` now; needs a Google Places API key)
+- Daily rebuild of the live site (Cloudflare deploy hook + cron) so the "behind the camera" years counter changes on January 31 and seasonal articles on the home page switch by month, and auto-update of the Google rating and review count (5.0 / 37, entered by hand in `settings.json` now; needs a Google Places API key)
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
@@ -44,7 +44,7 @@ _Updated 2026-12-26._
    - [ ] Bing Places: import the Google Business Profile (address, hours, photos, reviews)
    - [ ] Later: a small IndexNow ping after each publish, so new pages reach Bing in hours (Cloudflare Crawler Hints does not cover our setup: SEO check 2026-12-26)
    - [ ] After launch: submit the new sitemap in Bing, check the old-URL redirects there
-2. [ ] Google reviews campaign: past clients from the content DB (35 reviews now, competitors 114–500+)
+2. [ ] Google reviews campaign: past clients from the content DB (37 reviews now, competitors 114–500+)
 3. [ ] Google Business Profile: categories, services with prices, photos, weekly posts
 4. [x] New-site titles (2026-12-24, on draft): home "Surprise Proposal Photographer NYC | proposal.photo", /pricing/ "Proposal Photography Packages & Prices in NYC"; all 18 posts link to /pricing/
 5. [ ] AI visibility pack: llms.txt + one consistent facts block (site, GBP, Instagram, directories)

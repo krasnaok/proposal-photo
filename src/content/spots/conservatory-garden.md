@@ -66,7 +66,6 @@ faq:
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: false
 getting_there: Take the 6 train to 103 St, walk west to Fifth Avenue and enter through the Vanderbilt Gate at 105th Street.
 honest: 'It is a long way from Midtown and the famous spots in the south of the park. The garden has its own rules and hours.'
 listed: true

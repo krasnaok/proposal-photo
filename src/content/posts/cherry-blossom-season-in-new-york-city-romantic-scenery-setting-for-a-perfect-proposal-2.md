@@ -79,7 +79,7 @@ blocks:
     md: |
       In the Bronx, the New York Botanical Garden boasts over 200 cherry trees, featuring a picturesque line of pink weeping cherry trees near the Enid A. Haupt Conservatory.
 
-      Just imagine, you and your other half having romantic picnic surrounded with beautiful trees. She will definitely say “Yes!”. Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
+      Just imagine, you and your other half having romantic picnic surrounded with beautiful trees. How could anyone say no? Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
   - type: photos
     items:
       - src: /images/blog/gallery/cherry-blossom-embrace.webp

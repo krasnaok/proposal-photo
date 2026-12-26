@@ -3,23 +3,20 @@
 //   data-plan            → normal start
 //   data-plan="help"     → straight into "help me choose" mode
 //   data-plan="help" data-plan-idea="Brooklyn" → help mode, the area/idea prefilled in "Your idea"
-//   data-plan-spot="Bow Bridge" → spot preselected (spot pages pass it via BaseLayout `formSpot`)
+//   data-plan-spot="Bow Bridge" → spot filled in (spot pages pass it via BaseLayout `formSpot`)
 //   data-plan-package="Best Seller · $1,010" + data-plan-extras="video,bouquet" → package line
 //   data-plan-booking="Someone I’m booking for" → that answer already chosen in the last step
 // Steps: spot → date → where to reply → optional questions (owner 2026-12-24).
+// "Yes, I have a spot": the visitor types the place or address, or goes on without it (owner 2026-12-26).
 // Answers stay until the request is sent (sessionStorage, this tab only), so closing the form or
 // leaving the page loses nothing. The phone's Back button closes the form (lib/layer-history.ts).
 // Sends to /api/inquiry (worker/index.js). On success → /thanks/ (name, email, spot via
 // sessionStorage — never in the URL), analytics event `generate_lead` (no personal data).
 import { formText as t, settings, money, fromPrice, fill } from '../lib/data';
-import { getSpots } from '../lib/content';
 import SendError from './SendError.astro';
 
 interface Props { spot?: string }
 const { spot: pageSpot } = Astro.props;
-const known = (await getSpots()).filter((s) => s.data.form_chip).map((s) => s.data.name);
-/** On a spot page its own spot comes first, even when it is not one of the usual chips. */
-const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : known;
 ---
 
 <div class="qz-overlay" id="plan" hidden data-page-spot={pageSpot}>
@@ -45,11 +42,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
           <strong>{t.step1.help.title}</strong><span>{t.step1.help.sub}</span>
         </button>
         <div class="know" hidden>
-          <div role="group" aria-label="Choose your spot" class="chips">
-            {[...chips, t.step1.other_chip].map((n) => <button type="button" class="qchip" data-spot={n} aria-pressed="false">{n}</button>)}
-          </div>
-          <label class="field other" hidden>{t.step1.other_label}<input type="text" name="spot_other" placeholder={t.step1.other_placeholder} maxlength="200" /></label>
-          <p class="err" data-err="spot" hidden></p>
+          <label class="field"><span>{t.step1.spot_label} <span class="opt">{t.contact.optional}</span></span><input type="text" name="spot" placeholder={t.step1.spot_placeholder} maxlength="200" autocomplete="off" /></label>
           <button type="button" class="qbtn primary" data-next="2">{t.step1.next}</button>
         </div>
       </fieldset>
@@ -60,7 +53,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
         <p class="err" id="err-date" data-err="date" hidden></p>
         <label class="check"><input type="checkbox" name="date_unsure" value="yes" />{t.step2.not_sure}</label>
         <label class="field"><span>{t.step2.idea_label} <span class="opt">{t.step2.idea_optional}</span></span><textarea name="idea" rows="3" maxlength="3000" placeholder={t.step2.idea_placeholder}></textarea></label>
-        <p class="muted spot-line" data-known={t.step2.spot_line_known} data-help={t.step2.spot_line_help}></p>
+        <p class="muted spot-line" data-known={t.step2.spot_line_known} data-later={t.step2.spot_line_later} data-help={t.step2.spot_line_help}></p>
         <div class="row"><button type="button" class="qbtn" data-back>{t.back}</button><button type="button" class="qbtn primary grow" data-next="3">{t.step2.next}</button></div>
       </fieldset>
 
@@ -99,7 +92,6 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
 
       <!-- Answers from taps + context (filled by the script) -->
       <input type="hidden" name="intent" />
-      <input type="hidden" name="spot" />
       {t.step3.groups.map((g) => <input type="hidden" name={g.key} />)}
       <input type="hidden" name="contact_method" />
       <input type="hidden" name="package" />
@@ -136,7 +128,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   .qz-package strong { font-weight: 600; }
   .qz-package button { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; font-size: 15px; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
-  fieldset[hidden], .know[hidden], .other[hidden], .err[hidden] { display: none; }
+  fieldset[hidden], .know[hidden], .err[hidden] { display: none; }
   .q { padding: 0; font-size: var(--body); font-weight: 600; margin-bottom: 16px; }
   .opt { font-weight: 400; color: var(--mut); }
   .opt-card { font: inherit; text-align: left; padding: 14px 16px; border-radius: 8px; cursor: pointer; color: var(--ink); border: 1px solid var(--line); background: var(--white); margin: 1px; }
@@ -192,8 +184,6 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   let openedAt = 0;
   const dateUnsure = field('date_unsure');
 
-  const OTHER = overlay.querySelector<HTMLElement>('[data-spot]:last-of-type')!.dataset.spot!;
-
   function showErr(key: string, msg: string | null) {
     const el = form.querySelector<HTMLElement>(`[data-err="${key}"]`);
     if (el) { el.hidden = !msg; el.textContent = msg ?? ''; }
@@ -214,8 +204,8 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     progress.style.width = `${(n / 4) * 100}%`;
     if (n === 2) {
       const line = form.querySelector<HTMLElement>('.spot-line')!;
-      const s = field('spot').value === OTHER ? field('spot_other').value.trim() : field('spot').value;
-      line.textContent = intent === 'know' && s ? line.dataset.known!.replace('{spot}', s) : line.dataset.help!;
+      const s = field('spot').value.trim();
+      line.textContent = intent !== 'know' ? line.dataset.help! : s ? line.dataset.known!.replace('{spot}', () => s) : line.dataset.later!;
     }
     save();
     form.querySelector<HTMLElement>(`[data-step="${n}"] button, [data-step="${n}"] input`)?.focus({ preventScroll: true });
@@ -229,13 +219,6 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     form.querySelector<HTMLElement>('.know')!.hidden = v !== 'know';
   }
 
-  function setSpot(name: string) {
-    field('spot').value = name;
-    form.querySelectorAll<HTMLButtonElement>('[data-spot]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.spot === name)));
-    form.querySelector<HTMLElement>('.other')!.hidden = name !== OTHER;
-    showErr('spot', null);
-  }
-
   function setPackage(label: string, extras: string) {
     field('package').value = label;
     field('extras').value = extras;
@@ -245,7 +228,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
 
   // Answers kept until the request is sent. This tab only: gone when the tab is closed.
   const DRAFT = 'plan-draft';
-  const KEEP = ['intent', 'spot', 'spot_other', 'date', 'idea', 'visiting', 'booking_for', 'privacy', 'budget', 'first_name', 'phone', 'email', 'contact_method', 'contact_time', 'package', 'extras'];
+  const KEEP = ['intent', 'spot', 'date', 'idea', 'visiting', 'booking_for', 'privacy', 'budget', 'first_name', 'phone', 'email', 'contact_method', 'contact_time', 'package', 'extras'];
   type Draft = { step: number; openedAt: number; unsure: boolean; preset: string; presetIdea: string; v: Record<string, string> };
   let preset = '';
   let presetIdea = '';
@@ -277,12 +260,11 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     preset = d?.preset ?? '';
     presetIdea = d?.presetIdea ?? '';
     const v = d?.v ?? {};
-    for (const k of ['spot_other', 'date', 'idea', 'first_name', 'phone', 'email', 'contact_time']) field(k).value = v[k] ?? '';
+    for (const k of ['spot', 'date', 'idea', 'first_name', 'phone', 'email', 'contact_time']) field(k).value = v[k] ?? '';
     for (const k of ['visiting', 'booking_for', 'privacy', 'budget']) setGroup(k, v[k] ?? '');
     setGroup('contact_method', v.contact_method || T.method);
     setUnsure(d?.unsure ?? false);
     setIntent((v.intent ?? '') as Intent);
-    setSpot(v.spot ?? '');
     setPackage(v.package ?? '', v.extras ?? '');
     return Math.min(4, Math.max(1, d?.step || 1));
   }
@@ -301,13 +283,13 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     }
     const spot = trigger?.dataset.planSpot || overlay.dataset.pageSpot || '';
     if (trigger?.dataset.plan === 'help') {
-      if (intent !== 'help') { setIntent('help'); setSpot(''); }
+      if (intent !== 'help') { setIntent('help'); field('spot').value = ''; }
       at = Math.max(2, at);
     } else if (spot && spot !== preset) {
       // The spot is known from the page or the button: don't ask again, start with the date
       preset = spot;
       setIntent('know');
-      setSpot(spot);
+      field('spot').value = spot;
       at = Math.max(2, at);
     }
     field('date').min = today();
@@ -359,10 +341,10 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   form.querySelectorAll<HTMLButtonElement>('[data-intent]').forEach((b) =>
     b.addEventListener('click', () => {
       setIntent(b.dataset.intent as Intent);
-      if (intent === 'help') { setSpot(''); go(2); }
+      if (intent === 'help') { field('spot').value = ''; go(2); }
+      else field('spot').focus({ preventScroll: true });
     }),
   );
-  form.querySelectorAll<HTMLButtonElement>('[data-spot]').forEach((b) => b.addEventListener('click', () => setSpot(b.dataset.spot!)));
   // One-tap groups
   form.querySelectorAll<HTMLElement>('[data-group]').forEach((g) =>
     g.querySelectorAll<HTMLButtonElement>('[data-value]').forEach((b) =>
@@ -372,12 +354,6 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   // Navigation
   /** Checks the current step; shows what is missing. */
   function stepOk(): boolean {
-    if (step === 1) {
-      const s = field('spot').value;
-      const ok = intent === 'know' && !!s && (s !== OTHER || !!field('spot_other').value.trim());
-      if (!ok) showErr('spot', T.errors.spot);
-      return ok;
-    }
     if (step === 2) {
       const ok = dateOk(field('date').value, dateUnsure.checked);
       showErr('date', ok ? null : field('date').value ? T.errors.date_past : T.errors.date);
@@ -392,7 +368,6 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
   form.querySelectorAll('[data-back]').forEach((b) => b.addEventListener('click', () => go(Math.max(1, step - 1))));
   dateUnsure.addEventListener('change', () => setUnsure(dateUnsure.checked));
   field('date').addEventListener('input', () => showErr('date', null));
-  field('spot_other').addEventListener('input', () => showErr('spot', null));
 
   // Validation messages say what's wrong and how to fix it (SPEC 5)
   function contactChecks(): [string, boolean][] {
@@ -440,7 +415,7 @@ const chips = pageSpot && !known.includes(pageSpot) ? [pageSpot, ...known] : kno
     btn.disabled = false;
     btn.textContent = btn.dataset.label!;
     if (result !== 'ok') return showSendErr(result);
-    const spot = field('spot').value === OTHER ? field('spot_other').value.trim() : field('spot').value;
+    const spot = field('spot').value.trim();
     try {
       sessionStorage.setItem('lead', JSON.stringify({ first_name: field('first_name').value.trim(), email: field('email').value.trim(), spot, method: field('contact_method').value, time: field('contact_time').value.trim() }));
       sessionStorage.removeItem(DRAFT);

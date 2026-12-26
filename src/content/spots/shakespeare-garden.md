@@ -62,7 +62,6 @@ faq:
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: Enter at Central Park West and 81st Street, next to the B and C trains at 81 St–Museum of Natural History, and walk east toward Belvedere Castle.
 honest: The paths are narrow and the garden is small, so it suits a quiet proposal more than a big plan. In winter there is little in bloom.
 listed: true

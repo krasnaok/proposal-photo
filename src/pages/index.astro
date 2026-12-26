@@ -337,11 +337,12 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   const layer = backLayer(() => dlg?.close()); // phone Back closes the video
   document.querySelectorAll('[data-video-open]').forEach((b) => b.addEventListener('click', () => { dlg?.showModal(); layer.opened(); }));
   // YouTube loads only when the dialog opens (no third-party requests on page load).
+  // Starts without sound: the partner may be nearby (owner 2026-12-26). Sound: the player's own button.
   const frame = dlg?.querySelector<HTMLElement>('.vd-frame');
   const play = () => {
     if (!frame?.dataset.youtube) return;
     const f = document.createElement('iframe');
-    f.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.youtube}?autoplay=1&rel=0`;
+    f.src = `https://www.youtube-nocookie.com/embed/${frame.dataset.youtube}?autoplay=1&mute=1&rel=0`;
     f.title = dlg!.getAttribute('aria-label') ?? 'Video';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.setAttribute('allowfullscreen', '');

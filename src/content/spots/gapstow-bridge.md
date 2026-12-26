@@ -69,7 +69,6 @@ faq:
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: Southeast corner of Central Park. Take the N, R or W to 5 Av/59 St, enter at 60th Street and Fifth Avenue, and follow the path down to the Pond.
 honest: The bridge is short and people cross it all day. You may wait for a clear minute, and someone may walk through the background. If you would rather have space around you, we would use the path by the Pond and keep the bridge as the view.
 listed: true

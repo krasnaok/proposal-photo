@@ -34,5 +34,4 @@ points: [{"title": "[[Spot 1: name, e.g. The Ladies’ Pavilion]]", "text": "[[W
 cost: "A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign."
 page: true
 listed: true
-form_chip: false
 ---

@@ -64,7 +64,6 @@ faq:
     q: Do we need a permit to propose here?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: Mid-park at 72nd Street. Take the B or C to 72 St and walk east into the park, or enter from Fifth Avenue at 72nd Street.
 honest: 'Bethesda Fountain has been turned off for restoration, and the work is expected to last into 2027. The terrace is open, and we frame the photos toward the arches. The other truth: this is one of the busiest places in the park, so midday will not be private.'
 listed: true

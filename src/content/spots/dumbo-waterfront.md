@@ -77,7 +77,6 @@ faq:
     q: Where can we go after the yes?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
-form_chip: true
 getting_there: Take the F to York St or the A or C to High St, then walk down to the river. Coming by car, leave extra time to park.
 honest: At sunset on a warm weekend, half of the city seems to be here with a camera. We can find an angle, but we can’t empty the waterfront. If privacy matters most, choose a weekday sunrise.
 listed: true
