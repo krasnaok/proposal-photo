@@ -112,6 +112,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-26 — Photographers' cards and alts show the first name only; the surname goes only into the photo's file name (owner). Portraits are cropped to the chest, 4:5.
 - 2026-12-25 — Service area (owner: NY, NJ and CT): said once on the home page (new FAQ), in the hero line and in the business markup. New Jersey: open its area page early (38 shoots in the catalog). Connecticut: no page until there are shoots and places there.
 - 2026-12-25 — Articles (owner OK): first rewrite the old ones Google already shows, new topics after. Same address, new text, the owner reads each one before launch. First: "How to Find and Hire a Proposal Photographer in NYC".
 - 2026-12-25 — `/llms.txt` (owner OK) is built from `settings.json` and `packages.json` (`src/pages/llms.txt.ts`).
