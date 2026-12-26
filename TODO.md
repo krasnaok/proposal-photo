@@ -165,6 +165,7 @@ New ideas go here with a date and one line on why.
 | Blog article: "When is Central Park least crowded? Best times for a proposal" | 2026-12-08 | Embed the crowd chart (Central Park Conservancy data, by season / day / 2-hour block, weather toggle). Source: https://claude.ai/artifact/M8UjiCfDWD21yQuLwoRXsy |
 | Shoots DB: field "crowd at spot" (empty / few people / busy) | 2026-12-08 | Builds our own per-spot crowd data from real shoots |
 | Per-spot crowd charts (Bow Bridge, Bethesda Terrace, Gapstow Bridge…) | 2026-12-08 | Phase 2, with location pages. Data: Google Popular Times + our shoots ("crowd at spot" field) |
+| WhatsApp as a way to reply in the forms ("How should we reach you?") | 2026-12-26 | Owner: to discuss, not started. Why: texts to a US number often cost extra from abroad, and many tourists use WhatsApp. To decide: is WhatsApp on the work number; show it to everyone or only when the phone code is not +1; only as an answer in the form, or also as a button next to "Text us"; message previews can give the secret away. Conflicts with the design rule "No WhatsApp anywhere" ([dev-conventions.md](docs/dev-conventions.md)): change it if the owner says yes |
 ---
 
 ## TODO-DATA (what's missing from the owner)
