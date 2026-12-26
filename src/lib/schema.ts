@@ -3,6 +3,13 @@ import { settings, visibleTabs, packagesIn, type Package } from './data';
 
 type Json = Record<string, unknown>;
 export const SITE_URL = 'https://proposal.photo';
+/** Where we work (owner 2026-12-25): the same places as in the home FAQ. */
+const AREA_SERVED = [
+  { '@type': 'City', name: 'New York' },
+  { '@type': 'State', name: 'New Jersey' },
+  { '@type': 'AdministrativeArea', name: 'Long Island, New York' },
+  { '@type': 'State', name: 'Connecticut' },
+];
 export const abs = (path: string) => new URL(path, SITE_URL).href;
 
 /** Drops null, undefined, empty strings and empty arrays. */
@@ -45,7 +52,7 @@ export function serviceSchema(path: string): Json | null {
     description: settings.tagline,
     url: abs(path),
     provider: { '@id': ORG_ID },
-    areaServed: { '@type': 'City', name: 'New York' },
+    areaServed: AREA_SERVED,
     offers: pkgs.map((p) => clean({
       '@type': 'Offer',
       name: [p.name, p.duration].filter(Boolean).join(' · '),
@@ -109,7 +116,7 @@ export function businessSchema(full = true, image?: string): Json {
     hasMap: settings.google_reviews_url,
     openingHoursSpecification: openingHours(),
     priceRange: priceRange(),
-    areaServed: { '@type': 'City', name: 'New York' },
+    areaServed: AREA_SERVED,
     sameAs: sameAs(),
   });
 }

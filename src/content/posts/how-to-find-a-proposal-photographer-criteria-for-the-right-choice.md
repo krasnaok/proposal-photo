@@ -1,86 +1,133 @@
 ---
-title: "How to Find a Proposal Photographer"
+title: "How to Find and Hire a Proposal Photographer in NYC"
+crumb: "How to hire a proposal photographer"
 author: eugene
 cover:
   src: /images/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice.webp
   alt: "Black-and-white photo of a couple smiling in an embrace"
-excerpt: "Congrats! You're taking the plunge and proposing to your partner. Now comes the exciting (and maybe a bit scary) part: planning the perfect proposal."
+excerpt: "What to ask, what it costs, how early to book, and the warning signs to look for before you sign anything."
+short_answer: "Look for someone who photographs proposals often, shows full sets of real ones, and can explain where they will stand and what signal you will give. Ask for the price, the number of photos and the delivery time in writing. Book as soon as you have a date. Our own packages run from $450 to $950, with no deposit in most cases."
 home: true
 home_order: 3
 published_at: 2025-11-05
+updated_at: 2026-12-25
+significant_update: true
 seo:
-  title: "How to Find a Proposal Photographer · proposal.photo"
-  description: "How to choose a proposal photographer: what to decide first, what to look for in a portfolio and reviews, and how packages and planning help compare."
+  title: "How to Hire a Proposal Photographer in NYC · proposal.photo"
+  description: "How to find and hire a proposal photographer in New York: where to look, 10 questions to ask, what it costs, when to book and the red flags to avoid."
+faq:
+  - q: "How far ahead should I hire a proposal photographer?"
+    a: "As soon as you have a date. If you only have a few days, still ask: it depends on who is free. For a shoot less than 24 hours away we can say yes too, but we ask for a deposit."
+  - q: "How do I hire a photographer without my partner finding out?"
+    a: "Agree on how and when they may contact you. In our form you choose text, email or a call, and the hours that are safe. We never contact your partner."
+  - q: "Do I need a photographer for the whole hour?"
+    a: "The question itself takes a minute or two. The rest of the time goes to the first reactions and to portraits together. If you only want the moment and a few photos after it, 30 minutes is enough."
+  - q: "What if it rains?"
+    a: "Ask before you book. We shoot in the rain, with umbrellas. If a storm makes it unsafe, we move the date for free."
 blocks:
   - type: text
-    id: your-guide-to-the-perfect-choice-steps
-    h2: "Your Guide to the Perfect Choice Steps"
+    h2: "Where should you look for a proposal photographer?"
+    toc: "Where to look"
+    id: where-to-look
     md: |
-      Congrats! You’re taking the plunge and proposing to your partner. Now comes the exciting (and maybe a bit scary) part: planning the perfect proposal. Capturing this special moment with stunning photos is a must, but finding the right photographer can feel overwhelming.
+      Start with people who photograph proposals, not only weddings or portraits. A wedding photographer has a schedule and a second chance at most shots. A proposal happens once, nobody can ask you to do it again, and the photographer has to be in the right place without being noticed.
 
-      Don’t worry, I’ve got you covered! This guide will give you the knowledge and tools you need to find the perfect photographer to immortalize your proposal. We’ll dive into the key things to consider when making your choice, ensuring your proposal photos are as breathtaking as the moment itself.
+      Good places to look:
+
+      - Google, with the city or the exact spot in the search: “proposal photographer NYC”, “proposal at Bow Bridge”.
+      - Google reviews. Read the ones that describe the day itself: was the photographer early, did the surprise work, how did the photos arrive.
+      - Instagram, to see recent work. Then go to the website for prices and full sets.
+      - Friends who got engaged in the same city.
+
+      Two or three names are enough to compare. Send the same message to each one: your date, the place if you have it, and what you want to know.
   - type: text
-    id: understanding-your-needs-setting-the-sta
-    h2: "Understanding Your Needs: Setting the Stage for Success"
+    h2: "What should you look for in a portfolio?"
+    toc: "Portfolio"
+    id: portfolio
     md: |
-      Before you start your search, take some time to think about your vision for the proposal and the type of photographer who can bring it to life. Ask yourself these simple questions:
+      Look for the moment itself. Beautiful portraits after the yes are the easy part. What you are paying for is the second when your partner understands what is happening.
 
-      **Proposal Style:** Is it a grand, public event or an intimate, private moment? Our photographer will match the overall tone and setting of your proposal.
+      Check three things:
 
-      **Location:** Where will the proposal take place? A scenic outdoor spot, a romantic restaurant, or a meaningful personal space? Our professional photographers are familiar with the most popular locations or willing to scout them beforehand.
-
-      **Budget:** Photography services can vary in price. Figure out your budget we can help you choose the most fitted package options.
-
-      **Personality:** You’ll be spending some time with your photographer, so make sure you check our [portfolio](/portfolio/) to see if our style resembles your vision.
+      - **Faces.** Can you see both of you, or only the back of the person kneeling? That depends on where the photographer stood, and it has to be planned.
+      - **Different places and light.** Bridges, streets, rooftops, evening, rain. One sunny lawn doesn’t tell you much.
+      - **A full set.** Ask to see one proposal from start to finish, not only the best frames. You can also look through [our portfolio](/portfolio/).
+  - type: photos
+    items:
+      - src: /images/portfolio/old-portfolio-50.webp
+        alt: "Proposal on stone steps in Central Park with a clear umbrella"
+      - src: /images/portfolio/old-portfolio-60.webp
+        alt: "Man on one knee on stone steps in Central Park"
   - type: text
-    id: finding-the-perfect-match-where-to-look
-    h2: "Finding the Perfect Match: Where to Look and What to Ask"
+    h2: "What should you ask before you book?"
+    toc: "10 questions"
+    id: questions
     md: |
-      At “Proposal.Photo”, we understand the importance of finding the perfect proposal photographer. Here’s how we can help you:
+      Copy this list into your message. The answers will tell you more than any website.
+
+      1. How many proposals have you photographed?
+      2. Who will come on the day, you or someone else?
+      3. Will you help me choose the spot and the time?
+      4. Where will you stand, and how do you stay unnoticed?
+      5. What signal do we use before I kneel?
+      6. How long do you stay, and how many edited photos do I get?
+      7. When will the photos be ready?
+      8. What happens if it rains, or if we are late?
+      9. What isn’t included: permits, tickets, travel?
+      10. When do I pay, and what if I need to cancel or change the date?
+
+      A photographer who does this often will answer most of them without thinking. If the reply is only a price, ask again.
   - type: text
-    id: explore-our-portfolio-get-inspired-by-ou
-    h2: "Explore Our Portfolio: Get Inspired by Our Work"
+    h2: "How much does a proposal photographer cost in New York?"
+    toc: "Cost"
+    id: cost
     md: |
-      Our diverse styles and previous work will give you a clear idea of what we offer. You’ll see a variety of proposal photos, from grand public proposals to intimate private moments, all captured with stunning artistry.
+      The price depends on how long the photographer stays, how many photos you get, and how fast you need them. Video, flowers and travel outside the city are usually extra.
+
+      Here is what we charge, so you have something to compare:
+
+      - **Basic, $450:** up to 30 minutes, one location, 15 edited photos.
+      - **Best Seller, $650:** up to 60 minutes, one or two locations, 30 edited photos and a sneak peek of 5 unedited photos right after the shoot.
+      - **Best Value, $950:** up to 90 minutes, several locations, 60 edited photos, all RAW files and delivery in 24 hours.
+
+      Compare what is inside, not only the number. A lower price can mean fewer photos, no help with the plan, or a fee for every extra. You can see everything on our [packages and prices page](/pricing/).
   - type: text
-    id: personal-recommendations-hear-what-other
-    h2: "Personal Recommendations: Hear What Others Say"
+    h2: "When should you book, and how does it work?"
+    toc: "When to book"
+    id: when-to-book
     md: |
-      We value word-of-mouth referrals. To save you time we posted our latest [reviews](/) that can give you valuable insights and help you feel confident in your choice.
+      Write as soon as you have a date, even if you don’t have a place yet. You don’t need a finished plan to ask.
+
+      With us it goes like this:
+
+      1. You send your date and what you have in mind.
+      2. We talk through the details: the place, the time, how you will get your partner there.
+      3. We send the contract. Once you sign it, the date is yours. You pay after the shoot.
+      4. Before the day we agree on the exact spot, and you send us a pin on Google Maps.
+      5. On the day your photographer gets there early and waits for your signal.
+
+      Choosing a place is easier with a guide. Ours for Central Park covers [fall and winter proposals](/blog/central-park-marriage-proposal-in-fall-and-winter/), spot by spot.
   - type: text
-    id: comprehensive-packages-tailored-to-your
-    h2: "Comprehensive Packages: Tailored to Your Needs"
+    h2: "What are the warning signs?"
+    toc: "Red flags"
+    id: red-flags
     md: |
-      At “Proposal.photo” we provide photography [packages](/pricing/) and decorations to elevate your proposal. Our expertise in proposal photography ensures we capture every moment of your special moment beautifully. We offer a range of options and add-ons to fit your budget and vision, so you can find the perfect package for your needs.
+      - There is no contract, or the photographer says you don’t need one.
+      - The price isn’t clear until the end, or it changes after you agree.
+      - You only see portraits and no real proposals.
+      - Nobody asks about your partner, the place or the signal.
+      - Your questions about rain, delays or cancelling get no straight answer.
+      - They want to call at any time, even though it’s a secret.
+
+      One of these can be a misunderstanding. Two or three mean you should keep looking.
   - type: text
-    id: sealing-the-deal-finalizing-your-choice
-    h2: "Sealing the Deal: Finalizing Your Choice and Planning"
+    h2: "How do you keep it a surprise while you plan?"
+    toc: "Keeping the secret"
+    id: secret
     md: |
-      Once you’ve seen our [portfolio](/portfolio/) and are satisfied with your choice of [package options](/pricing/), reach out and inquire about our photographer’s availability, add-ons pricing, and we can answer any questions you might have.
+      Tell the photographer how to reach you and when. Turn off message previews on your phone, and save the number under a name that doesn’t raise questions. If you share an email account or a calendar, use another one.
 
-      After that, we can finalize the details by signing a contract and discussing the logistics of the proposal. Here are some key points to cover:
-
-      Date and Time: Confirm the date and time of the proposal with our coordinator.
-
-      Location: Discuss the specific location and any potential challenges or considerations.
-
-      Timeline: Establish a clear timeline for the photographer’s arrival, setup, and departure.
-
-      Payment: Finalize payment arrangements and discuss any additional fees. Note! We don’t take any upfront payment
-  - type: text
-    id: capturing-the-magic-ensuring-a-memorable
-    h2: "Capturing the Magic: Ensuring a Memorable Experience"
-    md: |
-      On the day of the proposal, relax and trust your photographer to capture the magic of the moment. Here are some tips to ensure a smooth and successful experience:
-
-      **Communicate clearly:** Keep us informed of any changes or last-minute details.
-
-      Be present in the moment: Focus on your partner and enjoy the experience.
-
-      Don’t worry about the photos: Your photographer will handle everything.
-
-      Review the photos afterward: Take some time to appreciate the beautiful photos that will forever commemorate this special moment.
-
-      Finding the right proposal photographer is an essential step in ensuring your proposal is not only unforgettable but also beautifully documented.
+      Then plan the reason to be there. A walk before dinner works better than a story you have to defend. We wrote more about it in [how to plan a secret proposal](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/).
+  - type: faq
   - type: cta
 ---

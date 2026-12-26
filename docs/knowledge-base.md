@@ -112,8 +112,12 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-25 — Service area (owner: NY, NJ and CT): said once on the home page (new FAQ), in the hero line and in the business markup. New Jersey: open its area page early (38 shoots in the catalog). Connecticut: no page until there are shoots and places there.
+- 2026-12-25 — Articles (owner OK): first rewrite the old ones Google already shows, new topics after. Same address, new text, the owner reads each one before launch. First: "How to Find and Hire a Proposal Photographer in NYC".
+- 2026-12-25 — `/llms.txt` (owner OK) is built from `settings.json` and `packages.json` (`src/pages/llms.txt.ts`).
+- 2026-12-25 — All design photos in `/images/draft/` are the studio's own (owner). They stay in that folder: on spot pages they still stand in for photos of the real place, so they are not given to Google as photos of it.
 - 2026-12-25 — Sneak peek (owner): 5 unedited photos right after the shoot in Best Seller and Best Value, not in Basic.
-- 2026-12-25 — The home hero photo is the studio's own (owner), moved to `/images/home/`. The other photos in `/images/draft/` still wait for his confirmation. It is 934×1400, enough for its size on the page.
+- 2026-12-25 — The home hero photo is the studio's own (owner), moved to `/images/home/`. It is 934×1400, enough for its size on the page.
 - 2026-12-25 — /pricing/ H1 "Proposal photography packages and prices in NYC" (SEO chat, owner OK).
 - 2026-12-25 — No video on /thanks/ (owner): the partner may be next to them when it starts to play. Set `video_url` in `thanks.json` to bring it back.
 - 2026-12-25 — Photographers: Eugene and Vlad; portraits are uploaded in the admin (Photographers). A new file there adds a card on /about/.

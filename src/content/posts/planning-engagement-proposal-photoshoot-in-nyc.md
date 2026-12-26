@@ -1,5 +1,5 @@
 ---
-title: "Proposal Scenario"
+title: "How to Plan a Proposal in NYC: Step by Step"
 author: eugene
 cover:
   src: /images/blog/planning-engagement-proposal-photoshoot-in-nyc.webp
@@ -7,7 +7,7 @@ cover:
 excerpt: "If you reading this article that means you are ready to make a marriage proposal to your partner. You’ve been in relationships for quite some time, you…"
 published_at: 2024-01-31
 seo:
-  title: "Proposal Scenario · proposal.photo"
+  title: "How to Plan a Proposal in NYC: Step by Step"
   description: "A simple plan for your proposal in NYC: when to start, how to choose the ring, date and location, what to wear, and how to practice what you will say."
 blocks:
   - type: text

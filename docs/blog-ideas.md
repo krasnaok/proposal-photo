@@ -23,3 +23,15 @@ Totals: 166 clicks, ~38,000 impressions; almost all on the home page. Old articl
 | 8 | How much does a proposal photographer cost in NYC? | proposal photography cost, how much does a proposal photographer cost, cheap proposal packages nyc | ~40 | 13–90 | Small volume but buyers; SPEC update 2 names it as a pinned commercial post. |
 | 9 | How to propose at Edge (Hudson Yards) | how to propose at the edge | ~66 | 71 | Sky-deck guide; later also Top of the Rock, Summit. |
 | 10 | Proposal ideas in NYC | proposal ideas nyc, unique/magical proposal ideas nyc, engagement ideas nyc | ~90 | 40–75 | Refresh the old "Unique proposal ideas" post. |
+
+## Update 2026-12-25 (SEO chat, 16 months of Search Console, owner's OK)
+
+Order of work: rewrite first, then new topics.
+1. [x] How to Find a Proposal Photographer → "How to Find and Hire a Proposal Photographer in NYC" (1,398 impressions, pos. 39). On the draft, waits for the owner's reading.
+2. [ ] Central Park in fall and winter: strengthen winter (302 impressions for "winter proposal nyc", pos. 40). No separate winter article.
+3. [ ] Unique Proposal Ideas in New York: add a real list of 10–15 ideas (~130, pos. 60).
+4. [ ] New: Proposal planner in NYC (2,120, pos. 52).
+5. [ ] New: Proposal videographer: photo, video or both (307, pos. 18).
+6. [ ] New: What a proposal photographer costs in NYC (~43, pos. 62; few searches, but buyers).
+
+Dropped as articles, covered by location pages: Brooklyn, Central Park spots, Edge. Full report: `private/analytics/research/2026-12-26-prelaunch-seo.md`.
