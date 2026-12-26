@@ -6,7 +6,7 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 ## 1. Owner: the live build stops without these
 - [ ] About: team photo (or Eugene with a camera at a real spot)
 - [ ] About: Eugene's portrait (upload in the admin: Photographers → Eugene)
-- [ ] About: Vlad's portrait (admin: Photographers → Vlad)
+- [x] About: Vlad's portrait (2026-12-26)
 - [x] About: photographers' names: Eugene and Vlad (2026-12-25)
 - [x] About: where Eugene shoots mostly: Central Park, DUMBO (2026-12-25)
 - [x] Thanks page: no video for now (owner: the partner may be next to them)

@@ -1,4 +1,9 @@
 {
   "name": "Vlad",
+  "portrait": {
+    "src": "/images/photographers/vlad-proposal-photographer-nyc.webp",
+    "alt": "Vlad, proposal photographer in New York",
+    "position": "50% 0%"
+  },
   "order": 2
 }
