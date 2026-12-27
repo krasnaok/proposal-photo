@@ -1,40 +1,43 @@
 ---
-// Footer (SPEC 4.3): tagline + 3 link columns, contacts, huge wordmark, copyright.
+// Footer: tagline on its own line, then the menu, contacts, address and socials in one row,
+// the huge wordmark, and one line with © and the legal links.
 import Icon from './Icon.astro';
-import { nav, settings, addressLine } from '../lib/data';
+import { nav, settings } from '../lib/data';
 const year = new Date().getFullYear();
+const [menu, legal] = nav.footer;
+const { street, city, region, postal } = settings.address;
+// Two short columns instead of one long one.
+const menuRows = Math.ceil(menu.links.length / 2);
 ---
 
 <footer class="site-footer">
   <div class="wrap">
+    <p class="tagline">{settings.tagline.split(', ').map((p, i, a) => <span>{p}{i < a.length - 1 && ', '}</span>)}</p>
     <div class="cols">
-      <p class="tagline">{settings.tagline.split(', ').map((p, i, a) => <>{p}{i < a.length - 1 && <>,<br /></>}</>)}</p>
-      {nav.footer.map((c) => (
-        <div class="col">
-          <span class="col-title">{c.title}</span>
-          {c.links.map((l) => <a href={l.href}>{l.label}</a>)}
+      <div class="col">
+        <p class="col-title">{menu.title}</p>
+        <div class="menu" style={`--rows:${menuRows}`}>
+          {menu.links.map((l) => <a href={l.href}>{l.label}</a>)}
         </div>
-      ))}
-    </div>
-    <div class="contact">
-      <div class="group">
-        <p class="group-title">Contact</p>
-        <a href={`mailto:${settings.email}`}><Icon name="mail" /><span>{settings.email}</span></a>
-        <a href={`tel:${settings.phone_e164}`}><Icon name="phone" /><span>{settings.phone}</span></a>
       </div>
-      <div class="group">
-        <p class="group-title">Follow us</p>
-        {settings.socials.map((s) => <a href={s.url || '#'} rel="me noopener"><Icon name={s.icon} /><span>{s.name}</span></a>)}
+      <div class="col">
+        <p class="col-title">Contact</p>
+        <a class="ic" href={`mailto:${settings.email}`}><Icon name="mail" /><span>{settings.email}</span></a>
+        <a class="ic" href={`tel:${settings.phone_e164}`}><Icon name="phone" /><span>{settings.phone}</span></a>
       </div>
-      <div class="group">
-        <p class="group-title">Address</p>
-        <a href={settings.maps_url} rel="noopener"><Icon name="pin" /><span>{addressLine}</span></a>
+      <div class="col">
+        <p class="col-title">Address</p>
+        <a class="ic top" href={settings.maps_url} rel="noopener"><Icon name="pin" /><span>{street},<br />{city}, {region} {postal}</span></a>
+      </div>
+      <div class="col">
+        <p class="col-title">Follow us</p>
+        {settings.socials.map((s) => <a class="ic" href={s.url || '#'} rel="me noopener"><Icon name={s.icon} /><span>{s.name}</span></a>)}
       </div>
     </div>
     <p class="wordmark" aria-hidden="true">{settings.brand}</p>
     <div class="legal">
-      <span>{settings.brand} by {settings.legal_name}, {settings.address.city}. {settings.phone}, {settings.email}</span>
-      <span>© {year}</span>
+      <span>© {year} {settings.copyright_name}</span>
+      <span class="legal-links">{legal.links.map((l) => <a href={l.href}>{l.label}</a>)}</span>
     </div>
   </div>
 </footer>
@@ -42,26 +45,36 @@ const year = new Date().getFullYear();
 <style>
   .site-footer { background: var(--white); font-size: var(--small); color: var(--mut); }
   .wrap { max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; padding: 72px var(--gutter) 32px; container-type: inline-size; }
-  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 32px; }
-  .tagline { font-family: var(--serif); font-size: 24px; line-height: 1.2; color: var(--ink); }
-  .col { display: flex; flex-direction: column; gap: 8px; }
-  .col-title { font-size: 17px; font-weight: 600; color: var(--ink); }
-  .col a { text-decoration: none; color: var(--mut); }
+  .tagline { margin: 0 0 48px; font-family: var(--serif); font-size: 32px; line-height: 1.2; color: var(--ink); }
+  .cols { display: grid; grid-template-columns: 2fr 1.35fr 1.1fr auto; gap: 40px 32px; }
+  .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .col-title { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
+  .menu { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; gap: 10px 32px; justify-items: start; }
+  .col a { color: var(--mut); text-decoration: none; }
   .col a:hover { color: var(--pine); }
-  .contact { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
-  .group { display: flex; flex-direction: column; gap: 14px; }
-  .group-title { margin: 0 0 4px; font-family: var(--serif); font-size: 24px; color: var(--ink); }
-  .group a { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 17px; }
-  .group a span { min-width: 0; overflow-wrap: anywhere; }
-  .wordmark { margin: 80px 0 0; font-family: var(--serif); font-weight: 300; font-size: var(--wordmark); line-height: 0.9; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; overflow: hidden; }
-  .legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: var(--caption); }
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .contact { grid-template-columns: max-content minmax(0, 1fr) minmax(0, 1fr); }
+  .ic { display: flex; align-items: center; gap: 10px; }
+  .ic.top { align-items: flex-start; }
+  .ic span { min-width: 0; overflow-wrap: anywhere; }
+  .wordmark { margin: 64px 0 0; font-family: var(--serif); font-weight: 300; font-size: var(--wordmark); line-height: 0.9; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; overflow: hidden; }
+  .legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; font-size: var(--caption); }
+  .legal-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .legal a { padding: 4px 0; color: inherit; text-underline-offset: 3px; }
+  .legal a:hover { color: var(--pine); }
+  @media (max-width: 1099px) {
+    .cols { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+    .menu { column-gap: 24px; }
+  }
+  @media (max-width: 899px) {
+    .cols { grid-template-columns: 1fr 1fr; justify-content: normal; }
   }
   @media (max-width: 767px) {
-    .contact { grid-template-columns: 1fr; }
+    .tagline { margin-bottom: 40px; font-size: 24px; }
+    .tagline span { display: block; }
+    .cols { grid-template-columns: 1fr; }
     .col { gap: 0; }
-    .col a { padding: 9px 0; }
     .col-title { margin-bottom: 4px; }
+    .menu { row-gap: 0; }
+    .menu a, .ic { padding: 9px 0; }
+    .legal a { padding: 11px 0; }
   }
 </style>

@@ -15,6 +15,8 @@ import { image } from '../content/schemas/common';
 const settingsSchema = z.object({
   brand: z.string(),
   legal_name: z.string(),
+  /** Company name next to © in the footer. */
+  copyright_name: z.string(),
   tagline: z.string(),
   phone: z.string(),
   phone_e164: z.string(),
