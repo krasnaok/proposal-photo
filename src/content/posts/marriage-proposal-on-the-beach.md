@@ -19,7 +19,7 @@ blocks:
       Read further and we’ll share the ideas for classic and romantic Beach Proposal.
   - type: photos
     items:
-      - src: /images/blog/романтическое-предложение-на-пляже-1.webp
+      - src: /images/blog/romanticheskoe-predlozhenie-na-plyazhe-1.webp
         alt: Woman leaning down to kiss kneeling man on Asbury Park beach
   - type: text
     h2: Picnic
@@ -75,7 +75,7 @@ blocks:
       - **Post-Proposal Session:** After the proposal, the photographer will do a photo session to capture your happiness and any celebratory moments.
   - type: photos
     items:
-      - src: /images/blog/ook_7877.webp
+      - src: /images/blog/ook-7877.webp
         alt: Man proposing on one knee on a blanket with rose petals at Asbury Park beach
   - type: text
     md: Having a professional photographer is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends. Take a look at [our proposal photography packages and prices](/pricing/).
