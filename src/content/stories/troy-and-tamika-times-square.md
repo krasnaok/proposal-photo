@@ -33,6 +33,8 @@ sections:
         items:
           - src: /images/stories/2.webp
             alt: Couple talking closely in Times Square at dusk
+          - src: /images/stories/8.webp
+            alt: Couple hugging on a sidewalk in Times Square at night
       - type: text
         text: As soon as I took Troy's phone, he knew it was time. He got down on one knee and popped the question!
       - type: photos
@@ -59,8 +61,6 @@ sections:
         items:
           - src: /images/stories/6-1.webp
             alt: Couple standing together in Times Square with glowing screens, woman touching chest
-          - src: /images/stories/8.webp
-            alt: Couple hugging on a sidewalk in Times Square at night, bright storefront lights
       - type: text
         text: Congrats, Troy and Tamika! Hope you will remember this trip to New York for the rest of your life!
   - title: Planning a proposal in Times Square?
