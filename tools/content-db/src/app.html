@@ -42,6 +42,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .tags label{display:inline-flex;align-items:center;gap:6px;font-weight:400;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:#fff}
 .tags input{width:auto;margin:0;accent-color:var(--pine)}
 .tags label:has(input:checked){background:var(--pine);color:#fff;border-color:var(--pine)}
+.moodf{align-items:center;margin-bottom:12px}.moodl{font-size:14px;font-weight:600;margin-right:4px}.mn{color:var(--mut);font-size:12px}
+.tags label:has(input:checked) .mn{color:#DCE8E1}.tags label.off{opacity:.5;cursor:default}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
 .btn{font:inherit;font-weight:600;border-radius:8px;padding:12px 18px;cursor:pointer;min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 .btn.p{background:var(--pine);border-color:var(--pine);color:#fff}
@@ -111,7 +113,7 @@ const DECOR=[['unknown','Not marked'],['yes','Had decor'],['no','No decor']];
 const SETTING=[['spot','Spot'],['restaurant','Restaurant'],['home','At home'],['boat','Boat'],['venue','Venue']];
 const PERMIT=[['unknown',"Don't know"],['no','Not needed'],['yes','Needed']];
 const TODO=[['either','Missing place or mood'],['noplace','No place'],['notags','No mood']];
-const S={tab:'proposals',data:{districts:[],spots:[],proposals:[]},me:null,edit:null,q:'',f1:'',f2:'',f3:'',f4:'',f5:'',loaded:false};
+const S={tab:'proposals',data:{districts:[],spots:[],proposals:[]},me:null,edit:null,q:'',f1:'',f2:'',f3:'',f4:'',f5:'',moods:[],loaded:false};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=v=>/^https:\/\//i.test(String(v||'').trim())?String(v).trim():'';
 const slug=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-');
@@ -193,7 +195,7 @@ function listHTML(){
   const dName=id=>byId('districts',id)?.name||'—', sp=id=>byId('spots',id);
   if(t==='proposals'){
     const todo=p=>!S.f4||(S.f4==='noplace'?missPlace(p):S.f4==='notags'?missTags(p):missPlace(p)||missTags(p));
-    rows=rows.filter(p=>(!S.f2||p.status===S.f2)&&(!S.f3||(p.decor||'unknown')===S.f3)&&(!S.f5||(p.setting||'spot')===S.f5)&&todo(p)&&(!q||[p.proposer,p.partner,p.place,sp(p.spot)?.name,p.notes,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
+    rows=rows.filter(p=>(!S.f2||p.status===S.f2)&&(!S.f3||(p.decor||'unknown')===S.f3)&&(!S.f5||(p.setting||'spot')===S.f5)&&todo(p)&&S.moods.every(g=>(p.tags||[]).includes(g))&&(!q||[p.proposer,p.partner,p.place,sp(p.spot)?.name,p.notes,(p.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)))
       .sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(a.proposer).localeCompare(String(b.proposer)));
     head='<tr><th>Date</th><th>Place</th><th>Couple</th><th>Mood</th><th>Gallery</th><th>Video</th><th>Status</th></tr>';
     body=rows.map(p=>{const s=sp(p.spot);const st=STATUS.find(x=>x[0]===p.status)||STATUS[0];const g=url(p.gallery);const vids=(p.videos||[]).map(url).filter(Boolean);
@@ -212,10 +214,14 @@ function listHTML(){
   const P=S.data.proposals, nTodo={either:P.filter(p=>missPlace(p)||missTags(p)).length,noplace:P.filter(missPlace).length,notags:P.filter(missTags).length};
   const filters=t==='proposals'?`<select id="f4" aria-label="To sort">${opt(TODO.map(([v,l])=>[v,l+' ('+nTodo[v]+')']),S.f4,'To sort: all')}</select><select id="f2" aria-label="Status">${opt(STATUS,S.f2,'All statuses')}</select><select id="f3" aria-label="Decor">${opt(DECOR.slice(1),S.f3,'Decor: all')}</select><select id="f5" aria-label="Setting">${opt(SETTING,S.f5,'Setting: all')}</select>`
     :t==='spots'?`<select id="f1" aria-label="District">${opt(S.data.districts.map(d=>[d.id,d.name]),S.f1,'All districts')}</select>`:'';
+  // Mood filter: a shoot must have every picked mood. The number = shoots left if you pick that one too.
+  const moods=t==='proposals'?`<div class="tags moodf" role="group" aria-label="Filter by mood"><span class="moodl">Mood</span>${TAGS.map((g,i)=>{const on=S.moods.includes(g), n=rows.filter(p=>(p.tags||[]).includes(g)).length;
+    return `<label${!on&&!n?' class="off"':''}><input type="checkbox" id="mf${i}" data-mood="${esc(g)}"${on?' checked':''}${!on&&!n?' disabled':''}>${esc(g)} <span class="mn">${n}</span></label>`}).join('')}${S.moods.length?'<button class="btn s" id="moodClear" type="button">Clear moods</button>':''}</div>`:'';
   const title={proposals:'Shoots',spots:'Spots',districts:'Districts'}[t];
   const lastTxt=t==='proposals'?latestShoot():'', last=!!lastTxt;
   return `<div class="tools"><h2 style="margin:0;font:400 24px 'Newsreader',serif">${title}</h2>${last?`<span class="latest" title="The newest shoot date in the base">Latest shoot: <strong>${esc(lastTxt)}</strong></span>`:''}<span class="count">${rows.length} of ${S.data[t].length}</span></div>
   <div class="tools"><input id="q" type="search" placeholder="Search" value="${esc(S.q)}" aria-label="Search">${filters}<button class="btn s" id="csv" type="button">Download CSV</button></div>
+  ${moods}
   <div class="scroll"><table class="stack"><thead>${head}</thead><tbody>${body||`<tr><td colspan="7" class="empty">${!S.loaded?'Loading…':S.data[t].length?'Nothing found':'Empty so far — add the first record on the left'}</td></tr>`}</tbody></table></div>
   <p class="hint" style="margin-top:10px">Click a row to edit it.</p>`;
 }
@@ -287,12 +293,14 @@ function csv(){
   a.download=`${t}-${new Date().toISOString().slice(0,10)}.csv`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 document.addEventListener('click',e=>{
-  const tab=e.target.closest('nav button'); if(tab){S.tab=tab.dataset.t;S.edit=null;S.q='';S.f1='';S.f2='';S.f3='';S.f4='';S.f5='';render();return}
+  const tab=e.target.closest('nav button'); if(tab){S.tab=tab.dataset.t;S.edit=null;S.q='';S.f1='';S.f2='';S.f3='';S.f4='';S.f5='';S.moods=[];render();return}
   const tr=e.target.closest('tr.row'); if(tr&&!e.target.closest('a')){S.edit=S.data[S.tab].find(x=>x.id===tr.dataset.id)||null;render();$('#formCard').scrollIntoView({behavior:'smooth',block:'start'});return}
   if(e.target.id==='cancel'){S.edit=null;render();return}
   if(e.target.id==='del'){del();return}
   if(e.target.id==='csv'){csv();return}
+  if(e.target.id==='moodClear'){S.moods=[];renderList();$('#mf0')?.focus();return}
 });
+document.addEventListener('change',e=>{ const g=e.target.dataset?.mood; if(!g) return; S.moods=e.target.checked?[...S.moods,g]:S.moods.filter(x=>x!==g); renderList(); });
 document.addEventListener('submit',e=>{ if(e.target.id!=='f') return; e.preventDefault(); save(e.target); });
 document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;renderList()}
   if(e.target.name==='gallery'){ const pt=picTime(e.target.value); if(!pt) return; const f=e.target.form; e.target.value=pt.link;
