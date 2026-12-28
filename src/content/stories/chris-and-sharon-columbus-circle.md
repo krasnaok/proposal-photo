@@ -91,26 +91,22 @@ sections:
       - type: text
         text: Already have a show or a dinner booked? Send us the date through the [booking form](#plan) and we'll figure out the rest with you.
 photos:
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 1]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 2]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 3]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 4]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 5]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 6]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 7]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 8]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 9]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 10]]'
+  - src: /images/stories/1-chris-and-sharon-center-bar-columbus-circle-ring-box-1.webp
+    alt: Chris holding open ring box toward smiling Sharon seated at Center Bar
+  - src: /images/stories/2-chris-and-sharon-center-bar-columbus-circle-letter-1.webp
+    alt: Chris reading from paper while seated across from Sharon at Center Bar
+  - src: /images/stories/3-chris-and-sharon-center-bar-columbus-circle-standing-smile.webp
+    alt: Chris and Sharon standing side by side smiling after proposal at Center Bar
+  - src: /images/stories/4-chris-and-sharon-center-bar-columbus-circle-hug-1.webp
+    alt: Chris and Sharon embracing closely seated at Center Bar, string lights behind
+  - src: /images/stories/5-chris-and-sharon-center-bar-columbus-circle-laugh-1.webp
+    alt: Chris and Sharon laughing together indoors at Center Bar, soft lighting around
+  - src: /images/stories/6-chris-and-sharon-center-bar-columbus-circle-ring-hand-1.webp
+    alt: Close-up of engagement ring on Sharon’s hand held by Chris indoors
+  - src: /images/stories/7-chris-and-sharon-center-bar-columbus-circle-pose-1.webp
+    alt: Chris standing behind Sharon as she smiles at camera at Center Bar
+  - src: /images/stories/8-chris-and-sharon-center-bar-columbus-circle-foreheads-1.webp
+    alt: Chris and Sharon touching foreheads and smiling close together at Center Bar
 note: '[[Waiting for: the date, the package and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is a portrait, change its alt to “Chris and Sharon together at Center Bar after their engagement”.]]'
 seo:
   title: Chris & Sharon’s Columbus Circle Proposal | proposal.photo
