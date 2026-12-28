@@ -1231,6 +1231,10 @@
     "width": 1067,
     "height": 1600
   },
+  "/images/stories/1-2.webp": {
+    "width": 1067,
+    "height": 1600
+  },
   "/images/stories/1.webp": {
     "width": 1067,
     "height": 1600
@@ -1242,6 +1246,10 @@
   "/images/stories/2-1.webp": {
     "width": 1067,
     "height": 1600
+  },
+  "/images/stories/2-2.webp": {
+    "width": 1600,
+    "height": 1067
   },
   "/images/stories/2.webp": {
     "width": 1067,
@@ -1255,11 +1263,19 @@
     "width": 1067,
     "height": 1600
   },
+  "/images/stories/3-3.webp": {
+    "width": 1067,
+    "height": 1600
+  },
   "/images/stories/3.webp": {
     "width": 1067,
     "height": 1600
   },
   "/images/stories/4-1.webp": {
+    "width": 1067,
+    "height": 1600
+  },
+  "/images/stories/4-2.webp": {
     "width": 1067,
     "height": 1600
   },
@@ -1271,6 +1287,10 @@
     "width": 1067,
     "height": 1600
   },
+  "/images/stories/5-2.webp": {
+    "width": 1600,
+    "height": 1067
+  },
   "/images/stories/5.webp": {
     "width": 1067,
     "height": 1600
@@ -1278,6 +1298,10 @@
   "/images/stories/6-1.webp": {
     "width": 1600,
     "height": 1067
+  },
+  "/images/stories/6-2.webp": {
+    "width": 1067,
+    "height": 1600
   },
   "/images/stories/6.webp": {
     "width": 1067,
