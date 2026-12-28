@@ -84,10 +84,6 @@ photos:
     alt: Justin hugging laughing Anastasia from behind on a carved stone ledge
   - src: /images/stories/justin-and-anastasia-central-park-smile-1.webp
     alt: Anastasia raising her hand with engagement ring while hugging Justin
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 9]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 10]]'
 tags:
   - central-park
 note: '[[Waiting for the photos: 6 in the text and 10–20 in the gallery. Then set draft: false.]]'
