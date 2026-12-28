@@ -41,62 +41,35 @@ sections:
             alt: в
           - src: /images/stories/4-1.webp
             alt: вы
-  - title: Who picked the ring
+  - title: Letting Him Pick the Ring
     id: ring
     blocks:
       - type: text
-        text: We asked who chose the ring, and Tamika said she gave him a few options and he picked from those.
-      - type: text
-        text: '"So he did a great job. Great job," she said.'
-      - type: text
-        text: '"I wasn''t sure, but that''s good," Troy said.'
+        text: Tamika had sent Troy a few ring options beforehand, but the final choice was his. He wasn't completely sure he'd picked the right one, and felt really relieved when Tamika liked it.
       - type: photos
         items:
           - src: /images/stories/5-1.webp
             alt: в
-      - type: text
-        text: When we asked him why he wanted to do it on this trip, he didn't talk about New York at all really, it was all about her and wanting her to know how much she means to him.
-      - type: quote
-        text: She's an amazing woman. I am so blessed to have her.
-        who: Troy
-      - type: photos
-        items:
-          - src: /images/stories/6-1.webp
-            alt: в
-  - title: What Troy thought of the shoot
+  - title: It's High Time to Celebrate!
     id: shoot
     blocks:
       - type: text
         text: Troy said it was even better than he expected. What he liked is we got not just the proposal itself but everything around it too, her reaction, people clapping, all that.
+      - type: text
+        text: Congrats, Troy and Tamika! Hope you will remember this trip to New York for the rest of your life!
       - type: photos
         items:
-          - src: /images/stories/7-1.webp
+          - src: /images/stories/6-1.webp
             alt: а
           - src: /images/stories/8.webp
             alt: п
-  - title: Calling home (on the landline)
-    id: after
-    blocks:
-      - type: text
-        text: Only one person knew before, Troy's daughter, and she was waiting at home for us to send pictures.
-      - type: text
-        text: "Tamika's first call was going to her parents, and she already knew exactly how:"
-      - type: quote
-        text: I'm going to call the house phone, not a cell phone, and let them know.
-        who: Tamika
-      - type: text
-        text: After that they had dinner and a play, and then back to Chicago in the morning, and they were already talking about the wedding, Tamika told us Troy is hoping for early spring.
-      - type: photos
-        items:
-          - src: /images/stories/ok3-4230.webp
-            alt: в
-      - type: text
-        text: If you're thinking about doing it somewhere busy too, we wrote some tips on [planning a proposal in a public place](/blog/planning-a-proposal-in-a-public-place-read/).
   - title: Planning a proposal in Times Square?
     id: planning
     blocks:
       - type: text
-        text: We'll pick a meeting point and a signal before you get here, same as with Troy. And if you get nervous and forget the signal, that's fine. We'll find you. Just send us your date and what you have in mind through the [booking form](#plan) and we'll take it from there.
+        text: With crowds all around, choosing the right spot and timing can make a big difference when planning a proposal in Times Square. We'll help you work out the details and capture the moment so you can focus on popping the question.
+      - type: text
+        text: Ready to plan your own NYC proposal? Share your ideas and date through our  [booking form](#plan) and let's make it happen!
 photos:
   - src: /images/stories/ok3-3503.webp
     alt: gf
