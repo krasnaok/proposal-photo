@@ -2,7 +2,7 @@
 title: Why hire a professional photographer for a marriage proposal?
 excerpt: 'Why hire a professional proposal photographer: what a secret photo session includes, how location and outfit help works, and why it beats phone photos.'
 cover:
-  src: /images/blog/ook24972_websize-1.webp
+  src: /images/blog/ook24972-websize-1.webp
   alt: Man in a blue suit on one knee outside a white building
   position: 50% 75%
 author: eugene
