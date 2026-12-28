@@ -74,21 +74,19 @@ sections:
         text: Ready to plan your own NYC proposal? Share your ideas and date through our  [booking form](#plan) and let's make it happen!
 photos:
   - src: /images/stories/ok3-3503.webp
-    alt: gf
+    alt: Couple standing together on painted crosswalk markings in Times Square
   - src: /images/stories/ok3-3592.webp
-    alt: g
+    alt: Man kissing smiling woman on the cheek in Times Square
   - src: /images/stories/ok3-3699.webp
-    alt: g
-  - src: /images/stories/ok3_3913.webp
-    alt: g
+    alt: Woman covering her mouth in surprise during a proposal in Times Square
   - src: /images/stories/ok3-4135.webp
-    alt: g
+    alt: Smiling woman blowing a kiss across a busy Times Square street at dusk
   - src: /images/stories/ok3-4138.webp
-    alt: g
+    alt: Laughing couple walking arm in arm on Times Square crosswalk
   - src: /images/stories/ok3-4139.webp
-    alt: g
+    alt: Man kissing woman’s forehead during a close embrace in Times Square at night
   - src: /images/stories/ok3-4553.webp
-    alt: g
+    alt: Couple holding hands while crossing a Times Square street at night, glowing theaters behind
 tags:
   - out-of-town
 seo:
