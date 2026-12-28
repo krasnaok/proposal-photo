@@ -3,7 +3,7 @@ name: Asbury Park
 page: true
 area: new-jersey
 cover:
-  src: /images/locations/ook_7877.webp
+  src: /images/locations/ook-7877.webp
   alt: Couple hugging and smiling on the beach at Asbury Park after a proposal
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -17,14 +17,14 @@ photos:
     alt: Happy couple celebrating their proposal on Asbury Park beach
   - src: /images/locations/5-8.webp
     alt: Romantic winter engagement portrait with waves and rocks at Asbury Park beach
-  - src: /images/locations/ok3_1136-редакт.webp
+  - src: /images/locations/ok3-1136-redakt.webp
     alt: Romantic beach proposal celebration at Asbury Park
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Asbury Park photos in the admin]]'
 points:
   - title: 'Spot 1: Asbury Park Beach'
     text: The sandy beach and stone jetties along the ocean, with open views of the water and sky.
     photo:
-      src: /images/locations/ok3_1088-редакт.webp
+      src: /images/locations/ok3-1088-redakt.webp
       alt: Beach proposal at Asbury Park with ocean waves in the background
   - title: 'Spot 2: Asbury Park Boardwalk'
     text: The wooden boardwalk with vintage-style lamps, benches, and open views along the coastline.
