@@ -32,7 +32,7 @@ const img = (p: Image) => ({ src: p.src, alt: p.alt });
 
 <style>
   .pf { width: 100%; margin: 40px 0; }
-  .pf :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+  .pf :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-photo); }
   .pf.v :global(img) { width: calc((100% - var(--gap-photo)) / 2); margin: 0 auto; }
   .row { display: flex; gap: var(--gap-photo); align-items: flex-start; }
   .row :global(img) { flex: 1 1 0; min-width: 0; width: 0; }

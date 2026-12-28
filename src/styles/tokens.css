@@ -65,6 +65,7 @@
   --r-tile: 12px;
   --r-band: 16px;
   --r-pill: 999px;
+  --r-photo: 0;              /* photos in the text and galleries (owner 2026-12-28); covers and cards stay rounded */
 
   /* Controls */
   --btn-h: 52px;

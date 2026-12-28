@@ -60,7 +60,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: t.crumb, href: '/stories/' 
 const photoLd = imageObjects([d.cover, ...sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === 'photos' ? b.items : []))), ...rows.flat()]);
 const schema = articleSchema({ headline: plain(title), description: seoDesc, path: storyUrl(story), image: d.cover.src, datePublished: d.date });
 const portrait = (p: { src: string }) => isPortrait(p.src);
-/** Hero follows the cover: a vertical cover sits narrow on the left, a horizontal one wide. Never cropped. */
+/** Hero follows the cover: a vertical cover sits narrow on the left, a horizontal one wide. Two frames only, 3:4 and 4:3 (owner 2026-12-28), same as the location pages. */
 const wideHero = !isPortrait(d.cover.src);
 /** Width/height: flex-grow by aspect ratio keeps every frame in a row the same height, uncropped. */
 const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.width / x.height).toFixed(4) : '1'; };
@@ -205,12 +205,12 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
     .hero.wide .hero-text { padding-top: 24px; padding-bottom: 32px; gap: 24px; }
     .hero.wide .title { margin-top: 20px; }
   }
-  /* The whole cover, uncropped (owner: the photo on the card and in the story must match). */
-  .hero-img :global(img) { display: block; width: 100%; height: auto; }
+  /* The frame follows the photo: vertical 3:4, horizontal 4:3 (owner 2026-12-28). */
+  .hero-img :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  .hero.wide .hero-img :global(img) { aspect-ratio: 4 / 3; }
   .hero-text { align-self: stretch; }
-  .hero.wide .names { font-size: clamp(56px, 6vw, 88px); }
   .hero-text { padding: 32px max(24px, calc((100vw - var(--container)) / 2)) 64px 72px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
-  .names { font-family: var(--serif); font-size: clamp(72px, 10vw, 156px); line-height: 0.9; color: var(--pine); }
+  .names { font-family: var(--serif); font-size: clamp(56px, 6vw, 88px); line-height: 0.9; color: var(--pine); }
   .title { margin-top: 28px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.2; }
   .teaser { margin-top: 14px; font-size: 19px; color: var(--mut); max-width: 560px; }
   .meta { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 17px; }
@@ -235,7 +235,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
 
   /* Photo blocks (article-photo-rules.md) */
   .pf { width: 100%; margin: 36px 0; }
-  .pf :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+  .pf :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-photo); }
   .pf .row { display: flex; gap: var(--gap-photo); align-items: flex-start; }
   .pf .row > a { flex: 1 1 0; min-width: 0; }
   .pf.v .row { justify-content: center; }
@@ -259,7 +259,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
   .gallery { margin-top: 24px; display: flex; flex-direction: column; gap: var(--gap-photo); }
   .g-row { display: flex; gap: var(--gap-photo); }
   .g-row > a { flex-basis: 0; min-width: 0; }
-  .g-row :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-card); }
+  .g-row :global(img) { display: block; width: 100%; height: auto; border-radius: var(--r-photo); }
 
   .splan { margin-top: 40px; padding: 28px; background: var(--mist); border-radius: var(--r-tile); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px 32px; align-items: center; }
   .prose .sp-title { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.2; }
