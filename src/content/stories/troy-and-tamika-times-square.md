@@ -23,7 +23,7 @@ sections:
       - type: photos
         items:
           - src: /images/stories/1-1.webp
-            alt: Man proposing on one knee in Times Square at night, bright billboards behind
+            alt: Troy kneeling on the street to propose to Tamika in Times Square at night
   - title: The Photo Setup
     id: the-plan
     blocks:
@@ -32,9 +32,9 @@ sections:
       - type: photos
         items:
           - src: /images/stories/2.webp
-            alt: Couple talking closely in Times Square at dusk
+            alt: Troy and Tamika facing each other in Times Square,
           - src: /images/stories/8.webp
-            alt: Couple hugging on a sidewalk in Times Square at night
+            alt: Troy and Tamika hugging on a sidewalk in Times Square at night
       - type: text
         text: As soon as I took Troy's phone, he knew it was time. He got down on one knee and popped the question!
       - type: photos
@@ -51,7 +51,7 @@ sections:
       - type: photos
         items:
           - src: /images/stories/5-1.webp
-            alt: Close-up of man kissing woman’s hand in Times Square, sparkling ring visible
+            alt: Close-up of Troy kissing Tamika’s hand in Times Square, sparkling ring visible
   - title: It's High Time to Celebrate!
     id: shoot
     blocks:
@@ -60,7 +60,7 @@ sections:
       - type: photos
         items:
           - src: /images/stories/6-1.webp
-            alt: Couple standing together in Times Square with glowing screens, woman touching chest
+            alt: Couple standing together in Times Square with glowing screens
       - type: text
         text: Congrats, Troy and Tamika! Hope you will remember this trip to New York for the rest of your life!
   - title: Planning a proposal in Times Square?
