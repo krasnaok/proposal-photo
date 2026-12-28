@@ -1,21 +1,15 @@
 ---
-title: "A Beautiful Beach Proposal"
-author: eugene
+title: A Beautiful Beach Proposal
+excerpt: Who hasn't dreamed of their beloved proposing at the beach by getting down on one knee? It's a very romantic tradition that still appeals to all couples.
 cover:
   src: /images/blog/marriage-proposal-on-the-beach.webp
-  alt: "Man on one knee on a beach with a flower setup"
-excerpt: "Who hasn't dreamed of their beloved proposing at the beach by getting down on one knee? It's a very romantic tradition that still appeals to all couples."
-home: true
-home_order: 1
-home_months: [6, 7, 8]
-related: ["unique-proposal-ideas-in-new-york", "how-to-plan-the-perfect-secret-proposal-photoshoot", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice"]
+  alt: Man on one knee on a beach with a flower setup
+author: eugene
 published_at: 2024-07-01
-seo:
-  title: "A Beautiful Beach Proposal · proposal.photo"
-  description: "Who hasn't dreamed of their beloved proposing at the beach by getting down on one knee? It's a very romantic tradition that still appeals to all couples."
+significant_update: false
 blocks:
   - type: text
-    md: |
+    md: |-
       Who hasn’t dreamed of their beloved proposing at the beach by getting down on one knee? It’s a very romantic tradition that still appeals to all couples. Everyone will be delighted, especially if the proposal is made intimately and romantically, let’s say during a picnic.
 
       Just close your eyes and picture this: a serene outdoor setting, the soft rustle of leaves or the sound of waves at the beach, and the love of your life beside you.
@@ -25,31 +19,29 @@ blocks:
       Read further and we’ll share the ideas for classic and romantic Beach Proposal.
   - type: photos
     items:
-      - src: /images/blog/gallery/beach-proposal-bw.webp
-        alt: "Black and white photo of a man kneeling on the beach"
+      - src: /images/blog/романтическое-предложение-на-пляже-1.webp
+        alt: Woman leaning down to kiss kneeling man on Asbury Park beach
   - type: text
+    h2: Picnic
     id: picnic
-    h2: "Picnic"
-    md: |
+    md: |-
       This scenario involves organizing a romantic picnic on the beach. First, the day before the proposal come to the beach and find the best scenic spot for a picnic. On the day of a marriage proposal, bring a setup, such as light snacks such as wine or champagne, cheese, and fruits (prepared in advance). After pouring a drink and having a little snack, tell your partner how you see your future together. Take a ring box from the bottom of the picnic basket and place it on the blanket in front of your partner. Tell them how you feel, about your dreams of a life together, and ask the main question, “Will you marry me?”
 
       The romantic picnic on the beach can also be organized by our team of professional event planners. Just leave us a [message](/about/#contact) and we will get back to you!
   - type: text
+    h2: “Marry Me” is laid out in stones or shells on the sand.
     id: marry-me-is-laid-out-in-stones-or-shells
-    h2: "“Marry Me” is laid out in stones or shells on the sand."
-    md: |
-      Imagine you and your partner are walking hand in hand along the beach, listening to the sound of the waves and the wind. After a little while, you come to a spot where there is a message written in the sand. You pretend that you have never seen this message before, even though you wrote it just a few hours earlier. Choose a location beyond the reach of the tide. Ask your significant other to read the message, and when they do, take the ring box out of your pocket to propose.
+    md: Imagine you and your partner are walking hand in hand along the beach, listening to the sound of the waves and the wind. After a little while, you come to a spot where there is a message written in the sand. You pretend that you have never seen this message before, even though you wrote it just a few hours earlier. Choose a location beyond the reach of the tide. Ask your significant other to read the message, and when they do, take the ring box out of your pocket to propose.
   - type: photos
     items:
       - src: /images/blog/gallery/beach-picnic-couple.webp
-        alt: "Couple at a beach picnic with letters and champagne"
+        alt: Couple at a beach picnic with letters and champagne
   - type: text
-    md: |
-      The photographer usually arrives earlier to check the spot and the light. All you need to do just follow the plan, be in the moment with your partner, and enjoy the process.
+    md: The photographer usually arrives earlier to check the spot and the light. All you need to do just follow the plan, be in the moment with your partner, and enjoy the process.
   - type: text
+    h2: Stand on one knee.
     id: stand-on-one-knee
-    h2: "Stand on one knee."
-    md: |
+    md: |-
       Part of a great proposal is creating a memory that your partner will remember for the rest of their life. Take a leisurely barefoot stroll along the water’s edge, wait for the right moment, stop, carefully kneel down on one knee. Just this gesture alone will thrill your partner, as they will know exactly what is about to happen next. Choose your words carefully, sincerely and confidently to reach the main phrase… “Will you marry me?”
 
       Isn’t it beautiful?!
@@ -58,20 +50,19 @@ blocks:
   - type: photos
     items:
       - src: /images/blog/gallery/beach-kiss.webp
-        alt: "Couple kissing on the beach by the waves"
+        alt: Couple kissing on the beach by the waves
   - type: text
+    h2: Message in a bottle
     id: message-in-a-bottle
-    h2: "Message in a bottle"
-    md: |
-      Invite your partner on a beach picnic under the pretense of a date. When you arrive, settle in comfortably, open a bottle of champagne, and after a few sips, pretend to notice something along the shoreline. Decide to approach and take a closer look. Seize the opportunity to pull out a small bottle from your pocket containing a letter with your proposal. Hand the bottle to your partner, asking them to open it and read the note inside. As they do so, take the ring out of your pocket. Once your partner realizes what’s happening, do the asking.
+    md: Invite your partner on a beach picnic under the pretense of a date. When you arrive, settle in comfortably, open a bottle of champagne, and after a few sips, pretend to notice something along the shoreline. Decide to approach and take a closer look. Seize the opportunity to pull out a small bottle from your pocket containing a letter with your proposal. Hand the bottle to your partner, asking them to open it and read the note inside. As they do so, take the ring out of your pocket. Once your partner realizes what’s happening, do the asking.
   - type: photos
     items:
       - src: /images/blog/gallery/beach-blanket-toast.webp
-        alt: "Couple with champagne on a beach blanket"
+        alt: Couple with champagne on a beach blanket
   - type: text
+    h2: Treasure Hunt
     id: treasure-hunt
-    h2: "Treasure Hunt"
-    md: |
+    md: |-
       If you want to make a proposal that truly matches the setting, consider placing the engagement ring in a small treasure chest and burying it in the sand in a secluded area of the beach. It’s best to ask a friend to do this and keep an eye on the spot until you arrive. Make sure the edge of the treasure chest sticks out a little from the ground so you can notice it and ask your partner what they think of it. Suggest they dig it out of the sand and open it. When they find the ring, tell them that they are your true treasure, and then propose.
 
       The professional photographer will capture the moments of pure emotion between you and your partner when the treasure is found or the letter is read.
@@ -84,19 +75,32 @@ blocks:
       - **Post-Proposal Session:** After the proposal, the photographer will do a photo session to capture your happiness and any celebratory moments.
   - type: photos
     items:
-      - src: /images/blog/gallery/boat-sunset-proposal-2.webp
-        alt: "Man on one knee on a boat at sunset"
+      - src: /images/blog/ook_7877.webp
+        alt: Man proposing on one knee on a blanket with rose petals at Asbury Park beach
   - type: text
-    md: |
-      Having a professional photographer is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends. Take a look at [our proposal photography packages and prices](/pricing/).
+    md: Having a professional photographer is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends. Take a look at [our proposal photography packages and prices](/pricing/).
   - type: text
+    h2: Final Thoughts
     id: final-thoughts
-    h2: "Final Thoughts"
-    md: |
+    md: |-
       A picnic proposal combines the beauty of nature with the intimacy of a private setting, making it an unforgettable way to ask the most important question of your life. By carefully planning the location, setup, photographer, and personal touches, you can create a magical experience that will be remembered forever.
 
       Here’s to a lifetime of love and happiness!
 
       Would like to read more [Click Here](/blog/why-hire-a-professional-photographer-for-a-marriage-proposal/)
   - type: cta
+seo:
+  title: A Beautiful Beach Proposal · proposal.photo
+  description: Who hasn't dreamed of their beloved proposing at the beach by getting down on one knee? It's a very romantic tradition that still appeals to all couples.
+home: true
+home_order: 1
+home_months:
+  - 6
+  - 7
+  - 8
+draft: false
+related:
+  - unique-proposal-ideas-in-new-york
+  - how-to-plan-the-perfect-secret-proposal-photoshoot
+  - how-to-find-a-proposal-photographer-criteria-for-the-right-choice
 ---
