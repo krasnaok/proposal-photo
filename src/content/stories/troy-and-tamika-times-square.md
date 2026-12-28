@@ -106,21 +106,21 @@ sections:
       - type: text
         text: We'll pick a meeting point and a signal before you get here, same as with Troy. And if you get nervous and forget the signal, that's fine. We'll find you. Just send us your date and what you have in mind through the [booking form](#plan) and we'll take it from there.
 photos:
-  - src: /images/stories/ok3_3503.webp
+  - src: /images/stories/ok3-3503.webp
     alt: gf
-  - src: /images/stories/ok3_3592.webp
+  - src: /images/stories/ok3-3592.webp
     alt: g
-  - src: /images/stories/ok3_3699.webp
+  - src: /images/stories/ok3-3699.webp
     alt: g
-  - src: /images/stories/ok3_3919.webp
+  - src: /images/stories/ok3-3919.webp
     alt: g
-  - src: /images/stories/ok3_4135.webp
+  - src: /images/stories/ok3-4135.webp
     alt: g
-  - src: /images/stories/ok3_4138.webp
+  - src: /images/stories/ok3-4138.webp
     alt: g
-  - src: /images/stories/ok3_4139.webp
+  - src: /images/stories/ok3-4139.webp
     alt: g
-  - src: /images/stories/ok3_4553.webp
+  - src: /images/stories/ok3-4553.webp
     alt: g
 tags:
   - out-of-town
