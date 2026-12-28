@@ -21,6 +21,8 @@ const years = String(yearsBehindCamera());
 const photographers = await getPhotographers();
 const lead = photographers.find((p) => p.id === 'eugene');
 const author = (await getAuthors()).find((a) => a.id === 'eugene');
+// Round photo: the author's close-up headshot; the photographer card has the 4:5 portrait
+const founderPhoto = author?.data.portrait ?? lead?.data.portrait;
 const instagram = author?.data.profiles.find((p) => p.label === 'Instagram')?.url || settings.socials.find((s) => s.name === 'Instagram')?.url || '';
 const plain = (s: string) => s.replace(/\[\[|\]\]/g, '');
 const shootsIn = (areas: string[]) => (areas.length ? ` · shoots mostly in ${areas.join(', ')}` : '');
@@ -67,8 +69,8 @@ const people = photographers.map((p) => personSchema({
   <!-- Founder -->
   <section class="container band">
     <div class="founder">
-      {lead?.data.portrait
-        ? <Photo img={lead.data.portrait} sizes="220px" class="f-img" />
+      {founderPhoto
+        ? <Photo img={founderPhoto} sizes="220px" class="f-img" />
         : <div class="f-img ph-box"><span set:html={rich(founder.portrait_note)} /></div>}
       <div>
         <p class="muted kicker">{founder.kicker}</p>

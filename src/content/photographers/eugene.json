@@ -1,5 +1,10 @@
 {
   "name": "Eugene",
+  "portrait": {
+    "src": "/images/photographers/eugene-proposal-photographer-new-york.webp",
+    "alt": "Eugene, proposal photographer in New York",
+    "position": "50% 0%"
+  },
   "role": "Proposal photographer · founder",
   "areas": [
     "Central Park",

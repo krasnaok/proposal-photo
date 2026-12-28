@@ -30,6 +30,8 @@ const MIN_SIDE = 1200; // px, long side: anything smaller is rejected (looks blu
 // Where small images are allowed (logo, icons), plus temporary exceptions
 const SMALL_OK = [
   /^\/images\/site\//,
+  // Eugene's portrait and headshot, cropped from a 1179 px photo: shown at 370 px and 220 px at most
+  /^\/images\/photographers\/eugene-proposal-photographer-(new-york|headshot)\.webp$/,
   // 1149 px, in use on the DUMBO page: remove this line when a larger original is uploaded (TODO.md)
   /^\/images\/locations\/dumbo-brooklyn-bridge-proposal\.webp$/,
 ];
