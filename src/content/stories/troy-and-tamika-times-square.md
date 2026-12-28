@@ -112,7 +112,7 @@ photos:
     alt: g
   - src: /images/stories/ok3-3699.webp
     alt: g
-  - src: /images/stories/ok3-3919.webp
+  - src: /images/stories/ok3_3913.webp
     alt: g
   - src: /images/stories/ok3-4135.webp
     alt: g
@@ -124,7 +124,6 @@ photos:
     alt: g
 tags:
   - out-of-town
-note: '[[Waiting for: 10–20 photos from this shoot. The cover and photo spots below are placeholders.]]'
 seo:
   title: Troy & Tamika’s Times Square Proposal | proposal.photo
   description: Tamika said it’d be cool if Troy proposed in New York. He already had a Times Square plan. How the surprise went on their short trip from Chicago.
