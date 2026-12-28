@@ -5,7 +5,6 @@ area: manhattan
 cover:
   src: /images/locations/ook-3258.webp
   alt: '[[Cover sample: swap for a Top of the Rock photo]]'
-cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
   - src: /images/locations/1-7.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Top of the Rock photo]]'
@@ -21,7 +20,6 @@ photos:
     alt: '[[Gallery sample 6 (horizontal): swap for a Top of the Rock photo]]'
   - src: /images/locations/6-8.webp
     alt: н
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Top of the Rock photos in the admin]]'
 points:
   - title: 'Spot 1: 70th Floor Open-Air Deck'
     text: The top-level terrace offers 360-degree city views with low stone railings and no glass panels.
@@ -48,16 +46,16 @@ crowds_summary: Busy, especially at sunset
 faq:
   - a: The Empire State Building and Lower Manhattan to the south, and all of Central Park to the north.
     q: What can we see from Top of the Rock?
-  - a: 'Yes, you need a ticket to go up. You also pay for the photographer’s ticket.'
+  - a: Yes, you need a ticket to go up. You also pay for the photographer’s ticket.
     q: Do we need tickets?
   - a: Both. We start at sunset and stay for the city lights, so you get the two looks in one shoot.
     q: Sunset or after dark?
-  - a: 'Rain itself is fine. If clouds hide the view, we can move the date for free.'
+  - a: Rain itself is fine. If clouds hide the view, we can move the date for free.
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
 getting_there: Take the B, D, F or M train to 47–50 Sts–Rockefeller Center. The entrance is on 50th Street between Fifth and Sixth Avenues.
-honest: 'Sunset is the most popular time, so the deck gets crowded. It is windy and cold up top in winter. You need a ticket.'
+honest: Sunset is the most popular time, so the deck gets crowded. It is windy and cold up top in winter. You need a ticket.
 listed: true
 maps_query: Top of the Rock
 nearby:
@@ -70,8 +68,8 @@ order: 40
 permits_decor:
   decor: Flowers and setups depend on the deck’s rules. Tell us what you have in mind before you book.
   decor_badge: Ask first
-  permit: "A ticket is needed to go up. Tripods aren’t allowed, so we work with one handheld camera."
-rain_short: 'Rain is fine. If clouds hide the view, we move the date'
+  permit: A ticket is needed to go up. Tripods aren’t allowed, so we work with one handheld camera.
+rain_short: Rain is fine. If clouds hide the view, we move the date
 season: All year
 seasons_intro: The view is the same all year. The light, the crowds and the wind change.
 seasons:
