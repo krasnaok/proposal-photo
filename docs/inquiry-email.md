@@ -16,7 +16,7 @@ Thank you for writing to us. Your request is safely with us, and we'll read it p
 
 What happens next:
 
-1. We read what you wrote and email, text or call you back.
+1. We read what you wrote and email or text you back.
 2. We talk through the details together.
 3. We send the contract. Once you sign it, the date is yours.
 
