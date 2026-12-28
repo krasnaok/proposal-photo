@@ -59,6 +59,8 @@ sections:
         items:
           - src: /images/stories/6-1.webp
             alt: Couple standing together in Times Square with glowing screens, woman touching chest
+          - src: /images/stories/8.webp
+            alt: Couple hugging on a sidewalk in Times Square at night, bright storefront lights
       - type: text
         text: Congrats, Troy and Tamika! Hope you will remember this trip to New York for the rest of your life!
   - title: Planning a proposal in Times Square?
@@ -66,10 +68,6 @@ sections:
     blocks:
       - type: text
         text: With crowds all around, choosing the right spot and timing can make a big difference when planning a proposal in Times Square. We'll help you work out the details and capture the moment so you can focus on popping the question.
-      - type: photos
-        items:
-          - src: /images/stories/8.webp
-            alt: Couple embracing in the street at Times Square at night
       - type: text
         text: Ready to plan your own NYC proposal? Share your ideas and date through our  [booking form](#plan) and let's make it happen!
 photos:
