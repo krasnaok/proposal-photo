@@ -3,7 +3,7 @@ title: Cherry Blossom season in New York City. Romantic scenery setting for a pe
 excerpt: 'Where to propose under the cherry blossoms in New York: Brooklyn Botanic Garden, Central Park and more, when the trees bloom, and tips for the crowds.'
 cover:
   src: /images/blog/ook21199.webp
-  alt: Woman among pink cherry blossoms in spring
+  alt: Couple kissing under blooming pink cherry blossom branches outdoors in spring
 author: eugene
 published_at: 2024-03-27
 significant_update: false
@@ -22,7 +22,7 @@ blocks:
       - src: /images/blog/gallery/cherry-blossom-walk.webp
         alt: Couple walking hand in hand under cherry blossoms
       - src: /images/blog/ok3-5060-websize.webp
-        alt: White magnolia blossom close up
+        alt: Smiling couple hugging closely under blooming cherry blossom trees outdoors
   - type: text
     md: |-
       Concerned about the crowds? Don’t be. You’ll still manage to capture that perfect moment! Now, let’s go through the details.
@@ -38,17 +38,17 @@ blocks:
   - type: photos
     items:
       - src: /images/blog/ook21242.webp
-        alt: Pink cherry blossoms close up
+        alt: Smiling couple close together under pink cherry blossoms
   - type: text
     h2: CENTRAL PARK
     id: central-park
     md: One of the most beautiful places to propose with a scenery of cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Picnic, rent a boat or just walking around you can get down on your knee and make a marriage proposal to your partner. Don’t forget to book a professional photographer to memorize this significant moment.
   - type: photos
     items:
-      - src: /images/blog/dsc00960-websize.webp
-        alt: Woman among pink blossoms
+      - src: /images/blog/dsc00960-websize.w800.webp
+        alt: Smiling couple walking hand in hand under blooming cherry blossoms outdoors
       - src: /images/blog/ok3-5118-websize.webp
-        alt: Woman smiling behind magnolia flowers
+        alt: Couple standing close with foreheads touching under blooming white cherry blossoms
   - type: text
     md: On the Central Park website, there is also a [**map**](https://www.centralpark.com/things-to-do/attractions/map-of-cherry-blossom-trees-in-central-park/#page=1) that can be used to find cherry trees. The main advantages of the park are its size and no need to pay for entrance.
   - type: photos
@@ -76,8 +76,8 @@ blocks:
     items:
       - src: /images/blog/gallery/cherry-blossom-embrace.webp
         alt: Couple in wedding clothes embracing under cherry blossoms
-      - src: /images/blog/dsc00554-websize.webp
-        alt: Woman looking up under white cherry blossoms
+      - src: /images/blog/dsc00554-websize.w800.webp
+        alt: Man proposing on one knee on grass under blooming cherry blossoms
   - type: text
     h2: GREEN-WOOD CEMETERY (Spooky or Romantic?)
     id: green-wood-cemetery-spooky-or-romantic
