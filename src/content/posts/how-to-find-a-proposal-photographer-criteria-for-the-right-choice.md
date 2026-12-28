@@ -20,7 +20,7 @@ faq:
   - q: "How far ahead should I hire a proposal photographer?"
     a: "As soon as you have a date. If you only have a few days, still ask: it depends on who is free. For a shoot less than 24 hours away we can say yes too, but we ask for a deposit."
   - q: "How do I hire a photographer without my partner finding out?"
-    a: "Agree on how and when they may contact you. In our form you choose text, email or a call, and the hours that are safe. We never contact your partner."
+    a: "Agree on how and when they may contact you. If some hours aren’t safe, write that in our form with your wishes. We never contact your partner."
   - q: "Do I need a photographer for the whole hour?"
     a: "The question itself takes a minute or two. The rest of the time goes to the first reactions and to portraits together. If you only want the moment and a few photos after it, 30 minutes is enough."
   - q: "What if it rains?"

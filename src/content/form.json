@@ -17,9 +17,8 @@
   "step2": {
     "date_label": "Preferred date",
     "not_sure": "Not sure yet",
-    "idea_label": "Your idea or wishes",
-    "idea_optional": "(optional)",
-    "idea_placeholder": "Anything we should know: the days you’re in town, the story, flowers, a surprise for after",
+    "idea_label": "Describe your proposal idea or wishes",
+    "idea_hint": "(Share any information you would like)",
     "spot_line_known": "Spot: {spot}. We’ll check the light and the crowds for your date.",
     "spot_line_later": "You can tell us the place later, when we reply.",
     "spot_line_help": "We’ll suggest spots that work best on your date.",
@@ -35,8 +34,7 @@
         "options": [
           "I live here",
           "Visiting"
-        ],
-        "optional": true
+        ]
       },
       {
         "key": "booking_for",
@@ -44,8 +42,7 @@
         "options": [
           "Me",
           "Someone I’m booking for"
-        ],
-        "optional": true
+        ]
       },
       {
         "key": "privacy",
@@ -53,8 +50,7 @@
         "options": [
           "As quiet as possible",
           "A few people are fine"
-        ],
-        "optional": true
+        ]
       },
       {
         "key": "budget",
@@ -64,8 +60,7 @@
           "$500–1,000",
           "$1,000+",
           "Not sure"
-        ],
-        "optional": true
+        ]
       }
     ]
   },
@@ -75,6 +70,7 @@
     "phone": "Phone",
     "email": "Email",
     "email_placeholder": "For your plan",
+    "next": "Next: about you",
     "submit": "Send my request",
     "privacy": "We only use this to plan your proposal.",
     "privacy_link": "Privacy Policy",
@@ -97,20 +93,6 @@
     "send_fail": "We couldn’t send your request. Your answers are still here, so please try again.",
     "send_slow": "This is taking too long. Your answers are still here, so please try again.",
     "send_ways": "You can also"
-  },
-  "contact": {
-    "method_label": "How should we reach you?",
-    "methods": [
-      "Text",
-      "Email",
-      "Call"
-    ],
-    "default_method": "Email",
-    "time_label": "Best time",
-    "optional": "(optional)",
-    "time_placeholder": "e.g. weekdays after 6 p.m., London time",
-    "promise": "We only contact you the way you choose.",
-    "next": "Next: about you"
   },
   "sending": "Sending…"
 }

@@ -7,6 +7,8 @@
 //   data-plan-package="Best Seller · $1,010" + data-plan-extras="video,bouquet" → package line
 //   data-plan-booking="Someone I’m booking for" → that answer already chosen in the last step
 // Steps: spot → date → where to reply → optional questions (owner 2026-12-24).
+// No "how should we reach you" or "best time": we text, email or call everyone ourselves (owner 2026-12-27).
+// Required fields have a red star, nothing says "optional".
 // "Yes, I have a spot": the visitor types the place or address, or goes on without it (owner 2026-12-26).
 // Answers stay until the request is sent (sessionStorage, this tab only), so closing the form or
 // leaving the page loses nothing. The phone's Back button closes the form (lib/layer-history.ts).
@@ -43,17 +45,22 @@ const { spot: pageSpot } = Astro.props;
           <strong>{t.step1.help.title}</strong><span>{t.step1.help.sub}</span>
         </button>
         <div class="know" hidden>
-          <label class="field"><span>{t.step1.spot_label} <span class="opt">{t.contact.optional}</span></span><input type="text" name="spot" placeholder={t.step1.spot_placeholder} maxlength="200" autocomplete="off" /></label>
+          <label class="field">{t.step1.spot_label}<input type="text" name="spot" placeholder={t.step1.spot_placeholder} maxlength="200" autocomplete="off" /></label>
           <button type="button" class="qbtn primary" data-next="2">{t.step1.next}</button>
         </div>
       </fieldset>
 
       <!-- Step 2 -->
       <fieldset data-step="2" hidden>
-        <label class="field big">{t.step2.date_label}<input type="date" name="date" aria-describedby="err-date" /></label>
+        <div class="field">
+          <div class="date-top">
+            <label for="qz-date">{t.step2.date_label}<span class="star" aria-hidden="true"> *</span></label>
+            <label class="check"><input type="checkbox" name="date_unsure" value="yes" />{t.step2.not_sure}</label>
+          </div>
+          <input id="qz-date" type="date" name="date" aria-required="true" aria-describedby="err-date" />
+        </div>
         <p class="err" id="err-date" data-err="date" hidden></p>
-        <label class="check"><input type="checkbox" name="date_unsure" value="yes" />{t.step2.not_sure}</label>
-        <label class="field"><span>{t.step2.idea_label} <span class="opt">{t.step2.idea_optional}</span></span><textarea name="idea" rows="3" maxlength="3000" placeholder={t.step2.idea_placeholder}></textarea></label>
+        <label class="field"><span>{t.step2.idea_label} <span class="opt">{t.step2.idea_hint}</span></span><textarea name="idea" rows="3" maxlength="3000"></textarea></label>
         <p class="muted spot-line" data-known={t.step2.spot_line_known} data-later={t.step2.spot_line_later} data-help={t.step2.spot_line_help}></p>
         <div class="row"><button type="button" class="qbtn" data-back>{t.back}</button><button type="button" class="qbtn primary grow" data-next="3">{t.step2.next}</button></div>
       </fieldset>
@@ -61,20 +68,14 @@ const { spot: pageSpot } = Astro.props;
       <!-- Step 3: where to reply -->
       <fieldset data-step="3" hidden>
         <legend class="q">{t.step4.title}</legend>
-        <label class="field">{t.step4.first_name}<input type="text" name="first_name" autocomplete="given-name" required maxlength="80" aria-describedby="err-first_name" /></label>
+        <label class="field"><span>{t.step4.first_name}<span class="star" aria-hidden="true"> *</span></span><input type="text" name="first_name" autocomplete="given-name" required maxlength="80" aria-describedby="err-first_name" /></label>
         <p class="err" id="err-first_name" data-err="first_name" hidden></p>
-        <PhoneField id="qz-phone" label={t.step4.phone} describedby="err-phone" />
+        <PhoneField id="qz-phone" label={t.step4.phone} star describedby="err-phone" />
         <p class="err" id="err-phone" data-err="phone" hidden></p>
-        <label class="field">{t.step4.email}<input type="email" name="email" autocomplete="email" required maxlength="200" placeholder={t.step4.email_placeholder} aria-describedby="err-email" /></label>
+        <label class="field"><span>{t.step4.email}<span class="star" aria-hidden="true"> *</span></span><input type="email" name="email" autocomplete="email" required maxlength="200" placeholder={t.step4.email_placeholder} aria-describedby="err-email" /></label>
         <p class="err" id="err-email" data-err="email" hidden></p>
         <div role="status"><button type="button" class="hint" data-email-hint data-text={t.step4.email_hint} hidden></button></div>
-        <div role="group" aria-label={t.contact.method_label} class="group" data-group="contact_method">
-          <span class="group-q">{t.contact.method_label}</span>
-          <div class="chips">{t.contact.methods.map((o) => <button type="button" class="qchip" data-value={o} aria-pressed="false">{o}</button>)}</div>
-        </div>
-        <label class="field"><span>{t.contact.time_label} <span class="opt">{t.contact.optional}</span></span><input type="text" name="contact_time" maxlength="200" placeholder={t.contact.time_placeholder} /></label>
-        <p class="secret">{t.contact.promise}</p>
-        <div class="row"><button type="button" class="qbtn" data-back>{t.back}</button><button type="button" class="qbtn primary grow" data-next="4">{t.contact.next}</button></div>
+        <div class="row"><button type="button" class="qbtn" data-back>{t.back}</button><button type="button" class="qbtn primary grow" data-next="4">{t.step4.next}</button></div>
       </fieldset>
 
       <!-- Step 4: optional questions, then send -->
@@ -82,7 +83,7 @@ const { spot: pageSpot } = Astro.props;
         <legend class="q">{t.step3.title} <span class="opt">{t.step3.hint}</span></legend>
         {t.step3.groups.map((g) => (
           <div role="group" aria-label={g.q} class="group" data-group={g.key}>
-            <span class="group-q">{g.q}{g.optional && <span class="opt"> {t.contact.optional}</span>}</span>
+            <span class="group-q">{g.q}</span>
             <div class="chips">{g.options.map((o) => <button type="button" class="qchip" data-value={o} aria-pressed="false">{o}</button>)}</div>
           </div>
         ))}
@@ -94,7 +95,6 @@ const { spot: pageSpot } = Astro.props;
       <!-- Answers from taps + context (filled by the script) -->
       <input type="hidden" name="intent" />
       {t.step3.groups.map((g) => <input type="hidden" name={g.key} />)}
-      <input type="hidden" name="contact_method" />
       <input type="hidden" name="package" />
       <input type="hidden" name="extras" />
       <input type="hidden" name="page_url" />
@@ -108,14 +108,14 @@ const { spot: pageSpot } = Astro.props;
   </div>
 </div>
 
-<script is:inline define:vars={{ errors: t.errors, method: t.contact.default_method }}>
-  window.__PLAN_TEXT__ = { errors, method };
+<script is:inline define:vars={{ errors: t.errors }}>
+  window.__PLAN_TEXT__ = { errors };
 </script>
 
 <style>
   .qz-overlay { position: fixed; inset: 0; z-index: 100; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 48px 16px; overflow-y: auto; }
   .qz-overlay[hidden] { display: none; }
-  .qz-card { width: 100%; max-width: 480px; background: var(--white); color: var(--ink); border-radius: var(--r-band); padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-modal); font-size: var(--body); }
+  .qz-card { width: 100%; max-width: 480px; background: var(--white); color: var(--ink); border-radius: var(--r-band); padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-modal); font-size: var(--body); --input-h: 42px; --btn-h: 44px; }
   .qz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
   .spot-line { overflow-wrap: anywhere; }
   .qz-head h2 { font-size: 32px; line-height: 1.15; }
@@ -140,12 +140,15 @@ const { spot: pageSpot } = Astro.props;
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
   .qchip { font: inherit; font-size: var(--small); min-height: var(--btn-h-sm); padding: 0 16px; border-radius: var(--r-pill); cursor: pointer; border: 1px solid var(--line); background: var(--white); color: var(--ink); }
   .qchip[aria-pressed='true'] { background: var(--pine); border-color: var(--pine); color: var(--white); }
-  .field { display: flex; flex-direction: column; gap: 8px; font-size: var(--small); font-weight: 600; }
-  .field.big { font-size: var(--body); }
-  .field input, .field textarea { border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 17px; font-weight: 400; min-height: var(--input-h); }
+  fieldset { --ph-label: 15px; --ph-gap: 4px; --ph-size: 16px; --ph-pad: 8px 12px; }
+  .field { display: flex; flex-direction: column; gap: 4px; font-size: 15px; font-weight: 600; }
+  .star { color: var(--error); }
+  .date-top { display: flex; justify-content: space-between; gap: 8px; }
+  .field input, .field textarea { border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; font-size: 16px; font-weight: 400; min-height: var(--input-h); }
   .field textarea { resize: vertical; }
   .field input[aria-invalid='true'] { border-color: var(--error); }
-  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: var(--small); color: var(--mut); cursor: pointer; }
+  .check { display: flex; align-items: center; gap: 6px; padding: 12px 0 12px 12px; margin: -12px 0; font-size: 15px; font-weight: 400; color: var(--mut); cursor: pointer; }
+  .field .check input { width: 16px; height: 16px; min-height: 0; padding: 0; flex: none; }
   .group { display: flex; flex-direction: column; gap: 8px; }
   .group-q { font-size: var(--small); font-weight: 600; }
   .row { display: flex; gap: 8px; }
@@ -163,19 +166,19 @@ const { spot: pageSpot } = Astro.props;
   @media (max-height: 500px) { .qz-overlay { padding-block: 8px; } }
   @media (max-width: 767px) {
     .qz-overlay { padding: 0; }
-    .qz-card { max-width: none; min-height: 100vh; min-height: 100dvh; border-radius: 0; padding: 20px; }
+    .qz-card { max-width: none; min-height: 100vh; min-height: 100dvh; border-radius: 0; padding: 20px; --input-h: 44px; }
   }
 </style>
 
 <script>
   import { backLayer } from '../lib/layer-history';
   import { phoneField } from '../lib/phone-field';
-  import { dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
+  import { calendarOnClick, dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
 
   type Intent = '' | 'know' | 'help';
   const overlay = document.querySelector<HTMLElement>('.qz-overlay')!;
   const form = overlay.querySelector('form') as HTMLFormElement;
-  const T = (window as any).__PLAN_TEXT__ as { errors: Record<string, string>; method: string };
+  const T = (window as any).__PLAN_TEXT__ as { errors: Record<string, string> };
   const stepLabel = overlay.querySelector('.qz-step')!;
   const progress = overlay.querySelector<HTMLElement>('.qz-progress')!;
   const pkgLine = overlay.querySelector<HTMLElement>('.qz-package')!;
@@ -185,6 +188,7 @@ const { spot: pageSpot } = Astro.props;
   let opener: HTMLElement | null = null;
   let openedAt = 0;
   const dateUnsure = field('date_unsure');
+  calendarOnClick(field('date'));
 
   function showErr(key: string, msg: string | null) {
     const el = form.querySelector<HTMLElement>(`[data-err="${key}"]`);
@@ -210,7 +214,7 @@ const { spot: pageSpot } = Astro.props;
       line.textContent = intent !== 'know' ? line.dataset.help! : s ? line.dataset.known!.replace('{spot}', () => s) : line.dataset.later!;
     }
     save();
-    form.querySelector<HTMLElement>(`[data-step="${n}"] button, [data-step="${n}"] input`)?.focus({ preventScroll: true });
+    form.querySelector<HTMLElement>(`[data-step="${n}"] button, [data-step="${n}"] input:not([type="checkbox"]):not(:disabled)`)?.focus({ preventScroll: true });
     overlay.scrollTop = 0;
   }
 
@@ -230,7 +234,7 @@ const { spot: pageSpot } = Astro.props;
 
   // Answers kept until the request is sent. This tab only: gone when the tab is closed.
   const DRAFT = 'plan-draft';
-  const KEEP = ['intent', 'spot', 'date', 'idea', 'visiting', 'booking_for', 'privacy', 'budget', 'first_name', 'phone', 'phone_country', 'email', 'contact_method', 'contact_time', 'package', 'extras'];
+  const KEEP = ['intent', 'spot', 'date', 'idea', 'visiting', 'booking_for', 'privacy', 'budget', 'first_name', 'phone', 'phone_country', 'email', 'package', 'extras'];
   type Draft = { step: number; openedAt: number; unsure: boolean; preset: string; presetIdea: string; v: Record<string, string> };
   let preset = '';
   let presetIdea = '';
@@ -263,11 +267,10 @@ const { spot: pageSpot } = Astro.props;
     preset = d?.preset ?? '';
     presetIdea = d?.presetIdea ?? '';
     const v = d?.v ?? {};
-    for (const k of ['spot', 'date', 'idea', 'first_name', 'phone', 'email', 'contact_time']) field(k).value = v[k] ?? '';
+    for (const k of ['spot', 'date', 'idea', 'first_name', 'phone', 'email']) field(k).value = v[k] ?? '';
     phone = phoneField(form);
     if (v.phone && v.phone_country) phone.set(v.phone_country);
     for (const k of ['visiting', 'booking_for', 'privacy', 'budget']) setGroup(k, v[k] ?? '');
-    setGroup('contact_method', v.contact_method || T.method);
     setUnsure(d?.unsure ?? false);
     setIntent((v.intent ?? '') as Intent);
     setPackage(v.package ?? '', v.extras ?? '');
@@ -421,7 +424,7 @@ const { spot: pageSpot } = Astro.props;
     if (result !== 'ok') return showSendErr(result);
     const spot = field('spot').value.trim();
     try {
-      sessionStorage.setItem('lead', JSON.stringify({ first_name: field('first_name').value.trim(), email: field('email').value.trim(), spot, method: field('contact_method').value, time: field('contact_time').value.trim() }));
+      sessionStorage.setItem('lead', JSON.stringify({ first_name: field('first_name').value.trim(), email: field('email').value.trim(), spot }));
       sessionStorage.removeItem(DRAFT);
     } catch {}
     sent = true;

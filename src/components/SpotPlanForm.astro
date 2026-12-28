@@ -76,7 +76,7 @@ const { errors } = formText;
 
 <script>
   import { phoneField } from '../lib/phone-field';
-  import { dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
+  import { calendarOnClick, dateOk, emailHint, sendLead, today, trackLead } from '../lib/lead-form';
 
   document.querySelectorAll<HTMLFormElement>('[data-spot-form]').forEach((form) => {
     const E = JSON.parse(form.dataset.errors!) as Record<string, string>;
@@ -94,8 +94,7 @@ const { errors } = formText;
     const unsure = field('date_unsure');
     const date = field('date');
     date.min = today();
-    // A click anywhere in the field opens the calendar, not only the small icon
-    date.addEventListener('click', () => { try { date.showPicker(); } catch {} });
+    calendarOnClick(date);
     unsure.addEventListener('change', () => { field('date').disabled = unsure.checked; showErr('date', null); });
     ['date', 'first_name', 'phone', 'email'].forEach((k) => field(k).addEventListener('input', () => showErr(k, null)));
 

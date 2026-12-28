@@ -9,6 +9,11 @@ export function today(): string {
   return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 }
 
+/** A click anywhere in a date field opens the calendar, not only the small icon. */
+export function calendarOnClick(input: HTMLInputElement) {
+  input.addEventListener('click', () => { try { input.showPicker(); } catch {} });
+}
+
 /** A date from today on, or "Not sure yet". */
 export const dateOk = (date: string, unsure: boolean) => unsure || (/^\d{4}-\d{2}-\d{2}$/.test(date) && date >= today());
 
