@@ -60,21 +60,49 @@ sections:
       - type: quote
         text: So he did a great job. Great job
         who: she said.
+      - type: quote
+        text: I wasn't sure, but that's good
+        who: Troy said
       - type: photos
         items:
           - src: /images/stories/5-1.webp
             alt: Close-up of Troy kissing Tamika’s hand in Times Square, sparkling ring visible
-  - title: It's High Time to Celebrate!
+      - type: text
+        text: When we asked him why he wanted to do it on this trip, he didn't talk about New York at all really, it was all about her and wanting her to know how much she means to him.
+      - type: quote
+        text: She's an amazing woman. I am so blessed to have her
+        who: Troy
+      - type: photos
+        items:
+          - src: /images/stories/6-1.webp
+            alt: Troy and Tamika posing together in Times Square
+  - title: What Troy thought of the shoot
     id: shoot
     blocks:
       - type: text
         text: Troy said it was even better than he expected. What he liked is we got not just the proposal itself but everything around it too, her reaction, people clapping, all that.
       - type: photos
         items:
-          - src: /images/stories/6-1.webp
+          - src: /images/stories/7-1.webp
             alt: Couple standing together in Times Square with glowing screens
+  - title: Calling home (on the landline)
+    id: the-call
+    blocks:
       - type: text
-        text: Congrats, Troy and Tamika! Hope you will remember this trip to New York for the rest of your life!
+        text: Only one person knew before, Troy's daughter, and she was waiting at home for us to send pictures.
+      - type: text
+        text: "Tamika's first call was going to her parents, and she already knew exactly how:"
+      - type: quote
+        text: I'm going to call the house phone, not a cell phone, and let them know
+        who: Tamika
+      - type: text
+        text: After that they had dinner and a play, and then back to Chicago in the morning, and they were already talking about the wedding, Tamika told us Troy is hoping for early spring.
+      - type: photos
+        items:
+          - src: /images/stories/7-1.w800.webp
+            alt: Troy and Tamika hugging in a Times Square roadway at night
+      - type: text
+        text: If you're thinking about doing it somewhere busy too, we wrote some tips on planning a proposal in a public place.
   - title: Planning a proposal in Times Square?
     id: planning
     blocks:
