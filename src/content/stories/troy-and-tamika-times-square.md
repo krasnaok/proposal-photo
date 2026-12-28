@@ -99,14 +99,29 @@ sections:
           - src: /images/stories/ok3-4230.webp
             alt: в
       - type: text
-        text: '[[Photo: final portrait with the Times Square screens in the background]]'
-      - type: text
         text: If you're thinking about doing it somewhere busy too, we wrote some tips on [planning a proposal in a public place](/blog/planning-a-proposal-in-a-public-place-read/).
   - title: Planning a proposal in Times Square?
     id: planning
     blocks:
       - type: text
         text: We'll pick a meeting point and a signal before you get here, same as with Troy. And if you get nervous and forget the signal, that's fine. We'll find you. Just send us your date and what you have in mind through the [booking form](#plan) and we'll take it from there.
+photos:
+  - src: /images/stories/ok3_3503.webp
+    alt: gf
+  - src: /images/stories/ok3_3592.webp
+    alt: g
+  - src: /images/stories/ok3_3699.webp
+    alt: g
+  - src: /images/stories/ok3_3919.webp
+    alt: g
+  - src: /images/stories/ok3_4135.webp
+    alt: g
+  - src: /images/stories/ok3_4138.webp
+    alt: g
+  - src: /images/stories/ok3_4139.webp
+    alt: g
+  - src: /images/stories/ok3_4553.webp
+    alt: g
 tags:
   - out-of-town
 note: '[[Waiting for: 10–20 photos from this shoot. The cover and photo spots below are placeholders.]]'
