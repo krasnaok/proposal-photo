@@ -10,24 +10,30 @@ date: 2026-12-05
 spot: times-square
 spot_label: Times Square, Manhattan
 photographer: eugene
-lede: |-
-  Troy had chosen Times Square for the proposal long before the New York trip was even booked. But after the tickets were bought, Tamika casually mentioned that getting proposed to in Times Square would be fun.
-
-  Well, Troy suddenly had a reason to worry that she might guess his plans. He even considered changing the location, but decided to stick with the original idea.
 sections:
   - id: intro
     blocks:
       - type: text
-        text: Troy and Tamika had met on Hinge a little over a year earlier. This time, the trip to New York was coming from Chicago, and Troy had been preparing for the proposal for about three months.
+        text: So right before the trip Tamika says something like, it'd be cool if he proposed while they're in New York, and Troy's sitting there with a plan he's had for about three months, since before he even bought the tickets. He actually thought about changing it for a minute, since she'd kind of called it, right? But he decided to stick to the plan.
       - type: photos
         items:
           - src: /images/stories/1-1.webp
             alt: Troy kneeling on the street to propose to Tamika in Times Square at night
-  - title: The Photo Setup
+      - type: text
+        text: They came in from Chicago just for a few days, they met on Hinge and had been together a little over a year, and they were flying back the next day, so there wasn't really a second chance here.
+  - title: The plan, and what actually happened
     id: the-plan
     blocks:
       - type: text
-        text: We arranged to meet Troy at an intersection in Times Square. The plan was to make it look like a regular photo, with Troy asking a guy nearby with a camera to take a picture of the two of them. And that guy was me!
+        text: It was a weekend, in the evening, and the weather was dry and actually pretty comfortable for December, which in New York you don't always get.
+      - type: text
+        text: Troy and I had it all worked out. We'd meet at a certain spot in Times Square, he'd walk up to me like I was just some guy and ask me to take a picture of them on his phone. Phone in my hand, I'm ready.
+      - type: text
+        text: Didn't go like that.
+      - type: text
+        text: First he couldn't find me. We're texting, I'm looking through the crowd, and when I finally saw him I started waving and pointing so he'd know where to go, and when he got there you could tell he was nervous, because instead of asking me for the photo like we said, he just starts taking selfies of the two of them.
+      - type: text
+        text: So I just went up to them myself, like hey, want me to get one of you two together? He goes yeah, sure. I put them in the spot we'd picked, started taking pictures, and Troy was already going down on one knee.
       - type: photos
         items:
           - src: /images/stories/2.webp
@@ -35,18 +41,25 @@ sections:
           - src: /images/stories/8.webp
             alt: Troy and Tamika hugging on a sidewalk in Times Square at night
       - type: text
-        text: As soon as I took Troy's phone, he knew it was time. He got down on one knee and popped the question!
+        text: Tamika honestly looked a little confused at first, she didn't get what was going on. And then she did, and I don't know how else to say it, she just melted. She was so happy, it was all over her face.
       - type: photos
         items:
           - src: /images/stories/3.webp
             alt: Happy couple walking hand in hand across Times Square
+      - type: text
+        text: By then the people standing around us knew what was going on, and when they kissed everybody started clapping. And it didn't really stop, the whole time we were shooting people kept walking by and congratulating them.
+      - type: photos
+        items:
           - src: /images/stories/4-1.webp
-            alt: Smiling couple showing engagement ring in Times Square, man pointing toward hand
-  - title: Letting Him Pick the Ring
+            alt: Tamika holding up her engagement ring beside Troy in Times Square
+  - title: Who picked the ring
     id: ring
     blocks:
       - type: text
-        text: Tamika had sent Troy a few ring options beforehand, but the final choice was his. He wasn't completely sure he'd picked the right one, and felt really relieved when Tamika liked it.
+        text: We asked who chose the ring, and Tamika said she gave him a few options and he picked from those.
+      - type: quote
+        text: So he did a great job. Great job
+        who: she said.
       - type: photos
         items:
           - src: /images/stories/5-1.webp
