@@ -1,18 +1,18 @@
 # Launch checklist
 
-_Made 2026-12-25, updated 2026-12-26 with the owner's answers. Launch: as soon as everything is ready (owner), and before the old hosting ends (about January 19, 2027, to be checked at Namecheap) or with the hosting renewed for a month._ Tick items here; [TODO.md](../TODO.md) points to this file.
+_Made 2026-12-25, updated 2026-12-27 with the owner's answers. Launch: as soon as everything is ready (owner), and before the old hosting ends (about January 19, 2027, to be checked at Namecheap) or with the hosting renewed for a month._ Tick items here; [TODO.md](../TODO.md) points to this file.
 What goes live first: home, portfolio, pricing, about, blog, stories, privacy, terms, thanks, 404. Locations stay hidden ([launch-pages.md](launch-pages.md)).
 
 ## 1. Owner: the live build stops without these
-- [ ] About: team photo (or Eugene with a camera at a real spot)
-- [ ] About: Eugene's portrait (upload in the admin: Photographers → Eugene)
+- [x] About: no team photo (owner, 2026-12-27); the page opens with text
+- [ ] About: Eugene's portrait, he will send it later (upload in the admin: Photographers → Eugene). **The only thing that still stops the live build**
 - [x] About: Vlad's portrait (2026-12-26)
 - [x] About: photographers' names: Eugene and Vlad (2026-12-25)
 - [x] About: where Eugene shoots mostly: Central Park, DUMBO (2026-12-25)
 - [x] Thanks page: no video for now (owner: the partner may be next to them)
 - [x] Privacy and Terms: owner's text in place (2026-12-27)
 
-Fallback: Claude can hide the team photo or the portraits for launch and bring them back later. Needs the owner's OK.
+Fallback: Claude can hide the place for Eugene's portrait for launch and bring it back later. Needs the owner's OK.
 
 ## 2. Owner: check before launch
 - [ ] Prices of extras: video $55 / $110 / $180, bouquet $75 flowers + $75 delivery (owner 2026-12-27), non-alcoholic champagne: price on request (owner), musician $400, photos in 24 hours $100 (entered as test values on 2026-12-02)

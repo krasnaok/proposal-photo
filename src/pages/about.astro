@@ -1,5 +1,5 @@
 ---
-// About (SPEC update 2 §1, mockup PageAbout): hero, who we are + facts (years counter),
+// About (SPEC update 2 §1, mockup PageAbout): hero (text only, no team photo), who we are + facts (years counter),
 // founder, photographers (src/content/photographers/), how we work, contact (#contact),
 // "Not sure where yet?" band. /contact/ redirects here (public/_redirects).
 // Markup: AboutPage + Organization/LocalBusiness + Person for each photographer.
@@ -40,16 +40,13 @@ const people = photographers.map((p) => personSchema({
   <section class="hero bg-mist">
     <div class="container hero-in">
       <Breadcrumbs crumbs={crumbs} />
-      <div class="hero-grid">
-        <div>
-          <h1 class="h1-page">{hero.title}</h1>
-          <p class="lead">{hero.lead}</p>
-          <div class="ctas">
-            <a href="#plan" data-plan class="btn btn-primary">{hero.cta}</a>
-            <a href="#contact" class="link-strong">{hero.contact_link}</a>
-          </div>
+      <div class="hero-text">
+        <h1 class="h1-page">{hero.title}</h1>
+        <p class="lead">{hero.lead}</p>
+        <div class="ctas">
+          <a href="#plan" data-plan class="btn btn-primary">{hero.cta}</a>
+          <a href="#contact" class="link-strong">{hero.contact_link}</a>
         </div>
-        <div class="hero-photo"><span set:html={rich(hero.image_note)} /></div>
       </div>
     </div>
   </section>
@@ -147,11 +144,10 @@ const people = photographers.map((p) => personSchema({
 <style>
   .hero { border-bottom: 1px solid var(--line); }
   .hero-in { padding-top: 28px; padding-bottom: 64px; }
-  .hero-grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: center; }
+  .hero-text { margin-top: 28px; max-width: 760px; }
   .lead { margin-top: 18px; font-size: 20px; color: var(--mut); max-width: 560px; }
   .ctas { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
   .ph-box { background: var(--line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; }
-  .hero-photo { aspect-ratio: 4 / 5; max-height: 460px; width: 100%; border-radius: var(--r-tile); background: var(--line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
   .band { padding-top: 88px; }
   .band-last { padding-bottom: 96px; }
   .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
@@ -199,13 +195,11 @@ const people = photographers.map((p) => personSchema({
     .few .team { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 1023px) {
-    .hero-grid, .two, .contact { grid-template-columns: minmax(0, 1fr); }
-    .hero-photo { max-height: none; aspect-ratio: 16 / 10; }
+    .two, .contact { grid-template-columns: minmax(0, 1fr); }
     .team, .how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
     .hero-in { padding-top: 16px; }
-    .hero-photo { aspect-ratio: 4 / 3; }
     .band { padding-top: 56px; }
     .band-last { padding-bottom: 64px; }
     .team { gap: 28px 12px; }
