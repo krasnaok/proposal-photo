@@ -24,31 +24,23 @@ sections:
         items:
           - src: /images/stories/1-1.webp
             alt: '1'
-      - type: text
-        text: They came in from Chicago just for a few days, they met on Hinge and had been together a little over a year, and they were flying back the next day, so there wasn't really a second chance here.
   - title: The Photo Setup
     id: the-plan
     blocks:
       - type: text
         text: We arranged to meet Troy at an intersection in Times Square. The plan was to make it look like a regular photo, with Troy asking a guy nearby with a camera to take a picture of the two of them. And that guy was me!
-      - type: text
-        text: As soon as I took Troy's phone, he knew it was time. He got down on one knee and popped the question!
       - type: photos
         items:
           - src: /images/stories/2.webp
             alt: в
       - type: text
-        text: Tamika honestly looked a little confused at first, she didn't get what was going on. And then she did, and I don't know how else to say it, she just melted. She was so happy, it was all over her face.
+        text: As soon as I took Troy's phone, he knew it was time. He got down on one knee and popped the question!
       - type: photos
         items:
           - src: /images/stories/3.webp
             alt: в
-      - type: text
-        text: By then the people standing around us knew what was going on, and when they kissed everybody started clapping. And it didn't really stop, the whole time we were shooting people kept walking by and congratulating them.
-      - type: photos
-        items:
           - src: /images/stories/4-1.webp
-            alt: в
+            alt: вы
   - title: Who picked the ring
     id: ring
     blocks:
