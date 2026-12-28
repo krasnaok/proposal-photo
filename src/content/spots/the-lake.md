@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/locations/ook-7933.webp
   alt: Couple smiling with drinks after a proposal at The Lake, Central Park
-cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/3-3.webp
     alt: Summer proposal in a wooden rowboat on The Lake, Central Park
@@ -19,7 +18,6 @@ photos:
     alt: Smiling engaged couple showing off the ring in Central Park after a proposal
   - src: /images/locations/1-3.webp
     alt: Couple kissing with champagne by The Lake with The San Remo behind
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Lake photos in the admin]]'
 points:
   - title: 'Spot 1: Rowboat Shoreline'
     text: The shoreline with open views of the water and rowboats passing by. The San Remo towers can be seen in the distance
