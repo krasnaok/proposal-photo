@@ -12,12 +12,13 @@ spot_label: Times Square, Manhattan
 photographer: eugene
 lede: |-
   Troy had chosen Times Square for the proposal long before the New York trip was even booked. But after the tickets were bought, Tamika casually mentioned that getting proposed to in Times Square would be fun.
+
   Well, Troy suddenly had a reason to worry that she might guess his plans. He even considered changing the location, but decided to stick with the original idea.
 sections:
-  - title: From Chicago to New York
-    id: intro
-    toc: Troy and Tamika had met on Hinge a little over a year earlier. This time, the trip to New York was coming from Chicago, and Troy had been preparing for the proposal for about three months.
+  - id: intro
     blocks:
+      - type: text
+        text: From Chicago to New York
       - type: photos
         items:
           - src: /images/stories/1-1.webp
