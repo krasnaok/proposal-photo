@@ -20,18 +20,18 @@ import { page, richLinks, pickSpots, allAreas, allSpots } from '../_shared';
 export async function getStaticPaths() {
   const spots = (await getSpots()).filter((s) => s.data.page);
   return [
-    ...spots.map((spot) => ({ params: { area: spot.data.area.id, spot: spot.id }, props: { spot } })),
+    ...spots.map((spot) => ({ params: { area: spot.data.area.id, spot: spot.id }, props: { spot, frame: undefined } })),
     // TEMPORARY: same spot, another cover
     ...spotPreviews.flatMap((p) => {
       const spot = spots.find((s) => s.id === p.id);
-      return spot ? [{ params: { area: spot.data.area.id, spot: p.slug }, props: { spot: { ...spot, data: { ...spot.data, cover: p.cover } } } }] : [];
+      return spot ? [{ params: { area: spot.data.area.id, spot: p.slug }, props: { spot: { ...spot, data: { ...spot.data, cover: p.cover } }, frame: p.frame } }] : [];
     }),
   ];
 }
 
-interface Props { spot: Spot }
+interface Props { spot: Spot; frame?: 'wide' | 'square' } // frame: TEMPORARY
 const spotsAll = await allSpots();
-const { spot } = Astro.props;
+const { spot, frame } = Astro.props;
 const d = spot.data;
 const area = (await allAreas()).find((a) => a.id === d.area.id);
 const areaName = area?.data.name ?? '';
@@ -112,7 +112,7 @@ const placeSchema = clean({
     <Breadcrumbs crumbs={crumbs} />
 
     <!-- Hero -->
-    <div class:list={['hc', { tall: d.cover && isPortrait(d.cover.src) }]}>
+    <div class:list={['hc', { tall: !frame && d.cover && isPortrait(d.cover.src), square: frame === 'square' }]}>
       <div class="hc-img">{d.cover && <Photo img={d.cover} eager sizes="(min-width: 1024px) 700px, 100vw" />}</div>
       <div class="hcp">
         <p class="eyebrow">{fill(t.eyebrow, vars)}</p>
@@ -340,6 +340,9 @@ const placeSchema = clean({
   /* A vertical main photo gets a 3:4 frame and the narrower column (owner 2026-12-28), same as the story pages. */
   .hc.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .hc.tall .hc-img::before { padding-top: 133.33%; }
+  /* TEMPORARY: square frame, for comparison */
+  .hc.square { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hc.square .hc-img::before { padding-top: 100%; }
   .hcp { background: var(--mist); border-radius: var(--r-tile); padding: 28px 32px 24px; display: flex; flex-direction: column; gap: 12px; }
   .eyebrow { font-size: 15px; color: var(--mut); }
   h1 { font-size: clamp(44px, 4.2vw, 60px); line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
@@ -438,7 +441,7 @@ const placeSchema = clean({
   }
   @media (max-width: 767px) {
     .spot { padding-top: 56px; padding-bottom: 56px; }
-    .hc, .hc.tall { grid-template-columns: minmax(0, 1fr); }
+    .hc, .hc.tall, .hc.square { grid-template-columns: minmax(0, 1fr); }
     .hcp { padding: 24px 20px; }
     .hc-cta { width: 100%; }
     .onpage { display: none; }
