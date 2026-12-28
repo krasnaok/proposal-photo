@@ -17,6 +17,7 @@ To make a page: copy a spot file like `src/content/spots/hoboken.md`, same slug,
 - Tompkins Square Park (`tompkins-square-park`): 1
 - Verdi Square (`verdi-square`): 1
 - Chinatown (`chinatown`): 1
+- Governors Island (`governors-island`): no page for now (owner, 2026-12-27: not a convenient place). The removed text is in git history: `src/content/spots/governors-island.md` before that date.
 
 ## Brooklyn, Queens, Staten Island
 - Red Hook (`red-hook`): 1

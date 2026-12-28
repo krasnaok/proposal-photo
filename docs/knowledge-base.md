@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-27 — No Governors Island page for now (owner: not a convenient place); page removed from the draft, the spot stays in the content DB.
 - 2026-12-27 — Content DB: filter by several moods at once on the Shoots tab (owner), to pick example shoots for a client; a shoot must have every ticked mood.
 - 2026-12-27 — No cookie banner, and analytics stays the same for visitors from Europe (owner). The only cookies are Google Analytics (live site only); New York has no law that asks for a banner; about 15% of last year's visitors came from the EU, UK and Switzerland. Look at it again before Google Ads or a Meta pixel; the lawyer can confirm together with Terms and Privacy.
 - 2026-12-27 — Footer in one row (owner): tagline on its own line, then Studio (two short columns), Contact, Address, Follow us across the full width; Privacy and Terms moved to the bottom line. Phone and email appear once. The bottom line says "© year Kaple Inc." (`copyright_name` in `settings.json`, spelled as on the contracts); `legal_name` "Kaple Photo & Video" stays in the texts, Terms and markup.

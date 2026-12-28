@@ -19,7 +19,7 @@ rain_short: "Indoors. If clouds hide the view, we move the date"
 permits_decor: {"permit": "A ticket is needed to go up. The [observatory](https://www.oneworldobservatory.com/guest-code-of-conduct/) allows handheld cameras for personal photos. Tripods, lights and professional equipment need its approval at least 4 weeks ahead.", "decor_badge": "Ask first", "decor": "Flowers and setups depend on the deck’s rules. Tell us what you have in mind before you book."}
 getting_there: "Take the E train to World Trade Center, or the PATH to World Trade Center. The observatory entrance is on West Street."
 maps_query: "One World Observatory"
-nearby: ["pier-25", "pier-17", "brooklyn-bridge", "governors-island"]
+nearby: ["pier-25", "pier-17", "brooklyn-bridge", "brooklyn-heights-promenade"]
 faq: [{"q": "What can we see from One World Observatory?", "a": "The harbor and the Statue of Liberty, the bridges to Brooklyn, and all of Manhattan to the north."}, {"q": "Do we need tickets?", "a": "Yes, you need a ticket to go up. You also pay for the photographer’s ticket."}, {"q": "Sunset or after dark?", "a": "Both. We start at sunset and stay for the city lights, so you get the two looks in one shoot."}, {"q": "What if it rains?", "a": "The deck is indoors. If clouds hide the view, we can move the date for free."}, {"q": "Will my partner see the photographer?", "a": "No. We agree on the spot and a signal in advance, and we stay out of sight until the yes."}]
 seo: {"title": "One World Trade Center proposal, NYC · proposal.photo", "description": "Proposing at One World Observatory, the highest view in New York: sunset timing, tickets, crowds and how to keep it a surprise."}
 order: 44
