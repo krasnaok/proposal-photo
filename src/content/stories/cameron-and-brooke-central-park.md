@@ -69,9 +69,8 @@ sections:
         text: Congrats, Cameron and Brooke, we're really glad we got to be there for this.
       - type: photos
         items:
-          - src: /images/draft/photo-placeholder-horizontal.webp
-            alt: '[[Photo 6 alt]]'
-        caption: '[[PHOTO 6: close-up of the ring or a final portrait of the couple]]'
+          - src: /images/stories/6-cameron-and-brooke-central-park-rocks-1.webp
+            alt: Cameron and Brooke sitting together on rocks near the water, bridge in background
   - title: Planning a proposal at San Remo?
     id: planning
     blocks:
