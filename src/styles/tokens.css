@@ -65,6 +65,8 @@
   --r-tile: 12px;
   --r-band: 16px;
   --r-pill: 999px;
+  --r-photo: 0;              /* photos in articles, galleries and the viewer: square corners (owner 2026-12-28) */
+  --cover-ratio: 3 / 4;      /* story, spot and area cards: one vertical format (owner 2026-12-28) */
 
   /* Controls */
   --btn-h: 52px;

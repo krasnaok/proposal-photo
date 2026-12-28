@@ -72,7 +72,7 @@ collections:
       - name: cover
         label: Main photo
         widget: object
-        hint: 'Best: a horizontal photo. No horizontal one? Upload a vertical photo and set Crop below (usually Top or Upper part), so it looks right in the stories list. The story page always shows the whole photo.'
+        hint: 'Best: a vertical photo. Cards show it in a vertical 3:4 frame. A horizontal photo works only if the couple stands close together: its sides are cut. The story page always shows the whole photo.'
         fields: &image
           - { name: src, label: Photo, widget: image }
           - { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }
@@ -80,13 +80,17 @@ collections:
             label: Crop (which part stays in view when the photo is cut to fit a tile)
             widget: select
             required: false
-            hint: 'Empty = center. For a vertical photo in the stories list, pick the part with the couple, usually Top or Upper part.'
+            hint: 'Empty = center. If the couple is cut on a card: Top to Bottom move a vertical photo, Left and Right move a horizontal one.'
             options:
               - { label: Top, value: '50% 0%' }
               - { label: Upper part, value: '50% 25%' }
               - { label: Center, value: '50% 50%' }
               - { label: Lower part, value: '50% 75%' }
               - { label: Bottom, value: '50% 100%' }
+              - { label: Left side, value: '0% 50%' }
+              - { label: A little to the left, value: '25% 50%' }
+              - { label: A little to the right, value: '75% 50%' }
+              - { label: Right side, value: '100% 50%' }
       - { name: date, label: Proposal date, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: spot, label: Location page, widget: relation, collection: spots, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, hint: Links the story to a location guide. }
       - { name: spot_label, label: Place name on cards, widget: string, required: false, hint: 'E.g. “Times Square, Manhattan”. Wins over the location page name.' }
@@ -308,7 +312,7 @@ collections:
         label: Main photo
         widget: object
         required: false
-        hint: 'The big photo at the top of the page and on location cards. Best: someone on one knee with the place clearly visible.'
+        hint: 'The big photo at the top of the page and on location cards. Best: a vertical photo, someone on one knee with the place clearly visible. Cards show it in a vertical 3:4 frame; the sides of a horizontal photo are cut.'
         fields: *image
       - { name: cover_note, label: Draft note under the main photo, widget: string, required: false, hint: 'Yellow note on the draft site. Clear it once the main photo is yours.' }
       - name: photos

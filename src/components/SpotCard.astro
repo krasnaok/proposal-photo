@@ -1,9 +1,10 @@
 ---
 // Spot card: text under photo — area, name, short note (SPEC 4.8). Radius 12 (--r-tile).
 // Owner: locations pages. Other pages only import it.
-//   default: photo 3/2, area, serif name, note; with `planLabel` also "Plan here" (opens the form
+//   Photo 3/4 in both variants, same look as StoryCard (owner 2026-12-28).
+//   default: area, serif name, note; with `planLabel` also "Plan here" (opens the form
 //            with this spot) + "See the spot" (`seeLabel`).
-//   mini:    "Nearby and similar" — photo 4/3 (radius 10), bold name, note.
+//   mini:    "Nearby and similar" — bold name, note.
 // Extra attributes (e.g. data-area / data-vibes for the filters) go on the <article>.
 import Photo from './Photo.astro';
 import { spotHref, type Spot } from '../lib/content';
@@ -12,7 +13,6 @@ interface Props {
   spot: Spot;
   /** Area name shown above the title. */
   areaName?: string;
-  ratio?: string;
   sizes?: string;
   variant?: 'default' | 'mini';
   planLabel?: string;
@@ -20,7 +20,7 @@ interface Props {
   [attr: string]: unknown;
 }
 const {
-  spot, areaName, ratio, sizes = '(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw',
+  spot, areaName, sizes = '(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw',
   variant = 'default', planLabel, seeLabel, ...attrs
 } = Astro.props;
 const d = spot.data;
@@ -28,18 +28,17 @@ const href = spotHref(spot) ?? undefined;
 /** No page to open yet: plain text instead of a link. */
 const L = href ? 'a' : 'span';
 const mini = variant === 'mini';
-const r = ratio ?? (mini ? '4 / 3' : '3 / 2');
 ---
 
 {mini ? (
   <L href={href} class="spot-mini" {...attrs}>
-    {d.cover && <Photo img={d.cover} alt={areaName ? `${d.name}, ${areaName}` : d.name} sizes="(min-width: 1024px) 280px, 45vw" style={`aspect-ratio: ${r}`} />}
+    {d.cover && <Photo img={d.cover} alt={areaName ? `${d.name}, ${areaName}` : d.name} sizes="(min-width: 1024px) 280px, 45vw" />}
     <span class="m-name">{d.name}</span>
     {d.note && <span class="m-note">{d.note}</span>}
   </L>
 ) : (
   <article class="spot-card" {...attrs}>
-    {d.cover && <L href={href} class="img" tabindex={href ? '-1' : undefined} aria-hidden="true"><Photo img={d.cover} alt={d.name} sizes={sizes} style={`aspect-ratio: ${r}`} /></L>}
+    {d.cover && <L href={href} class="img" tabindex={href ? '-1' : undefined} aria-hidden="true"><Photo img={d.cover} alt={d.name} sizes={sizes} /></L>}
     <div class="body">
       {areaName && <p class="meta">{areaName}</p>}
       <h3>{href ? <a href={href}>{d.name}</a> : d.name}</h3>
@@ -58,7 +57,7 @@ const r = ratio ?? (mini ? '4 / 3' : '3 / 2');
   .spot-card { min-width: 0; display: flex; flex-direction: column; }
   .spot-card[hidden] { display: none; }
   .img { display: block; }
-  .img :global(img) { width: 100%; object-fit: cover; border-radius: var(--r-tile); }
+  .img :global(img) { width: 100%; aspect-ratio: var(--cover-ratio); object-fit: cover; border-radius: var(--r-tile); }
   .body { padding-top: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
   .meta { font-size: 15px; color: var(--mut); }
   h3 { font-family: var(--serif); font-size: 28px; line-height: 1.15; }
@@ -69,7 +68,7 @@ const r = ratio ?? (mini ? '4 / 3' : '3 / 2');
   .see { font-size: 16px; font-weight: 600; }
 
   .spot-mini { display: block; min-width: 0; text-decoration: none; }
-  .spot-mini :global(img) { width: 100%; object-fit: cover; border-radius: var(--r-card); }
+  .spot-mini :global(img) { width: 100%; aspect-ratio: var(--cover-ratio); object-fit: cover; border-radius: var(--r-card); }
   .m-name { display: block; margin-top: 10px; font-size: 17px; font-weight: 600; line-height: 1.4; }
   .m-note { display: block; margin-top: 2px; font-size: 15px; line-height: 1.5; color: var(--mut); }
 </style>

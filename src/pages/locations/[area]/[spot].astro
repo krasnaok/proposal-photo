@@ -5,7 +5,7 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import Photo from '../../../components/Photo.astro';
-import { dims } from '../../../lib/images';
+import { dims, isPortrait } from '../../../lib/images';
 import SpotCard from '../../../components/SpotCard.astro';
 import StoryCard from '../../../components/StoryCard.astro';
 import Faq from '../../../components/Faq.astro';
@@ -103,7 +103,7 @@ const placeSchema = clean({
     <Breadcrumbs crumbs={crumbs} />
 
     <!-- Hero -->
-    <div class="hc">
+    <div class:list={['hc', { tall: d.cover && isPortrait(d.cover.src) }]}>
       <div class="hc-img">{d.cover && <Photo img={d.cover} eager sizes="(min-width: 1024px) 700px, 100vw" />}</div>
       <div class="hcp">
         <p class="eyebrow">{fill(t.eyebrow, vars)}</p>
@@ -328,6 +328,9 @@ const placeSchema = clean({
   /* At least 4:3; a little taller only when the text card next to it is taller. */
   .hc-img::before { content: ''; display: block; padding-top: 75%; }
   .hc-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* A vertical main photo gets a 3:4 frame and a narrower column (owner 2026-12-28). */
+  .hc.tall { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .hc.tall .hc-img::before { padding-top: 133.33%; }
   .hcp { background: var(--mist); border-radius: var(--r-tile); padding: 28px 32px 24px; display: flex; flex-direction: column; gap: 12px; }
   .eyebrow { font-size: 15px; color: var(--mut); }
   h1 { font-size: clamp(44px, 4.2vw, 60px); line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
@@ -353,7 +356,7 @@ const placeSchema = clean({
   .pts-lead { margin-top: 8px; font-size: 17px; }
   .pts { margin-top: 24px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
   .pt { margin: 0; min-width: 0; }
-  .pt-img { position: relative; display: block; border-radius: var(--r-card); overflow: hidden; background: var(--mist); cursor: zoom-in; }
+  .pt-img { position: relative; display: block; border-radius: var(--r-photo); overflow: hidden; background: var(--mist); cursor: zoom-in; }
   .pt-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
   .pt-img:hover :global(img) { transform: scale(1.03); }
   .pt figcaption { margin-top: 12px; display: flex; flex-direction: column; gap: 4px; }
@@ -376,7 +379,7 @@ const placeSchema = clean({
   .link-btn { padding: 0; border: 0; background: none; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
   .gal { margin-top: 24px; display: flex; gap: 16px; align-items: flex-start; }
   /* Own aspect ratio, no cropping: widths grow by ratio, so one row has one height */
-  .g { flex: calc(var(--r) * 100) 1 0; max-width: calc(var(--r) * 620px); position: relative; display: block; aspect-ratio: var(--r); border-radius: var(--r-card); overflow: hidden; background: var(--mist); cursor: zoom-in; }
+  .g { flex: calc(var(--r) * 100) 1 0; max-width: calc(var(--r) * 620px); position: relative; display: block; aspect-ratio: var(--r); border-radius: var(--r-photo); overflow: hidden; background: var(--mist); cursor: zoom-in; }
   .g.off { display: none; }
   .g :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .g-more { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--ink) 55%, transparent); color: var(--white); font-size: 20px; font-weight: 600; }
@@ -422,10 +425,11 @@ const placeSchema = clean({
   }
   @media (min-width: 768px) and (max-width: 1023px) {
     .hc { grid-template-columns: minmax(0, 1fr); }
+    .hc.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
     .spot { padding-top: 56px; padding-bottom: 56px; }
-    .hc { grid-template-columns: minmax(0, 1fr); }
+    .hc, .hc.tall { grid-template-columns: minmax(0, 1fr); }
     .hcp { padding: 24px 20px; }
     .hc-cta { width: 100%; }
     .onpage { display: none; }

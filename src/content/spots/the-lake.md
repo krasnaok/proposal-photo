@@ -5,6 +5,7 @@ area: central-park
 cover:
   src: /images/locations/ook-7933.webp
   alt: Couple smiling with drinks after a proposal at The Lake, Central Park
+  position: 75% 50%
 photos:
   - src: /images/locations/3-3.webp
     alt: Summer proposal in a wooden rowboat on The Lake, Central Park
