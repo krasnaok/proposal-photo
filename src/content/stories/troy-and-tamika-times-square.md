@@ -112,7 +112,7 @@ photos:
     alt: g
   - src: /images/stories/ok3-3699.webp
     alt: g
-  - src: /images/stories/ok3_3913.webp
+  - src: /images/stories/ok3-3913.webp
     alt: g
   - src: /images/stories/ok3-4135.webp
     alt: g
