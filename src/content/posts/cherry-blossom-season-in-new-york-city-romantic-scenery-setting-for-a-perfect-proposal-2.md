@@ -2,7 +2,7 @@
 title: Cherry Blossom season in New York City. Romantic scenery setting for a perfect proposal!
 excerpt: 'Where to propose under the cherry blossoms in New York: Brooklyn Botanic Garden, Central Park and more, when the trees bloom, and tips for the crowds.'
 cover:
-  src: /images/blog/ook21185-websize.webp
+  src: /images/blog/ook21199.webp
   alt: Woman among pink cherry blossoms in spring
 author: eugene
 published_at: 2024-03-27
@@ -21,7 +21,7 @@ blocks:
     items:
       - src: /images/blog/gallery/cherry-blossom-walk.webp
         alt: Couple walking hand in hand under cherry blossoms
-      - src: /images/blog/ok3-5060-websize.webp
+      - src: /images/blog/ok3_5060_websize.webp
         alt: White magnolia blossom close up
   - type: text
     md: |-
