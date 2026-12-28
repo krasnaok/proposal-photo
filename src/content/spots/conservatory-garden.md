@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/locations/ook20899.webp
   alt: '[[Cover sample: swap for a Conservatory Garden photo]]'
-cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
   - src: /images/locations/1-9.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Conservatory Garden photo]]'
@@ -21,7 +20,6 @@ photos:
     alt: '[[Gallery sample 6 (horizontal): swap for a Conservatory Garden photo]]'
   - src: /images/locations/7-2-1.webp
     alt: ктктт
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Conservatory Garden photos in the admin]]'
 points:
   - title: 'Spot 1: Vanderbilt Gate'
     text: The ornate 19th-century iron gates that form the main entrance to the garden, with a symmetrical view of the central walkway.
