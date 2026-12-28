@@ -26,19 +26,13 @@ sections:
             alt: '1'
       - type: text
         text: They came in from Chicago just for a few days, they met on Hinge and had been together a little over a year, and they were flying back the next day, so there wasn't really a second chance here.
-  - title: The plan, and what actually happened
+  - title: The Photo Setup
     id: the-plan
     blocks:
       - type: text
-        text: It was a weekend, in the evening, and the weather was dry and actually pretty comfortable for December, which in New York you don't always get.
+        text: We arranged to meet Troy at an intersection in Times Square. The plan was to make it look like a regular photo, with Troy asking a guy nearby with a camera to take a picture of the two of them. And that guy was me!
       - type: text
-        text: Troy and I had it all worked out. We'd meet at a certain spot in Times Square, he'd walk up to me like I was just some guy and ask me to take a picture of them on his phone. Phone in my hand, I'm ready.
-      - type: text
-        text: Didn't go like that.
-      - type: text
-        text: First he couldn't find me. We're texting, I'm looking through the crowd, and when I finally saw him I started waving and pointing so he'd know where to go, and when he got there you could tell he was nervous, because instead of asking me for the photo like we said, he just starts taking selfies of the two of them.
-      - type: text
-        text: So I just went up to them myself, like hey, want me to get one of you two together? He goes yeah, sure. I put them in the spot we'd picked, started taking pictures, and Troy was already going down on one knee.
+        text: As soon as I took Troy's phone, he knew it was time. He got down on one knee and popped the question!
       - type: photos
         items:
           - src: /images/stories/2.webp
