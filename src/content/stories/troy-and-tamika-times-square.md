@@ -4,7 +4,7 @@ title: A surprise proposal in Times Square
 teaser: Right before their trip from Chicago, Tamika said it’d be cool if Troy proposed in New York. He’d had a plan for about three months.
 meta: Winter · Visiting from Chicago
 cover:
-  src: /images/stories/романтическое-предложение-на-ночной-улице.webp
+  src: /images/stories/romanticheskoe-predlozhenie-na-nochnoy-ulitse.webp
   alt: Troy proposing to Tamika in Times Square
 date: 2026-12-05
 spot: times-square
