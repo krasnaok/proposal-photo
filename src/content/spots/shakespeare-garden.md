@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/locations/ook-190405.webp
   alt: '[[Cover sample: swap for a Shakespeare Garden photo]]'
-cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
   - src: /images/locations/1-8.webp
     alt: '[[Gallery sample 1 (vertical): swap for a Shakespeare Garden photo]]'
@@ -19,7 +18,6 @@ photos:
     alt: '[[Gallery sample 5 (vertical): swap for a Shakespeare Garden photo]]'
   - src: /images/locations/6-9.webp
     alt: '[[Gallery sample 6 (horizontal): swap for a Shakespeare Garden photo]]'
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Shakespeare Garden photos in the admin]]'
 points:
   - title: 'Spot 1: Shakespeare Garden Entrance & Lower Steps'
     text: The lower entrance with its wooden fence and winding stone steps, surrounded by flowers and greenery on the hillside below Belvedere Castle.
