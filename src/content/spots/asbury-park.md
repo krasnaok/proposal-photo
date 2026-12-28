@@ -3,7 +3,7 @@ name: Asbury Park
 page: true
 area: new-jersey
 cover:
-  src: /images/locations/ook-8308.webp
+  src: /images/locations/ook_7877.webp
   alt: Couple hugging and smiling on the beach at Asbury Park after a proposal
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -17,14 +17,14 @@ photos:
     alt: Happy couple celebrating their proposal on Asbury Park beach
   - src: /images/locations/5-8.webp
     alt: Romantic winter engagement portrait with waves and rocks at Asbury Park beach
-  - src: /images/locations/6-6.webp
+  - src: /images/locations/ok3_1136-редакт.webp
     alt: Romantic beach proposal celebration at Asbury Park
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Asbury Park photos in the admin]]'
 points:
   - title: 'Spot 1: Asbury Park Beach'
     text: The sandy beach and stone jetties along the ocean, with open views of the water and sky.
     photo:
-      src: /images/locations/1-5.webp
+      src: /images/locations/ok3_1088-редакт.webp
       alt: Beach proposal at Asbury Park with ocean waves in the background
   - title: 'Spot 2: Asbury Park Boardwalk'
     text: The wooden boardwalk with vintage-style lamps, benches, and open views along the coastline.
@@ -60,7 +60,7 @@ faq:
     q: Do we need beach badges?
   - a: If you want the ocean and space, yes. It feels nothing like the city, and you can make a day of it.
     q: Is it worth the trip from New York?
-  - a: "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
+  - a: 'Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free.'
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
@@ -74,8 +74,8 @@ order: 30
 permits_decor:
   decor: Flowers and setups on the beach depend on the city’s rules. Tell us what you have in mind before you book.
   decor_badge: Ask first
-  permit: "The city asks for a [permit for commercial shoots](https://www.cityofasburypark.com/344/Film-Photo-Permits) on the beach and the boardwalk. We work with one handheld camera and no setup. We go over it with you before you book."
-rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
+  permit: The city asks for a [permit for commercial shoots](https://www.cityofasburypark.com/344/Film-Photo-Permits) on the beach and the boardwalk. We work with one handheld camera and no setup. We go over it with you before you book.
+rain_short: We shoot in the rain. Bring umbrellas, clear ones if you can
 season: All year. Best in late spring and early fall
 seasons_intro: On the ocean the wind and the light matter more than anything. The beach is busiest in summer.
 seasons:
