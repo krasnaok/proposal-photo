@@ -2,13 +2,13 @@
 // Phone number with the country code in front. Americans just type; the country is preselected from
 // where the visitor is, and can be changed. Logic: lib/phone-field.ts, formats: lib/phone.ts.
 import { formText } from '../lib/data';
-interface Props { id: string; label: string; describedby?: string }
-const { id, label, describedby } = Astro.props;
+interface Props { id: string; label: string; describedby?: string; /** Red star after the label */ star?: boolean }
+const { id, label, describedby, star } = Astro.props;
 const t = formText.phone;
 ---
 
 <div class="ph-field">
-  <label for={id}>{label}</label>
+  <label for={id}>{label}{star && <span class="star" aria-hidden="true"> *</span>}</label>
   <div class="ph-row">
     <span class="ph-code">
       <span aria-hidden="true"><span data-phone-code>US +1</span> <svg width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4" /></svg></span>
@@ -22,12 +22,13 @@ const t = formText.phone;
 <style>
   .ph-field { display: flex; flex-direction: column; gap: var(--ph-gap, 8px); font-size: var(--ph-label, var(--small)); min-width: 0; }
   label { font-weight: 600; }
+  .star { color: var(--error); }
   .ph-row { display: flex; gap: 8px; }
-  .ph-code { position: relative; flex: none; display: flex; align-items: center; min-height: var(--input-h); padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font-size: 17px; font-weight: 400; white-space: nowrap; }
+  .ph-code { position: relative; flex: none; display: flex; align-items: center; min-height: var(--input-h); padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); font-size: var(--ph-size, 17px); font-weight: 400; white-space: nowrap; }
   .ph-code:focus-within { border-color: var(--brass); box-shadow: var(--ring-brass); }
   .ph-code svg { margin-left: 4px; vertical-align: middle; }
   select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 17px; }
-  input { flex: 1; min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 13px 14px; font: 400 17px/1.4 var(--sans); min-height: var(--input-h); }
+  input { flex: 1; min-width: 0; width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: var(--ph-pad, 13px 14px); font: 400 var(--ph-size, 17px)/1.4 var(--sans); min-height: var(--input-h); }
   input[aria-invalid='true'] { border-color: var(--error); }
   .ph-note { font-size: 15px; font-weight: 400; color: var(--mut); overflow-wrap: anywhere; }
   .ph-note:empty { display: none; }

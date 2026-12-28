@@ -99,8 +99,8 @@
       "first_name": "First name",
       "phone": "Phone",
       "email": "Email",
-      "idea_label": "Anything we should know?",
-      "idea_optional": "(optional)",
+      "idea_label": "Describe your proposal idea or wishes",
+      "idea_hint": "(Share any information you would like)",
       "submit": "Send my request",
       "sending": "Sending…"
     }

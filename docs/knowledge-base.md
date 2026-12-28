@@ -69,7 +69,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 - Owner guide: [how-to-upload-photos.md](how-to-upload-photos.md). File names and alt texts (manager): [how-to-name-photos.md](how-to-name-photos.md).
 
 ### Inquiry form
-Flow: form `#plan` (`src/components/PlanModal.astro`, 4 steps: spot → date → where to reply → optional questions) or the short form on spot pages (`SpotPlanForm.astro`) → `POST /api/inquiry` (Worker) → three independent channels → `/thanks/`.
+Flow: form `#plan` (`src/components/PlanModal.astro`, 4 steps: spot → date → where to reply → optional questions) or the short form on spot pages (`SpotPlanForm.astro`, no contact method or time) → `POST /api/inquiry` (Worker) → three independent channels → `/thanks/`.
 Phone: `PhoneField.astro` + `src/lib/phone-field.ts` (country list, check) + `src/lib/phone.ts` (codes and formats, also used by the Worker). `GET /api/country` gives the visitor's country from Cloudflare to preselect the code; nothing is stored. The Worker saves `phone` in international form, plus `phone_typed` and `phone_country` when it isn't a US-style number. A number that doesn't fit its country is questioned once; sent again, it is accepted.
 Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit), `SendError.astro` (message with text, call and email links). Answers of the big form stay in `sessionStorage` (this tab only) until sent. `src/lib/layer-history.ts` makes the phone's Back button close the form, photo viewer or video instead of leaving the page.
 
@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-27 — Short form on spot pages (owner): no "How should we reach you?" and no "Best time" (we email, text or call everyone ourselves), fields 42 px high like on the old site (44 px on phones), red star on required fields instead of "(optional)", a click anywhere in the date field opens the calendar. The big form (`PlanModal.astro`) still has the old questions until the owner decides.
 - 2026-12-27 — Owner's answers: champagne is "price on request" (adds nothing to the total); "Kaple Inc." everywhere on the site instead of "Kaple Photo & Video"; Shakespeare Garden keeps "5" in `shoot-counts.json`, do not lower it from the content DB without asking.
 - 2026-12-27 — Champagne extra is back (owner), as non-alcoholic with two plastic glasses: "*" by the name and a footnote with a link to Terms (`footnote` in `extras.json`), the same in Terms and the pricing FAQ. Replaces "champagne removed" in the entry below.
 - 2026-12-27 — New Terms of Service from the owner's document; one legal name everywhere it matters legally, "Kaple Inc." (`legal_name` in `settings.json`: Terms, Privacy, business markup, llms.txt). No RAW files: "unedited JPEGs". We don't sell flowers or alcohol: the bouquet is shown as flowers + delivery (`price_note` in `extras.json`, the total still adds `price`), champagne removed. Free date change for weather only with an official storm warning or when it isn't safe.
