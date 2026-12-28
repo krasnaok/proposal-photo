@@ -96,7 +96,7 @@ sections:
         text: After that they had dinner and a play, and then back to Chicago in the morning, and they were already talking about the wedding, Tamika told us Troy is hoping for early spring.
       - type: photos
         items:
-          - src: /images/stories/ok3_4230.webp
+          - src: /images/stories/ok3-4230.webp
             alt: в
       - type: text
         text: '[[Photo: final portrait with the Times Square screens in the background]]'
