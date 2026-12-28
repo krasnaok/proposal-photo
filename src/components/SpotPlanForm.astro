@@ -48,7 +48,7 @@ const { errors, contact } = formText;
   <label class="hp" aria-hidden="true">Company<input type="text" name="company" tabindex="-1" autocomplete="off" /></label>
   <button type="submit" class="btn btn-primary full" data-label={t.submit} data-sending={t.sending}>{t.submit}</button>
   <SendError />
-  <p class="promise full">{formText.step4.privacy} <a href="/privacy/" target="_blank" rel="noopener">{formText.step4.privacy_link}</a></p>
+  <p class="promise full">{formText.step4.privacy} <a href="/privacy/" target="_blank" rel="noopener">{formText.step4.privacy_link}</a>&nbsp;· <a href="/terms/" target="_blank" rel="noopener">{formText.step4.terms_link}</a></p>
 </form>
 
 <style>

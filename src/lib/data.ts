@@ -72,7 +72,7 @@ export const visibleTabs = packagesData.tabs.filter((t) => !t.hidden);
 export const packagesIn = (tab: string) => packagesData.packages.filter((p) => p.tab === tab);
 
 export const extras = z
-  .array(z.object({ id: z.string(), short: z.string(), name: z.string(), note: z.string(), price: z.number().nullable(), per_package: z.boolean().optional() }))
+  .array(z.object({ id: z.string(), short: z.string(), name: z.string(), note: z.string(), price: z.number().nullable(), per_package: z.boolean().optional(), /** Shown instead of "+$price" (the price is still added to the total). */ price_note: z.string().optional() }))
   .parse(extrasRaw);
 export type Extra = (typeof extras)[number];
 

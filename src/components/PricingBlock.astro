@@ -73,7 +73,7 @@ const tabs = visibleTabs;
                   const inc = pk.included_extras.includes(e.id);
                   return (
                     <button type="button" role="switch" aria-checked={String(inc)} aria-disabled={inc ? 'true' : undefined} class:list={['x', { inc }]} data-pk-x={e.id} data-price={extraPrice(e, pk)} data-short={e.short}>
-                      <span class="x-name">{e.name} <span class="muted">{inc ? p.includedLabel : `+${money(extraPrice(e, pk))}`}</span></span>
+                      <span class="x-name">{e.name}{e.price_note && !inc && ':'} <span class="muted">{inc ? p.includedLabel : (e.price_note ?? `+${money(extraPrice(e, pk))}`)}</span></span>
                       <span class="sw" aria-hidden="true"><span class="knob"></span></span>
                     </button>
                   );

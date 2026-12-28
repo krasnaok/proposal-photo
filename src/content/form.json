@@ -78,6 +78,7 @@
     "submit": "Send my request",
     "privacy": "We only use this to plan your proposal.",
     "privacy_link": "Privacy Policy",
+    "terms_link": "Terms of Service",
     "email_hint": "Did you mean {email}?"
   },
   "phone": {

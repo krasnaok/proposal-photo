@@ -88,7 +88,7 @@ const { spot: pageSpot } = Astro.props;
         ))}
         <div class="row"><button type="button" class="qbtn" data-back>{t.back}</button><button type="submit" class="qbtn primary grow" data-label={t.step4.submit} data-sending={t.sending}>{t.step4.submit}</button></div>
         <SendError />
-        <p class="secret">{t.step4.privacy} <a href="/privacy/" target="_blank" rel="noopener">{t.step4.privacy_link}</a></p>
+        <p class="secret">{t.step4.privacy} <a href="/privacy/" target="_blank" rel="noopener">{t.step4.privacy_link}</a>&nbsp;· <a href="/terms/" target="_blank" rel="noopener">{t.step4.terms_link}</a></p>
       </fieldset>
 
       <!-- Answers from taps + context (filled by the script) -->

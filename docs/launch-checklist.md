@@ -10,16 +10,17 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 - [x] About: photographers' names: Eugene and Vlad (2026-12-25)
 - [x] About: where Eugene shoots mostly: Central Park, DUMBO (2026-12-25)
 - [x] Thanks page: no video for now (owner: the partner may be next to them)
-- [ ] Privacy and Terms: the owner is agreeing the text, will come back to it
+- [x] Privacy and Terms: owner's text in place (2026-12-27)
 
 Fallback: Claude can hide the team photo or the portraits for launch and bring them back later. Needs the owner's OK.
 
 ## 2. Owner: check before launch
-- [ ] Prices of extras: video $55 / $110 / $180, bouquet $150, champagne $80, musician $400, photos in 24 hours $100 (entered as test values on 2026-12-02)
+- [ ] Prices of extras: video $55 / $110 / $180, bouquet $75 flowers + $75 delivery (owner 2026-12-27, champagne removed), musician $400, photos in 24 hours $100 (entered as test values on 2026-12-02)
 - [x] Photos from the design are all the studio's own (2026-12-25)
 - [ ] Rewritten article "How to Find and Hire a Proposal Photographer in NYC": the owner reads it
 - [ ] Texts of the other 17 old articles (moved as they were)
-- [ ] Terms: cancellation, moving the date, deposit
+- [x] Terms: cancellation, moving the date, deposit (owner's text, 2026-12-27)
+- [ ] A New York lawyer reviews the Terms (the reminder line on the page is removed)
 - [ ] The same cancellation and deposit rules are in the contract clients sign
 - [ ] Which mailbox gets requests, and whether any @proposal.photo mailbox is in use (the domain has mail records)
 
