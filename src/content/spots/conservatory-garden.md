@@ -3,7 +3,7 @@ name: Conservatory Garden
 page: true
 area: central-park
 cover:
-  src: /images/locations/ok3-0370.webp
+  src: /images/locations/ook20899.webp
   alt: '[[Cover sample: swap for a Conservatory Garden photo]]'
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
@@ -60,14 +60,14 @@ faq:
     q: When is Conservatory Garden at its best?
   - a: It is one of the calmer places in the park, especially on weekday mornings.
     q: Is it crowded?
-  - a: "Yes, this garden is stricter than the rest of the park. The garden asks for its own permit: professional photo sessions need one at least 10 days ahead, handheld only, and the [Central Park Conservancy](https://www.centralparknyc.org/wedding-faqs) asks for a wedding permit for a proposal. We go over it with you before you book."
+  - a: 'Yes, this garden is stricter than the rest of the park. The garden asks for its own permit: professional photo sessions need one at least 10 days ahead, handheld only, and the [Central Park Conservancy](https://www.centralparknyc.org/wedding-faqs) asks for a wedding permit for a proposal. We go over it with you before you book.'
     q: Do we need a permit to propose here?
-  - a: "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
+  - a: 'Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free.'
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
 getting_there: Take the 6 train to 103 St, walk west to Fifth Avenue and enter through the Vanderbilt Gate at 105th Street.
-honest: 'It is a long way from Midtown and the famous spots in the south of the park. The garden has its own rules and hours.'
+honest: It is a long way from Midtown and the famous spots in the south of the park. The garden has its own rules and hours.
 listed: true
 maps_query: Conservatory Garden Central Park
 nearby:
@@ -79,8 +79,8 @@ order: 7
 permits_decor:
   decor: Props and setups are a different case and need a check with the park first. Tell us what you have in mind before you book.
   decor_badge: Photo only
-  permit: "The garden asks for its own permit: professional photo sessions need one at least 10 days ahead, handheld only, and the [Central Park Conservancy](https://www.centralparknyc.org/wedding-faqs) asks for a wedding permit for a proposal. We go over it with you before you book."
-rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
+  permit: 'The garden asks for its own permit: professional photo sessions need one at least 10 days ahead, handheld only, and the [Central Park Conservancy](https://www.centralparknyc.org/wedding-faqs) asks for a wedding permit for a proposal. We go over it with you before you book.'
+rain_short: We shoot in the rain. Bring umbrellas, clear ones if you can
 season: Spring to fall. Best in spring
 seasons_intro: This is a garden, so it looks different in every season.
 seasons:
