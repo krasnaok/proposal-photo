@@ -14,7 +14,6 @@ import SpotPlanForm from '../../../components/SpotPlanForm.astro';
 import { getSpots, getStories, spotHref, spotUrl, areaUrl, type Spot } from '../../../lib/content';
 import { fill, rich, money, fromPrice, packagesIn, packagesData, settings } from '../../../lib/data';
 import { faqSchema, abs, clean } from '../../../lib/schema';
-import shootCounts from '../../../content/shoot-counts.json';
 import { page, richLinks, pickSpots, allAreas, allSpots } from '../_shared';
 
 export async function getStaticPaths() {
@@ -59,7 +58,6 @@ const nearby = pickSpots(spotsAll, d.nearby).slice(0, 4);
 const faqItems = d.faq.map((i) => ({ q: i.q, a: richLinks(i.a) }));
 const mapsQuery = d.maps_query ?? d.address ?? `${d.name} ${areaName} New York`;
 const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`;
-const shootCount = (shootCounts as Record<string, unknown>)[spot.id];
 /** `?? []`: an older cached content store on the build server may not have the field yet. */
 const points = d.points ?? [];
 const toc = [
@@ -123,7 +121,6 @@ const placeSchema = clean({
     <div class="guide">
       <div class="lead-col">
         {d.answer && <p class="answer" set:html={rich(d.answer)} />}
-        {typeof shootCount === 'number' && <p class="shoots">{fill(t.shoots, { n: String(shootCount) })}</p>}
         {toc.length > 0 && (
           <nav aria-label={t.on_page} class="onpage">{toc.map((x) => <a href={`#${x.id}`}>{x.label}</a>)}</nav>
         )}
