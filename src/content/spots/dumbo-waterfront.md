@@ -4,56 +4,56 @@ page: true
 area: brooklyn
 cover:
   src: /images/locations/dsc09770.webp
-  alt: Proposal by the Brooklyn Bridge with red roses on the pier
+  alt: Woman kissing man on the cheek by the waterfront near Brooklyn Bridge
   position: 50% 25%
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/portfolio/old-portfolio-26.webp
-    alt: Proposal by the Brooklyn Bridge with red roses on the pier
+    alt: Man proposing on one knee at sunset by Brooklyn Bridge, red roses setup
   - src: /images/locations/2-5.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a DUMBO photo]]'
+    alt: Smiling woman showing engagement ring beside Brooklyn Bridge, man in white shirt
   - src: /images/locations/6-5.webp
-    alt: xscv
+    alt: Engaged couple displaying their rings on the boardwalk near Brooklyn Bridge, skyline behind
   - src: /images/locations/4-4.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a DUMBO photo]]'
+    alt: Man proposing in the rain by Brooklyn Bridge under a clear umbrella
   - src: /images/locations/ok3-7119.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a DUMBO photo]]'
+    alt: Happy couple hugging at night near Brooklyn Bridge, woman raising ring hand
   - src: /images/locations/3-8.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a DUMBO photo]]'
+    alt: Couple embracing in a park beneath Brooklyn Bridge during golden hour
   - src: /images/locations/5-7.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a DUMBO photo]]'
+    alt: Couple smiling on Brooklyn Bridge at night, glowing city skyline in background
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for DUMBO photos in the admin]]'
 points:
   - title: 'Spot 1: Brooklyn Bridge Park'
     text: A waterfront area with views of the Brooklyn Bridge, Manhattan skyline, and harbor.
     photo:
       src: /images/locations/dsc09631.webp
-      alt: '[[Spot 1 photo alt]]'
+      alt: Man kneeling to propose by Brooklyn Bridge boardwalk, woman holding red bouquet
   - title: 'Spot 2: Brooklyn Bridge Walkway'
     text: The pedestrian path across the Brooklyn Bridge, with its iconic wooden walkway, stone arches, and city views.
     photo:
       src: /images/locations/ok3-6000.webp
-      alt: '[[Spot 2 photo alt]]'
+      alt: Couple gazing at each other on Brooklyn Bridge at dusk, pastel sky behind
   - title: 'Spot 3: Fulton Ferry Landing Pier'
     text: A historic pier with open views of the Brooklyn Bridge and Lower Manhattan across the East River.
     photo:
       src: /images/locations/ok3-5050.webp
-      alt: '[[Spot 3 photo alt]]'
+      alt: Man proposing on one knee at Fulton Ferry Landing Pier, blue turban and tan coat
   - title: 'Spot 4: Jane’s Carousel'
     text: A waterfront boardwalk next to the historic carousel, with beautiful views of the Brooklyn Bridge and Manhattan skyline.
     photo:
       src: /images/locations/dsc00865.webp
-      alt: '[[Spot 4 photo alt]]'
+      alt: Man hugging woman from behind near Jane’s Carousel, glowing carousel lights behind
   - title: 'Spot 5: Pebble Beach'
     text: A rocky beach along the waterfront, offering close-up views of the Brooklyn Bridge and Manhattan skyline.
     photo:
       src: /images/locations/ok3-3215.webp
-      alt: svvs
+      alt: Couple posing together on rocks at Pebble Beach, Manhattan skyline across the water
   - title: 'Spot 6: St. Ann’s Warehouse & Max Family Garden Archway'
     text: A brick archway in the garden near St. Ann’s Warehouse, creating a distinctive architectural backdrop for photos.
     photo:
       src: /images/locations/ok3-8250.webp
-      alt: svsv
+      alt: Couple holding hands by St. Ann’s Warehouse and Max Family Garden Archway
 address: Brooklyn Bridge Park, Brooklyn, NY
 answer: DUMBO gives you the Brooklyn Bridge and the Manhattan skyline in one picture, and we have photographed more than 20 proposals around here. Go at sunrise for quiet. Go around sunset for color and city lights, and expect company. On a weekend, earlier is always better.
 badges:
