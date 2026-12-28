@@ -4,7 +4,7 @@ crumb: How to hire a proposal photographer
 excerpt: What to ask, what it costs, how early to book, and the warning signs to look for before you sign anything.
 short_answer: Look for someone who photographs proposals often, shows full sets of real ones, and can explain where they will stand and what signal you will give. Ask for the price, the number of photos and the delivery time in writing. Book as soon as you have a date. Our own packages run from $450 to $950, with no deposit in most cases.
 cover:
-  src: /images/blog/ook27057_websize.webp
+  src: /images/blog/ook27057-websize.webp
   alt: Couple kissing on an ornate bridge in Central Park surrounded by autumn trees and city buildings
 author: eugene
 published_at: 2025-11-05
@@ -28,7 +28,7 @@ blocks:
       Two or three names are enough to compare. Send the same message to each one: your date, the place if you have it, and what you want to know.
   - type: photos
     items:
-      - src: /images/blog/ook24914_websize-1.webp
+      - src: /images/blog/ook24914-websize-1.webp
         alt: Couple kissing on Bow Bridge in Central Park surrounded by bare winter trees and city buildings
   - type: text
     h2: What should you look for in a portfolio?
@@ -83,9 +83,9 @@ blocks:
       Compare what is inside, not only the number. A lower price can mean fewer photos, no help with the plan, or a fee for every extra. You can see everything on our [packages and prices page](/pricing/).
   - type: photos
     items:
-      - src: /images/blog/ok3_3608_websize.webp
+      - src: /images/blog/ok3-3608-websize.webp
         alt: Man proposing on one knee on a glass terrace at Edge with city skyline behind
-      - src: /images/blog/ok3_4642_websize-1.webp
+      - src: /images/blog/ok3-4642-websize-1.webp
         alt: Happy couple embracing inside a rustic wooden pavilion over a rose petal heart, woman raising hand with ring
   - type: text
     h2: When should you book, and how does it work?
