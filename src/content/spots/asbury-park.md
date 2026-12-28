@@ -5,7 +5,6 @@ area: new-jersey
 cover:
   src: /images/locations/ook-7877.webp
   alt: Couple hugging and smiling on the beach at Asbury Park after a proposal
-cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
   - src: /images/locations/1-6.webp
     alt: Man kissing woman's hand after proposing on Asbury Park beach
@@ -19,7 +18,6 @@ photos:
     alt: Romantic winter engagement portrait with waves and rocks at Asbury Park beach
   - src: /images/locations/ok3-1136-redakt.webp
     alt: Romantic beach proposal celebration at Asbury Park
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Asbury Park photos in the admin]]'
 points:
   - title: 'Spot 1: Asbury Park Beach'
     text: The sandy beach and stone jetties along the ocean, with open views of the water and sky.
