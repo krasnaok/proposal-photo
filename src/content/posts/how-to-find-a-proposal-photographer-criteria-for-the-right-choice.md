@@ -1,36 +1,21 @@
 ---
-title: "How to Find and Hire a Proposal Photographer in NYC"
-crumb: "How to hire a proposal photographer"
-author: eugene
+title: How to Find and Hire a Proposal Photographer in NYC
+crumb: How to hire a proposal photographer
+excerpt: What to ask, what it costs, how early to book, and the warning signs to look for before you sign anything.
+short_answer: Look for someone who photographs proposals often, shows full sets of real ones, and can explain where they will stand and what signal you will give. Ask for the price, the number of photos and the delivery time in writing. Book as soon as you have a date. Our own packages run from $450 to $950, with no deposit in most cases.
 cover:
-  src: /images/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice.webp
-  alt: "Black-and-white photo of a couple smiling in an embrace"
-excerpt: "What to ask, what it costs, how early to book, and the warning signs to look for before you sign anything."
-short_answer: "Look for someone who photographs proposals often, shows full sets of real ones, and can explain where they will stand and what signal you will give. Ask for the price, the number of photos and the delivery time in writing. Book as soon as you have a date. Our own packages run from $450 to $950, with no deposit in most cases."
-home: true
-home_order: 3
-related: ["how-to-plan-the-perfect-secret-proposal-photoshoot", "central-park-marriage-proposal-in-fall-and-winter", "what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc"]
+  src: /images/blog/ook27057_websize.webp
+  alt: Couple kissing on an ornate bridge in Central Park surrounded by autumn trees and city buildings
+author: eugene
 published_at: 2025-11-05
 updated_at: 2026-12-25
 significant_update: true
-seo:
-  title: "How to Find & Hire a Proposal Photographer in NYC"
-  description: "How to find and hire a proposal photographer in New York: where to look, 10 questions to ask, what it costs, when to book and the red flags to avoid."
-faq:
-  - q: "How far ahead should I hire a proposal photographer?"
-    a: "As soon as you have a date. If you only have a few days, still ask: it depends on who is free. For a shoot less than 24 hours away we can say yes too, but we ask for a deposit."
-  - q: "How do I hire a photographer without my partner finding out?"
-    a: "Agree on how and when they may contact you. If some hours aren’t safe, write that in our form with your wishes. We never contact your partner."
-  - q: "Do I need a photographer for the whole hour?"
-    a: "The question itself takes a minute or two. The rest of the time goes to the first reactions and to portraits together. If you only want the moment and a few photos after it, 30 minutes is enough."
-  - q: "What if it rains?"
-    a: "Ask before you book. We shoot in the rain, with umbrellas. If a storm makes it unsafe, we move the date for free."
 blocks:
   - type: text
-    h2: "Where should you look for a proposal photographer?"
-    toc: "Where to look"
+    h2: Where should you look for a proposal photographer?
+    toc: Where to look
     id: where-to-look
-    md: |
+    md: |-
       Start with people who photograph proposals, not only weddings or portraits. A wedding photographer has a schedule and a second chance at most shots. A proposal happens once, nobody can ask you to do it again, and the photographer has to be in the right place without being noticed.
 
       Good places to look:
@@ -41,11 +26,15 @@ blocks:
       - Friends who got engaged in the same city.
 
       Two or three names are enough to compare. Send the same message to each one: your date, the place if you have it, and what you want to know.
+  - type: photos
+    items:
+      - src: /images/blog/ook24914_websize-1.webp
+        alt: Couple kissing on Bow Bridge in Central Park surrounded by bare winter trees and city buildings
   - type: text
-    h2: "What should you look for in a portfolio?"
-    toc: "Portfolio"
+    h2: What should you look for in a portfolio?
+    toc: Portfolio
     id: portfolio
-    md: |
+    md: |-
       Look for the moment itself. Beautiful portraits after the yes are the easy part. What you are paying for is the second when your partner understands what is happening.
 
       Check three things:
@@ -56,14 +45,14 @@ blocks:
   - type: photos
     items:
       - src: /images/portfolio/old-portfolio-50.webp
-        alt: "Proposal on stone steps in Central Park with a clear umbrella"
+        alt: Proposal on stone steps in Central Park with a clear umbrella
       - src: /images/portfolio/old-portfolio-32.webp
-        alt: "Man on one knee on the Brooklyn Bridge walkway as she reacts"
+        alt: Man on one knee on the Brooklyn Bridge walkway as she reacts
   - type: text
-    h2: "What should you ask before you book?"
-    toc: "10 questions"
+    h2: What should you ask before you book?
+    toc: 10 questions
     id: questions
-    md: |
+    md: |-
       Copy this list into your message. The answers will tell you more than any website.
 
       1. How many proposals have you photographed?
@@ -79,10 +68,10 @@ blocks:
 
       A photographer who does this often will answer most of them without thinking. If the reply is only a price, ask again.
   - type: text
-    h2: "How much does a proposal photographer cost in New York?"
-    toc: "Cost"
+    h2: How much does a proposal photographer cost in New York?
+    toc: Cost
     id: cost
-    md: |
+    md: |-
       The price depends on how long the photographer stays, how many photos you get, and how fast you need them. Video, flowers and travel outside the city are usually extra.
 
       Here is what we charge, so you have something to compare:
@@ -92,11 +81,17 @@ blocks:
       - **Best Value, $950:** up to 90 minutes, several locations, 60 edited photos, a sneak peek of 5 unedited photos, all unedited JPEGs and delivery in 24 hours.
 
       Compare what is inside, not only the number. A lower price can mean fewer photos, no help with the plan, or a fee for every extra. You can see everything on our [packages and prices page](/pricing/).
+  - type: photos
+    items:
+      - src: /images/blog/ok3_3608_websize.webp
+        alt: Man proposing on one knee on a glass terrace at Edge with city skyline behind
+      - src: /images/blog/ok3_4642_websize-1.webp
+        alt: Happy couple embracing inside a rustic wooden pavilion over a rose petal heart, woman raising hand with ring
   - type: text
-    h2: "When should you book, and how does it work?"
-    toc: "When to book"
+    h2: When should you book, and how does it work?
+    toc: When to book
     id: when-to-book
-    md: |
+    md: |-
       Write as soon as you have a date, even if you don’t have a place yet. You don’t need a finished plan to ask.
 
       With us it goes like this:
@@ -109,10 +104,10 @@ blocks:
 
       Choosing a place is easier with a guide. Ours for Central Park covers [fall and winter proposals](/blog/central-park-marriage-proposal-in-fall-and-winter/), spot by spot.
   - type: text
-    h2: "What are the warning signs?"
-    toc: "Red flags"
+    h2: What are the warning signs?
+    toc: Red flags
     id: red-flags
-    md: |
+    md: |-
       - There is no contract, or the photographer says you don’t need one.
       - The price isn’t clear until the end, or it changes after you agree.
       - You only see portraits and no real proposals.
@@ -122,13 +117,32 @@ blocks:
 
       One of these can be a misunderstanding. Two or three mean you should keep looking.
   - type: text
-    h2: "How do you keep it a surprise while you plan?"
-    toc: "Keeping the secret"
+    h2: How do you keep it a surprise while you plan?
+    toc: Keeping the secret
     id: secret
-    md: |
+    md: |-
       Tell the photographer how to reach you and when. Turn off message previews on your phone, and save the number under a name that doesn’t raise questions. If you share an email account or a calendar, use another one.
 
       Then plan the reason to be there. A walk before dinner works better than a story you have to defend. We wrote more about it in [how to plan a secret proposal](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/).
   - type: faq
   - type: cta
+faq:
+  - q: How far ahead should I hire a proposal photographer?
+    a: 'As soon as you have a date. If you only have a few days, still ask: it depends on who is free. For a shoot less than 24 hours away we can say yes too, but we ask for a deposit.'
+  - q: How do I hire a photographer without my partner finding out?
+    a: Agree on how and when they may contact you. If some hours aren’t safe, write that in our form with your wishes. We never contact your partner.
+  - q: Do I need a photographer for the whole hour?
+    a: The question itself takes a minute or two. The rest of the time goes to the first reactions and to portraits together. If you only want the moment and a few photos after it, 30 minutes is enough.
+  - q: What if it rains?
+    a: Ask before you book. We shoot in the rain, with umbrellas. If a storm makes it unsafe, we move the date for free.
+seo:
+  title: How to Find & Hire a Proposal Photographer in NYC
+  description: 'How to find and hire a proposal photographer in New York: where to look, 10 questions to ask, what it costs, when to book and the red flags to avoid.'
+home: true
+home_order: 3
+draft: false
+related:
+  - how-to-plan-the-perfect-secret-proposal-photoshoot
+  - central-park-marriage-proposal-in-fall-and-winter
+  - what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc
 ---
