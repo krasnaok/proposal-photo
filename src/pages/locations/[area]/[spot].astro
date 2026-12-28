@@ -14,10 +14,19 @@ import SpotPlanForm from '../../../components/SpotPlanForm.astro';
 import { getSpots, getStories, spotHref, spotUrl, areaUrl, type Spot } from '../../../lib/content';
 import { fill, rich, money, fromPrice, packagesIn, packagesData, settings } from '../../../lib/data';
 import { faqSchema, abs, clean } from '../../../lib/schema';
+import { spotPreviews } from '../../../lib/cover-previews'; // TEMPORARY
 import { page, richLinks, pickSpots, allAreas, allSpots } from '../_shared';
 
 export async function getStaticPaths() {
-  return (await getSpots()).filter((s) => s.data.page).map((spot) => ({ params: { area: spot.data.area.id, spot: spot.id }, props: { spot } }));
+  const spots = (await getSpots()).filter((s) => s.data.page);
+  return [
+    ...spots.map((spot) => ({ params: { area: spot.data.area.id, spot: spot.id }, props: { spot } })),
+    // TEMPORARY: same spot, another cover
+    ...spotPreviews.flatMap((p) => {
+      const spot = spots.find((s) => s.id === p.id);
+      return spot ? [{ params: { area: spot.data.area.id, spot: p.slug }, props: { spot: { ...spot, data: { ...spot.data, cover: p.cover } } } }] : [];
+    }),
+  ];
 }
 
 interface Props { spot: Spot }

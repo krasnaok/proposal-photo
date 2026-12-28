@@ -12,18 +12,22 @@ import { rich, fill } from '../../lib/data';
 import { isPortrait, dims } from '../../lib/images';
 import { storyUrl, type Story } from '../../lib/content';
 import { articleSchema, imageObjects } from '../../lib/schema';
+import { storyPreviews } from '../../lib/cover-previews'; // TEMPORARY
 import { loadStories, page, md, plain, galleryRows, type Filter } from './_lib';
 import type { StoryBlock } from '../../content/schemas/stories';
 
 export async function getStaticPaths() {
   const { stories } = await loadStories();
-  return stories.map((s) => ({ params: { slug: s.id }, props: { id: s.id } }));
+  return [
+    ...stories.map((s) => ({ params: { slug: s.id }, props: { id: s.id, cover: undefined } })),
+    ...storyPreviews.map((p) => ({ params: { slug: p.slug }, props: { id: p.id, cover: p.cover } })), // TEMPORARY
+  ];
 }
 
 /** Live site before /locations/ opens: no links to spot guides. */
 const { stories, placeOf, spotOf, spotHref } = await loadStories();
 const story = stories.find((s) => s.id === Astro.props.id) as Story;
-const d = story.data;
+const d = Astro.props.cover ? { ...story.data, cover: Astro.props.cover } : story.data; // TEMPORARY cover override
 const t = page.story;
 const place = placeOf(story) ?? '';
 const spot = spotOf(story);
