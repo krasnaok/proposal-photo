@@ -28,7 +28,7 @@
       { "p": "We do not sell your personal information." }
     ] },
     { "id": "messages", "title": "Texts and calls", "blocks": [
-      { "p": "When you send a request with your phone number, you agree that we can contact you about that request by text message, phone call or email. Message and data rates may apply. We don’t send marketing texts. If you want us to stop, reply STOP or tell us in any message." }
+      { "p": "When you send a request with your phone number, you agree that we can contact you about that request by email and text message, and by phone if we agree on a call with you first. Message and data rates may apply. We don’t send marketing texts. If you want us to stop, reply STOP or tell us in any message." }
     ] },
     { "id": "share", "title": "Who we share it with", "blocks": [
       { "p": "We share your information only with services that help us run the studio, and only what they need:" },
