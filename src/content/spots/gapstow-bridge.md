@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/locations/ook-4821.webp
   alt: Summer proposal by the water at the Pond East Shore with Gapstow Bridge behind
-  position: 75% 50%
 photos:
   - src: /images/locations/3-2.webp
     alt: Man proposing on one knee by the water with Gapstow Bridge behind

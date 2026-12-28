@@ -178,7 +178,7 @@ const schema = [
   .aname { font-weight: 600; }
   .ph2p :global(.avatar), .abox :global(.avatar) { width: 48px; height: 48px; border-radius: 50%; background: var(--line); flex: none; object-fit: cover; }
   .abox :global(.avatar.lg) { width: 64px; height: 64px; }
-  .ph2i { position: relative; min-height: 520px; border-radius: var(--r-photo); overflow: hidden; }
+  .ph2i { position: relative; min-height: 520px; border-radius: var(--r-tile); overflow: hidden; }
   .ph2i :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   /* Article column + TOC */
@@ -207,7 +207,7 @@ const schema = [
   .pcta { margin: 40px 0; display: grid; grid-template-columns: minmax(0, 1fr) 140px; gap: 24px; align-items: center; padding: 24px; background: var(--mist); border-radius: var(--r-tile); }
   .prose .pcta-title { margin: 0; font-family: var(--serif); font-size: 28px; line-height: 1.15; }
   .prose .pcta-text { margin: 8px 0 18px; font-size: 17px; color: var(--mut); line-height: 1.6; }
-  .pcta :global(.pcta-img) { width: 140px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r-photo); }
+  .pcta :global(.pcta-img) { width: 140px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 8px; }
 
   /* Author box */
   .abox { margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; gap: 16px; align-items: flex-start; }

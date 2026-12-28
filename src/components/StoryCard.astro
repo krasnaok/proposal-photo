@@ -1,6 +1,6 @@
 ---
-// Story card: same look as SpotCard (owner 2026-12-28) — vertical 3/4 photo, text under it:
-// month and place, couple names (serif), teaser.
+// Story card: text on photo with --card-overlay, all text white (SPEC 4.8, 7):
+// month (white 75%), couple names (serif), place (white).
 // Owner: stories pages. Other pages only import it.
 import Photo from './Photo.astro';
 import { storyUrl, type Story } from '../lib/content';
@@ -10,26 +10,46 @@ interface Props {
   story: Story;
   /** Spot/place label (resolve the spot name in the page). */
   place?: string;
+  /** CSS aspect-ratio of the card, e.g. "4 / 5" (default) or "16 / 10".
+   *  "none" = no ratio, the parent sizes the card (e.g. a grid cell). */
+  ratio?: string;
   sizes?: string;
+  class?: string;
+  /** Names size: "md" (28px, default), "lg" (30px, More stories), "xl" (52px, big mosaic tile). */
+  size?: 'md' | 'lg' | 'xl';
   eager?: boolean;
 }
-const { story, place, sizes = '(min-width: 1024px) 380px, (min-width: 768px) 45vw, 90vw', eager = false } = Astro.props;
+const { story, place, ratio = '4 / 5', sizes = '(min-width: 1024px) 380px, 80vw', class: className, size = 'md', eager = false } = Astro.props;
 const d = story.data;
 const month = d.date.toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
-const meta = [month, place ?? d.spot_label].filter(Boolean).join(' · ');
+const label = place ?? d.spot_label;
 ---
 
-<a href={storyUrl(story)} class="story-card">
+<a href={storyUrl(story)} class:list={['story-card', `s-${size}`, className]} style={ratio === 'none' ? undefined : `aspect-ratio: ${ratio}`}>
   <Photo img={d.cover} alt="" sizes={sizes} eager={eager} />
-  <span class="meta">{meta}</span>
-  <span class="names" set:html={rich(d.couple)} />
-  {d.teaser && <span class="note" set:html={rich(d.teaser)} />}
+  <span class="shade" aria-hidden="true"></span>
+  <span class="text">
+    <span class="month">{month}</span>
+    <span class="names" set:html={rich(d.couple)} />
+    {label && <span class="place">{label}</span>}
+  </span>
 </a>
 
 <style>
-  .story-card { display: flex; flex-direction: column; gap: 6px; min-width: 0; text-decoration: none; }
-  .story-card :global(img) { width: 100%; aspect-ratio: var(--cover-ratio); object-fit: cover; border-radius: var(--r-tile); margin-bottom: 10px; }
-  .meta { font-size: 15px; color: var(--mut); }
-  .names { font-family: var(--serif); font-size: 28px; line-height: 1.15; }
-  .note { font-size: 17px; line-height: 1.55; color: var(--mut); }
+  .story-card { position: relative; display: block; overflow: hidden; border-radius: var(--r-card); color: var(--white); text-decoration: none; min-width: 0; }
+  .story-card:hover { color: var(--white); }
+  .story-card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 400ms cubic-bezier(.2,.7,.2,1); }
+  .story-card:hover :global(img) { transform: scale(1.03); }
+  .shade { position: absolute; inset: auto 0 0 0; height: var(--card-overlay-height); background: var(--card-overlay); }
+  .text { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; }
+  .month { font-size: 15px; line-height: 1.4; color: rgb(255 255 255 / 0.75); }
+  .names { margin-top: 4px; font-family: var(--serif); font-size: 28px; line-height: 1; }
+  .s-lg .names { font-size: 30px; line-height: 1.1; }
+  .s-xl .names { font-size: 52px; }
+  .place { margin-top: 6px; font-size: 16px; line-height: 1.4; }
+  .s-lg .place { margin-top: 4px; }
+  .names :global(.ph) { color: var(--ink); }
+  @media (max-width: 767px) {
+    .text { left: 20px; right: 20px; bottom: 18px; }
+  }
 </style>

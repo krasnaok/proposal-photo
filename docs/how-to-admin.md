@@ -35,7 +35,7 @@ If you forget your password: ask Claude. Claude sets a new admin secret, then yo
 - **Rename the file before uploading**, e.g. `bow-bridge-proposal-one-knee-1.jpg`. Rules and examples for names and alts: [how-to-name-photos.md](how-to-name-photos.md).
 - **Always fill in "Photo description (alt)"**: what is in the photo, in English, e.g. "Troy proposing to Tamika in Times Square". Google reads it.
 - **Move a photo:** drag the block by the ≡ handle to another place between paragraphs.
-- **Main photo:** upload a vertical photo. Cards on Stories and Locations show it in a vertical 3:4 frame. A horizontal photo works only if the couple stands close together, because its sides are cut; **Crop** under the photo says which part stays. The story page always shows the whole photo.
+- **Main photo:** upload a horizontal photo if you have one. If you only have a vertical photo, upload it and set **Crop** under it (usually Top or Upper part): the stories list cuts photos to fit its tiles, Crop says which part stays. The story page always shows the whole photo.
 - **Story gallery:** **All photos** at the bottom, 10–20 photos; drag to change the order.
 - Large photos are shrunk in the browser. About 2 minutes after saving, GitHub makes the phone copies on its own.
 
@@ -68,7 +68,7 @@ If you forget your password: ask Claude. Claude sets a new admin secret, then yo
 Admin → **Location photos** lists the location guides that have a page (Gapstow Bridge, Bow Bridge, …). Only photos are edited here; the page texts stay as they are.
 
 1. Open the location.
-2. **Main photo:** Replace → upload a full-size vertical photo (2000 px or more; cards show it in a 3:4 frame), write the description (alt), e.g. “Proposal on Gapstow Bridge with Midtown behind”.
+2. **Main photo:** Replace → upload a full-size photo (2000 px or more), write the description (alt), e.g. “Proposal on Gapstow Bridge with Midtown behind”.
 3. **Gallery:** Add photo for each one, vertical photos work best. The first 3 show on the page, all open in the viewer. Drag to reorder.
 4. **Spots on site:** one card per place around the location (on the bridge, from the path…): name, 1–2 lines on what is in the frame, a vertical photo. Shown as cards near the bottom of the page, above the questions; phones swipe them sideways.
 5. **Rain plan photo:** optional, the photo in the “If it rains” box.

@@ -1,6 +1,6 @@
 ---
 // Stories list (handoff static/stories.html): /stories/, /stories/page/N/ and /stories/<filter>/.
-// Same card grid as /locations/ (owner 2026-12-28); filters are links (SPEC 5).
+// Mosaic in groups of 3 (big tile alternating left/right), filters are links (SPEC 5).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Pagination from './Pagination.astro';
@@ -28,6 +28,8 @@ interface Props {
 }
 const { seo, crumbs, title, lead, stories, placeOf, chips, filtersLabel, draftNote, help, pager, noindex = false } = Astro.props;
 
+const groups: Story[][] = [];
+for (let i = 0; i < stories.length; i += 3) groups.push(stories.slice(i, i + 3));
 const showNote = draftNote && stories.some((s) => s.data.draft);
 ---
 
@@ -50,9 +52,26 @@ const showNote = draftNote && stories.some((s) => s.data.draft);
   </section>
 
   <section class="container list">
-    <div class="sgrid">
-      {stories.map((s, i) => <StoryCard story={s} place={placeOf(s)} eager={i < 3} />)}
-    </div>
+    {groups.map((g, gi) => {
+      // Odd groups: big tile on the left (5fr | 3fr); even: big tile on the right (3fr | 5fr).
+      const flip = gi % 2 === 1;
+      const bigAt = flip ? 2 : 0;
+      return (
+        <div class:list={['mo', { flip, solo: g.length === 2, one: g.length === 1 }]}>
+          {g.map((s, i) => (
+            <StoryCard
+              story={s}
+              place={placeOf(s)}
+              ratio="none"
+              size={i === bigAt && g.length === 3 ? 'xl' : 'md'}
+              class={i === bigAt && g.length === 3 ? 'big' : 'small'}
+              eager={gi === 0 && i === 0}
+              sizes={i === bigAt ? '(min-width: 1024px) 740px, 100vw' : '(min-width: 1024px) 440px, 100vw'}
+            />
+          ))}
+        </div>
+      );
+    })}
     {pager && <div class="pager"><Pagination {...pager} /></div>}
     {showNote && <p class="note" set:html={rich(draftNote!)} />}
   </section>
@@ -70,18 +89,30 @@ const showNote = draftNote && stories.some((s) => s.data.draft);
   .chips .chip { padding: 0 18px; font-size: 17px; font-weight: 400; }
 
   .list { padding-top: 48px; padding-bottom: 96px; }
-  .sgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
+  .mo { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); grid-template-rows: 340px 340px; gap: 20px; margin-bottom: 20px; }
+  .mo.flip { grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); }
+  .mo > :global(.big) { grid-column: 1; grid-row: 1 / 3; }
+  .mo.flip > :global(.big) { grid-column: 2; }
+  .mo:not(.flip) > :global(.small) { grid-column: 2; }
+  .mo.flip > :global(.small) { grid-column: 1; }
+  .mo.solo { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 400px; }
+  .mo.solo > :global(.small) { grid-column: auto; }
+  .mo.one { grid-template-columns: minmax(0, 1fr); grid-template-rows: 480px; }
+  .mo.one > :global(.small) { grid-column: 1; }
   .pager { margin-top: 48px; }
   .note { margin-top: 24px; font-size: 14px; }
 
   @media (max-width: 1023px) {
     .head-grid { grid-template-columns: minmax(0, 1fr); }
-    .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mo { grid-template-rows: 280px 280px; }
+    .mo.solo { grid-template-rows: 320px; }
+    .mo.one { grid-template-rows: 400px; }
   }
   @media (max-width: 767px) {
     .head-wrap { padding-top: 56px; padding-bottom: 56px; }
     .head-grid { gap: 24px; }
     .list { padding-top: 56px; padding-bottom: 56px; }
-    .sgrid { grid-template-columns: minmax(0, 1fr); }
+    .mo, .mo.flip, .mo.solo, .mo.one { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; gap: 20px; margin-bottom: 20px; }
+    .mo > :global(*), .mo.flip > :global(*) { grid-column: auto !important; grid-row: auto !important; aspect-ratio: 4 / 5; }
   }
 </style>
