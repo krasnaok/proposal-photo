@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/portfolio/old-portfolio-59.webp
   alt: Proposal by Bow Bridge in Central Park
-cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/1ook-6669.webp
     alt: Proposal photos on Bow Bridge in the rain, Central Park
@@ -21,7 +20,6 @@ photos:
     alt: Sweet proposal moment on Bow Bridge in Central Park
   - src: /images/locations/7.webp
     alt: Sunny proposal photo by the Lake near Bow Bridge
-photos_note: '[[Draft: 5 sample photos (vertical and horizontal) added to show the layout; swap for Bow Bridge photos in the admin]]'
 points:
   - title: 'Spot 1: On the Bridge'
     text: The main walkway of Bow Bridge, with wooden decking, decorative cast-iron railings, and views of Central Park Lake.
