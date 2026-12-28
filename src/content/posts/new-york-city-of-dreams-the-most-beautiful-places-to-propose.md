@@ -2,7 +2,7 @@
 title: 'New York: the Most Romantic Proposal Destinations'
 excerpt: The most romantic places to propose in New York City, from Central Park to DUMBO.
 cover:
-  src: /images/blog/предложение-на-фоне-бруклинского-моста.webp
+  src: /images/blog/predlozhenie-na-fone-bruklinskogo-mosta.webp
   alt: The Brooklyn Bridge walkway and its stone arches
 author: eugene
 published_at: 2024-01-31
