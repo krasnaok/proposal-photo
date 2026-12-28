@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/locations/ook25967.webp
   alt: Couple standing by The Lake overlooking The San Remo after a proposal
-cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/locations/1-2.webp
     alt: Summer proposal overlooking The Lake and The San Remo twin towers in Central Park
