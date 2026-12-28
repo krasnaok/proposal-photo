@@ -5,7 +5,6 @@ area: central-park
 cover:
   src: /images/locations/ook-4821.webp
   alt: Summer proposal by the water at the Pond East Shore with Gapstow Bridge behind
-cover_note: '[[Draft: swap for photos taken at Gapstow Bridge]]'
 photos:
   - src: /images/locations/3-2.webp
     alt: Man proposing on one knee by the water with Gapstow Bridge behind
@@ -21,7 +20,6 @@ photos:
     alt: Summer proposal with the stone arch of Gapstow Bridge in the background
   - src: /images/locations/7-1.webp
     alt: Romantic post-proposal portrait with the stone arch of Gapstow Bridge in the background
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Gapstow Bridge photos in the admin]]'
 points:
   - title: 'Spot 1: Gapstow Bridge'
     text: Photos taken directly on the bridge, with its rugged stone railings and the city skyline in the background.
