@@ -15,8 +15,7 @@ lede: |-
 
   Well, Troy suddenly had a reason to worry that she might guess his plans. He even considered changing the location, but decided to stick with the original idea.
 sections:
-  - title: From Chicago to New York
-    id: intro
+  - id: intro
     blocks:
       - type: text
         text: Troy and Tamika had met on Hinge a little over a year earlier. This time, the trip to New York was coming from Chicago, and Troy had been preparing for the proposal for about three months.
