@@ -73,7 +73,7 @@ const tabs = visibleTabs;
                   const inc = pk.included_extras.includes(e.id);
                   return (
                     <button type="button" role="switch" aria-checked={String(inc)} aria-disabled={inc ? 'true' : undefined} class:list={['x', { inc }]} data-pk-x={e.id} data-price={extraPrice(e, pk)} data-short={e.short}>
-                      <span class="x-name">{e.name}{e.price_note && !inc && ':'} <span class="muted">{inc ? p.includedLabel : (e.price_note ?? `+${money(extraPrice(e, pk))}`)}</span></span>
+                      <span class="x-name">{e.name}{e.footnote && '*'}{e.price_note && !inc && ':'} <span class="muted">{inc ? p.includedLabel : (e.price_note ?? `+${money(extraPrice(e, pk))}`)}</span></span>
                       <span class="sw" aria-hidden="true"><span class="knob"></span></span>
                     </button>
                   );
@@ -86,6 +86,7 @@ const tabs = visibleTabs;
       </div>
     );
   })}
+  {extras.map((e) => e.footnote && <p class="footnote">* {e.footnote.text} <a href={e.footnote.href}>{e.footnote.link}</a></p>)}
 </div>
 
 <style>
@@ -104,6 +105,7 @@ const tabs = visibleTabs;
   .tab[hidden] { display: none; }
   .seg-note { margin-top: 8px; min-height: 24px; font-size: 15px; color: var(--mut); }
   .seg-note[hidden] { display: block; visibility: hidden; }
+  .footnote { margin-top: 16px; font-size: 15px; color: var(--mut); }
   .group-label { margin-bottom: 8px; font-size: 15px; font-weight: 600; }
 
   /* Cards */

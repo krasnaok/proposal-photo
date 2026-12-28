@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-27 — Champagne extra is back (owner), as non-alcoholic with two plastic glasses: "*" by the name and a footnote with a link to Terms (`footnote` in `extras.json`), the same in Terms and the pricing FAQ. Replaces "champagne removed" in the entry below.
 - 2026-12-27 — New Terms of Service from the owner's document; one legal name everywhere it matters legally, "Kaple Inc." (`legal_name` in `settings.json`: Terms, Privacy, business markup, llms.txt). No RAW files: "unedited JPEGs". We don't sell flowers or alcohol: the bouquet is shown as flowers + delivery (`price_note` in `extras.json`, the total still adds `price`), champagne removed. Free date change for weather only with an official storm warning or when it isn't safe.
 - 2026-12-27 — No Governors Island page for now (owner: not a convenient place); page removed from the draft, the spot stays in the content DB.
 - 2026-12-27 — Content DB: filter by several moods at once on the Shoots tab (owner), to pick example shoots for a client; a shoot must have every ticked mood.
