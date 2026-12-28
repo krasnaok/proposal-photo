@@ -23,7 +23,7 @@ sections:
       - type: photos
         items:
           - src: /images/stories/1-1.webp
-            alt: '1'
+            alt: Man proposing on one knee in Times Square at night, bright billboards behind
   - title: The Photo Setup
     id: the-plan
     blocks:
@@ -32,15 +32,15 @@ sections:
       - type: photos
         items:
           - src: /images/stories/2.webp
-            alt: в
+            alt: Couple talking closely in Times Square at dusk
       - type: text
         text: As soon as I took Troy's phone, he knew it was time. He got down on one knee and popped the question!
       - type: photos
         items:
           - src: /images/stories/3.webp
-            alt: в
+            alt: Happy couple walking hand in hand across Times Square
           - src: /images/stories/4-1.webp
-            alt: вы
+            alt: Smiling couple showing engagement ring in Times Square, man pointing toward hand
   - title: Letting Him Pick the Ring
     id: ring
     blocks:
@@ -49,25 +49,27 @@ sections:
       - type: photos
         items:
           - src: /images/stories/5-1.webp
-            alt: в
+            alt: Close-up of man kissing woman’s hand in Times Square, sparkling ring visible
   - title: It's High Time to Celebrate!
     id: shoot
     blocks:
       - type: text
         text: Troy said it was even better than he expected. What he liked is we got not just the proposal itself but everything around it too, her reaction, people clapping, all that.
-      - type: text
-        text: Congrats, Troy and Tamika! Hope you will remember this trip to New York for the rest of your life!
       - type: photos
         items:
           - src: /images/stories/6-1.webp
-            alt: а
-          - src: /images/stories/8.webp
-            alt: п
+            alt: Couple standing together in Times Square with glowing screens, woman touching chest
+      - type: text
+        text: Congrats, Troy and Tamika! Hope you will remember this trip to New York for the rest of your life!
   - title: Planning a proposal in Times Square?
     id: planning
     blocks:
       - type: text
         text: With crowds all around, choosing the right spot and timing can make a big difference when planning a proposal in Times Square. We'll help you work out the details and capture the moment so you can focus on popping the question.
+      - type: photos
+        items:
+          - src: /images/stories/8.webp
+            alt: Couple embracing in the street at Times Square at night
       - type: text
         text: Ready to plan your own NYC proposal? Share your ideas and date through our  [booking form](#plan) and let's make it happen!
 photos:
