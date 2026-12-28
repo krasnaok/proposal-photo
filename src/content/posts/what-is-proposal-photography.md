@@ -2,7 +2,7 @@
 title: What is proposal photography?
 excerpt: What is proposal photography? How a photographer stays unnoticed, captures the real reaction and helps with the location, and what a package can include.
 cover:
-  src: /images/blog/ook_190303.webp
+  src: /images/blog/ook-190303.webp
   alt: Close-up of a diamond ring on her hand
 author: eugene
 published_at: 2024-01-31
