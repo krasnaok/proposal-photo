@@ -4,7 +4,7 @@ title: A Proposal at San Remo
 teaser: An early start made Anastasia suspicious. Justin had been planning their return to New York for months.
 meta: December · [Best Seller, 1 hour](/pricing/)
 cover:
-  src: /images/draft/photo-placeholder-horizontal.webp
+  src: /images/stories/осеннее-предложение-у-озера.webp
   alt: Justin and Anastasia in Central Park with the San Remo towers behind them
 date: 2026-12-09
 spot: san-remo
@@ -68,22 +68,22 @@ sections:
       - type: text
         text: Thinking about [proposing in Central Park](/blog/central-park-marriage-proposal-in-fall-and-winter/)? We’ll help you choose the spot, plan the surprise, and capture the proposal. Send us your date and ideas through our [booking form](#plan) to get started.
 photos:
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 1]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 2]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 3]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 4]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 5]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 6]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 7]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 8]]'
+  - src: /images/stories/1-2-1.webp
+    alt: Anastasia holding up her engagement ring beside Justin outdoors
+  - src: /images/stories/justin-and-anastasia-san-remo-lake-1.webp
+    alt: Justin proposing near the lake in autumn, The San Remo towers behind
+  - src: /images/stories/justin-and-anastasia-central-park-railing-1.webp
+    alt: Justin leaning over a stone railing toward smiling Anastasia in sunlight
+  - src: /images/stories/justin-and-anastasia-central-park-steps-1.webp
+    alt: Justin and Anastasia walking down stone steps together, holding hands in autumn light
+  - src: /images/stories/justin-and-anastasia-central-park-hug-1.webp
+    alt: Justin wrapping his arms around smiling Anastasia from behind
+  - src: /images/stories/justin-and-anastasia-central-park-archway-1.webp
+    alt: Justin and Anastasia sitting side by side beneath a tiled archway
+  - src: /images/stories/justin-and-anastasia-central-park.webp
+    alt: Justin hugging laughing Anastasia from behind on a carved stone ledge
+  - src: /images/stories/justin-and-anastasia-central-park-smile-1.webp
+    alt: Anastasia raising her hand with engagement ring while hugging Justin
   - src: /images/draft/photo-placeholder-horizontal.webp
     alt: '[[Gallery photo 9]]'
   - src: /images/draft/photo-placeholder-horizontal.webp
