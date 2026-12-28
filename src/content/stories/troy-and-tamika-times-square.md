@@ -33,16 +33,22 @@ sections:
         text: First he couldn't find me. We're texting, I'm looking through the crowd, and when I finally saw him I started waving and pointing so he'd know where to go, and when he got there you could tell he was nervous, because instead of asking me for the photo like we said, he just starts taking selfies of the two of them.
       - type: text
         text: So I just went up to them myself, like hey, want me to get one of you two together? He goes yeah, sure. I put them in the spot we'd picked, started taking pictures, and Troy was already going down on one knee.
-      - type: text
-        text: '[[Photo: Troy going down on one knee]]'
+      - type: photos
+        items:
+          - src: /images/stories/2.webp
+            alt: в
       - type: text
         text: Tamika honestly looked a little confused at first, she didn't get what was going on. And then she did, and I don't know how else to say it, she just melted. She was so happy, it was all over her face.
-      - type: text
-        text: "[[Photo: Tamika's reaction in the first seconds]]"
+      - type: photos
+        items:
+          - src: /images/stories/3.webp
+            alt: в
       - type: text
         text: By then the people standing around us knew what was going on, and when they kissed everybody started clapping. And it didn't really stop, the whole time we were shooting people kept walking by and congratulating them.
-      - type: text
-        text: '[[Photo: the kiss, with people around them clapping]]'
+      - type: photos
+        items:
+          - src: /images/stories/4-1.webp
+            alt: в
   - title: Who picked the ring
     id: ring
     blocks:
@@ -52,22 +58,30 @@ sections:
         text: '"So he did a great job. Great job," she said.'
       - type: text
         text: '"I wasn''t sure, but that''s good," Troy said.'
-      - type: text
-        text: '[[Photo: close-up of the ring]]'
+      - type: photos
+        items:
+          - src: /images/stories/5-1.webp
+            alt: в
       - type: text
         text: When we asked him why he wanted to do it on this trip, he didn't talk about New York at all really, it was all about her and wanting her to know how much she means to him.
       - type: quote
         text: She's an amazing woman. I am so blessed to have her.
         who: Troy
-      - type: text
-        text: '[[Photo: portrait of the couple together]]'
+      - type: photos
+        items:
+          - src: /images/stories/6-1.webp
+            alt: в
   - title: What Troy thought of the shoot
     id: shoot
     blocks:
       - type: text
         text: Troy said it was even better than he expected. What he liked is we got not just the proposal itself but everything around it too, her reaction, people clapping, all that.
-      - type: text
-        text: '[[Photo: a candid moment of Troy and Tamika together after the proposal]]'
+      - type: photos
+        items:
+          - src: /images/stories/7-1.webp
+            alt: а
+          - src: /images/stories/8.webp
+            alt: п
   - title: Calling home (on the landline)
     id: after
     blocks:
@@ -80,6 +94,10 @@ sections:
         who: Tamika
       - type: text
         text: After that they had dinner and a play, and then back to Chicago in the morning, and they were already talking about the wedding, Tamika told us Troy is hoping for early spring.
+      - type: photos
+        items:
+          - src: /images/stories/ok3_4230.webp
+            alt: в
       - type: text
         text: '[[Photo: final portrait with the Times Square screens in the background]]'
       - type: text
