@@ -3,7 +3,7 @@ name: DUMBO waterfront
 page: true
 area: brooklyn
 cover:
-  src: /images/locations/предложение-на-фоне-бруклинского-моста.webp
+  src: /images/locations/predlozhenie-na-fone-bruklinskogo-mosta.webp
   alt: Woman kissing man on the cheek by the waterfront near Brooklyn Bridge
   position: 50% 25%
 cover_note: '[[Draft: more of our own photos from this spot needed]]'
