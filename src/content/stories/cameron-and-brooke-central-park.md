@@ -77,26 +77,26 @@ sections:
       - type: text
         text: If you're like Cameron and you're certain you want to go ahead with your plan but still need some guidance, we're here to help. We can provide pictures of a few locations, help you determine where you'll stand, and plan how to get her there without giving away the surprise. Then, we’ll be there to capture the moment. Please share your date and any ideas you have, even if they’re not fully formed, through the [booking form](#plan).
 photos:
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 1]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 2]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 3]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 4]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 5]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 6]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 7]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 8]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 9]]'
-  - src: /images/draft/photo-placeholder-horizontal.webp
-    alt: '[[Gallery photo 10]]'
+  - src: /images/stories/1-san-remo-woman-showing-ring-1.webp
+    alt: Smiling Brooke holding up her engagement ring beside Cameron in park
+  - src: /images/stories/2-san-remo-couple-embracing-bridge-1.webp
+    alt: Cameron and Brooke hugging closely near the lake in autumn, bridge visible in distance
+  - src: /images/stories/3-san-remo-holding-hands-towers-1.webp
+    alt: Cameron and Brooke holding hands from behind near the lake, The San Remo towers across
+  - src: /images/stories/4-san-remo-forehead-touch-1.webp
+    alt: Cameron and Brooke standing close together with foreheads nearly touching
+  - src: /images/stories/5-san-remo-twin-towers-hug-1.webp
+    alt: Cameron and Brooke embracing by the lake with The San Remo twin towers behind
+  - src: /images/stories/6-san-remo-stone-pillar-hug-1.webp
+    alt: Brooke wrapping arms around Cameron’s neck near a stone pillar
+  - src: /images/stories/7-san-remo-walking-hand-in-hand-1.webp
+    alt: Cameron and Brooke walking hand in hand across an open area, The San Remo behind
+  - src: /images/stories/8-san-remo-covering-eyes-1.webp
+    alt: Brooke playfully covering Cameron’s eyes from behind outdoors, smiling at camera
+  - src: /images/stories/9-san-remo-archway-steps-1.webp
+    alt: Cameron and Brooke standing far apart beneath a dark stone arch
+  - src: /images/stories/10san-remo-back-hug-smile-1.webp
+    alt: Cameron hugging Brooke from behind under a colonnade, Brooke smiling at camera
 tags:
   - central-park
 note: '[[Waiting for: the date, season and package, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is the proposal moment, change its alt to “Cameron proposing to Brooke in Central Park with the San Remo towers behind them”.]]'
