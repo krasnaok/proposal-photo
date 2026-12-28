@@ -21,7 +21,7 @@ blocks:
     items:
       - src: /images/blog/gallery/cherry-blossom-walk.webp
         alt: Couple walking hand in hand under cherry blossoms
-      - src: /images/blog/ok3_5060_websize.webp
+      - src: /images/blog/ok3-5060-websize.webp
         alt: White magnolia blossom close up
   - type: text
     md: |-
