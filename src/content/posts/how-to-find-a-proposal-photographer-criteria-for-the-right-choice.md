@@ -89,7 +89,7 @@ blocks:
 
       - **Basic, $450:** up to 30 minutes, one location, 15 edited photos.
       - **Best Seller, $650:** up to 60 minutes, one or two locations, 30 edited photos and a sneak peek of 5 unedited photos right after the shoot.
-      - **Best Value, $950:** up to 90 minutes, several locations, 60 edited photos, a sneak peek of 5 unedited photos, all RAW files and delivery in 24 hours.
+      - **Best Value, $950:** up to 90 minutes, several locations, 60 edited photos, a sneak peek of 5 unedited photos, all unedited JPEGs and delivery in 24 hours.
 
       Compare what is inside, not only the number. A lower price can mean fewer photos, no help with the plan, or a fee for every extra. You can see everything on our [packages and prices page](/pricing/).
   - type: text

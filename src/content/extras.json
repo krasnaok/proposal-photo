@@ -1,7 +1,7 @@
 [
   {"id": "video", "short": "video", "name": "Video of the moment", "note": "The yes and the first minutes after", "price": null, "per_package": true},
   {"id": "flowers", "short": "bouquet", "name": "Bouquet", "note": "Ready for the moment", "price": 150, "price_note": "$75 flowers + $75 delivery"},
-  {"id": "champagne", "short": "non-alcoholic champagne", "name": "Champagne", "note": "A bottle and two plastic glasses", "price": 80, "footnote": {"text": "Non-alcoholic champagne with two plastic glasses.", "link": "See our Terms", "href": "/terms/#flowers"}},
+  {"id": "champagne", "short": "non-alcoholic champagne", "name": "Champagne", "note": "A bottle and two plastic glasses", "price": null, "price_note": "price on request", "footnote": {"text": "Non-alcoholic champagne with two plastic glasses.", "link": "See our Terms", "href": "/terms/#flowers"}},
   {"id": "music", "short": "musician", "name": "Musician", "note": "Violin or guitar, live", "price": 400},
   {"id": "rush", "short": "24h delivery", "name": "Photos in 24 hours", "note": "Edited gallery the next day instead of 5 days", "price": 100}
 ]

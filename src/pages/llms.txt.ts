@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   const guides = (await getPosts()).slice(0, 10);
   const text = `# ${settings.brand}
 
-> Proposal photographers and planners in New York City. We help choose the spot and time, plan the surprise, and photograph the proposal without being noticed. Studio: ${settings.legal_name}.
+> Proposal photographers and planners in New York City. We help choose the spot and time, plan the surprise, and photograph the proposal without being noticed. Studio: ${settings.legal_name}
 
 ## Facts
 - Where: New York City, New Jersey, Long Island and Connecticut. Travel outside the city costs extra. Studio: ${addressLine}

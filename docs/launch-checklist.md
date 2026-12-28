@@ -15,7 +15,7 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 Fallback: Claude can hide the team photo or the portraits for launch and bring them back later. Needs the owner's OK.
 
 ## 2. Owner: check before launch
-- [ ] Prices of extras: video $55 / $110 / $180, bouquet $75 flowers + $75 delivery (owner 2026-12-27), non-alcoholic champagne $80 (price to confirm), musician $400, photos in 24 hours $100 (entered as test values on 2026-12-02)
+- [ ] Prices of extras: video $55 / $110 / $180, bouquet $75 flowers + $75 delivery (owner 2026-12-27), non-alcoholic champagne: price on request (owner), musician $400, photos in 24 hours $100 (entered as test values on 2026-12-02)
 - [x] Photos from the design are all the studio's own (2026-12-25)
 - [ ] Rewritten article "How to Find and Hire a Proposal Photographer in NYC": the owner reads it
 - [ ] Texts of the other 17 old articles (moved as they were)
