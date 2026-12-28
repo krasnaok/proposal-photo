@@ -5,8 +5,6 @@ area: brooklyn
 cover:
   src: /images/locations/predlozhenie-na-fone-bruklinskogo-mosta.webp
   alt: Woman kissing man on the cheek by the waterfront near Brooklyn Bridge
-  position: 50% 25%
-cover_note: '[[Draft: more of our own photos from this spot needed]]'
 photos:
   - src: /images/portfolio/old-portfolio-26.webp
     alt: Man proposing on one knee at sunset by Brooklyn Bridge, red roses setup
@@ -22,7 +20,6 @@ photos:
     alt: Couple embracing in a park beneath Brooklyn Bridge during golden hour
   - src: /images/locations/5-7.webp
     alt: Couple smiling on Brooklyn Bridge at night, glowing city skyline in background
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for DUMBO photos in the admin]]'
 points:
   - title: 'Spot 1: Brooklyn Bridge Park'
     text: A waterfront area with views of the Brooklyn Bridge, Manhattan skyline, and harbor.
