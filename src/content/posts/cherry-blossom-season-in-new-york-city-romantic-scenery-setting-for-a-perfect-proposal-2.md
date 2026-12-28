@@ -45,9 +45,9 @@ blocks:
     md: One of the most beautiful places to propose with a scenery of cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Picnic, rent a boat or just walking around you can get down on your knee and make a marriage proposal to your partner. Don’t forget to book a professional photographer to memorize this significant moment.
   - type: photos
     items:
-      - src: /images/blog/dsc00960_websize.webp
+      - src: /images/blog/dsc00960-websize.webp
         alt: Woman among pink blossoms
-      - src: /images/blog/ok3_5118_websize.webp
+      - src: /images/blog/ok3-5118-websize.webp
         alt: Woman smiling behind magnolia flowers
   - type: text
     md: On the Central Park website, there is also a [**map**](https://www.centralpark.com/things-to-do/attractions/map-of-cherry-blossom-trees-in-central-park/#page=1) that can be used to find cherry trees. The main advantages of the park are its size and no need to pay for entrance.
@@ -76,7 +76,7 @@ blocks:
     items:
       - src: /images/blog/gallery/cherry-blossom-embrace.webp
         alt: Couple in wedding clothes embracing under cherry blossoms
-      - src: /images/blog/dsc00554_websize.webp
+      - src: /images/blog/dsc00554-websize.webp
         alt: Woman looking up under white cherry blossoms
   - type: text
     h2: GREEN-WOOD CEMETERY (Spooky or Romantic?)
