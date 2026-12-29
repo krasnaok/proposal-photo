@@ -121,6 +121,20 @@ const placeSchema = clean({
         )}
       </div>
 
+      {/* `?? []`: same reason as `points` above. */}
+      {(d.details ?? []).length > 0 && (
+        <section class="seas-sec">
+          <div class="seas">
+            <h2 class="h2s">{fill(t.details_title, vars)}</h2>
+            <dl class="s4">
+              {d.details.map((x) => (
+                <div><dt>{x.title}</dt><dd set:html={rich(x.text)} /></div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      )}
+
       {d.seasons.length > 0 && (
         <section id="time" class="seas-sec">
           <div class="seas">
@@ -140,6 +154,12 @@ const placeSchema = clean({
       {d.honest && (
         <section class="honest-sec">
           <div class="honest"><p class="honest-k">{t.honest_label}</p><p set:html={rich(d.honest)} /></div>
+        </section>
+      )}
+
+      {d.memory && (
+        <section class="honest-sec">
+          <div class="honest"><p class="honest-k">{t.memory_label}</p><p set:html={rich(d.memory)} /></div>
         </section>
       )}
 

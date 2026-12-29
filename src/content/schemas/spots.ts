@@ -33,6 +33,10 @@ export const spotSchema = z.object({
   seasons: z.array(z.object({ name: z.string(), months: z.string(), text: z.string() })).default([]),
   /** "The honest truth" callout. */
   honest: z.string().optional(),
+  /** "Proposing at <spot>": titled notes from the photographer (times of day, people around, how it goes). */
+  details: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
+  /** "A proposal we remember": a short true story from this place, told by the owner. */
+  memory: z.string().optional(),
   /** "Keeping it a surprise". */
   surprise: z
     .object({ intro: z.string(), ideas: z.array(z.object({ title: z.string(), text: z.string() })).default([]) })

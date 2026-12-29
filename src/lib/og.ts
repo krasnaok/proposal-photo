@@ -59,7 +59,7 @@ async function build() {
   for (const s of (await getSpots()).filter((s) => s.data.page)) {
     add(spotUrl(s), {
       variant: 'photo', eyebrow: areaName.get(s.data.area.id) ?? 'New York', title: s.data.name,
-      sub: 'Proposal guide: best time, crowds, rain plan', photo: s.data.cover?.src, alt: `${s.data.name} proposal guide`,
+      sub: 'Proposal guide: where, when, rain plan', photo: s.data.cover?.src, alt: `${s.data.name} proposal guide`,
     });
   }
   for (const s of await getStories()) {
