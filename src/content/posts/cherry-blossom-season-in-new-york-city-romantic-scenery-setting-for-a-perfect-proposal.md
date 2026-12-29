@@ -2,7 +2,7 @@
 title: Staged vs. Surprise Proposal
 excerpt: Staged or surprise proposal? Compare the pros and cons of both, from control over outfits and timing to real reactions, before you book a photographer.
 cover:
-  src: /images/blog/ook_8758_websize.webp
+  src: /images/blog/ook-8758-websize.webp
   alt: Man in a black jacket proposing on one knee with a red ring box in Bethesda Terrace arcade
 author: eugene
 published_at: 2024-02-08
@@ -16,9 +16,9 @@ blocks:
     md: A staged proposal involves planning and coordinating the proposal in advance with the photographer. Usually, the couple knows the photographer is there, and at the right moment, the proposal happens during the photoshoot. Trust me, we won’t leave you alone. The photographer will help you whenever you are ready.
   - type: photos
     items:
-      - src: /images/blog/ook_4399_websize.webp
+      - src: /images/blog/ook-4399-websize.webp
         alt: Smiling engaged couple posing under a pavilion as woman reaches forward showing her ring
-      - src: /images/blog/ook_5339_websize.webp
+      - src: /images/blog/ook-5339-websize.webp
         alt: Smiling engaged couple sitting together on a large rock surrounded by green park trees
   - type: text
     h2: Pros
@@ -31,7 +31,7 @@ blocks:
       **Stress-Free Experience:** Knowing the details in advance can reduce stress for both you and your partner. The photographer can discreetly capture the moment without any surprises.
   - type: photos
     items:
-      - src: /images/blog/ook_3417_websize.webp
+      - src: /images/blog/ook-3417-websize.webp
         alt: Smiling engaged couple embracing in front of Washington Square Arch as woman shows her ring
   - type: text
     h2: Cons
@@ -42,9 +42,9 @@ blocks:
       Before choosing between staged and surprise proposals, think about which one your partner would like.
   - type: photos
     items:
-      - src: /images/blog/ook_6761_websize.webp
+      - src: /images/blog/ook-6761-websize.webp
         alt: Engaged couple kissing in a dramatic dip on a bridge walkway with city skyline behind
-      - src: /images/blog/ook_9221_websize.webp
+      - src: /images/blog/ook-9221-websize.webp
         alt: Smiling engaged couple sitting on stone steps in a denim jacket and black jacket
   - type: text
     h2: Surprise Proposal
@@ -52,7 +52,7 @@ blocks:
     md: A surprise proposal is when your partner has no idea what’s about to happen. They also don’t notice the photographer (especially in New York), so everything is captured naturally. The reactions are real, emotional, and sometimes even a little funny — and that’s the best part. There’s no posing or planning in the moment, just the two of you being yourselves. It can feel exciting and a bit nerve-wracking, but seeing their face when they realize what’s happening is unforgettable. If you want the proposal to feel real and from the heart, a surprise proposal is a beautiful choice.
   - type: photos
     items:
-      - src: /images/blog/ook_4821_websize.webp
+      - src: /images/blog/ook-4821-websize.webp
         alt: Man in a patterned shirt proposing on one knee beside The Pond near Gapstow Bridge
   - type: text
     h2: Pros
@@ -63,9 +63,9 @@ blocks:
       **Candid Photography:** Candid photography captures the raw emotions and reactions of the moment, creating authentic and heartwarming images.
   - type: photos
     items:
-      - src: /images/blog/ook_8527_websize.webp
+      - src: /images/blog/ook-8527-websize.webp
         alt: Man in a black coat proposing on one knee on a waterfront promenade with skyline behind
-      - src: /images/blog/ook_7968_websize.webp
+      - src: /images/blog/ook-7968-websize.webp
         alt: Man kissing smiling woman on the cheek by the waterfront with city skyline behind
   - type: text
     h2: Cons
@@ -80,7 +80,7 @@ blocks:
       Send us your [inquiry](/about/#contact), and we can go from there.
   - type: photos
     items:
-      - src: /images/blog/ook_6018_websize.webp
+      - src: /images/blog/ook-6018-websize-2.webp
         alt: Man proposing on one knee beside lit letters and rose petals in Bethesda Terrace arcade
   - type: cta
 seo:
