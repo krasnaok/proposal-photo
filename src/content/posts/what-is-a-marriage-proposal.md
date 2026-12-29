@@ -67,8 +67,8 @@ blocks:
     md: At [**Proposal.Photo**](/), we witness these moments from the inside. We help shape the experience, anticipate the emotions, and quietly document the instant when two lives shift into a new chapter. Not by scripting love — but by honoring it. You can [see what’s included in each package](/pricing/).
   - type: photos
     items:
-      - src: /images/blog/gallery/bow-bridge-proposal.webp
-        alt: Man kneeling by Bow Bridge in Central Park
+      - src: /images/blog/ook_3085.webp
+        alt: Smiling engaged couple embracing beside a pond and stone bridge in tan coats
   - type: text
     md: |-
       In the end, a marriage proposal is not just a tradition. It is not just a ring. It is not just a question.
