@@ -62,7 +62,7 @@
     "default_title": "A proposal at {place}",
     "toc_title": "In this story",
     "photos_count": "{count} photos",
-    "see_all": "See all {count} photos",
+    "see_all": "See the gallery",
     "facts": { "when": "When", "from": "Visiting from", "where": "Where", "package": "Package", "photos": "Photos" },
     "gallery_title": "All photos",
     "place_label": "Spot guide",

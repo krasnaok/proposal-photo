@@ -106,8 +106,8 @@ const placeSchema = clean({
     <!-- Hero -->
     <CoverHero cover={d.cover} facts={facts.map((f) => ({ k: f.k, html: rich(f.v!) }))}>
         <p class="eyebrow">{fill(t.eyebrow, vars)}</p>
-        <h1>{d.name}</h1>
-        {(d.tagline ?? d.note) && <p class="tagline" set:html={rich((d.tagline ?? d.note)!)} />}
+        <h1 class="hero-name">{d.name}</h1>
+        {(d.tagline ?? d.note) && <p class="hero-text" set:html={rich((d.tagline ?? d.note)!)} />}
         {d.badges.length > 0 && <ul class="badges">{d.badges.map((b) => <li>{b}</li>)}</ul>}
         <a slot="cta" href="#plan-here" class="btn btn-primary">{t.plan_here}</a>
     </CoverHero>
@@ -317,10 +317,8 @@ const placeSchema = clean({
 
   /* Hero */
   .eyebrow { font-size: 15px; color: var(--mut); }
-  h1 { font-size: clamp(44px, 4.2vw, 60px); line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: break-word; hyphens: auto; }
-  .tagline { font-size: 17px; color: var(--mut); }
   .badges { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
-  .badges li { font-size: 15px; line-height: 1.4; padding: 6px 12px; border-radius: var(--r-pill); background: var(--white); }
+  .badges li { font-size: 15px; line-height: 1.4; padding: 6px 12px; border-radius: var(--r-pill); background: var(--mist); }
 
   /* Guide */
   .guide { font-size: 19px; line-height: 1.7; }

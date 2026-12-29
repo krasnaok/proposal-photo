@@ -70,7 +70,7 @@ const guide = (spot || d.place.href) && !isHiddenHref(card.href);
 const facts = [
   ...metaFacts,
   ...(place ? [{ k: t.facts.where, html: guide ? `<a href="${card.href}">${rich(place)}</a>` : rich(place) }] : []),
-  ...(rows.length ? [{ k: t.facts.photos, html: `<a href="#gallery">${fill(t.see_all, { count })}</a>` }] : []),
+  ...(rows.length ? [{ k: t.facts.photos, html: `<a href="#gallery">${t.see_all}</a>` }] : []),
 ];
 /** Width/height: flex-grow by aspect ratio keeps every frame in a row the same height, uncropped. */
 const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.width / x.height).toFixed(4) : '1'; };
@@ -83,9 +83,9 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
     <div class="container top">
       <Breadcrumbs crumbs={crumbs} />
       <CoverHero cover={d.cover} facts={facts}>
-        <p class="names" set:html={rest.length ? `${rich(first)} &amp;&nbsp;${rich(rest.join(' & '))}` : rich(d.couple)} />
+        <p class="hero-name" set:html={rest.length ? `${rich(first)} &amp;&nbsp;${rich(rest.join(' & '))}` : rich(d.couple)} />
         <h1 class="title" set:html={rich(title)} />
-        {d.teaser && <p class="teaser" set:html={rich(d.teaser)} />}
+        {d.teaser && <p class="hero-text" set:html={rich(d.teaser)} />}
         <a slot="cta" href="#plan" data-plan data-plan-spot={spot?.data.name} class="btn btn-primary">{t.plan_cta}</a>
       </CoverHero>
     </div>
@@ -199,12 +199,10 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
 <style>
   .note { padding-top: 16px; font-size: 14px; }
 
-  /* Top: same card and sizes as the spot pages (CoverHero) */
+  /* Top: same layout and sizes as the spot pages (CoverHero) */
   .top { padding-top: 28px; }
   .top > :global(.crumbs) { font-size: 15px; }
-  .names { font-family: var(--serif); font-size: clamp(44px, 4.2vw, 60px); line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: break-word; }
-  .title { margin-top: 4px; font-size: 26px; line-height: 1.2; }
-  .teaser { font-size: 17px; color: var(--mut); }
+  .title { font-size: clamp(24px, 2.4vw, 30px); line-height: 1.2; }
 
   /* Article grid */
   .art { padding-top: 56px; padding-bottom: 72px; display: grid; grid-template-columns: 220px minmax(0, var(--article)); gap: 72px; }
