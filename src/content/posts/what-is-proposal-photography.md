@@ -2,7 +2,7 @@
 title: What is proposal photography?
 excerpt: What is proposal photography? How a photographer stays unnoticed, captures the real reaction and helps with the location, and what a package can include.
 cover:
-  src: /images/blog/ook22292_websize.webp
+  src: /images/blog/ook22292-websize.webp
   alt: Woman in black coat proposing on one knee by waterfront with bridge behind
 author: eugene
 published_at: 2024-01-31
@@ -12,7 +12,7 @@ blocks:
     md: In the history of love stories, few moments are as magical as the one where a romantic journey takes an amazing turn – the marriage proposal. It’s a fascinating instance filled with connection, love, and the promise of a lifetime together. These moments will last forever, and to ensure that this chapter of your life is frozen in time, you should consider hiring a professional photographer.
   - type: photos
     items:
-      - src: /images/blog/ook_1493_websize.webp
+      - src: /images/blog/ook-1493-websize-2.webp
         alt: Man in a suit proposing on one knee by a pond and bridge
       - src: /images/blog/ook29236.webp
         alt: Engaged couple kissing in a dip on a city street in suit and heels
@@ -20,7 +20,7 @@ blocks:
     md: Our proposal photography services are designed to discreetly capture the surprise and genuine reactions of the couple during this significant moment. You can choose a beautiful outdoor spot, the bustling streets of Manhattan, your first date location, a romantic dinner setup, or rely on our creative and personalized approach. Our team of skilled photographers is dedicated to creating stunning visual narratives that tell the story of your love.
   - type: photos
     items:
-      - src: /images/blog/ook23803_websize.webp
+      - src: /images/blog/ook23803-websize.webp
         alt: Engaged couple embracing in beige coat and black jacket overlooking city skyline
   - type: text
     h2: 'Why choose our proposal photography services:'
@@ -33,7 +33,7 @@ blocks:
       5. **Packages:** We’ve made it easy for you. Our proposal photography packages are “Ready to go” and can also be customizable to meet the specific preferences and needs of each couple. Whether you prefer a discreet documentary style or a staged and artistic approach.
   - type: photos
     items:
-      - src: /images/blog/ook_1698_websize.webp
+      - src: /images/blog/ook-1698-websize.webp
         alt: Smiling engaged couple embracing by a pond and bridge as woman shows ring
       - src: /images/blog/ook28327.webp
         alt: Man in a suit proposing on one knee at W 4 St crosswalk in West Village
