@@ -13,6 +13,17 @@ published_at: 2026-11-05
 seo:
   title: "Where to Propose in NYC at Christmas 2026 · proposal.photo"
   description: "The most romantic places to propose in NYC at Christmas 2026, from the Rockefeller Center tree to quiet corners of Central Park, plus timing and tips."
+faq:
+  - q: "Where is the best place to propose in NYC at Christmas?"
+    a: "Rockefeller Center is the most iconic choice for a Christmas proposal, while Central Park offers a more intimate atmosphere. Bryant Park is another excellent option for couples who love holiday lights and festive markets."
+  - q: "Can you propose in front of the Rockefeller Center Christmas Tree?"
+    a: "Yes, you can plan a simple proposal in the public areas around Rockefeller Center, subject to access restrictions. However, the location can be extremely crowded, especially on weekends and close to Christmas."
+  - q: "Does it snow in NYC during Christmas?"
+    a: "Snow is possible in December, but a white Christmas is never guaranteed. Fortunately, New York City’s holiday lights and decorations provide beautiful proposal backdrops even without snow."
+  - q: "Should I hire a photographer for a surprise proposal?"
+    a: "A professional NYC proposal photographer can discreetly document the moment without spoiling the surprise. They can also help you plan the timing, location, and photographs afterward. Here are [our proposal photography packages and prices](/pricing/)."
+  - q: "How far in advance should I book a Christmas proposal photographer in NYC?"
+    a: "Booking approximately 3–5 weeks in advance is a good idea, particularly for December weekends and popular holiday locations. Earlier is better if you’re arranging a private rooftop or special decorations."
 blocks:
   - type: text
     md: |
@@ -129,38 +140,13 @@ blocks:
       At **Proposal.photo**, we specialize in surprise proposals and engagement photography in New York City. Whether you’re planning a Rockefeller Center Christmas proposal, a romantic moment in Central Park, or a private rooftop experience, we can help you coordinate the perfect moment and capture it naturally.
 
       **Planning to propose in NYC this Christmas?** [**Contact Proposal.photo**](/about/#contact) **to book your proposal photographer and start planning your unforgettable moment.**
-  - type: text
-    id: frequently-asked-questions-about-christm
-    h2: "Frequently Asked Questions About Christmas Proposals in NYC"
-    md: |
-      **Where is the best place to propose in NYC at Christmas?**
-
-      Rockefeller Center is the most iconic choice for a Christmas proposal, while Central Park offers a more intimate atmosphere. Bryant Park is another excellent option for couples who love holiday lights and festive markets.
   - type: photos
     items:
       - src: /images/blog/gallery/rockefeller-tree-proposal.webp
         alt: "Man kneeling in front of the Rockefeller Center Christmas tree"
+  - type: faq
   - type: text
-    id: can-you-propose-in-front-of-the-rockefel
-    h2: "Can you propose in front of the Rockefeller Center Christmas Tree?"
     md: |
-      Yes, you can plan a simple proposal in the public areas around Rockefeller Center, subject to access restrictions. However, the location can be extremely crowded, especially on weekends and close to Christmas.
-  - type: text
-    id: does-it-snow-in-nyc-during-christmas
-    h2: "Does it snow in NYC during Christmas?"
-    md: |
-      Snow is possible in December, but a white Christmas is never guaranteed. Fortunately, New York City’s holiday lights and decorations provide beautiful proposal backdrops even without snow.
-  - type: text
-    id: should-i-hire-a-photographer-for-a-surpr
-    h2: "Should I hire a photographer for a surprise proposal?"
-    md: |
-      A professional NYC proposal photographer can discreetly document the moment without spoiling the surprise. They can also help you plan the timing, location, and photographs afterward. Here are [our proposal photography packages and prices](/pricing/).
-  - type: text
-    id: how-far-in-advance-should-i-book-a-chris
-    h2: "How far in advance should I book a Christmas proposal photographer in NYC?"
-    md: |
-      Booking approximately 3–5 weeks in advance is a good idea, particularly for December weekends and popular holiday locations. Earlier is better if you’re arranging a private rooftop or special decorations.
-
       Would like to read more [Click Here](/blog/central-park-marriage-proposal-in-fall-and-winter/)
   - type: cta
 ---
