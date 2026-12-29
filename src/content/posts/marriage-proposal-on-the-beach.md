@@ -29,7 +29,7 @@ blocks:
 
       Take these as ideas to make your own. Every beach has its own rules, so check them before you plan food, drinks or a setup. If you like one of the ideas, send us a [message](/about/#contact) and we’ll help you plan the photos.
   - type: text
-    h2: “Marry Me” is laid out in stones or shells on the sand.
+    h2: “Marry Me” is laid out in stones or shells on the sand
     id: marry-me-is-laid-out-in-stones-or-shells
     md: Imagine you and your partner are walking hand in hand along the beach, listening to the sound of the waves and the wind. After a little while, you come to a spot where there is a message written in the sand. You pretend that you have never seen this message before, even though you wrote it just a few hours earlier. Choose a location beyond the reach of the tide. Ask your significant other to read the message, and when they do, take the ring box out of your pocket to propose.
   - type: photos
@@ -39,7 +39,7 @@ blocks:
   - type: text
     md: The photographer usually arrives earlier to check the spot and the light. All you need to do is follow the plan, be in the moment with your partner, and enjoy the process.
   - type: text
-    h2: Stand on one knee.
+    h2: Stand on one knee
     id: stand-on-one-knee
     md: |-
       Part of a great proposal is creating a memory that your partner will remember for the rest of their life. Take a leisurely barefoot stroll along the water’s edge, wait for the right moment, stop, and carefully get down on one knee. Just this gesture alone will thrill your partner, as they will know exactly what is about to happen next. Choose your words carefully, sincerely and confidently to reach the main phrase… “Will you marry me?”
