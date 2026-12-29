@@ -48,7 +48,7 @@ blocks:
     md: The waterfront neighborhoods of [DUMBO](/locations/brooklyn/dumbo-waterfront/) and Brooklyn Bridge Park exude a charming and historic ambiance. Cobblestone streets, scenic views of Manhattan, and the iconic Brooklyn and Manhattan Bridges create a romantic backdrop for your proposal. Hire a photographer to capture the surprise as your loved one strolls through the picturesque streets. Here are [our proposal photography packages and prices](/pricing/). You can **[contact us](/about/#contact)** to find out more.
   - type: photos
     items:
-      - src: /images/blog/ok3_5050.webp
+      - src: /images/blog/ok3-5050.webp
         alt: Man proposing on one knee surrounded by candles and rose petals along the DUMBO waterfront
       - src: /images/blog/ok3-6000.webp
         alt: Smiling engaged couple looking at each other on the Brooklyn Bridge boardwalk at sunset
