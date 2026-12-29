@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — No address in the footer (owner): we go to the client. It stays visible on About, hidden in the business markup (home, About) and on the Google profile (owner: keep all three, and keep them identical).
 - 2026-12-28 — Notes under the packages cut to two short lines (owner): ready in 5 days, and decor on request. The 24-hour price stays in the extras, rain in the FAQ.
 - 2026-12-28 — Packages (owner): 20 / 50 / 75 edited photos (was 15 / 30 / 60). The video of the moment is filmed on a phone: +$70 in Basic, included in Best Seller and Best Value. The consultation line is gone from Best Value (everyone gets one). Bouquet shown as "$150, flowers + delivery", musician $450, champagne last in the list. Package prices did not change.
 - 2026-12-28 — Area tile captions (`teaser`) name only places that are on the area page (owner). Change the caption when the places change.
