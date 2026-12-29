@@ -2,7 +2,7 @@
 title: 7 Most Dangerous Proposal Mistakes to Avoid
 excerpt: Seven common proposal mistakes that can spoil the moment, and how to avoid each one when you plan your proposal in New York City.
 cover:
-  src: /images/blog/ook_8476_websize.webp
+  src: /images/blog/ook-8476-websize.webp
   alt: Man proposing on one knee on a waterfront walkway in Brooklyn with city skyline behind
 author: eugene
 published_at: 2024-12-23
@@ -12,7 +12,7 @@ blocks:
     md: 'Proposing to your partner is such a huge moment, right? It’s one of those once-in-a-lifetime things, and you want this proposal to be absolutely perfect. But believe me, there are some common mistakes people make that can really mess things up. So, here are seven mistakes you absolutely want to avoid when planning your proposal:'
   - type: photos
     items:
-      - src: /images/blog/ook_0591.webp
+      - src: /images/blog/ook-0591.webp
         alt: Man in a blue suit proposing on one knee to a smiling woman in a rust dress outside a white building with columns
   - type: text
     h2: 1. Keep it Secret
@@ -28,7 +28,7 @@ blocks:
     md: I get it, you’re nervous, but if you start acting weird, your partner is going to pick up on it. Your partner knows you from tip to toe, am I right?! If you’re overly anxious or texting constantly, it might give away your plans. Just take a deep breath, stay calm, and act like your usual self. Confidence is everything here.
   - type: photos
     items:
-      - src: /images/blog/ook_8507_websize.webp
+      - src: /images/blog/ook-8507-websize.webp
         alt: Man proposing on one knee on the Empire State Building observation deck with city skyline behind
   - type: text
     h2: 3. Get a Photographer to capture the Proposal
