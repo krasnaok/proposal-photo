@@ -18,14 +18,14 @@ blocks:
     id: staged-proposal
     h2: "STAGED PROPOSAL"
     md: |
-      A staged proposal involves planning and coordinating the proposal in advance with the photographer. Usually, the couple knows the photographer’s presence, and at the right moment, the proposal happens during the photoshoot. Trust me, we won’t leave you alone. The photographer will help you whenever you are ready.
+      A staged proposal involves planning and coordinating the proposal in advance with the photographer. Usually, the couple knows the photographer is there, and at the right moment, the proposal happens during the photoshoot. Trust me, we won’t leave you alone. The photographer will help you whenever you are ready.
   - type: text
     id: pros
     h2: "PROS"
     md: |
-      **Control and Customization:** You have complete control over the location, time, and outfits. You won’t expect your partner to wear a gym outfit to the photoshoot, like if it were a surprise proposal. Really helps you ensure every aspect is perfect.
+      **Control and Customization:** You have complete control over the location, time, and outfits. Your partner won’t show up to the photoshoot in a gym outfit, as could happen with a surprise proposal. It really helps you make sure every aspect is perfect.
 
-      **Professional Photography:** With a staged proposal, you can plan the moment so the photos turn out beautiful. The photographer can help you pose, find good angles, and make sure everything looks flattering. It takes the pressure off you so you can just enjoy the moment. This is a great option if having polished, picture-perfect images is important to you. They would look great not only on your social media accounts but also in photo albums.
+      **Professional Photography:** With a staged proposal, you can plan the moment so the photos turn out beautiful. The photographer can help you pose, find good angles, and make sure everything looks flattering. It takes the pressure off you so you can just enjoy the moment. This is a great option if having polished, picture-perfect images is important to you. They will look great not only on your social media but also in photo albums.
 
       **Stress-Free Experience:** Knowing the details in advance can reduce stress for both you and your partner. The photographer can discreetly capture the moment without any surprises.
   - type: text
@@ -53,7 +53,7 @@ blocks:
     md: |
       **Less Control:** Couples have less control over the location and timing of the proposal. Don’t worry, the photographer will blend in and capture the moment discreetly.
 
-      **Some stress can occur:** Proposing in front of a hidden photographer can add stress to the proposer, especially if they are not able to see the photographer. It won’t happen if you will hire professional photographer. Every one of our [NYC proposal packages](/pricing/) includes planning help.
+      **Some stress can occur:** Proposing in front of a hidden photographer can add stress to the proposer, especially if they are not able to see the photographer. If you hire a professional photographer, it’s much easier. Every one of our [NYC proposal packages](/pricing/) includes planning help.
 
       Whether you choose a staged or surprise proposal, hiring a professional photographer is an investment in capturing the most precious moments of your life. By carefully considering the advantages and disadvantages of each option, you can make an informed decision that aligns with your unique style and preferences. Remember, the most important aspect is to create a memorable and meaningful experience that you will cherish forever.
 

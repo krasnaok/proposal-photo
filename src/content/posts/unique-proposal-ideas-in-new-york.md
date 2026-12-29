@@ -13,7 +13,7 @@ seo:
 blocks:
   - type: text
     md: |
-      New York has a way of turning ordinary moments into something cinematic. The noise, the lights, the skyline — it all feels like it’s part of a story already in motion. And that’s exactly why proposals here have changed. It’s no longer about getting down on one knee in the busiest place possible. It’s about creating a moment that feels like it belongs to just two people — even in a city of millions. The most searched phrase right now, “unique proposal ideas in New York,” isn’t about doing something bigger. It’s about doing something more personal. And nowhere does that better than New York.
+      New York has a way of turning ordinary moments into something cinematic. The noise, the lights, the skyline — it all feels like it’s part of a story already in motion. And that’s exactly why proposals here have changed. It’s no longer about getting down on one knee in the busiest place possible. It’s about creating a moment that feels like it belongs to just two people — even in a city of millions. The most searched phrase right now, “unique proposal ideas in New York,” isn’t about doing something bigger. It’s about doing something more personal. And no place does that better than New York.
   - type: photos
     items:
       - src: /images/blog/gallery/lanterns-night-couple.webp

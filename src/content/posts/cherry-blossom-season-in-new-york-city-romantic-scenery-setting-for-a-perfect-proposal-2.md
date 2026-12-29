@@ -10,7 +10,7 @@ significant_update: false
 blocks:
   - type: text
     md: |-
-      When the spring cherry blossom is just around the corner! Seize the opportunity between mid-March to late April to immerse yourself in this significant period without venturing far – It’s all happening right here in New York.
+      Cherry blossom season is just around the corner! Seize the opportunity between mid-March and late April to immerse yourself in this significant period without venturing far – It’s all happening right here in New York.
 
       Let’s appreciate the splendor of these natural wonders…
 
@@ -27,12 +27,12 @@ blocks:
     md: |-
       Concerned about the crowds? Don’t be. You’ll still manage to capture that perfect moment! Now, let’s go through the details.
 
-      **Here are our top four picks for marriage proposal amidst the beauty of cherry blossoms:**
+      **Here are our top four picks for a marriage proposal amidst the beauty of cherry blossoms:**
   - type: text
     h2: BROOKLYN BOTANIC GARDEN
     id: brooklyn-botanic-garden
     md: |-
-      This is one of my “Top 3 places to go” when it’s Cherry blossom season. There are 200 trees and varieties of cherry trees. They typically bloom in April. Brooklyn Botanic Garden located near Prospect Park in Brooklyn have a tree [**map**](https://www.bbg.org/collections/cherries)  on their website where you can track when it’s time for cherry trees to bloom and where each type of Sakura grows.
+      This is one of my “Top 3 places to go” when it’s Cherry blossom season. There are 200 cherry trees of different varieties. They typically bloom in April. Brooklyn Botanic Garden, located near Prospect Park in Brooklyn, has a tree [**map**](https://www.bbg.org/collections/cherries)  on their website where you can track when it’s time for cherry trees to bloom and where each type of Sakura grows.
 
       **Please note, the garden charges admission. Check the current price on its website.**
 
@@ -44,7 +44,7 @@ blocks:
   - type: text
     h2: CENTRAL PARK
     id: central-park
-    md: One of the most beautiful places to propose with a scenery of cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Picnic, rent a boat or just walking around you can get down on your knee and make a marriage proposal to your partner. Don’t forget to book a professional photographer to memorize this significant moment.
+    md: One of the most beautiful places to propose among cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Have a picnic, rent a boat or just walk around, then get down on one knee and propose to your partner. Don’t forget to book a professional photographer to capture this significant moment.
   - type: photos
     items:
       - src: /images/blog/dsc00960-websize.webp
@@ -52,7 +52,7 @@ blocks:
       - src: /images/blog/ok3-5118-websize.webp
         alt: Couple standing close with foreheads touching under blooming white cherry blossoms
   - type: text
-    md: On the Central Park website, there is also a [**map**](https://www.centralpark.com/things-to-do/attractions/map-of-cherry-blossom-trees-in-central-park/#page=1) that can be used to find cherry trees. The main advantages of the park are its size and no need to pay for entrance.
+    md: On the Central Park website, there is also a [**map**](https://www.centralpark.com/things-to-do/attractions/map-of-cherry-blossom-trees-in-central-park/#page=1) that can be used to find cherry trees. The main advantages of the park are its size and free entrance.
   - type: photos
     items:
       - src: /images/blog/gallery/cherry-petals-bouquet.webp
@@ -73,7 +73,7 @@ blocks:
     md: |-
       In the Bronx, the New York Botanical Garden boasts over 200 cherry trees, featuring a picturesque line of pink weeping cherry trees near the Enid A. Haupt Conservatory.
 
-      Just imagine, you and your other half having romantic picnic surrounded with beautiful trees. How could anyone say no? Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
+      Just imagine, you and your other half having a romantic picnic surrounded by beautiful trees. How could anyone say no? Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
   - type: photos
     items:
       - src: /images/blog/gallery/cherry-blossom-embrace.webp
@@ -86,7 +86,7 @@ blocks:
     md: |-
       The historic Green-Wood Cemetery… It may sound creepy, but it’s not! It is home to over 170 cherry blossom trees, which look particularly luxurious against the somber backdrop of gray mausoleums.
 
-      If you are looking for something unique and with less crowds, this is it! It’s a great place to choose when looking to do secret proposal (photographer can hide behind the trees), or to do a couple photoshoot when you can propose to your partner.
+      If you are looking for something unique and less crowded, this is it! It’s a great place to choose for a secret proposal (the photographer can hide behind the trees), or for a couple’s photoshoot where you can propose to your partner.
   - type: photos
     items:
       - src: /images/blog/gallery/cherry-blossom-forehead-kiss.webp
@@ -95,7 +95,7 @@ blocks:
         alt: Couple standing under a blooming cherry tree
   - type: text
     md: |-
-      One day, in two decades, when sharing photos from the day of your marriage proposal, your children or friends will be very surprised that it’s happened in the cemetery. How exotic, right?
+      One day, in two decades, when sharing photos from the day of your marriage proposal, your children or friends will be very surprised that it happened in a cemetery. How exotic, right?
 
       Don’t miss out on the chance to make your proposal truly special. Take a look at our exclusive [**packages**](/pricing/) to plan your dream engagement amidst the enchanting cherry blossoms of New York City.
   - type: cta

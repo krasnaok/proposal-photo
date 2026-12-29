@@ -16,7 +16,7 @@ blocks:
 
       There are many ways to make a marriage proposal in such a romantic setting.
 
-      Read further and we’ll share the ideas for classic and romantic Beach Proposal.
+      Read further and we’ll share ideas for a classic and romantic beach proposal.
   - type: photos
     items:
       - src: /images/blog/romanticheskoe-predlozhenie-na-plyazhe-1.webp
@@ -25,7 +25,7 @@ blocks:
     h2: Picnic
     id: picnic
     md: |-
-      This scenario involves organizing a romantic picnic on the beach. First, the day before the proposal come to the beach and find the best scenic spot for a picnic. On the day of a marriage proposal, bring a setup, such as light snacks such as wine or champagne, cheese, and fruits (prepared in advance). After pouring a drink and having a little snack, tell your partner how you see your future together. Take a ring box from the bottom of the picnic basket and place it on the blanket in front of your partner. Tell them how you feel, about your dreams of a life together, and ask the main question, “Will you marry me?”
+      This scenario involves organizing a romantic picnic on the beach. First, the day before the proposal, come to the beach and find the best scenic spot for a picnic. On the day of a marriage proposal, bring light snacks, wine or champagne, cheese, and fruit (prepared in advance). After pouring a drink and having a little snack, tell your partner how you see your future together. Take a ring box from the bottom of the picnic basket and place it on the blanket in front of your partner. Tell them how you feel, about your dreams of a life together, and ask the main question, “Will you marry me?”
 
       Take these as ideas to make your own. Every beach has its own rules, so check them before you plan food, drinks or a setup. If you like one of the ideas, send us a [message](/about/#contact) and we’ll help you plan the photos.
   - type: text
@@ -37,12 +37,12 @@ blocks:
       - src: /images/blog/gallery/beach-picnic-couple.webp
         alt: Couple at a beach picnic with letters and champagne
   - type: text
-    md: The photographer usually arrives earlier to check the spot and the light. All you need to do just follow the plan, be in the moment with your partner, and enjoy the process.
+    md: The photographer usually arrives earlier to check the spot and the light. All you need to do is follow the plan, be in the moment with your partner, and enjoy the process.
   - type: text
     h2: Stand on one knee.
     id: stand-on-one-knee
     md: |-
-      Part of a great proposal is creating a memory that your partner will remember for the rest of their life. Take a leisurely barefoot stroll along the water’s edge, wait for the right moment, stop, carefully kneel down on one knee. Just this gesture alone will thrill your partner, as they will know exactly what is about to happen next. Choose your words carefully, sincerely and confidently to reach the main phrase… “Will you marry me?”
+      Part of a great proposal is creating a memory that your partner will remember for the rest of their life. Take a leisurely barefoot stroll along the water’s edge, wait for the right moment, stop, and carefully get down on one knee. Just this gesture alone will thrill your partner, as they will know exactly what is about to happen next. Choose your words carefully, sincerely and confidently to reach the main phrase… “Will you marry me?”
 
       Isn’t it beautiful?!
 
@@ -54,7 +54,7 @@ blocks:
   - type: text
     h2: Message in a bottle
     id: message-in-a-bottle
-    md: Invite your partner on a beach picnic under the pretense of a date. When you arrive, settle in comfortably, open a bottle of champagne, and after a few sips, pretend to notice something along the shoreline. Decide to approach and take a closer look. Seize the opportunity to pull out a small bottle from your pocket containing a letter with your proposal. Hand the bottle to your partner, asking them to open it and read the note inside. As they do so, take the ring out of your pocket. Once your partner realizes what’s happening, do the asking.
+    md: Invite your partner to a beach picnic under the pretense of a date. When you arrive, settle in comfortably, open a bottle of champagne, and after a few sips, pretend to notice something along the shoreline. Decide to approach and take a closer look. Seize the opportunity to pull out a small bottle from your pocket containing a letter with your proposal. Hand the bottle to your partner, asking them to open it and read the note inside. As they do so, take the ring out of your pocket. Once your partner realizes what’s happening, do the asking.
   - type: photos
     items:
       - src: /images/blog/gallery/beach-blanket-toast.webp
@@ -67,7 +67,7 @@ blocks:
 
       The professional photographer will capture the moments of pure emotion between you and your partner when the treasure is found or the letter is read.
 
-      Having a professional photographer is essential for capturing the essence of your secret proposal. Their expertise ensures that every heartfelt moment is preserved beautifully and candidly. Let’s talk what are key requests to make when hiring a photographer:
+      Having a professional photographer is essential for capturing the essence of your secret proposal. Their expertise ensures that every heartfelt moment is preserved beautifully and candidly. Here is what matters when hiring a photographer:
 
       - **Discreet Positioning**: Our photographers know how to remain unnoticed to keep the element of surprise.
       - **Timing**: We will guide you through our timing plan before the proposal.
@@ -87,7 +87,7 @@ blocks:
 
       Here’s to a lifetime of love and happiness!
 
-      Would like to read more [Click Here](/blog/why-hire-a-professional-photographer-for-a-marriage-proposal/)
+      Read next: [Why hire a professional photographer for a marriage proposal?](/blog/why-hire-a-professional-photographer-for-a-marriage-proposal/)
   - type: cta
 seo:
   title: A Beautiful Beach Proposal · proposal.photo

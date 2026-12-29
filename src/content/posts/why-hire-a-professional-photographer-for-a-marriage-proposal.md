@@ -51,13 +51,13 @@ blocks:
       - 5 unedited photos that you’ll receive immediately after the photo shoot to share with close ones (Best Seller and Best Value packages).
       - 15 to 60 edited photos in 5 days, depending on your package, presented in a high-quality digital gallery format. These can be used for a wedding website, invitations, card printing, and prints.
   - type: text
-    h2: Why professional photography is better than amateur shots?
+    h2: Why is professional photography better than amateur shots?
     id: why-professional-photography-is-better-t
     md: |-
       Certainly, capturing these cherished moments yourself is an option, but entrusting this task to a professional photographer holds numerous advantages:
 
       - On this important day, you can fully concentrate on the joyful event without being distracted by pulling out your phone.
-      - A photographer has extensive experience to professionally capture every detail and swiftly seize genuine emotions.
+      - A photographer has the experience to capture every detail and catch genuine emotions quickly.
       - High-quality photos can be printed in any size: from tiny wedding invitation cards to large wall posters to adorn your home or become part of a festive photo zone.
   - type: text
     h2: How to arrange a secret proposal photo session?

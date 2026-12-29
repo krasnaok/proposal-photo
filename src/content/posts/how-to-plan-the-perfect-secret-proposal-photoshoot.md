@@ -13,10 +13,10 @@ seo:
 blocks:
   - type: text
     md: |
-      Proposing to the person you love is both exciting and nerve-wracking. It marks the start of a new chapter filled with anticipation, love, and commitment. We know how exciting it is to plan the perfect proposal and Photoshoot, and how overwhelming it can feel. But don’t worry, we’re here to help with tips and guidance through the whole process.
+      Proposing to the person you love is both exciting and nerve-wracking. It marks the start of a new chapter filled with anticipation, love, and commitment. We know how exciting it is to plan the perfect proposal and photoshoot, and how overwhelming it can feel. But don’t worry, we’re here to help with tips and guidance through the whole process.
   - type: text
     id: consider-asking-for-their-parent-s-bless
-    h2: "Consider Asking for Their Parent’s Blessing"
+    h2: "Consider Asking for Their Parents’ Blessing"
     md: |
       Asking for a parent’s blessing, regardless of their involvement in your partner’s life, is a sincere and respectful gesture. This step can show your sincerity and the seriousness of your intentions. Be prepared for any positive or negative response; see it as an opportunity to build and strengthen family bonds.
   - type: photos
@@ -63,7 +63,7 @@ blocks:
       4. Check the weather and have a backup plan. You may consider indoor locations as alternatives.
   - type: text
     id: keep-it-as-a-secret
-    h2: "Keep It as a Secret"
+    h2: "Keep It a Secret"
     md: |
       Surprising your partner is critical to a memorable proposal. Keep your plans under wraps to avoid giving anything away—team up with your photographer to plan everything, especially when you pop the question. We agree on the plan before the day, and if you like, your photographer texts you once they’re in place. Remember, we’ve got you covered, no need to stress, just relax and enjoy your unique moment. This way, we can capture every moment without ruining the surprise.
   - type: photos
@@ -74,7 +74,7 @@ blocks:
     id: take-a-photo-session
     h2: "Take a Photo Session"
     md: |
-      After your partner says “yes” and your photographer has already caught the moment, after the initial surprise, take some posed photo session to remember the experience. These photos will be treasured memories, capturing your love story’s real emotions and beauty.
+      After your partner says “yes” and your photographer has already caught the moment, after the initial surprise, take some posed photos to remember the experience. These photos will be treasured memories, capturing your love story’s real emotions and beauty.
 
       Proposing to your loved one is an exciting experience, marking the start of a journey filled with love and commitment. Planning involves timing, location, and surprise to create a magical moment. Tailoring it to your unique love story ensures a cherished memory. Imagine the joy and genuine emotions on your partner’s face in the photos.
 

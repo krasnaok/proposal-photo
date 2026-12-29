@@ -15,7 +15,7 @@ blocks:
     md: |
       Everyone knows that New York City is a magical place, brimming with iconic landmarks, scenes from famous movies, romantic settings, and unique locations that make it an excellent choice for a wedding proposal. If you have dreamed about making your proposal unforgettable, this city can make your dream come true!
 
-      Our Team of proposal photographers had the privilege of capturing numerous engagements, and we can confidently say that the city offers many beautiful locations for popping the question. Here’s why New York City is perfect for your proposal and some tips to make it unforgettable.
+      Our team of proposal photographers has had the privilege of capturing numerous engagements, and we can confidently say that the city offers many beautiful locations for popping the question. Here’s why New York City is perfect for your proposal and some tips to make it unforgettable.
   - type: photos
     items:
       - src: /images/blog/gallery/empire-state-deck-proposal.webp

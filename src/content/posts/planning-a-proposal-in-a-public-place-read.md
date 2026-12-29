@@ -4,7 +4,7 @@ author: eugene
 cover:
   src: /images/blog/planning-a-proposal-in-a-public-place-read.webp
   alt: "Family with a little boy at a rose setup on a lawn by the skyline"
-excerpt: "Planning a public proposal takes more work, but it can be unforgettable. Plan your perfect engagement with US! Proposal Photo & Video in NYC."
+excerpt: "Planning a public proposal takes more work, but it can be unforgettable. Here is how to choose the place and time, and stay calm."
 related: ["new-york-city-of-dreams-the-most-beautiful-places-to-propose", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "7-most-dangerous-mistakes-to-avoid"]
 published_at: 2024-07-18
 seo:
@@ -13,7 +13,7 @@ seo:
 blocks:
   - type: text
     md: |
-      Planning to pop a question on busy streets of New York City?! It is an exciting yet nerve-wracking experience, especially when it involves crowds staring at you. As a professional photographer, I’ve witnessed countless public proposals, each with unique charm and challenges.
+      Planning to pop the question on the busy streets of New York City?! It is an exciting yet nerve-wracking experience, especially when it involves crowds staring at you. As a professional photographer, I’ve witnessed countless public proposals, each with unique charm and challenges.
 
       I would love to share with you some tips to ensure your public proposal goes smoothly and becomes a cherished memory for both of you. Read further.
   - type: photos
@@ -42,7 +42,7 @@ blocks:
     id: 3-photographer
     h2: "3. Photographer"
     md: |
-      Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have a tremendous experience in proposal photography and planning services. Compare our [NYC proposal packages](/pricing/) to see what fits.
+      Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have tremendous experience in proposal photography and planning services. Compare our [NYC proposal packages](/pricing/) to see what fits.
   - type: photos
     items:
       - src: /images/blog/gallery/night-skyline-candles-setup.webp

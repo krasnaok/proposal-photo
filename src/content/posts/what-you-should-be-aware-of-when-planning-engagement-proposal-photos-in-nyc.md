@@ -10,9 +10,9 @@ significant_update: false
 blocks:
   - type: text
     md: |-
-      When it comes to love, romance and planning, New York stands tall. Just think of the legendary romantic movies and TV series filmed in New York – this city breathes love and offers unique backdrops for your story. Picture the bustling streets, enchanting walkways of Central Park, the intimate corners of diverse restaurants and the breathtaking views from rooftops of Manhattan – all this creates the perfect atmosphere for a momentous proposal.
+      When it comes to love, romance and planning, New York stands tall. Just think of the legendary romantic movies and TV series filmed in New York – this city breathes love and offers unique backdrops for your story. Picture the bustling streets, enchanting walkways of Central Park, the intimate corners of diverse restaurants and the breathtaking views from the rooftops of Manhattan – all this creates the perfect atmosphere for a momentous proposal.
 
-      Can you imagine capturing this special “Yes” moment against this backdrop? Planning a marriage proposal is not that easy, and it’s important to deepen your knowledge into these things to ensure your magical moment is nothing short of perfection.
+      Can you imagine capturing this special “Yes” moment against this backdrop? Planning a marriage proposal is not that easy, and it’s worth learning a few things first to make sure your magical moment is nothing short of perfect.
   - type: text
     h2: Proposal photographer
     id: proposal-photographer
@@ -20,11 +20,11 @@ blocks:
   - type: text
     h2: Location
     id: location
-    md: No less important and stressful than choosing the photographer. If you are in doubt and not sure whether this is the right place for a marriage proposal, don’t worry. We will help you choose the best option for you and your beloved half.
+    md: It’s no less important and stressful than choosing the photographer. If you are in doubt and not sure whether this is the right place for a marriage proposal, don’t worry. We will help you choose the best option for you and your other half.
   - type: text
     h2: Timing
     id: timing
-    md: Timing is everything! Plan your marriage proposal with good lighting conditions. The “golden hour” (early morning or late afternoon) often provides warm and soft light, creating a romantic atmosphere. NYC commute can be tricky, try to arrive earlier to the spot.
+    md: Timing is everything! Plan your marriage proposal with good lighting conditions. The “golden hour” (early morning or late afternoon) often provides warm and soft light, creating a romantic atmosphere. Getting around NYC can be tricky, so try to arrive at the spot early.
   - type: text
     h2: Outfit Coordination
     id: outfit-coordination
@@ -34,13 +34,13 @@ blocks:
     id: props-and-signage
     md: If you want to incorporate props or signage, just click [Contact us](/about/#contact). Let us know what you need and we can add a personalized touch to your engagement photos.
   - type: text
-    h2: Stage vs. Surprise photos
+    h2: Staged vs. surprise photos
     id: stage-vs-surprise-photos
-    md: Decide if you want the photographer to capture stage photos or take surprise moments during the actual proposal. Furthermore, we discuss more on this topic in this article [Stage vs. Surprise photos](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/)
+    md: Decide if you want the photographer to take staged photos or capture the surprise during the actual proposal. We say more about this in [Staged vs. Surprise Proposal](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/)
   - type: text
     h2: Post-Proposal Photoshoot or all the way around
     id: post-proposal-photoshoot-or-all-the-way
-    md: Consider extending the photoshoot beyond the actual proposal. Or you can Capture moments of celebration, such as a romantic stroll or an intimate engagement session in nearby locations.
+    md: Consider extending the photoshoot beyond the actual proposal. You can capture moments of celebration, such as a romantic stroll or an intimate engagement session in nearby locations.
   - type: cta
 seo:
   title: 'Proposal Photos in NYC: What to Know · proposal.photo'

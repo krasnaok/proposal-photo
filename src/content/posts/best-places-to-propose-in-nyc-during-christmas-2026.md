@@ -104,7 +104,7 @@ blocks:
 
       Private rooftop proposals are particularly appealing to couples who want beautiful photographs without crowds.
 
-      **Photography tip:** Book a rooftop with a clear skyline view and plan the proposal around sunset. Important to do it in advance, since those spots can be booked fast.
+      **Photography tip:** Book a rooftop with a clear skyline view and plan the proposal around sunset. It’s important to do it in advance, since those spots book up fast.
   - type: text
     id: when-is-the-best-time-to-propose-in-nyc
     h2: "When Is the Best Time to Propose in NYC During Christmas 2026?"
@@ -147,6 +147,6 @@ blocks:
   - type: faq
   - type: text
     md: |
-      Would like to read more [Click Here](/blog/central-park-marriage-proposal-in-fall-and-winter/)
+      Read next: [Planning a Central Park proposal in fall and winter](/blog/central-park-marriage-proposal-in-fall-and-winter/)
   - type: cta
 ---
