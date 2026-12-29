@@ -2,7 +2,7 @@
 title: 7 Most Dangerous Proposal Mistakes to Avoid
 excerpt: Seven common proposal mistakes that can spoil the moment, and how to avoid each one when you plan your proposal in New York City.
 cover:
-  src: /images/blog/ook_8476_websize.webp
+  src: /images/blog/ook-8476-websize.webp
   alt: Man proposing on one knee on a waterfront walkway in Brooklyn with city skyline behind
   position: 50% 75%
 author: eugene
