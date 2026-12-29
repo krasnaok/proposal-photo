@@ -153,7 +153,8 @@ New ideas go here with a date and one line on why.
 | Idea | Added | Notes |
 |---|---|---|
 | Partner's consent to publish photos | 2026-12-27 | Before the gallery goes out, the partner gets a link to a short form (name, "I agree", date), saved with the shoot. When it works, add the sentence about the partner's written consent to Terms → Your photos. Form text is in the owner's Terms document |
-| Map of locations | 2026-11-28 | Postponed by the owner (TZ-site.md section 11) |
+| Map of locations | 2026-11-28 | **Test page on the draft since 2026-12-28: `/map-test/`** (44 spots, not in the live build, no links to it). Not part of the launch (owner); next: decide where it goes. Before it goes live: name the map service in Privacy, check the San Remo pin (stands on the east shore of the Lake) and the owner's meeting points |
+| Photo links to small copies | 2026-12-28 | In the admin a small copy (`photo.w800.webp`) can be picked instead of the original; the draft looks fine, but the live build stops. Fixed by hand in 2 files; idea: `scripts/optimize-images.mjs` puts the original back by itself |
 | Setting pages on the site: `/proposals/restaurant/`, `/boat/`, `/at-home/` (guide + real shoots from the content DB), Setting filter in portfolio/stories, "Not only parks" block on the locations hub, quiz answers (private / rain / dinner) leading there | 2026-12-08 | Owner agreed to try; content DB `setting` field ready (5 restaurant, 3 at home, 2 boat, 1 venue). Story ideas: sneaker-store proposal, restaurant proposal with video |
 | Analytics and goals | 2026-11-28 | Postponed by the owner (section 13); the `generate_lead` event on /thank-you/ is ready |
 | CRM integration (Studio Ninja or other) | 2026-11-28 | Spec phase 3; form field keys are already stable for mapping |

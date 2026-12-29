@@ -1,0 +1,182 @@
+---
+// TEST PAGE, draft site only: /map-test/, one map with all spots. The owner is deciding where it goes.
+// The route is added in integrations/indexing.mjs and does not exist in the live build. Nothing links here.
+// Pins: every spot that has its own page and `coords` in src/content/spots/*.md.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { srcset } from '../lib/images';
+import { getAreas, getSpots, spotHref } from '../lib/content';
+import locations from '../content/pages/locations.json';
+import type { Pin } from './spot-map';
+
+const areas = await getAreas();
+const spots = (await getSpots()).filter((s) => s.data.coords && spotHref(s));
+const pins: Pin[] = spots.map(({ id, data: d }, i) => ({
+  id, name: d.name, note: d.note ?? '', href: spotHref(spots[i])!,
+  area: areas.find((a) => a.id === d.area.id)?.data.name ?? '',
+  ...d.coords!,
+  // The 800 px copy when there is one
+  img: d.cover && (srcset(d.cover.src)?.split(' ')[0] ?? d.cover.src), alt: d.cover?.alt, pos: d.cover?.position,
+}));
+const groups = areas.map((a) => ({ name: a.data.name, pins: pins.filter((p) => p.area === a.data.name) })).filter((g) => g.pins.length);
+const json = JSON.stringify(pins).replace(/</g, '\\u003c');
+---
+
+<BaseLayout title="Map test · proposal.photo" description="Test page: all proposal spots on one map." noindex mobileBar={false}>
+  <section class="container wrap">
+    <div class="head">
+      <div>
+        <h1 class="h2">Proposal spots on the map</h1>
+        <p class="muted sub">{pins.length} spots. Zoom in, then choose a pin.</p>
+      </div>
+      <div class="views" data-views hidden>
+        <button type="button" data-city>New York City</button>
+        <button type="button" data-all>All spots</button>
+      </div>
+    </div>
+
+    <div class="stage" data-stage>
+      <div class="map" data-map role="region" aria-label="Map of proposal spots"></div>
+      <p class="state" data-state>Loading the map…</p>
+      <article class="card" data-card hidden aria-live="polite">
+        <button type="button" class="x" data-x aria-label="Close">×</button>
+        <img data-img alt="" width="800" height="533" />
+        <div class="in">
+          <p class="area" data-area></p>
+          <h2 data-name></h2>
+          <p class="note" data-note></p>
+          <p class="acts">
+            <a class="btn btn-primary btn-sm" data-see href="/locations/">{locations.card.see}</a>
+            <a class="plan" href="#plan" data-plan data-card-plan>{locations.card.plan}</a>
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="list">
+      {groups.map((g) => (
+        <div>
+          <h2>{g.name}</h2>
+          <ul>{g.pins.map((p) => <li><a href={p.href}>{p.name}</a><button type="button" data-show={p.id} aria-label={`Show ${p.name} on the map`} hidden>On the map</button></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+  <script type="application/json" id="map-pins" is:inline set:html={json} />
+</BaseLayout>
+
+<script>
+  import type { Pin } from './spot-map';
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const pins: Pin[] = JSON.parse($('#map-pins').textContent!);
+  const stage = $('[data-stage]'), card = $('[data-card]'), state = $('[data-state]');
+  const img = $<HTMLImageElement>('[data-img]');
+  let from: HTMLElement | null = null;
+
+  function openCard(pin: Pin, opener: HTMLElement) {
+    from = opener;
+    img.hidden = !pin.img;
+    if (pin.img) { img.src = pin.img; img.alt = pin.alt || pin.name; img.style.objectPosition = pin.pos || ''; }
+    $('[data-area]').textContent = pin.area;
+    $('[data-name]').textContent = pin.name;
+    $('[data-note]').textContent = pin.note;
+    $<HTMLAnchorElement>('[data-see]').href = pin.href;
+    $('[data-card-plan]').dataset.planSpot = pin.name;
+    card.hidden = false;
+  }
+  function fail() {
+    state.hidden = false;
+    state.textContent = 'The map didn’t load. The full list of spots is below.';
+  }
+
+  async function start() {
+    try {
+      const { createSpotMap } = await import('./spot-map');
+      const map = await createSpotMap({ el: $('[data-map]'), pins, onPick: openCard, onFail: fail });
+      state.hidden = true;
+      $('[data-views]').hidden = false;
+      const close = () => { card.hidden = true; map.select(''); if (from?.isConnected) from.focus({ preventScroll: true }); };
+      $('[data-x]').addEventListener('click', close);
+      stage.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !card.hidden) close(); });
+      $('[data-city]').addEventListener('click', () => { card.hidden = true; map.select(''); map.showCity(); });
+      $('[data-all]').addEventListener('click', () => { card.hidden = true; map.select(''); map.showAll(); });
+      document.querySelectorAll<HTMLButtonElement>('[data-show]').forEach((b) => {
+        b.hidden = false;
+        b.addEventListener('click', () => {
+          const pin = pins.find((p) => p.id === b.dataset.show)!;
+          map.show(pin);
+          openCard(pin, b);
+          stage.scrollIntoView({ block: 'center' });
+        });
+      });
+    } catch (e) {
+      console.error(e);
+      fail();
+    }
+  }
+  // The map code and tiles load only when the block is near the screen
+  new IntersectionObserver((e, io) => { if (e[0].isIntersecting) { io.disconnect(); start(); } }, { rootMargin: '300px' }).observe(stage);
+</script>
+
+<style>
+  .wrap { padding-top: 40px; padding-bottom: 88px; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; }
+  .sub { margin-top: 8px; font-size: 17px; }
+  .views { display: flex; gap: 8px; }
+  .views[hidden] { display: none; }
+  .views button { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--white); font: 600 15px/1 var(--sans); color: var(--ink); cursor: pointer; }
+  .views button:hover { border-color: var(--pine); }
+  .stage { position: relative; margin-top: 24px; height: min(72vh, 680px); min-height: 480px; border: 1px solid var(--line); border-radius: var(--r-tile); overflow: hidden; background: var(--mist); }
+  .map { position: absolute; inset: 0; }
+  .state { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; color: var(--mut); pointer-events: none; }
+  .state[hidden] { display: none; }
+
+  .card { position: absolute; z-index: 3; left: 16px; top: 16px; width: 320px; max-height: calc(100% - 32px); overflow: auto; background: var(--white); border-radius: var(--r-tile); box-shadow: 0 12px 32px -12px rgb(20 32 27 / 0.45); }
+  .card[hidden] { display: none; }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .card img[hidden] { display: none; }
+  .x { position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--white); font: 400 26px/1 var(--sans); color: var(--ink); cursor: pointer; }
+  .in { padding: 16px 18px 18px; }
+  .area { font-size: 15px; color: var(--mut); }
+  .in h2 { margin-top: 2px; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; }
+  .note { margin-top: 6px; font-size: 16px; line-height: 1.5; color: var(--mut); }
+  .acts { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; }
+  .plan { font-size: 16px; font-weight: 600; padding: 10px 0; }
+
+  .list { margin-top: 48px; columns: 3; column-gap: 40px; }
+  .list > div { break-inside: avoid; padding-bottom: 28px; }
+  .list h2 { font-family: var(--serif); font-weight: 400; font-size: 24px; line-height: 1.2; }
+  .list ul { margin: 8px 0 0; padding: 0; list-style: none; }
+  .list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; border-bottom: 1px solid var(--line); font-size: 17px; }
+  .list li button { flex: none; min-height: 44px; padding: 0; border: 0; background: none; font: 400 15px/1 var(--sans); color: var(--mut); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .list li button[hidden] { display: none; }
+
+  /* Pins: made by spot-map.ts */
+  .map :global(.mk-pin), .map :global(.mk-group) { display: flex; align-items: center; padding: 0; border: 0; background: none; font: 600 14px/1.2 var(--sans); color: var(--ink); cursor: pointer; }
+  .map :global(.mk-pin) { width: 44px; height: 44px; justify-content: center; }
+  .map :global(.mk-dot) { width: 20px; height: 20px; border: 3px solid var(--white); border-radius: 50%; background: var(--pine); box-shadow: 0 1px 5px rgb(20 32 27 / 0.5); }
+  .map :global(.mk-pin:hover .mk-dot), .map :global(.mk-pin.on .mk-dot) { width: 28px; height: 28px; background: var(--brass); }
+  .map :global(.mk-pin:hover), .map :global(.mk-pin.on), .map :global(.mk-pin:focus-visible) { z-index: 2; }
+  .map :global(.mk-pin .mk-name) { display: none; position: absolute; left: 38px; top: 50%; transform: translateY(-50%); white-space: nowrap; }
+  .map :global(.names .mk-pin .mk-name), .map :global(.mk-pin:hover .mk-name), .map :global(.mk-pin.on .mk-name), .map :global(.mk-pin:focus-visible .mk-name) { display: block; }
+  .map:global(.names) :global(.mk-pin .mk-name) { display: block; }
+  .map :global(.mk-group) { width: 48px; height: 48px; justify-content: center; }
+  .map :global(.mk-n) { display: grid; place-items: center; width: 44px; height: 44px; border: 3px solid var(--white); border-radius: 50%; background: var(--pine); color: var(--white); font-size: 16px; box-shadow: 0 2px 8px rgb(20 32 27 / 0.45); }
+  .map :global(.mk-group:hover .mk-n) { background: #17523f; }
+  .map :global(.mk-group .mk-name) { position: absolute; left: 50%; top: 50px; transform: translateX(-50%); white-space: nowrap; }
+  .map :global(.mk-name) { padding: 3px 7px; border-radius: 5px; background: rgb(255 255 255 / 0.92); }
+
+  @media (pointer: coarse) { .map :global(.maplibregl-ctrl-group button) { width: 44px; height: 44px; } }
+  @media (max-width: 1023px) { .list { columns: 2; } }
+  @media (max-width: 767px) {
+    .wrap { padding-top: 24px; padding-bottom: 56px; }
+    .stage { height: 74vh; min-height: 460px; margin-inline: calc(-1 * var(--gutter) + 8px); }
+    .card { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; display: grid; grid-template-columns: 112px minmax(0, 1fr); }
+    .card img { height: 100%; aspect-ratio: auto; }
+    .in { padding: 12px 52px 12px 14px; }
+    .in h2 { font-size: 22px; }
+    .note { font-size: 15px; }
+    .acts { margin-top: 8px; }
+    .x { right: 4px; top: 4px; }
+    .list { columns: 1; }
+  }
+</style>

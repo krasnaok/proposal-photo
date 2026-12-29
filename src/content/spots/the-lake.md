@@ -45,8 +45,8 @@ badges:
   - Rowboats
 best_time: Weekday mornings
 coords:
-  lat: 40.7768
-  lng: -73.9703
+  lat: 40.7769
+  lng: -73.9728
 cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Calm on weekday mornings, full of boats on summer weekends
 faq:

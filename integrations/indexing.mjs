@@ -55,6 +55,10 @@ export default function indexing() {
   return {
     name: 'indexing',
     hooks: {
+      // Test pages for the owner (src/lab/): built on the draft only, the live build never has them.
+      'astro:config:setup': ({ injectRoute }) => {
+        if (!hideV2()) injectRoute({ pattern: '/map-test/', entrypoint: './src/lab/map-test.astro' });
+      },
       'astro:config:done': ({ config }) => {
         site = config.site;
       },
