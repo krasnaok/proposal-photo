@@ -2,7 +2,7 @@
 title: Is New York City Good for a Marriage Proposal?
 excerpt: 'Is New York City a good place to propose? See what makes it special: famous landmarks, quiet romantic corners, unusual spots and a backdrop for every season.'
 cover:
-  src: /images/blog/ook_4745.webp
+  src: /images/blog/ook-4745.webp
   alt: Smiling engaged couple embracing by a waterfront railing with the Manhattan skyline behind
 author: eugene
 published_at: 2025-11-01
@@ -15,9 +15,9 @@ blocks:
       Our team of proposal photographers has had the privilege of capturing numerous engagements, and we can confidently say that the city offers many beautiful locations for popping the question. Here’s why New York City is perfect for your proposal and some tips to make it unforgettable.
   - type: photos
     items:
-      - src: /images/blog/ook_8115_websize.webp
+      - src: /images/blog/ook-8115-websize.webp
         alt: Man proposing on one knee on a rooftop with the Empire State Building at sunset behind
-      - src: /images/blog/ook_8351_websize.webp
+      - src: /images/blog/ook-8351-websize.webp
         alt: Smiling engaged couple embracing on a rooftop with flowers and the Empire State Building behind
   - type: text
     h2: 1. Iconic Landmarks
@@ -28,7 +28,7 @@ blocks:
       These Iconic NYC proposal places, such as Central Park, the Brooklyn Bridge, Times Square, the Empire State Building, and the Statue of Liberty are not only iconic or historically interesting but also offer unique charming views and photogenic scenery.
   - type: photos
     items:
-      - src: /images/blog/ook_4705_websize.webp
+      - src: /images/blog/ook-4705-websize.webp
         alt: Man in plaid jacket kneeling to kiss smiling woman's hand in front of Bethesda Terrace
   - type: text
     h2: 2. Romantic Atmosphere
@@ -41,9 +41,9 @@ blocks:
       **Hidden gems for proposals in NYC** include the serene Conservatory Garden, the picturesque [Bow Bridge](/locations/central-park/bow-bridge/), Cop Cot or Boat ride in Central Park, or a cozy rooftop with a skyline view and more.
   - type: photos
     items:
-      - src: /images/blog/080947_ook_5221_websize.webp
+      - src: /images/blog/080947-ook-5221-websize.webp
         alt: Smiling engaged couple embracing in warm golden sunlight near a campus walkway
-      - src: /images/blog/ook_4815-2.webp
+      - src: /images/blog/ook-4815-2.webp
         alt: Smiling engaged couple embracing by a waterfront railing while woman shows her ring
   - type: text
     h2: 3. Unique and Creative Spots
@@ -56,7 +56,7 @@ blocks:
       Check out **NYC rooftop proposal spots** that provide stunning views of the city skyline, adding a touch of glamour and sophistication.
   - type: photos
     items:
-      - src: /images/blog/ook_9222.webp
+      - src: /images/blog/ook-9222.webp
         alt: Joyful engaged woman laughing and hugging partner on a waterfront boardwalk with skyline behind
   - type: text
     h2: 4. Seasonal Appeal
@@ -69,9 +69,9 @@ blocks:
       **NYC waterfront proposals** along the Hudson River or East River offer picturesque views of Brooklyn and New Jersey. If you would like the Manhattan view, the Hoboken waterfront or the Brooklyn Bridge walkway are perfect to pop the question.
   - type: photos
     items:
-      - src: /images/blog/ook_4468.webp
+      - src: /images/blog/ook-4468.webp
         alt: Man proposing on one knee with an open ring box along a waterfront promenade
-      - src: /images/blog/081504_ook_5307_websize.webp
+      - src: /images/blog/081504-ook-5307-websize.webp
         alt: Engaged couple leaning against a park bench in warm sunlight near brick campus buildings
   - type: text
     h2: 5. Practical Tips for Proposing in NYC
@@ -82,7 +82,7 @@ blocks:
       **NYC proposal planning** involves scouting and visiting the location beforehand, considering the time of day to avoid crowds, and having a backup plan in case of unexpected changes. Arranging a private celebration at a nearby restaurant, or even planning a surprise visit from family and friends.
   - type: photos
     items:
-      - src: /images/blog/ook_7923_websize.webp
+      - src: /images/blog/ook-7923-websize.webp
         alt: Engaged woman in a black leather jacket showing her ring while embraced in a park
   - type: text
     md: Consider hiring a professional photographer to capture the moment discreetly. Here is [how much a proposal photographer costs in NYC](/pricing/). If you have any questions, please fill out our [contact form](/about/#contact) or give us a call. We will be happy to help you!
@@ -97,9 +97,9 @@ blocks:
       Incorporate elements that reflect your relationship, such as a favorite song, a meaningful quote, or a special memento.
   - type: photos
     items:
-      - src: /images/blog/ook_6018_websize.webp
+      - src: /images/blog/ook-6018-websize.webp
         alt: Smiling engaged couple standing on sunny grass with two dogs and water behind
-      - src: /images/blog/ook_6618_websize.webp
+      - src: /images/blog/ook-6618-websize.webp
         alt: Smiling engaged couple hugging closely in warm sunlight outdoors
   - type: text
     md: |-
