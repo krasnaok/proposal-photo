@@ -106,7 +106,7 @@ const placeSchema = clean({
   schema={[placeSchema, faqSchema(d.faq.map((i) => ({ q: i.q, a: i.a.replace(/\[\[|\]\]/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') })))]}
   formSpot={d.name}
   mobileBarLabel={t.mobile_bar}
-  headerCta={{ label: t.plan_here, href: '#plan-here' }}
+  headerCta={{ href: '#plan-here' }}
 >
   <div class="container spot">
     <Breadcrumbs crumbs={crumbs} />

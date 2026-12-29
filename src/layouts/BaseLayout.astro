@@ -32,7 +32,7 @@ interface Props {
   /** false = no canonical/og:url (404). */
   canonical?: boolean;
   /** Header button override (on /thanks/: "Real stories"). */
-  headerCta?: { label: string; href: string };
+  headerCta?: { label?: string; href: string };
   /** Spot preselected in the form (spot pages). */
   formSpot?: string;
   /** Hide the sticky mobile bar (e.g. on /thanks/ and 404). */

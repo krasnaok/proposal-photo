@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Header is identical on every page (owner): the button always says "Plan my proposal" with a fixed width, so the menu does not shift. On spot pages it scrolls to the form on the page; Thank you keeps "Real stories".
 - 2026-12-28 — The cover on story and spot pages follows the photo (owner): vertical = 3:4 frame in the narrower column, horizontal = 4:3 in the wider one; same title size in both. Replaces the uncropped story hero and the fixed 4:3 spot hero of 2026-12-14. Lists and cards unchanged.
 - 2026-12-28 — Photos inside articles, stories, location pages, portfolio and the viewer have square corners (owner), one setting: `--r-photo` in `tokens.css`. Covers (page heroes, cards) keep their rounding.
 - 2026-12-28 — One vertical 3:4 card for stories and locations plus square photo corners was tried on draft (`ae835ec`) and fully reverted: the owner wants to discuss first, starting with the main photo on the story page.
