@@ -4,8 +4,9 @@ title: A Proposal at San Remo
 teaser: An early start made Anastasia suspicious. Justin had been planning their return to New York for months.
 meta: December · [Best Seller, 1 hour](/pricing/)
 cover:
-  src: /images/stories/osennee-predlozhenie-u-ozera.webp
-  alt: Justin and Anastasia in Central Park with the San Remo towers behind them
+  src: /images/stories/justin-and-anastasia-san-remo-proposal.webp
+  alt: Justin on one knee proposing to Anastasia by The Lake in Central Park, the San Remo towers behind
+  position: 50% 100%
 date: 2026-12-09
 spot: san-remo
 spot_label: Central Park, Manhattan

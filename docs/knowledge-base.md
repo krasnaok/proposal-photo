@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Vertical covers on story and spot pages: 4:5 in a narrower column instead of the square (owner, trying it on Justin & Anastasia). With 4 facts or fewer the facts go in one column, so the text card has no empty middle. Horizontal stays 4:3.
 - 2026-12-28 — Footer layout (owner): tagline on the left in three lines, Studio, Contact and Follow us together on the right, no divider lines. Replaces the full-width row of 2026-12-27.
 - 2026-12-28 — No address in the footer (owner): we go to the client. It stays visible on About, hidden in the business markup (home, About) and on the Google profile (owner: keep all three, and keep them identical).
 - 2026-12-28 — Notes under the packages cut to two short lines (owner): ready in 5 days, and decor on request. The 24-hour price stays in the extras, rain in the FAQ.
