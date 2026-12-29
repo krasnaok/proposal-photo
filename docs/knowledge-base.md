@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Articles (owner): we share ideas, we don’t promise services in them; no candles or decor on the Brooklyn Bridge; the cherry blossom post stays without a permit note (in season photographers with a handheld camera are left alone there, owner’s experience).
 - 2026-12-28 — Questions and answers in an article always use the FAQ block (`faq` list + `type: faq`), never plain headings (owner). The Christmas article was the only one built differently; now it matches and has FAQ markup for search.
 - 2026-12-28 — Tone of location pages (owner): the client chooses any time and any place, and we make it work. No "best" or "ideal" time or spot, no warnings that add stress. Say what each time or spot gives, add only the few things worth knowing (permit, tickets) and how we handle them. The 44 spot pages still have `best_time`, `crowds_summary` and `honest` texts written the old way: rewrite them, starting with the first 7 spots, together with Eugene's voice answers.
 - 2026-12-28 — Green / yellow / red marks for the 44 location pages (owner): green = text and own photos both done, yellow = one of the two, red = neither. Shown in the list on `/map-test/` with what is left; counted from the spot files on every build (`src/lab/spot-status.ts`). Photo descriptions and open [[Owner: …]] questions count as text.

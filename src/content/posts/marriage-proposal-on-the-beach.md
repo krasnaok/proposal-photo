@@ -27,7 +27,7 @@ blocks:
     md: |-
       This scenario involves organizing a romantic picnic on the beach. First, the day before the proposal come to the beach and find the best scenic spot for a picnic. On the day of a marriage proposal, bring a setup, such as light snacks such as wine or champagne, cheese, and fruits (prepared in advance). After pouring a drink and having a little snack, tell your partner how you see your future together. Take a ring box from the bottom of the picnic basket and place it on the blanket in front of your partner. Tell them how you feel, about your dreams of a life together, and ask the main question, “Will you marry me?”
 
-      The romantic picnic on the beach can also be organized by our team of professional event planners. Just leave us a [message](/about/#contact) and we will get back to you!
+      Take these as ideas to make your own. Every beach has its own rules, so check them before you plan food, drinks or a setup. If you like one of the ideas, send us a [message](/about/#contact) and we’ll help you plan the photos.
   - type: text
     h2: “Marry Me” is laid out in stones or shells on the sand.
     id: marry-me-is-laid-out-in-stones-or-shells

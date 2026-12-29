@@ -70,9 +70,9 @@ blocks:
         alt: "Couple hugging under the holiday lights in Midtown"
   - type: text
     id: 7-avoid-risky-spots
-    h2: "7. Avoid Risky Spots"
+    h2: "7. Hold On to the Ring"
     md: |
-      This one’s big—don’t propose near the water or in other locations, as it might ruin everything. You don’t want to be the person who drops the ring into the water or loses it in the grass. Pick a safe, secure spot, and maybe, even practice opening the ring box beforehand. Better safe than sorry, right?
+      This one’s big. A lake, a boat or a beach can be a beautiful place to propose, but near the water, hold on to the ring. You don’t want to be the person who drops it into the water or loses it in the grass. Keep the box closed until the moment, stand back from the edge, and maybe even practice opening the ring box beforehand. Better safe than sorry, right?
   - type: photos
     items:
       - src: /images/blog/gallery/bow-bridge-proposal.webp
