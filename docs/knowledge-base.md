@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Green / yellow / red marks for the 44 location pages (owner): green = text and own photos both done, yellow = one of the two, red = neither. Shown in the list on `/map-test/` with what is left; counted from the spot files on every build (`src/lab/spot-status.ts`). Photo descriptions and open [[Owner: …]] questions count as text.
 - 2026-12-28 — Phone copies of photos moved from `public/images/…/photo.w800.webp` to `public/w800/…/photo.webp` (owner: the admin should show only originals). In the admin a copy was picked instead of the original, and the live build stopped. The site still picks the size by itself (`srcset`). A link to an old-style copy is changed to the original by `scripts/optimize-images.mjs`.
 - 2026-12-28 — Better photo quality (owner): long side 1600 → 2000 px, WebP quality 78 → 86, and the 800 px copy is made from the upload instead of the compressed photo. 141 photos rebuilt from the uploads kept in git history, 800 px copies remade for all. Bigger uploads give more detail: 2400 px or more.
 - 2026-12-28 — The top of a story looks like the top of a spot page (owner): one component `src/components/CoverHero.astro` (photo + text card + facts + button). Story facts come from the `meta` line (split by " · " into When / Visiting from / Package), the place (links to its guide) and the photo count.
