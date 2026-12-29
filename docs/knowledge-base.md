@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — The top of a story looks like the top of a spot page (owner): one component `src/components/CoverHero.astro` (photo + text card + facts + button). Story facts come from the `meta` line (split by " · " into When / Visiting from / Package), the place (links to its guide) and the photo count.
 - 2026-12-28 — Header is identical on every page (owner): the button always says "Plan my proposal" with a fixed width, so the menu does not shift. On spot pages it scrolls to the form on the page; Thank you keeps "Real stories".
 - 2026-12-28 — The cover on story and spot pages follows the photo (owner): vertical = square (picked after comparing 3:4, 4:3 and square on temporary pages; 3:4 left a hole in the text block), horizontal = 4:3; same title size in both. Replaces the uncropped story hero and the fixed 4:3 spot hero of 2026-12-14. Lists and cards unchanged.
 - 2026-12-28 — Photos inside articles, stories, location pages, portfolio and the viewer have square corners (owner), one setting: `--r-photo` in `tokens.css`. Covers (page heroes, cards) keep their rounding.

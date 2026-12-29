@@ -49,7 +49,6 @@ export const storySchema = z.object({
       image: image.optional(),
       href: z.string().optional(),
       /** Hero link text ("Pier 45 guide"). */
-      link: z.string().optional(),
     })
     .default({}),
   /** "All photos" gallery (10–20). Laid out by orientation, no single frames. */

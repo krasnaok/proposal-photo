@@ -1,0 +1,49 @@
+---
+// Top of a story and of a spot page (owner 2026-12-28: both look the same): main photo + text card.
+// The frame follows the photo: horizontal = 4:3 in the wider column, vertical = square, half and half.
+// Crop in the admin places the couple. Slots: default (heading, text), "cta" (button at the bottom).
+import Photo from './Photo.astro';
+import { isPortrait } from '../lib/images';
+import type { Image } from '../content/schemas/common';
+
+interface Props {
+  cover?: Image;
+  /** Two-column facts above the button; `html` is ready to print. */
+  facts?: { k: string; html: string }[];
+}
+const { cover, facts = [] } = Astro.props;
+---
+
+<div class:list={['hc', { square: cover && isPortrait(cover.src) }]}>
+  <div class="hc-img">{cover && <Photo img={cover} eager sizes="(min-width: 1024px) 700px, 100vw" />}</div>
+  <div class="hcp">
+    <slot />
+    {facts.length > 0 && (
+      <dl class="hfacts">{facts.map((f) => <div><dt>{f.k}</dt><dd set:html={f.html} /></div>)}</dl>
+    )}
+    <slot name="cta" />
+  </div>
+</div>
+
+<style>
+  .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
+  .hc-img { position: relative; min-height: 0; border-radius: var(--r-tile); overflow: hidden; background: var(--mist); }
+  /* At least 4:3 (or square); a little taller only when the text card next to it is taller. */
+  .hc-img::before { content: ''; display: block; padding-top: 75%; }
+  .hc-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hc.square { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hc.square .hc-img::before { padding-top: 100%; }
+  .hcp { background: var(--mist); border-radius: var(--r-tile); padding: 28px 32px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .hfacts { margin: auto 0 0; padding-top: 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  .hfacts > div { padding: 10px 0; border-top: 1px solid var(--line); }
+  .hfacts dt { font-size: 14px; font-weight: 600; }
+  .hfacts dd { margin: 2px 0 0; font-size: 15px; line-height: 1.4; color: var(--mut); }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hc { grid-template-columns: minmax(0, 1fr); }
+    .hc.square { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 767px) {
+    .hc, .hc.square { grid-template-columns: minmax(0, 1fr); }
+    .hcp { padding: 24px 20px; }
+  }
+</style>

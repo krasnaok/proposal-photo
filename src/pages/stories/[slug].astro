@@ -5,6 +5,7 @@ import { isHiddenHref } from '../../lib/launch.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Photo from '../../components/Photo.astro';
+import CoverHero from '../../components/CoverHero.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import StoryCard from '../../components/StoryCard.astro';
 import StoryHelpBand from '../../components/StoryHelpBand.astro';
@@ -36,7 +37,6 @@ const card = {
   text: d.place.text ?? spot?.data.note,
   image: d.place.image ?? spot?.data.cover ?? d.cover,
   href: d.place.href ?? ((spot && spotHref(spot)) || '/locations/'),
-  link: d.place.link ?? fill(t.place_link_short, { place: (spot?.data.name ?? place).split(',')[0] }),
 };
 
 // Sections: data sections, or the simple interview as one section.
@@ -60,8 +60,18 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: t.crumb, href: '/stories/' 
 const photoLd = imageObjects([d.cover, ...sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === 'photos' ? b.items : []))), ...rows.flat()]);
 const schema = articleSchema({ headline: plain(title), description: seoDesc, path: storyUrl(story), image: d.cover.src, datePublished: d.date });
 const portrait = (p: { src: string }) => isPortrait(p.src);
-/** Hero follows the cover: a vertical cover sits in a square, a horizontal one in a wide 4:3. Two frames only (owner 2026-12-28), same as the location pages. */
-const wideHero = !isPortrait(d.cover.src);
+/** Facts in the hero card, as on the spot pages. `meta` ("December · Visiting from Texas · [Package](/pricing/)") gives the first ones. */
+const metaFacts = (d.meta ?? '').split(' · ').filter(Boolean).map((m) => {
+  if (/\/pricing\/|\[\[Package/.test(m)) return { k: t.facts.package, html: md(m) };
+  const from = m.match(/^Visiting from (.+)/);
+  return from ? { k: t.facts.from, html: md(from[1]) } : { k: t.facts.when, html: md(m) };
+});
+const guide = (spot || d.place.href) && !isHiddenHref(card.href);
+const facts = [
+  ...metaFacts,
+  ...(place ? [{ k: t.facts.where, html: guide ? `<a href="${card.href}">${rich(place)}</a>` : rich(place) }] : []),
+  ...(rows.length ? [{ k: t.facts.photos, html: `<a href="#gallery">${fill(t.see_all, { count })}</a>` }] : []),
+];
 /** Width/height: flex-grow by aspect ratio keeps every frame in a row the same height, uncropped. */
 const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.width / x.height).toFixed(4) : '1'; };
 ---
@@ -70,23 +80,14 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
   <article>
     {d.note && <div class="container note"><p set:html={rich(d.note)} /></div>}
 
-    <div class:list={['hero', { wide: wideHero }]}>
-      <div class="hero-img"><Photo img={d.cover} eager sizes={wideHero ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 50vw, 100vw'} /></div>
-      <div class="hero-text">
-        <Breadcrumbs crumbs={crumbs} />
-        <div>
-          <p class="names" set:html={rest.length ? `${rich(first)}<br />&amp; ${rich(rest.join(' & '))}` : rich(d.couple)} />
-          <h1 class="title" set:html={rich(title)} />
-          {d.teaser && <p class="teaser" set:html={rich(d.teaser)} />}
-          <div class="meta">
-            {d.meta && <span class="muted" set:html={md(d.meta)} />}
-            <span class="meta-links">
-              {(spot || d.place.href) && !isHiddenHref(card.href) && <a href={card.href}>{card.link}</a>}
-              {rows.length > 0 && <a href="#gallery">{fill(t.see_all, { count })}</a>}
-            </span>
-          </div>
-        </div>
-      </div>
+    <div class="container top">
+      <Breadcrumbs crumbs={crumbs} />
+      <CoverHero cover={d.cover} facts={facts}>
+        <p class="names" set:html={rest.length ? `${rich(first)} &amp;&nbsp;${rich(rest.join(' & '))}` : rich(d.couple)} />
+        <h1 class="title" set:html={rich(title)} />
+        {d.teaser && <p class="teaser" set:html={rich(d.teaser)} />}
+        <a slot="cta" href="#plan" data-plan data-plan-spot={spot?.data.name} class="btn btn-primary">{t.plan_cta}</a>
+      </CoverHero>
     </div>
 
     <div class="container art">
@@ -198,23 +199,12 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
 <style>
   .note { padding-top: 16px; font-size: 14px; }
 
-  /* Hero */
-  .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; background: var(--mist); border-bottom: 1px solid var(--line); }
-  @media (min-width: 1024px) {
-    .hero.wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
-    .hero.wide .hero-text { padding-top: 24px; padding-bottom: 32px; gap: 24px; }
-    .hero.wide .title { margin-top: 20px; }
-  }
-  /* The frame follows the photo: vertical = square, horizontal = 4:3 (owner 2026-12-28). */
-  .hero-img :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-  .hero.wide .hero-img :global(img) { aspect-ratio: 4 / 3; }
-  .hero-text { align-self: stretch; }
-  .hero-text { padding: 32px max(24px, calc((100vw - var(--container)) / 2)) 64px 72px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
-  .names { font-family: var(--serif); font-size: clamp(56px, 6vw, 88px); line-height: 0.9; color: var(--pine); }
-  .title { margin-top: 28px; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.2; }
-  .teaser { margin-top: 14px; font-size: 19px; color: var(--mut); max-width: 560px; }
-  .meta { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 17px; }
-  .meta-links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+  /* Top: same card and sizes as the spot pages (CoverHero) */
+  .top { padding-top: 28px; }
+  .top > :global(.crumbs) { font-size: 15px; }
+  .names { font-family: var(--serif); font-size: clamp(44px, 4.2vw, 60px); line-height: 0.98; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  .title { margin-top: 4px; font-size: 26px; line-height: 1.2; }
+  .teaser { font-size: 17px; color: var(--mut); }
 
   /* Article grid */
   .art { padding-top: 56px; padding-bottom: 72px; display: grid; grid-template-columns: 220px minmax(0, var(--article)); gap: 72px; }
@@ -271,13 +261,11 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
   .more-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 
   @media (max-width: 1023px) {
-    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .hero-text { padding: 28px 24px 40px; }
     .art { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .toc { display: none; }
   }
   @media (max-width: 767px) {
-    .hero-text { padding: 28px var(--gutter) 40px; }
+    .top { padding-top: 56px; }
     .art { padding-top: 40px; padding-bottom: 56px; }
     .prose .lede { font-size: 22px; }
     .pf, .gallery { width: calc(100vw - 20px); margin-left: 50%; transform: translateX(-50%); }

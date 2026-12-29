@@ -68,7 +68,7 @@ collections:
       - { name: couple, label: Couple, widget: string, hint: 'As it appears on the page: “Troy & Tamika”.' }
       - { name: title, label: Page heading (H1), widget: string, required: false }
       - { name: teaser, label: Lead under the heading, widget: text, required: false }
-      - { name: meta, label: Small line under the lead, widget: string, required: false, hint: 'E.g. “Winter · Visiting from Chicago”. A link is written as [text](/pricing/).' }
+      - { name: meta, label: Facts next to the photo, widget: string, required: false, hint: 'Parts separated by “ · ”, e.g. “December · Visiting from Chicago · [Best Seller, 1 hour](/pricing/)”. They show as When, Visiting from and Package. A link is written as [text](/pricing/).' }
       - name: cover
         label: Main photo
         widget: object
