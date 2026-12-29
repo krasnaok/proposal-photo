@@ -42,30 +42,42 @@ points:
       src: /images/locations/ook-6673-websize.webp
       alt: Couple hugging at the Upper Terrace Overlook after a proposal in Central Park
 address: Bethesda Terrace, Central Park, New York, NY
-answer: 'Bethesda Terrace is our first rain plan in Central Park, because its arcade is covered. It is also a beautiful first choice: stone arches, a tiled ceiling and a wide staircase. Come early in the morning. By late morning it fills with visitors and street musicians.'
+answer: 'Bethesda Terrace gives you several places in one: the arches, the wide stone stairs, the plaza by the water and the upper terrace with a view of the Lake. The arcade is covered, so it works in the rain too. Pick the place and the hour you like. We’ll make it work.'
 badges:
   - Iconic New York
   - Rain-proof
   - All year
-best_time: Early morning, any day of the week
+best_time: 'Any time you like, morning to evening'
 coords:
   lat: 40.774
   lng: -73.9708
 cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
-crowds_summary: Very busy from late morning
+crowds_summary: 'Lively by day, calmer in the early morning and near sunset'
 faq:
-  - a: The terrace is open, but the fountain has been turned off for restoration, which is expected to last into 2027. Check the Central Park Conservancy’s alerts page before your date.
+  - a: The terrace is open. The fountain is being restored, and the work is expected to last into 2027. Until then we frame your photos with the arches, the stairs and the Lake.
     q: Is Bethesda Fountain open?
-  - a: Early in the morning, especially on weekdays and in winter.
-    q: When is Bethesda Terrace least crowded?
-  - a: Yes. The arcade is covered, which makes it our first rain plan in Central Park.
+  - a: Yes. The terrace can be full one minute and almost empty the next. We talk it through with you in advance and wait for the right moment together.
+    q: Can I propose here if there are people around?
+  - a: Yes. The arcade is covered, and on a rainy day there is often almost nobody around.
     q: Can we propose here in the rain?
   - a: Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park.
     q: Do we need a permit to propose here?
-  - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
+  - a: We plan it so they won’t notice. We agree on the place in advance and look like any other visitor with a camera.
     q: Will my partner see the photographer?
 getting_there: Mid-park at 72nd Street. Take the B or C to 72 St and walk east into the park, or enter from Fifth Avenue at 72nd Street.
-honest: 'Bethesda Fountain has been turned off for restoration, and the work is expected to last into 2027. The terrace is open, and we frame the photos toward the arches. The other truth: this is one of the busiest places in the park, so midday will not be private.'
+details:
+  - title: The arches
+    text: 'They give the photo its rhythm. There is no other place like it in Central Park.'
+  - title: The stairs, the water and the upper terrace
+    text: 'Take photos on the steps, by the water, or among the urns and trees nearby. From the upper terrace you have a beautiful view of the Lake.'
+  - title: Morning
+    text: 'The light comes in through the arches and sometimes lights up the whole arcade. On early summer mornings we can catch the rays right on your faces.'
+  - title: Daytime
+    text: 'The terrace is full of life: musicians, artists, photographers, balloons. If you like the energy of New York, it is all here.'
+  - title: Evening
+    text: 'Closer to sunset it gets calmer, with soft light. The middle of the park gets dark about 30–40 minutes earlier than the waterfront, and we plan your start time around that.'
+  - title: People around
+    text: 'I look like one more tourist with a camera, so hardly anyone would guess I came for you. We agree on the place in advance and wait for the right moment. If something changes, we play it by ear: you improvise, and we are always ready to shoot.'
 listed: true
 maps_query: Bethesda Terrace Central Park New York
 nearby:
@@ -79,23 +91,23 @@ permits_decor:
   decor_badge: Photo only
   permit: For photos with a handheld camera or a tripod, the [Central Park Conservancy](https://centralparknyc.org/film) says you don’t need a permit.
 rain_short: 'Already covered: stay in the arcade'
-season: All year. The best choice for rain and winter
-seasons_intro: The arcade looks much the same all year, so this spot depends on the hour more than on the season.
+season: 'All year'
+seasons_intro: 'The arches and the stairs are here all year, and the arcade is covered. Come in the season that suits you.'
 seasons:
   - months: Mar–May
     name: Spring
-    text: Soft light on the stone, with green trees behind the terrace. Weekends are very full.
+    text: Soft light on the stone, with green trees behind the terrace.
   - months: Jun–Aug
     name: Summer
-    text: The arcade is shade on a hot day. Arrive early, before the tour groups.
+    text: Early morning sun comes in through the arches, and the arcade gives shade on a hot day.
   - months: Sep–Nov
     name: Fall
     text: Fall color around the Lake, a short walk away for portraits.
   - months: Dec–Feb
     name: Winter
-    text: Dry underfoot when the paths are not, and calm on cold mornings.
+    text: The arcade keeps you dry, and cold mornings are calm.
 seo:
-  description: 'Proposing at Bethesda Terrace in Central Park: the quietest hours, the fountain restoration, rain, where to stand and how to keep it a surprise.'
+  description: 'Proposing at Bethesda Terrace in Central Park: arches, stairs and Lake views, morning to evening, rain or shine, and how to keep it a surprise.'
   title: Bethesda Terrace proposal in Central Park · proposal.photo
 surprise:
   ideas:
