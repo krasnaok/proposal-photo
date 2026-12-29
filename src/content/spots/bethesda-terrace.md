@@ -78,6 +78,7 @@ details:
     text: 'Closer to sunset it gets calmer, with soft light. The middle of the park gets dark about 30–40 minutes earlier than the waterfront, and we plan your start time around that.'
   - title: People around
     text: 'I look like one more tourist with a camera, so hardly anyone would guess I came for you. We agree on the place in advance and wait for the right moment. If something changes, we play it by ear: you improvise, and we are always ready to shoot.'
+memory: 'It was the middle of the day. The couple arrived, and he was eating ice cream, with a bottle of water in his other hand. I thought he would finish it first. I didn’t expect him to be ready right then. He just stopped, put the bottle on the ground, ate the ice cream in one bite, put the stick in his pocket, took out the ring, got down on one knee and proposed. It was the most confident proposal I’ve seen. The people around didn’t bother him at all. And the photos turned out well.'
 listed: true
 maps_query: Bethesda Terrace Central Park New York
 nearby:
