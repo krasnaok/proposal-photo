@@ -19,13 +19,14 @@
 //     ("Предложение Central Park 01.JPG" -> "predlozhenie-central-park-01.webp");
 //   - metadata (EXIF, GPS, camera model) is stripped;
 //   - width and height of every image are written to src/data/images.json;
-//   - an 800 px copy (photo.w800.webp) is made for phones (srcset).
+//   - an 800 px copy (photo.w800.webp) is made for phones (srcset), from the uploaded file,
+//     not from the compressed one, so it is compressed once.
 
 import { readdir, stat, mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const MAX_SIDE = 1600; // px, long side: anything larger is downscaled
+const MAX_SIDE = 2000; // px, long side: anything larger is downscaled
 const MIN_SIDE = 1200; // px, long side: anything smaller is rejected (looks blurry on screen)
 // Where small images are allowed (logo, icons), plus temporary exceptions
 const SMALL_OK = [
@@ -37,7 +38,8 @@ const SMALL_OK = [
 ];
 // Folders left exactly as they are (the logo PNG for schema.org and icons)
 const KEEP_AS_IS = [/^\/images\/brand\//];
-const QUALITY = 78; // WebP quality (0–100)
+const QUALITY = 86; // WebP quality (0–100); 78 lost hair and fabric detail (owner 2026-12-28)
+const WEBP = { quality: QUALITY, effort: 5, smartSubsample: true };
 // Smaller copies for phones (srcset): photo.webp -> photo.w800.webp
 const VARIANT_WIDTHS = [800];
 const VARIANT_RE = /\.w\d+\.webp$/i;
@@ -115,10 +117,24 @@ async function encode(src, out) {
   const info = await sharp(src)
     .rotate() // apply the EXIF orientation; the metadata itself is not kept
     .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: QUALITY, effort: 5 })
+    .webp(WEBP)
     .toFile(tmp);
+  await makeVariants(src, out, info.width);
   await rename(tmp, out);
   return info;
+}
+
+const variantPath = (file, w) => file.replace(/\.webp$/i, `.w${w}.webp`);
+
+/** Smaller copies for srcset, straight from `src` (the upload), never from the compressed photo. */
+async function makeVariants(src, out, fullWidth) {
+  for (const w of VARIANT_WIDTHS) {
+    if (fullWidth <= w) {
+      await rm(variantPath(out, w), { force: true });
+      continue;
+    }
+    await sharp(src).rotate().resize({ width: w }).webp(WEBP).toFile(variantPath(out, w));
+  }
 }
 
 /** An error if the photo is too small; otherwise null. */
@@ -198,7 +214,11 @@ async function main() {
       errors.push(`${file}: couldn't convert the name to Latin characters — rename the file`);
       continue;
     }
-    const out = path.join(OUT_DIR, outRel);
+    let out = path.join(OUT_DIR, outRel);
+    // Another photo already has this name (the same file name uploaded twice): photo-2.webp, photo-3.webp…
+    for (let n = 2; out !== file && (claimed.has(toUrl(out)) || (await exists(out))); n++) {
+      out = path.join(OUT_DIR, outRel.replace(/\.webp$/, `-${n}.webp`));
+    }
     const newUrl = toUrl(out);
 
     // Already a finished WebP with the correct name
@@ -225,6 +245,7 @@ async function main() {
       const meta = await sharp(file).metadata().catch(() => null);
       if (meta && Math.max(meta.width, meta.height) <= MAX_SIDE && !meta.exif) {
         claim(url, file);
+        await makeVariants(file, file, meta.width);
         manifest[url] = { width: meta.width, height: meta.height };
         console.log(`✓ ${file}: already done, ${meta.width}×${meta.height}`);
         continue;
@@ -276,17 +297,18 @@ async function main() {
   for (const key of Object.keys(manifest)) {
     if (!(await exists(path.join(PUBLIC_DIR, key)))) delete manifest[key];
   }
-  // Smaller copies for srcset: create missing/outdated ones, delete orphans
+  // Smaller copies for srcset: create missing ones, delete orphans.
+  // Dates are not compared: a git checkout on GitHub sets them at random, which re-compressed good copies
   for (const [url, dims] of Object.entries(manifest)) {
     const main = path.join(PUBLIC_DIR, url);
     for (const w of VARIANT_WIDTHS) {
-      const variant = main.replace(/\.webp$/i, `.w${w}.webp`);
+      const variant = variantPath(main, w);
       if (dims.width <= w) {
         if (await exists(variant)) await rm(variant);
         continue;
       }
-      if ((await mtime(variant)) >= (await mtime(main))) continue;
-      await sharp(main).resize({ width: w }).webp({ quality: QUALITY, effort: 5 }).toFile(variant);
+      if (await exists(variant)) continue;
+      await sharp(main).resize({ width: w }).webp(WEBP).toFile(variant);
     }
   }
   for await (const file of walk(OUT_DIR, new Set(['.webp']))) {

@@ -64,7 +64,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 - Spot quality gate: a spot is `noindex` until it has a short answer, ≥ 6 photos, ≥ 300 words and no demo text.
 
 ### Photos
-- `npm run images`: `images-src/` → `public/images/` as WebP, 1600 px long side + 800 px copy, quality 78, Latin names, no EXIF/GPS.
+- `npm run images`: `images-src/` → `public/images/` as WebP, 2000 px long side + 800 px copy (both made from the upload), quality 86, Latin names, no EXIF/GPS.
 - The GitHub Action does the same automatically for photos pushed to `draft`.
 - Owner guide: [how-to-upload-photos.md](how-to-upload-photos.md). File names and alt texts (manager): [how-to-name-photos.md](how-to-name-photos.md).
 
@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Better photo quality (owner): long side 1600 → 2000 px, WebP quality 78 → 86, and the 800 px copy is made from the upload instead of the compressed photo. 141 photos rebuilt from the uploads kept in git history, 800 px copies remade for all. Bigger uploads give more detail: 2400 px or more.
 - 2026-12-28 — The top of a story looks like the top of a spot page (owner): one component `src/components/CoverHero.astro` (photo + text card + facts + button). Story facts come from the `meta` line (split by " · " into When / Visiting from / Package), the place (links to its guide) and the photo count.
 - 2026-12-28 — Map of all spots is a test page on the draft only, `/map-test/` (owner: not in the coming launch, we will think where to put it). Code in `src/lab/`, the route is added in `integrations/indexing.mjs` only when hidden sections are shown, so the live build has no map code. MapLibre + OpenFreeMap: free, commercial use allowed, no key, no cookies, but no uptime guarantee; if tiles fail, the text list stays. Pins come from `coords` in `src/content/spots/*.md` (spots with `page: true`).
 - 2026-12-28 — Header is identical on every page (owner): the button always says "Plan my proposal" with a fixed width, so the menu does not shift. On spot pages it scrolls to the form on the page; Thank you keeps "Real stories".
@@ -234,7 +235,7 @@ Newest first. One line: date — decision — why.
 - 2026-11-29 — Cloudflare Email Service instead of Resend — one fewer outside service, free for verified addresses.
 - 2026-11-28 — Decap admin and OAuth Worker removed — new structure spec: no admin before launch, content via Claude.
 - 2026-11-28 — Structure spec (`site-structure-spec.md`) replaces the old page list; URLs with trailing `/`.
-- 2026-11-28 — Photos: 1600 px long side — owner's decision.
+- 2026-11-28 — Photos: 1600 px long side — owner's decision. (2000 px since 2026-12-28.)
 - 2026-11-28 — Repo made public, `main` protected — owner's decision.
 - 2026-11-28 — Cloudflare Workers (static assets) instead of Pages — Cloudflare's recommendation for new projects, free for static.
 - 2026-11-28 — English only; AI crawlers (search and training) allowed; map and analytics postponed — owner's answers.

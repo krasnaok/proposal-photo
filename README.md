@@ -6,7 +6,7 @@ Specs: [TZ-site.md](TZ-site.md) (process), [docs/site-structure-spec.md](docs/si
 ## Content
 Everything is files in `src/content/` (validated on build, see `src/content.config.ts`):
 `locations/{area}/index.md`, `locations/{area}/{spot}.md`, `stories/*.md`, `blog/*.md`, `settings.json`.
-Photos: `npm run images` (WebP, 1600 px + 800 px copy). Internal links: `node scripts/check-links.mjs` after a build.
+Photos: `npm run images` (WebP, 2000 px + 800 px copy). Internal links: `node scripts/check-links.mjs` after a build.
 
 ## Inquiry form
 `worker/index.js` handles `POST /api/inquiry`: saves to D1 (`migrations/`), emails via Cloudflare Email Service, copies to Telegram (optional, [guide](docs/how-to-telegram-inquiries.md)), redirects to `/thank-you/`.

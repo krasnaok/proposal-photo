@@ -6,14 +6,14 @@
 |---|---|
 | Format | JPG, PNG, HEIC |
 | Minimum | **1200 px** on the long side. Anything smaller won't be accepted |
-| Best | 2000 px or more (Lightroom export: "long edge 2500 px, quality 90"); on the site the photo will be 1600 px |
+| Best | 2000 px or more (Lightroom export: "long edge 2500 px, quality 90"); on the site the photo will be 2000 px |
 | Maximum | up to 20 MB per file |
 | File name | place + what happens, e.g. `bow-bridge-proposal-one-knee-1.jpg`; rules: [how-to-name-photos.md](how-to-name-photos.md) |
 
 ## What happens after you upload
 1. You send the photos to Claude (or drop them into `images-src/`) — they are added to the draft.
 2. Within about a minute, the site automatically:
-   - resizes the photo to **1600 px** on the long side (if it's larger);
+   - resizes the photo to **2000 px** on the long side (if it's larger);
    - converts it to **WebP** — the file becomes many times smaller than the original;
    - cleans up the file name (small Latin letters and hyphens; it does not make the name descriptive) and strips hidden data (GPS, camera model).
 3. About a minute later, the updated draft is visible on the site.

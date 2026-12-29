@@ -10,7 +10,7 @@ export const isPortrait = (src: string) => {
   return d ? d.height > d.width : false;
 };
 
-/** srcset: 800 px copy + the full image (max 1600 px). */
+/** srcset: 800 px copy + the full image (max 2000 px). */
 export function srcset(src: string): string | undefined {
   const d = manifest[src];
   if (!d) return undefined;

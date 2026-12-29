@@ -3,7 +3,7 @@ name: San Remo
 page: true
 area: central-park
 cover:
-  src: /images/locations/романтическое-предложение-у-озера.webp
+  src: /images/locations/romanticheskoe-predlozhenie-u-ozera-2.webp
   alt: Couple standing by The Lake overlooking The San Remo after a proposal
 photos:
   - src: /images/locations/1-2.webp

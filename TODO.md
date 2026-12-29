@@ -81,7 +81,7 @@ One numbering for the whole project. The structure spec ([docs/site-structure-sp
 - [x] Astro 7 project, GitHub repo `krasnaok/proposal-photo` (public, `main` protected), branches `main` / `draft`
 - [x] Cloudflare Workers: production from `main`, draft from `draft`; `noindex` on the draft and previews (verified)
 - [x] Owner guides: [how to publish](docs/how-to-publish.md), [how to upload photos](docs/how-to-upload-photos.md)
-- [x] Image pipeline: `npm run images` + GitHub Action (WebP, 1600 px + 800 px copy, no EXIF/GPS)
+- [x] Image pipeline: `npm run images` + GitHub Action (WebP, 2000 px + 800 px copy, no EXIF/GPS)
 - [x] Skeleton per the structure spec: temporary theme, shared components, unique pages, collections `locations` / `stories` / `blog`, all templates with demo entries
 - [x] SEO base: titles/descriptions with length checks, canonical, OG, breadcrumbs, sitemap + image sitemap, schema, spot quality gate, `robots.txt`, AI crawlers allowed
 - [x] Form #book → Worker `/api/inquiry` → D1 copy + email (tested locally)
