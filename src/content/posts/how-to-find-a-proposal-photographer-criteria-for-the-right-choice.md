@@ -69,7 +69,7 @@ blocks:
       A photographer who does this often will answer most of them without thinking. If the reply is only a price, ask again.
   - type: photos
     items:
-      - src: /images/blog/ook_9800_websize.webp
+      - src: /images/blog/ook-9800-websize.webp
         alt: Smiling engaged woman showing off her ring beside her fiancé on a waterfront with city skyline behind
   - type: text
     h2: How much does a proposal photographer cost in New York?
@@ -122,9 +122,9 @@ blocks:
       One of these can be a misunderstanding. Two or three mean you should keep looking.
   - type: photos
     items:
-      - src: /images/blog/ook_6126_websize.webp
+      - src: /images/blog/ook-6126-websize.webp
         alt: Smiling engaged woman showing her ring while her fiancé hugs her from behind in a green park
-      - src: /images/blog/ook_8709_websize.webp
+      - src: /images/blog/ook-8709-websize.webp
         alt: Man proposing on one knee to a crouching woman on a sandy beach with a striped lighthouse behind
   - type: text
     h2: How do you keep it a surprise while you plan?
