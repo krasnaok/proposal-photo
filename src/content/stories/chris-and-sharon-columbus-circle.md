@@ -4,8 +4,9 @@ title: A proposal at Center Bar, Columbus Circle
 teaser: They had tickets to their first opera together. Chris had also arranged flowers, a photographer, and a surprise beforehand.
 meta: Winter · [[Package]]
 cover:
-  src: /images/stories/center-bar-columbus-circle-proposal-1.webp
+  src: /images/stories/dsc01712.webp
   alt: Chris proposing to Sharon at Center Bar in Columbus Circle
+  position: 50% 100%
 date: 2026-01-01
 spot_label: Center Bar, Columbus Circle, Manhattan
 photographer: eugene
