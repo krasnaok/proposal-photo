@@ -37,6 +37,8 @@ export const spotSchema = z.object({
   details: z.array(z.object({ title: z.string(), text: z.string() })).default([]),
   /** "A proposal we remember": a short true story from this place, told by the owner. */
   memory: z.string().optional(),
+  /** Photo of that same couple, shown next to the story. */
+  memory_photo: image.optional(),
   /** "Keeping it a surprise". */
   surprise: z
     .object({ intro: z.string(), ideas: z.array(z.object({ title: z.string(), text: z.string() })).default([]) })

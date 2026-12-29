@@ -159,7 +159,13 @@ const placeSchema = clean({
 
       {d.memory && (
         <section class="honest-sec">
-          <div class="honest"><p class="honest-k">{t.memory_label}</p><p set:html={rich(d.memory)} /></div>
+          <div class:list={['honest', { 'with-photo': d.memory_photo }]}>
+            {d.memory_photo && (
+              <div class="mem-img" style={`--r: ${ratio(d.memory_photo.src)}`}><Photo img={d.memory_photo} sizes="(min-width: 768px) 280px, 100vw" /></div>
+            )}
+            <p class="honest-k">{t.memory_label}</p>
+            <p set:html={rich(d.memory)} />
+          </div>
         </section>
       )}
 
@@ -373,6 +379,14 @@ const placeSchema = clean({
   .honest { border-left: 4px solid var(--brass); background: color-mix(in srgb, var(--brass) 9%, var(--white)); border-radius: 0 var(--r-tile) var(--r-tile) 0; padding: 24px 32px; display: grid; grid-template-columns: 200px minmax(0, 680px); gap: 8px 32px; align-items: baseline; }
   .honest-k { font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--brass) 55%, var(--ink)); }
 
+  /* Story with its photo: photo on the left at its own ratio, label and text on the right */
+  .honest.with-photo { grid-template-columns: 280px minmax(0, 680px); grid-template-rows: 1fr auto auto 1fr; gap: 0 40px; }
+  .with-photo .mem-img { grid-row: 1 / -1; }
+  .with-photo .honest-k { grid-row: 2; grid-column: 2; margin-bottom: 8px; }
+  .with-photo .honest-k + p { grid-row: 3; grid-column: 2; }
+  .mem-img { position: relative; aspect-ratio: var(--r); border-radius: var(--r-photo); overflow: hidden; background: var(--mist); }
+  .mem-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
   .gal-sec { padding-top: 64px; }
   .link-btn { padding: 0; border: 0; background: none; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
   .gal { margin-top: 24px; display: flex; gap: 16px; align-items: flex-start; }
@@ -426,6 +440,8 @@ const placeSchema = clean({
     .onpage { display: none; }
     .s4 { grid-template-columns: minmax(0, 1fr); }
     .honest { grid-template-columns: minmax(0, 1fr); padding: 20px; }
+    .honest.with-photo { display: block; }
+    .with-photo .honest-k { margin-top: 16px; }
     .gal { flex-wrap: wrap; gap: 10px; }
     /* Spots on site: swipe sideways on phones */
     .pts { grid-auto-columns: 75%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }

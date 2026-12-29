@@ -85,6 +85,9 @@ details:
   - title: How it goes
     text: 'We usually see each other first, so you know I’m in place. You choose the spot, and I photograph the proposal as it happens. Then we take posed photos in the right place, from the right angle: hair fixed, no bags, no jackets, no nerves. You get both the real moment and a picture for your cards.'
 memory: There was a storm warning, but the couple was leaving the city that evening, so he kept the time. He proposed in the pouring rain. Nothing stopped him. It was beautiful, wet and one of a kind, with nobody else around. Good thing we had a few umbrellas.
+memory_photo:
+  src: /images/locations/4-4.webp
+  alt: Man proposing in the rain by Brooklyn Bridge under a clear umbrella
 listed: true
 maps_query: Pebble Beach Brooklyn Bridge Park
 nearby:
