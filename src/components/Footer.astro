@@ -44,7 +44,7 @@ const menuRows = Math.ceil(menu.links.length / 2);
   .wrap { max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; padding: 72px var(--gutter) 32px; container-type: inline-size; }
   .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
   .tagline { margin: 0; max-width: 240px; font-family: var(--serif); font-size: 32px; line-height: 1.2; color: var(--ink); }
-  .cols { display: grid; grid-template-columns: repeat(3, auto); gap: 40px 104px; }
+  .cols { display: grid; grid-template-columns: repeat(3, auto); gap: 40px clamp(32px, calc((100vw - 840px) / 2), 104px); }
   .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .col-title { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
   .menu { display: grid; grid-template-columns: auto auto; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; gap: 10px 32px; justify-items: start; }
@@ -57,10 +57,10 @@ const menuRows = Math.ceil(menu.links.length / 2);
   .legal-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .legal a { padding: 4px 0; color: inherit; text-underline-offset: 3px; }
   .legal a:hover { color: var(--pine); }
-  @media (max-width: 1099px) {
+  @media (max-width: 899px) {
     .top { display: block; }
     .tagline { max-width: none; margin-bottom: 48px; }
-    .cols { justify-content: space-between; }
+    .cols { justify-content: start; column-gap: 72px; }
   }
   @media (max-width: 767px) {
     .tagline { margin-bottom: 40px; font-size: 24px; }
