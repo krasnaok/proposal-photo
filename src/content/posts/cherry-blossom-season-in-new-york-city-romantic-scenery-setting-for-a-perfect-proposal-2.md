@@ -29,7 +29,7 @@ blocks:
 
       **Here are our top four picks for a marriage proposal amidst the beauty of cherry blossoms:**
   - type: text
-    h2: BROOKLYN BOTANIC GARDEN
+    h2: Brooklyn Botanic Garden
     id: brooklyn-botanic-garden
     md: |-
       This is one of my “Top 3 places to go” when it’s Cherry blossom season. There are 200 cherry trees of different varieties. They typically bloom in April. Brooklyn Botanic Garden, located near Prospect Park in Brooklyn, has a tree [**map**](https://www.bbg.org/collections/cherries)  on their website where you can track when it’s time for cherry trees to bloom and where each type of Sakura grows.
@@ -42,7 +42,7 @@ blocks:
       - src: /images/blog/ook21242.webp
         alt: Smiling couple close together under pink cherry blossoms
   - type: text
-    h2: CENTRAL PARK
+    h2: Central Park
     id: central-park
     md: One of the most beautiful places to propose among cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Have a picnic, rent a boat or just walk around, then get down on one knee and propose to your partner. Don’t forget to book a professional photographer to capture this significant moment.
   - type: photos
@@ -68,7 +68,7 @@ blocks:
       - **The Reservoir** (from 85th Street to 96th Street)
       - **Conservatory Garden** (East Side from 104th to 106th Street)
   - type: text
-    h2: NEW YORK BOTANICAL GARDEN
+    h2: New York Botanical Garden
     id: new-york-botanical-garden
     md: |-
       In the Bronx, the New York Botanical Garden boasts over 200 cherry trees, featuring a picturesque line of pink weeping cherry trees near the Enid A. Haupt Conservatory.
@@ -81,7 +81,7 @@ blocks:
       - src: /images/blog/dsc00554-websize.webp
         alt: Man proposing on one knee on grass under blooming cherry blossoms
   - type: text
-    h2: GREEN-WOOD CEMETERY (Spooky or Romantic?)
+    h2: Green-Wood Cemetery (Spooky Or Romantic?)
     id: green-wood-cemetery-spooky-or-romantic
     md: |-
       The historic Green-Wood Cemetery… It may sound creepy, but it’s not! It is home to over 170 cherry blossom trees, which look particularly luxurious against the somber backdrop of gray mausoleums.
