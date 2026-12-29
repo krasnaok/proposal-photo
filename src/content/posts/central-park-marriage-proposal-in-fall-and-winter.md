@@ -6,6 +6,7 @@ short_answer: Fall and winter both work for a marriage proposal in Central Park 
 cover:
   src: /images/blog/ook-6681.webp
   alt: Man proposing on one knee in the rain overlooking Bow Bridge in Central Park
+  position: 50% 75%
 author: eugene
 published_at: 2025-11-03
 updated_at: 2026-12-03
