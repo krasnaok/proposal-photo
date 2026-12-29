@@ -4,7 +4,7 @@ title: A Surprise Proposal at Asbury Park Beach
 teaser: They met outside a college party on a freezing night. Nine years of dating later, Ryan proposed on the beach.
 meta: November · [Best Seller, 1 hour](/pricing/)
 cover:
-  src: /images/stories/ok3_1106-2.webp
+  src: /images/stories/ok3-1106-2.webp
   alt: Ryan proposing to Maddy on the beach in Asbury Park
 date: 2026-11-01
 spot: asbury-park
