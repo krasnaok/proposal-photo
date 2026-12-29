@@ -2,7 +2,7 @@
 title: How to Plan The Perfect Secret Proposal Photoshoot
 excerpt: 'How to plan a secret proposal photoshoot step by step: the photographer, the location, the best light, your words and the details that keep it a surprise.'
 cover:
-  src: /images/blog/ook_8204_websize.webp
+  src: /images/blog/ook-8204-websize.webp
   alt: Man proposing on one knee at sunset on a rooftop while placing ring on woman's finger
 author: eugene
 published_at: 2024-05-29
@@ -16,7 +16,7 @@ blocks:
     md: Asking for a parent’s blessing, regardless of their involvement in your partner’s life, is a sincere and respectful gesture. This step can show your sincerity and the seriousness of your intentions. Be prepared for any positive or negative response; see it as an opportunity to build and strengthen family bonds.
   - type: photos
     items:
-      - src: /images/blog/ook_2216_websize.webp
+      - src: /images/blog/ook-2216-websize.webp
         alt: Smiling couple looking out at evening city lights from behind the Empire State Building fence
   - type: text
     h2: Selecting the Ideal Photographer
@@ -28,9 +28,9 @@ blocks:
     md: The location is crucial when planning the perfect proposal. Choose a place that has special meaning for both of you. Consider the crowd and weather, and make sure it’s a place you enjoy visiting. You can also consult with our team for help in selecting the perfect spot.
   - type: photos
     items:
-      - src: /images/blog/ook_2596_websize.webp
+      - src: /images/blog/ook-2596-websize.webp
         alt: Man proposing on one knee at Bethesda Terrace to smiling woman in plaid coat
-      - src: /images/blog/ook_3004_websize.webp
+      - src: /images/blog/ook-3004-websize.webp
         alt: Engaged couple embracing beside the historic carved stone arches of Bethesda Terrace
   - type: text
     md: |-
@@ -43,7 +43,7 @@ blocks:
     md: Plan your proposal around the golden hour; the light is gentle and warm shortly after sunrise or right before sunset, giving the scene a cinematic quality. If you’re unsure about the best time for your proposal, don’t hesitate to contact our team. We’ll gladly help you in selecting the optimal time based on our expertise.
   - type: photos
     items:
-      - src: /images/blog/075326_ook_4968_websize.webp
+      - src: /images/blog/075326-ook-4968-websize.webp
         alt: Smiling woman looking at her hand as man holds an open ring box near a campus gate
   - type: text
     md: |-
@@ -61,9 +61,9 @@ blocks:
     md: Surprising your partner is critical to a memorable proposal. Keep your plans under wraps to avoid giving anything away—team up with your photographer to plan everything, especially when you pop the question. We agree on the plan before the day, and if you like, your photographer texts you once they’re in place. Remember, we’ve got you covered, no need to stress, just relax and enjoy your unique moment. This way, we can capture every moment without ruining the surprise.
   - type: photos
     items:
-      - src: /images/blog/ook_9190.webp
+      - src: /images/blog/ook-9190.webp
         alt: Smiling engaged couple walking hand in hand along the Brooklyn Bridge waterfront boardwalk
-      - src: /images/blog/ook_9166.webp
+      - src: /images/blog/ook-9166.webp
         alt: Man proposing on one knee on a wooden boardwalk near Brooklyn Bridge with skyline behind
   - type: text
     h2: Take a Photo Session
