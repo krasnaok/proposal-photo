@@ -72,7 +72,7 @@ collections:
       - name: cover
         label: Main photo
         widget: object
-        hint: 'Best: a horizontal photo. No horizontal one? Upload a vertical photo and set Crop below (usually Top or Upper part), so it looks right in the stories list. The story page fits its frame to the photo: vertical 3:4, horizontal 4:3.'
+        hint: 'Best: a horizontal photo. No horizontal one? Upload a vertical photo and set Crop below (usually Top or Upper part), so it looks right in the stories list. The story page fits its frame to the photo: a vertical photo is cut to a square, a horizontal one to 4:3.'
         fields: &image
           - { name: src, label: Photo, widget: image }
           - { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }

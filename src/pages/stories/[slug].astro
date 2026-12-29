@@ -12,22 +12,18 @@ import { rich, fill } from '../../lib/data';
 import { isPortrait, dims } from '../../lib/images';
 import { storyUrl, type Story } from '../../lib/content';
 import { articleSchema, imageObjects } from '../../lib/schema';
-import { storyPreviews } from '../../lib/cover-previews'; // TEMPORARY
 import { loadStories, page, md, plain, galleryRows, type Filter } from './_lib';
 import type { StoryBlock } from '../../content/schemas/stories';
 
 export async function getStaticPaths() {
   const { stories } = await loadStories();
-  return [
-    ...stories.map((s) => ({ params: { slug: s.id }, props: { id: s.id, cover: undefined } })),
-    ...storyPreviews.map((p) => ({ params: { slug: p.slug }, props: { id: p.id, cover: p.cover } })), // TEMPORARY
-  ];
+  return stories.map((s) => ({ params: { slug: s.id }, props: { id: s.id } }));
 }
 
 /** Live site before /locations/ opens: no links to spot guides. */
 const { stories, placeOf, spotOf, spotHref } = await loadStories();
 const story = stories.find((s) => s.id === Astro.props.id) as Story;
-const d = Astro.props.cover ? { ...story.data, cover: Astro.props.cover } : story.data; // TEMPORARY cover override
+const d = story.data;
 const t = page.story;
 const place = placeOf(story) ?? '';
 const spot = spotOf(story);
@@ -64,7 +60,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: t.crumb, href: '/stories/' 
 const photoLd = imageObjects([d.cover, ...sections.flatMap((s) => s.blocks.flatMap((b) => (b.type === 'photos' ? b.items : []))), ...rows.flat()]);
 const schema = articleSchema({ headline: plain(title), description: seoDesc, path: storyUrl(story), image: d.cover.src, datePublished: d.date });
 const portrait = (p: { src: string }) => isPortrait(p.src);
-/** Hero follows the cover: a vertical cover sits narrow on the left, a horizontal one wide. Two frames only, 3:4 and 4:3 (owner 2026-12-28), same as the location pages. */
+/** Hero follows the cover: a vertical cover sits in a square, a horizontal one in a wide 4:3. Two frames only (owner 2026-12-28), same as the location pages. */
 const wideHero = !isPortrait(d.cover.src);
 /** Width/height: flex-grow by aspect ratio keeps every frame in a row the same height, uncropped. */
 const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.width / x.height).toFixed(4) : '1'; };
@@ -75,7 +71,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
     {d.note && <div class="container note"><p set:html={rich(d.note)} /></div>}
 
     <div class:list={['hero', { wide: wideHero }]}>
-      <div class="hero-img"><Photo img={d.cover} eager sizes={wideHero ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 42vw, 100vw'} /></div>
+      <div class="hero-img"><Photo img={d.cover} eager sizes={wideHero ? '(min-width: 1024px) 58vw, 100vw' : '(min-width: 1024px) 50vw, 100vw'} /></div>
       <div class="hero-text">
         <Breadcrumbs crumbs={crumbs} />
         <div>
@@ -203,14 +199,14 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
   .note { padding-top: 16px; font-size: 14px; }
 
   /* Hero */
-  .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; background: var(--mist); border-bottom: 1px solid var(--line); }
+  .hero { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; background: var(--mist); border-bottom: 1px solid var(--line); }
   @media (min-width: 1024px) {
     .hero.wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
     .hero.wide .hero-text { padding-top: 24px; padding-bottom: 32px; gap: 24px; }
     .hero.wide .title { margin-top: 20px; }
   }
-  /* The frame follows the photo: vertical 3:4, horizontal 4:3 (owner 2026-12-28). */
-  .hero-img :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  /* The frame follows the photo: vertical = square, horizontal = 4:3 (owner 2026-12-28). */
+  .hero-img :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   .hero.wide .hero-img :global(img) { aspect-ratio: 4 / 3; }
   .hero-text { align-self: stretch; }
   .hero-text { padding: 32px max(24px, calc((100vw - var(--container)) / 2)) 64px 72px; display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-width: 0; }
