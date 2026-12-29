@@ -1,5 +1,5 @@
 ---
-// Footer: tagline on its own line, then the menu, contacts and socials in one row (no address, owner 2026-12-28),
+// Footer: tagline on the left, the menu, contacts and socials together on the right (no address, owner 2026-12-28),
 // the huge wordmark, and one line with © and the legal links.
 import Icon from './Icon.astro';
 import { nav, settings } from '../lib/data';
@@ -11,6 +11,7 @@ const menuRows = Math.ceil(menu.links.length / 2);
 
 <footer class="site-footer">
   <div class="wrap">
+    <div class="top">
     <p class="tagline">{settings.tagline.split(', ').map((p, i, a) => <span>{p}{i < a.length - 1 && ', '}</span>)}</p>
     <div class="cols">
       <div class="col">
@@ -29,6 +30,7 @@ const menuRows = Math.ceil(menu.links.length / 2);
         {settings.socials.map((s) => <a class="ic" href={s.url || '#'} rel="me noopener"><Icon name={s.icon} /><span>{s.name}</span></a>)}
       </div>
     </div>
+    </div>
     <p class="wordmark" aria-hidden="true">{settings.brand}</p>
     <div class="legal">
       <span>© {year} {settings.copyright_name}</span>
@@ -40,11 +42,12 @@ const menuRows = Math.ceil(menu.links.length / 2);
 <style>
   .site-footer { background: var(--white); font-size: var(--small); color: var(--mut); }
   .wrap { max-width: calc(var(--container) + 2 * var(--gutter)); margin: 0 auto; padding: 72px var(--gutter) 32px; container-type: inline-size; }
-  .tagline { margin: 0 0 48px; font-family: var(--serif); font-size: 32px; line-height: 1.2; color: var(--ink); }
-  .cols { display: grid; grid-template-columns: 2fr 1.35fr auto; gap: 40px 32px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 48px; }
+  .tagline { margin: 0; max-width: 240px; font-family: var(--serif); font-size: 32px; line-height: 1.2; color: var(--ink); }
+  .cols { display: grid; grid-template-columns: repeat(3, auto); gap: 40px 104px; }
   .col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
   .col-title { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
-  .menu { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; gap: 10px 32px; justify-items: start; }
+  .menu { display: grid; grid-template-columns: auto auto; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; gap: 10px 32px; justify-items: start; }
   .col a { color: var(--mut); text-decoration: none; }
   .col a:hover { color: var(--pine); }
   .ic { display: flex; align-items: center; gap: 10px; }
@@ -55,13 +58,15 @@ const menuRows = Math.ceil(menu.links.length / 2);
   .legal a { padding: 4px 0; color: inherit; text-underline-offset: 3px; }
   .legal a:hover { color: var(--pine); }
   @media (max-width: 1099px) {
-    .cols { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-    .menu { column-gap: 24px; }
+    .top { display: block; }
+    .tagline { max-width: none; margin-bottom: 48px; }
+    .cols { justify-content: space-between; }
   }
   @media (max-width: 767px) {
     .tagline { margin-bottom: 40px; font-size: 24px; }
     .tagline span { display: block; }
     .cols { grid-template-columns: 1fr; }
+    .menu { grid-template-columns: 1fr 1fr; }
     .col { gap: 0; }
     .col-title { margin-bottom: 4px; }
     .menu { row-gap: 0; }
