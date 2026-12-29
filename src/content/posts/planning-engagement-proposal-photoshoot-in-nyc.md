@@ -1,44 +1,40 @@
 ---
-title: "How to Plan a Proposal in NYC: Step by Step"
-author: eugene
+title: 'How to Plan a Proposal in NYC: Step by Step'
+excerpt: 'A simple plan for your proposal in NYC: when to start, how to choose the ring, date and location, what to wear, and how to practice what you will say.'
 cover:
   src: /images/blog/planning-engagement-proposal-photoshoot-in-nyc.webp
-  alt: "Woman showing her ring and laughing next to her fianc\u00e9"
-excerpt: "A simple plan for your proposal in NYC: when to start, how to choose the ring, date and location, what to wear, and how to practice what you will say."
-related: ["how-to-plan-the-perfect-secret-proposal-photoshoot", "how-to-find-a-proposal-photographer-criteria-for-the-right-choice", "new-york-city-of-dreams-the-most-beautiful-places-to-propose"]
+  alt: Woman showing her ring and laughing next to her fiancé
+author: eugene
 published_at: 2024-01-31
-seo:
-  title: "How to Plan a Proposal in NYC: Step by Step"
-  description: "A simple plan for your proposal in NYC: when to start, how to choose the ring, date and location, what to wear, and how to practice what you will say."
+significant_update: false
 blocks:
   - type: text
-    md: |
+    md: |-
       If you’re reading this article, it means you are ready to make a marriage proposal to your partner. You’ve been together for quite some time, and you’ve probably already noticed some hints from your partner, like showing cute wedding pictures or the ring they want? Well, maybe it is time for the big step. Read on and I’ll tell you the important steps needed to make this day a timeless memory.
 
       **Let’s discuss the first steps:**
   - type: text
+    h2: Planning
     id: planning
-    h2: "PLANNING"
-    md: |
-      Give yourself plenty of time to plan, so you can choose a ring, date, location and photographer without a rush. We usually suggest starting your preparation process one month in advance or even two weeks before the big date.
+    md: Give yourself plenty of time to plan, so you can choose a ring, date, location and photographer without a rush. We usually suggest starting your preparation process one month in advance or even two weeks before the big date.
   - type: text
+    h2: Ring (Or Not)
     id: ring-or-not
-    h2: "RING (OR NOT)"
-    md: |
+    md: |-
       A ring is an ancient way to seal the intention to marry, and the tradition is still observed today. There are ways to find out what kind of ring to propose with, such as asking your partner’s best friend or close family member, or maybe your partner has already shown you one. Last but certainly not least, find out the ring size. Check your partner’s jewelry collection and compare it with the size chart, or ask for help from one of the family members. Before you buy it, make sure you can bring it back to the store to have the size adjusted.
 
       Keep the ring hidden. Nothing ruins the surprise like a ring box peeking out of the back pocket of your pants.
   - type: text
+    h2: Date
     id: date
-    h2: "DATE"
-    md: |
+    md: |-
       Once you have an engagement ring, pick a date for your surprise proposal. There is no right or wrong time to propose! Only you know when it is the right moment for you both.
 
       According to statistics, the most popular month for marriage proposals is December – especially during Christmas. The festive atmosphere and twinkling backdrop of Christmas lights create an ideal moment to kneel down and propose. But let’s not stick with that! You can choose any day that feels perfect to you, selecting a date that will create an enduring memory of your love.
   - type: text
+    h2: Location
     id: location
-    h2: "LOCATION"
-    md: |
+    md: |-
       Choosing the right location for a marriage proposal is crucial, as it sets the stage for one of life’s most significant moments that you two will always remember. Let’s dive into it!
 
       **Meaningful Setting**: Choose a place that holds significance for your relationship, such as where you first met, had your first date, or shared a special moment together.
@@ -49,19 +45,17 @@ blocks:
 
       Ultimately, the best location is one that reflects your relationship, captures the essence of your love, and creates a lasting memory for both you and your partner.
   - type: text
+    h2: Photographer
     id: photographer
-    h2: "PHOTOGRAPHER"
-    md: |
-      For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
+    md: For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
   - type: text
+    h2: Outfit
     id: outfit
-    h2: "OUTFIT"
-    md: |
-      Nice outfits are the key to incredible photos! If you plan to hire a professional photographer you need a story for why you want your partner to dress up. You can always say that you want to take your partner on a proper date. I’m sure they won’t be wearing sweatpants. Remember, the most important thing is to feel comfortable and confident in your chosen outfit, allowing you to fully enjoy and cherish this special moment with your partner.
+    md: Nice outfits are the key to incredible photos! If you plan to hire a professional photographer you need a story for why you want your partner to dress up. You can always say that you want to take your partner on a proper date. I’m sure they won’t be wearing sweatpants. Remember, the most important thing is to feel comfortable and confident in your chosen outfit, allowing you to fully enjoy and cherish this special moment with your partner.
   - type: text
+    h2: Practice Your Speech
     id: practice-your-speech
-    h2: "PRACTICE YOUR SPEECH"
-    md: |
+    md: |-
       The moment when you get down on one knee and are about to say those important words is certainly terrifying. That is why you need to keep in mind some things that I’ll mention further…
 
       1. It will be helpful to write down some thoughts on paper.
@@ -74,4 +68,14 @@ blocks:
 
       Check out our [Instagram page](https://www.instagram.com/proposal.photo/)
   - type: cta
+seo:
+  title: 'How to Plan a Proposal in NYC: Step by Step'
+  description: 'A simple plan for your proposal in NYC: when to start, how to choose the ring, date and location, what to wear, and how to practice what you will say.'
+home: false
+home_order: 0
+draft: false
+related:
+  - how-to-plan-the-perfect-secret-proposal-photoshoot
+  - how-to-find-a-proposal-photographer-criteria-for-the-right-choice
+  - new-york-city-of-dreams-the-most-beautiful-places-to-propose
 ---
