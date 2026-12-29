@@ -2,7 +2,7 @@
 title: What to say when making a heartfelt marriage proposal?
 excerpt: 'What to say when you propose: six simple ideas for your speech, from the day you met to the big question, plus advice on nerves and showing emotion.'
 cover:
-  src: /images/blog/ook23337_websize.webp
+  src: /images/blog/ook23337-websize.webp
   alt: Smiling engaged couple embracing on a high observation deck with city skyline behind
 author: eugene
 published_at: 2024-02-06
@@ -19,9 +19,9 @@ blocks:
     md: This moment, whether magical or humorous, serves as a great topic. Share this story with your partner, describing your initial thoughts and feelings. Conclude by explaining how these evolved into the strong relationship you have today. It will make your proposal feel personal, warm, and truly yours.
   - type: photos
     items:
-      - src: /images/blog/ook_0725.webp
+      - src: /images/blog/ook-0725.webp
         alt: Man proposing on one knee by the waterfront as woman in gray coat reacts
-      - src: /images/blog/ook_0827.webp
+      - src: /images/blog/ook-0827.webp
         alt: Excited engaged couple by the waterfront as woman in white sweater shows ring
   - type: text
     h2: 2. Share the exact moment you realized it was forever.
@@ -29,7 +29,7 @@ blocks:
     md: This unique point in a relationship signifies the recognition of your partner as the one you want to spend your life with. Whether it was love at first sight, a friendship that blossomed, or a memorable date, incorporate this special moment into your proposal speech. Describe when you knew they were the one and how you’ve looked forward to proposing since then.
   - type: photos
     items:
-      - src: /images/blog/ook23313_websize.webp
+      - src: /images/blog/ook23313-websize.webp
         alt: Engaged couple kissing in tan coats and beanie on Dumbo waterfront
   - type: text
     h2: 3. Discuss what you love most about your partner.
@@ -40,9 +40,9 @@ blocks:
       This moment allows for heartfelt expressions of your feelings and appreciation for their unique qualities. Sharing these sentiments will undoubtedly make the proposal emotionally impactful and memorable. **It’s a chance to tell them exactly why they are the person you want to build a life with.**
   - type: photos
     items:
-      - src: /images/blog/ook_7883_websize.webp
+      - src: /images/blog/ook-7883-websize.webp
         alt: Man in green shirt proposing on one knee by the waterfront with dog and bridge
-      - src: /images/blog/ook_3014_websize.webp
+      - src: /images/blog/ook-3014-websize.webp
         alt: Smiling engaged couple standing by a pond and stone bridge in tan coats
   - type: text
     h2: 4. When making a proposal, don’t be afraid to show emotion.
@@ -50,7 +50,7 @@ blocks:
     md: It’s okay to be nervous or emotional. Take your time, breathe deeply, and express your love sincerely. Your partner is likely to be just as emotional, and your genuine feelings will make the proposal truly unforgettable. Expressing these emotions can powerfully convey your commitment and love.
   - type: photos
     items:
-      - src: /images/blog/ook_5698_websize.webp
+      - src: /images/blog/ook-5698-websize.webp
         alt: Man in a plaid shirt proposing on one knee by a stone wall in fall foliage
   - type: text
     h2: 5. Explain how your life has improved with your partner.
@@ -58,9 +58,9 @@ blocks:
     md: The essence of a marriage proposal is to articulate why your partner should accept. Express how they enrich your life, making it evident why you’re perfect together. This reflection helps reinforce the mutual benefits of your bond, likely securing a positive response to your proposal.
   - type: photos
     items:
-      - src: /images/blog/ook_5301_websize.webp
+      - src: /images/blog/ook-5301-websize.webp
         alt: Smiling man lifting woman in a floral dress on a candlelit rooftop with city buildings behind
-      - src: /images/blog/ook_5448_websize.webp
+      - src: /images/blog/ook-5448-websize.webp
         alt: Man proposing on one knee on a park path with city skyline behind
   - type: text
     h2: '6. Conclude your proposal with the most important question: “Will you marry me?”'
@@ -71,7 +71,7 @@ blocks:
       Please don’t forget to hire a professional photographer to capture this significant moment of your marriage proposal. Click this **[link](/pricing/)** to see our package options.
   - type: photos
     items:
-      - src: /images/blog/ook21965_websize.webp
+      - src: /images/blog/ook21965-websize.webp
         alt: Engaged couple kissing by the waterfront at sunset in a beige coat and dark jacket
   - type: cta
 seo:
