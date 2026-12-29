@@ -12,7 +12,7 @@ interface Props {
 }
 const { cover, facts = [] } = Astro.props;
 // A horizontal photo is cut at the sides, so it is drawn almost twice as wide as the frame.
-const sizes = cover && isPortrait(cover.src) ? '(min-width: 1024px) 520px, (min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 960px, (min-width: 768px) 95vw, 185vw';
+const sizes = cover && isPortrait(cover.src) ? '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 1110px, (min-width: 768px) 95vw, 185vw';
 ---
 
 <div class="hc">
@@ -27,19 +27,19 @@ const sizes = cover && isPortrait(cover.src) ? '(min-width: 1024px) 520px, (min-
 </div>
 
 <style>
-  .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; align-items: center; }
+  .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 12fr); gap: 56px; align-items: center; }
   .hc-img { align-self: start; position: relative; aspect-ratio: 4 / 5; border-radius: var(--r-tile); overflow: hidden; background: var(--mist); }
   .hc-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .hcp { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   /* Title and text sizes, the same for stories (.names, .title, .teaser) and spots (h1, .tagline) */
-  .hcp :global(.hero-name) { font-family: var(--serif); font-size: clamp(44px, 5.8vw, 76px); line-height: 1; letter-spacing: -0.01em; overflow-wrap: break-word; }
+  .hcp :global(.hero-name) { font-family: var(--serif); font-size: clamp(44px, 5.2vw, 70px); line-height: 1; letter-spacing: -0.01em; overflow-wrap: break-word; }
   .hcp :global(.hero-text) { font-size: 20px; line-height: 1.5; color: var(--mut); }
   .hfacts { margin: 12px 0 8px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; border-bottom: 1px solid var(--line); }
   .hfacts > div { padding: 14px 0; border-top: 1px solid var(--line); }
   .hfacts dt { font-size: 14px; font-weight: 600; }
   .hfacts dd { margin: 2px 0 0; font-size: 17px; line-height: 1.4; color: var(--mut); }
   .hcp > :global(.btn) { align-self: flex-start; padding-inline: 32px; }
-  @media (max-width: 1279px) { .hc { gap: 48px; } }
+  @media (max-width: 1279px) { .hc { gap: 40px; } }
   @media (min-width: 768px) and (max-width: 1023px) {
     .hc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
     .hcp { gap: 14px; }
