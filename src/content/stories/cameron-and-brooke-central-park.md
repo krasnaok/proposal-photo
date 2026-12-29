@@ -4,7 +4,7 @@ title: A surprise proposal in Central Park
 teaser: Brooke thought an engagement was at least a year away. Cameron had already picked up the ring.
 meta: Visiting from Texas · [[Season]] · [[Package]]
 cover:
-  src: /images/stories/san-remo-proposal-one-knee-lake-1.webp
+  src: /images/stories/dsc09885.webp
   alt: Cameron and Brooke in Central Park with the San Remo towers behind them
 date: 2026-01-01
 spot: san-remo
