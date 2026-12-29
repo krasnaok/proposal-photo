@@ -19,7 +19,7 @@ blocks:
     md: Give yourself plenty of time to plan, so you can choose a ring, date, location and photographer without a rush. We usually suggest starting your preparation process one month in advance or even two weeks before the big date.
   - type: photos
     items:
-      - src: /images/blog/ook_6537_websize-1.webp
+      - src: /images/blog/ook-6537-websize-1.webp
         alt: Man proposing on one knee on a boat deck at sunset
   - type: text
     h2: Ring (Or Not)
@@ -30,9 +30,9 @@ blocks:
       Keep the ring hidden. Nothing ruins the surprise like a ring box peeking out of the back pocket of your pants.
   - type: photos
     items:
-      - src: /images/blog/ook_7777_websize.webp
+      - src: /images/blog/ook-7777-websize.webp
         alt: Smiling engaged couple embracing in front of bright pink flowering bushes in a garden
-      - src: /images/blog/ook_7998_websize.webp
+      - src: /images/blog/ook-7998-websize.webp
         alt: Engaged couple sitting on a wooden bench surrounded by green trees and blooming pink flowers
   - type: text
     h2: Date
@@ -43,9 +43,9 @@ blocks:
       According to statistics, the most popular month for marriage proposals is December – especially during Christmas. The festive atmosphere and twinkling backdrop of Christmas lights create an ideal moment to kneel down and propose. But let’s not stick with that! You can choose any day that feels perfect to you, selecting a date that will create an enduring memory of your love.
   - type: photos
     items:
-      - src: /images/blog/ook_9283_websize.webp
+      - src: /images/blog/ook-9283-websize.webp
         alt: Smiling engaged couple hugging on the beach while woman shows off her engagement ring
-      - src: /images/blog/ook_8651_websize.webp
+      - src: /images/blog/ook-8651-websize.webp
         alt: Man proposing on one knee on a sandy beach at sunset to a surprised woman in a green floral dress
   - type: text
     h2: Location
@@ -62,9 +62,9 @@ blocks:
       Ultimately, the best location is one that reflects your relationship, captures the essence of your love, and creates a lasting memory for both you and your partner.
   - type: photos
     items:
-      - src: /images/blog/ook_6772.webp
+      - src: /images/blog/ook-6772.webp
         alt: Engaged couple walking hand in hand across Bow Bridge in a red dress and coat
-      - src: /images/blog/ook_7561.webp
+      - src: /images/blog/ook-7561.webp
         alt: Couple kissing in a romantic dip near Bow Bridge with woman in red dress
   - type: text
     h2: Photographer
@@ -72,7 +72,7 @@ blocks:
     md: For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
   - type: photos
     items:
-      - src: /images/blog/ook_9892_websize.webp
+      - src: /images/blog/ook-9892-websize.webp
         alt: Excited woman riding piggyback and showing her engagement ring with city skyline behind
   - type: text
     h2: Outfit
