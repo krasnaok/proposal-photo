@@ -6,7 +6,7 @@
   "title": "Terms of Service",
   "lead": "The rules for booking and working with us: payment, weather, cancellations and your photos.",
   "updated_label": "Last updated:",
-  "updated": "December 27, 2026",
+  "updated": "December 28, 2026",
   "toc_title": "On this page",
   "sections": [
     { "id": "about", "title": "About these terms", "blocks": [
@@ -40,7 +40,7 @@
       { "p": "We tell you who will photograph you before the day. If that photographer can’t make it, we send another one of equal skill and experience and let you know. A change of photographer is not a reason to cancel without the fee." }
     ] },
     { "id": "permits", "title": "Locations, permits and setups", "blocks": [
-      { "p": "Some places need a permit or don’t allow decor, tripods or large groups. We tell you what we know when we plan the spot. When a permit is needed, we apply for it and you pay the permit fee, unless your contract says it’s included. If a permit is refused, we help you choose another spot or setup." },
+      { "p": "Some places need a permit or don’t allow decor, tripods or large groups. We tell you what we know when we plan the spot. When a spot asks for a permit, you decide whether to get one. If you ask us to, we apply for it, and you cover the permit fee unless your contract says it’s included. If you choose to go without a permit, you do so at your own risk: the staff may stop the session. If a permit is refused, we help you choose another spot or setup." },
       { "p": "You also cover tickets where a spot needs them, including your photographer’s, and any fines or charges caused by your group breaking a place’s rules." }
     ] },
     { "id": "flowers", "title": "Flowers and champagne", "blocks": [

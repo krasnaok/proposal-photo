@@ -36,7 +36,7 @@ blocks:
 
       **Please note, the garden charges admission. Check the current price on its website.**
 
-      **About permits:** the [Brooklyn Botanic Garden](https://www.bbg.org/visit/photo_session_permit) and the [New York Botanical Garden](https://www.nybg.org/visit/tips/) ask for a permit for engagement photos. If you want a calm proposal, get one before the day. If you decide to go without it, that’s at your own risk: the staff can stop the photo session. We can help you with the application, but the decision and the responsibility for the permit are yours.
+      **About permits:** the [Brooklyn Botanic Garden](https://www.bbg.org/visit/photo_session_permit) and the [New York Botanical Garden](https://www.nybg.org/visit/tips/) ask for a permit for engagement photos. If you want a calm proposal, get one before the day. If you decide to go without it, that’s at your own risk: the staff can stop the photo session. Tell us if you want the permit, and we’ll apply for it. The decision and the responsibility are yours.
   - type: photos
     items:
       - src: /images/blog/ook21242.webp
