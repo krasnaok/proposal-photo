@@ -17,6 +17,10 @@ blocks:
     h2: Planning
     id: planning
     md: Give yourself plenty of time to plan, so you can choose a ring, date, location and photographer without a rush. We usually suggest starting your preparation process one month in advance or even two weeks before the big date.
+  - type: photos
+    items:
+      - src: /images/blog/ook_6537_websize-1.webp
+        alt: Man proposing on one knee on a boat deck at sunset
   - type: text
     h2: Ring (Or Not)
     id: ring-or-not
@@ -24,6 +28,12 @@ blocks:
       A ring is an ancient way to seal the intention to marry, and the tradition is still observed today. There are ways to find out what kind of ring to propose with, such as asking your partner’s best friend or close family member, or maybe your partner has already shown you one. Last but certainly not least, find out the ring size. Check your partner’s jewelry collection and compare it with the size chart, or ask for help from one of the family members. Before you buy it, make sure you can bring it back to the store to have the size adjusted.
 
       Keep the ring hidden. Nothing ruins the surprise like a ring box peeking out of the back pocket of your pants.
+  - type: photos
+    items:
+      - src: /images/blog/ook_7777_websize.webp
+        alt: Smiling engaged couple embracing in front of bright pink flowering bushes in a garden
+      - src: /images/blog/ook_7998_websize.webp
+        alt: Engaged couple sitting on a wooden bench surrounded by green trees and blooming pink flowers
   - type: text
     h2: Date
     id: date
@@ -31,6 +41,12 @@ blocks:
       Once you have an engagement ring, pick a date for your surprise proposal. There is no right or wrong time to propose! Only you know when it is the right moment for you both.
 
       According to statistics, the most popular month for marriage proposals is December – especially during Christmas. The festive atmosphere and twinkling backdrop of Christmas lights create an ideal moment to kneel down and propose. But let’s not stick with that! You can choose any day that feels perfect to you, selecting a date that will create an enduring memory of your love.
+  - type: photos
+    items:
+      - src: /images/blog/ook_9283_websize.webp
+        alt: Smiling engaged couple hugging on the beach while woman shows off her engagement ring
+      - src: /images/blog/ook_8651_websize.webp
+        alt: Man proposing on one knee on a sandy beach at sunset to a surprised woman in a green floral dress
   - type: text
     h2: Location
     id: location
@@ -44,10 +60,20 @@ blocks:
       **Privacy vs. Public:** Decide if you prefer a private or public setting. Some people like the energy of busy city streets or crowded parks, while others prefer a more intimate, secluded spot.
 
       Ultimately, the best location is one that reflects your relationship, captures the essence of your love, and creates a lasting memory for both you and your partner.
+  - type: photos
+    items:
+      - src: /images/blog/ook_6772.webp
+        alt: Engaged couple walking hand in hand across Bow Bridge in a red dress and coat
+      - src: /images/blog/ook_7561.webp
+        alt: Couple kissing in a romantic dip near Bow Bridge with woman in red dress
   - type: text
     h2: Photographer
     id: photographer
     md: For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
+  - type: photos
+    items:
+      - src: /images/blog/ook_9892_websize.webp
+        alt: Excited woman riding piggyback and showing her engagement ring with city skyline behind
   - type: text
     h2: Outfit
     id: outfit
