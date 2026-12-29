@@ -20,7 +20,7 @@ points:
   - title: 'Spot 1: Brooklyn Bridge Park'
     text: A waterfront area with views of the Brooklyn Bridge, Manhattan skyline, and harbor.
     photo:
-      src: /images/locations/ok3_3996.webp
+      src: /images/locations/ok3-3996.webp
       alt: Man kneeling to propose by Brooklyn Bridge boardwalk, woman holding red bouquet
   - title: 'Spot 2: Brooklyn Bridge Walkway'
     text: The pedestrian path across the Brooklyn Bridge, with its iconic wooden walkway, stone arches, and city views.
