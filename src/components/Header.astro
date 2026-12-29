@@ -1,5 +1,5 @@
 ---
-// Sticky header (SPEC 4.1). Below 1024 px the menu and phone hide and ☰ appears.
+// Sticky header (SPEC 4.1). Below 1280 px the number turns into a phone icon, below 1024 px the menu hides and ☰ appears.
 // Any element with [data-plan] opens the form modal (see PlanModal.astro).
 // Same button text and width on every page, so the menu never shifts (owner 2026-12-28);
 // spot pages only point it at their own form (pass `cta` without a label).
@@ -29,6 +29,7 @@ const path = Astro.url.pathname;
         <a href="#plan" data-plan class="btn btn-primary btn-sm cta">{LABEL}</a>
       )}
       <a href={`tel:${settings.phone_e164}`} class="phone">{settings.phone}</a>
+      <a href={`tel:${settings.phone_e164}`} class="icon-btn phone-icon" aria-label={`Call ${settings.phone}`} title={settings.phone}><Icon name="phone" /></a>
       <a href={`mailto:${settings.email}`} class="icon-btn" aria-label={`Email ${settings.email}`} title={settings.email}><Icon name="mail" /></a>
       <button type="button" class="menu-btn" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false" data-menu-open>
         <Icon name="menu" size={20} width={2} />
@@ -51,17 +52,20 @@ const path = Astro.url.pathname;
   /* Left padding: the same 24 px to the button as to the envelope (its icon sits in a 44 px box). */
   .phone { text-decoration: none; font-size: 17px; font-weight: 600; color: var(--pine); padding: 10px 4px 10px 16px; white-space: nowrap; }
   .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--pine); }
+  /* Shown instead of the number where it does not fit; phones have it in the bottom bar. */
+  .phone-icon { display: none; }
   .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--white); color: var(--ink); cursor: pointer; }
-  /* Six menu items: tighter gaps and no phone number on small laptops, so nothing overflows. */
+  /* Six menu items: tighter gaps and a phone icon instead of the number on small laptops, so nothing overflows. */
   @media (max-width: 1279px) {
     .links { gap: 22px; }
     .phone { display: none; }
+    .phone-icon { display: inline-flex; }
   }
   @media (max-width: 1023px) {
     .links, .phone { display: none; }
     .menu-btn { display: inline-flex; }
   }
   @media (max-width: 767px) {
-    .cta { display: none; }
+    .cta, .phone-icon { display: none; }
   }
 </style>

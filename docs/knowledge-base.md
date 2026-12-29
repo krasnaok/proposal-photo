@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Header: where the phone number does not fit (768–1279 px) a phone icon stands next to the envelope (owner). Phones have the call button in the bottom bar.
 - 2026-12-28 — New top of story and spot pages (owner): every cover is cut to 4:5, horizontal ones too; the text sits on the white page without the gray card, names bigger, normal-size button (`CoverHero.astro`). Replaces the square, 4:3 and gray card versions below. The gallery link says "See the gallery", without the number.
 - 2026-12-28 — Vertical covers on story and spot pages: 4:5 in a narrower column instead of the square (owner, trying it on Justin & Anastasia). With 4 facts or fewer the facts go in one column, so the text card has no empty middle. Horizontal stays 4:3.
 - 2026-12-28 — Footer layout (owner): tagline on the left in three lines, Studio, Contact and Follow us together on the right, no divider lines. Replaces the full-width row of 2026-12-27.
