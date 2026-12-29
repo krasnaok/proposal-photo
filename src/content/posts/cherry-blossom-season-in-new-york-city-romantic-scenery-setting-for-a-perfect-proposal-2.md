@@ -47,8 +47,8 @@ blocks:
     md: One of the most beautiful places to propose among cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Have a picnic, rent a boat or just walk around, then get down on one knee and propose to your partner. Don’t forget to book a professional photographer to capture this significant moment.
   - type: photos
     items:
-      - src: /images/blog/dsc00960-websize.webp
-        alt: Smiling couple walking hand in hand under blooming cherry blossoms outdoors
+      - src: /images/blog/ook21147_websize.webp
+        alt: Smiling woman in black dress and man in tan coat embracing under cherry blossoms
       - src: /images/blog/ok3-5118-websize.webp
         alt: Couple standing close with foreheads touching under blooming white cherry blossoms
   - type: text
@@ -76,9 +76,7 @@ blocks:
       Just imagine, you and your other half having a romantic picnic surrounded by beautiful trees. How could anyone say no? Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
   - type: photos
     items:
-      - src: /images/blog/gallery/cherry-blossom-embrace.webp
-        alt: Couple in wedding clothes embracing under cherry blossoms
-      - src: /images/blog/dsc00554-websize.webp
+      - src: /images/blog/ook21305_websize.webp
         alt: Man proposing on one knee on grass under blooming cherry blossoms
   - type: text
     h2: Green-Wood Cemetery (Spooky Or Romantic?)
