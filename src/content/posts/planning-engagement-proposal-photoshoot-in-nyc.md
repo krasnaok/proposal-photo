@@ -80,9 +80,9 @@ blocks:
     md: Nice outfits are the key to incredible photos! If you plan to hire a professional photographer you need a story for why you want your partner to dress up. You can always say that you want to take your partner on a proper date. I’m sure they won’t be wearing sweatpants. Remember, the most important thing is to feel comfortable and confident in your chosen outfit, allowing you to fully enjoy and cherish this special moment with your partner.
   - type: photos
     items:
-      - src: /images/blog/150050_ook_3952_websize.webp
+      - src: /images/blog/150050-ook-3952-websize.webp
         alt: Engaged couple embracing in a sunny park with tall city buildings behind
-      - src: /images/blog/ook_3484_websize.webp
+      - src: /images/blog/ook-3484-websize.webp
         alt: Smiling engaged couple sitting on autumn leaf-covered steps while showing off the ring
   - type: text
     h2: Practice Your Speech
