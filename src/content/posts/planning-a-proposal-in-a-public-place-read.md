@@ -2,7 +2,7 @@
 title: Planning a Proposal in a Public Place? Read this!
 excerpt: Planning a public proposal takes more work, but it can be unforgettable. Here is how to choose the place and time, and stay calm.
 cover:
-  src: /images/blog/ook_7821_websize.webp
+  src: /images/blog/ook-7821-websize.webp
   alt: Smiling engaged couple embracing near the Brooklyn Bridge as woman shows her ring with skyline behind
 author: eugene
 published_at: 2024-07-18
@@ -15,9 +15,9 @@ blocks:
       I would love to share with you some tips to ensure your public proposal goes smoothly and becomes a cherished memory for both of you. Read further.
   - type: photos
     items:
-      - src: /images/blog/ook_193827.webp
+      - src: /images/blog/ook-193827.webp
         alt: Man in a black suit dipping and kissing woman in a white dress on a city sidewalk
-      - src: /images/blog/ook_194544.webp
+      - src: /images/blog/ook-194544.webp
         alt: Smiling engaged couple embracing on a city street as woman shows her ring
   - type: text
     h2: 1. Choose the Right Location
@@ -30,7 +30,7 @@ blocks:
       The Brooklyn Bridge, the top of the Empire State Building, the Top of the Rock or the Edge.
   - type: photos
     items:
-      - src: /images/blog/ook_7020_websize.webp
+      - src: /images/blog/ook-7020-websize.webp
         alt: Smiling engaged couple sitting on a park bench admiring the ring beside blooming white flowers
   - type: text
     h2: 2. Timing
@@ -38,9 +38,9 @@ blocks:
     md: Timing your proposal to avoid peak hours can make a huge difference. Early mornings or late evenings are ideal times to propose in a public place. This way, you can avoid large crowds and ensure a more intimate moment. Besides, the lighting during morning and evening hours is much softer and gentler.
   - type: photos
     items:
-      - src: /images/blog/ok3_3642.webp
+      - src: /images/blog/ok3-3642.webp
         alt: Man in a blazer proposing on one knee on a Times Square street at night
-      - src: /images/blog/ook_5024_websize.webp
+      - src: /images/blog/ook-5024-websize.webp
         alt: Man kissing smiling woman on the cheek in golden sunlight near Bethesda Terrace
   - type: text
     h2: 3. Photographer
@@ -48,7 +48,7 @@ blocks:
     md: Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have tremendous experience in proposal photography and planning services. Compare our [NYC proposal packages](/pricing/) to see what fits.
   - type: photos
     items:
-      - src: /images/blog/ook_4196_websize.webp
+      - src: /images/blog/ook-4196-websize.webp
         alt: Woman leaning down to kiss proposing man inside a stone pavilion overlooking a rainy lake
   - type: text
     h2: 4. Prepare for the Unexpected
@@ -56,9 +56,9 @@ blocks:
     md: Public places can be unpredictable, especially in New York. From weather changes to unexpected crowds, it’s essential to have a backup plan. Scout the location beforehand and identify alternative spots nearby. This ensures that even if something goes awry, you have a plan B.
   - type: photos
     items:
-      - src: /images/blog/ook_8143_websize.webp
+      - src: /images/blog/ook-8143-websize.webp
         alt: Smiling engaged man embracing woman in blue dress showing her ring in a park
-      - src: /images/blog/ook_8445_websize.webp
+      - src: /images/blog/ook-8445-websize.webp
         alt: Engaged couple sitting together on a brick wall surrounded by green park foliage
   - type: text
     h2: 5. Keep It Personal
@@ -70,7 +70,7 @@ blocks:
     md: Proposing in a public setting can be very stressful, but it’s important to stay calm. Focus on your partner and the moment rather than the people around you. Remember, in this moment it is only you and your other half and all this is about your love story.
   - type: photos
     items:
-      - src: /images/blog/ook_6641_websize.webp
+      - src: /images/blog/ook-6641-websize.webp
         alt: Man proposing on one knee beside a stone arch in Central Park as woman holds red flowers
   - type: text
     h2: 7. Celebration
@@ -89,9 +89,9 @@ blocks:
       - Plan a celebration afterward.
   - type: photos
     items:
-      - src: /images/blog/ook_9760_websize.webp
+      - src: /images/blog/ook-9760-websize.webp
         alt: Engaged couple kissing at an outdoor cafe table as woman rests her ringed hand on his chest
-      - src: /images/blog/ook_8889_websize.webp
+      - src: /images/blog/ook-8889-websize.webp
         alt: Smiling engaged couple walking hand in hand out of the Bethesda Terrace arcade in Central Park
   - type: text
     md: |-
