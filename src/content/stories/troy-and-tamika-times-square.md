@@ -6,7 +6,7 @@ meta: Winter · Visiting from Chicago
 cover:
   src: /images/stories/ok3-3642.webp
   alt: Troy proposing to Tamika in Times Square
-  position: 50% 75%
+  position: 50% 100%
 date: 2026-12-05
 spot: times-square
 spot_label: Times Square, Manhattan
