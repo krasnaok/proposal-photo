@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Home area tiles open the area pages, not the form (owner). An area without a page (Upstate) still opens the form with the area filled in; so do all tiles on the live build while `/locations/` is hidden (`src/lib/launch.mjs`). Turn on `hub` for an area and its tile switches by itself.
 - 2026-12-28 — A plain `[text](#plan)` link in an article opens the inquiry form (PlanModal listens to `a[href="#plan"]`).
 - 2026-12-28 — Articles (owner): we share ideas, we don’t promise services in them; no candles or decor on the Brooklyn Bridge (decor with a view of it, or a walk in DUMBO). Botanical gardens in the cherry blossom post: they ask for a permit; going without one is the client’s own risk and responsibility, we can help apply. Open: Terms say we apply for the permit, to be aligned.
 - 2026-12-28 — Questions and answers in an article always use the FAQ block (`faq` list + `type: faq`), never plain headings (owner). The Christmas article was the only one built differently; now it matches and has FAQ markup for search.

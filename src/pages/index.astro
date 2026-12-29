@@ -67,8 +67,8 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
       </div>
       <h3 class="label">{where.by_area}</h3>
       <div class="areas">
-        {bigArea && <AreaTile area={bigArea} big plan class="t-big" />}
-        {otherAreas.map((a) => <AreaTile area={a} plan />)}
+        {bigArea && <AreaTile area={bigArea} big class="t-big" />}
+        {otherAreas.map((a) => <AreaTile area={a} />)}
       </div>
       <h3 class="label label-ideas">{where.by_idea}</h3>
       <div class="ideas">

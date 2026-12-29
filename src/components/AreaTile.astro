@@ -1,16 +1,18 @@
 ---
 // Area tile: text on photo with the card overlay (SPEC 4.8). big = the large home tile.
-// plan = opens the quiz with the area prefilled instead of linking to the area page
-// (site v0 has no location pages, design/v0/SITE-V0.md §3).
+// Links to the area page. When there is no page to open (the area has none yet, or the
+// locations section is hidden on this build, src/lib/launch.mjs) it opens the form with the area prefilled.
 import Photo from './Photo.astro';
-import { areaHref, type Area } from '../lib/content';
+import { areaUrl, hasHub, type Area } from '../lib/content';
+import { isHiddenHref } from '../lib/launch.mjs';
 
-interface Props { area: Area; big?: boolean; class?: string; plan?: boolean }
-const { area, big = false, class: className, plan = false } = Astro.props;
+interface Props { area: Area; big?: boolean; class?: string }
+const { area, big = false, class: className } = Astro.props;
 const d = area.data;
+const plan = !hasHub(area.id) || isHiddenHref(areaUrl(area.id));
 ---
 
-<a href={plan ? '#plan' : areaHref(area.id)} data-plan={plan ? 'help' : undefined} data-plan-idea={plan ? d.name : undefined} class:list={['tile', { big }, className]}>
+<a href={plan ? '#plan' : areaUrl(area.id)} data-plan={plan ? 'help' : undefined} data-plan-idea={plan ? d.name : undefined} class:list={['tile', { big }, className]}>
   <Photo img={d.cover} alt="" sizes={big ? '(min-width: 1024px) 400px, 100vw' : '(min-width: 1024px) 240px, 50vw'} />
   <span class="shade" aria-hidden="true"></span>
   <span class="text">
