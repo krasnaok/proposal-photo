@@ -39,7 +39,7 @@ blocks:
         alt: "Couple looking out over Manhattan from an observation deck"
   - type: text
     md: |
-      Alternatively, you may choose other places, such as the Brooklyn Bridge, Dumbo or Central Park, take a scenic sunset boat ride around Manhattan, visit a tranquil beach, or cozy restaurant for a romantic dinner. Also, consider the allure of the New York Bridge or the romantic ambiance of the shoreline at Battery Park for a unique experience together.
+      If you don’t have a place like that, look at the Brooklyn Bridge, DUMBO or Central Park, take a sunset boat ride around Manhattan, go to a quiet beach, or book a cozy restaurant for dinner. Bow Bridge in Central Park and the waterfront at Battery Park are good options too.
 
       If you need more location inspiration, check out “[New York: The Most Romantic Proposal Destinations.](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)”
   - type: text

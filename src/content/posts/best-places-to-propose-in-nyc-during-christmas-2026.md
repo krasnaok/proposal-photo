@@ -100,7 +100,7 @@ blocks:
         alt: "Couple in winter hats looking at the engagement ring"
   - type: text
     md: |
-      Imagine proposing with the Empire State Building or the illuminated city skyline behind you. We can arrange flowers, candles or LED lights, and a personalized message to create a truly memorable experience.
+      Imagine proposing with the Empire State Building or the illuminated city skyline behind you. We can arrange a rooftop, flowers, candles or LED lights, and a personalized message. [Send us a request](#plan) with your date and what you have in mind, and we’ll tell you what’s possible and the price.
 
       Private rooftop proposals are particularly appealing to couples who want beautiful photographs without crowds.
 

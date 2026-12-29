@@ -57,6 +57,9 @@ _Updated 2026-12-28._
 4. [x] New-site titles (2026-12-24, on draft): home "Surprise Proposal Photographer NYC | proposal.photo", /pricing/ "Proposal Photography Packages & Prices in NYC"; all 18 posts link to /pricing/
 5. [ ] AI visibility pack: llms.txt + one consistent facts block (site, GBP, Instagram, directories)
 
+**Articles to rewrite (queue)**
+- [ ] "Unique Proposal Ideas in New York" (`unique-proposal-ideas-in-new-york`): the whole text sounds AI-written; rewrite in plain words, same address, the owner reads it before it goes live (owner 2026-12-28). Only the Brooklyn Bridge part is redone
+
 **Blog topics by priority** (from Search Console, 16 months; queries and numbers in [docs/blog-ideas.md](docs/blog-ideas.md))
 1. [ ] Proposal planner in NYC: what they do and do you need one (~1,950 impressions, pos. ~50)
 2. [ ] Surprise proposal in Brooklyn: DUMBO, Brooklyn Bridge Park and more (~700, main query pos. 13)
