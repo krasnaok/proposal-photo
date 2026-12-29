@@ -4,6 +4,7 @@ excerpt: Explore unique New York proposal ideas, from a quiet moment by the Broo
 cover:
   src: /images/blog/ook-6345-websize.webp
   alt: Smiling engaged man carrying woman in a floral dress by the waterfront as she shows her ring
+  position: 50% 25%
 author: eugene
 published_at: 2026-05-04
 significant_update: false
