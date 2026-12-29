@@ -1,6 +1,6 @@
 ---
 name: "Long Island"
-teaser: "Oheka Castle, Montauk"
+teaser: "Montauk, Fire Island"
 cover: {"src": "/images/draft/flower-arch-setup-kiss.webp", "alt": "Couple kissing by a flower arch", "position": "center 40%"}
 order: 8
 hub: true

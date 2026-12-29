@@ -1,6 +1,6 @@
 ---
 name: "Manhattan"
-teaser: "Rooftops, the High Line"
+teaser: "Top of the Rock, Times Square"
 note: "River parks, city lights and the rink in winter."
 cover: {"src": "/images/draft/couple-skyline-view.webp", "alt": "Couple looking at the city skyline", "position": "30% center"}
 order: 2

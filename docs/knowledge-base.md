@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Area tile captions (`teaser`) name only places that are on the area page (owner). Change the caption when the places change.
 - 2026-12-28 — Rooftops and decor (flowers, candles, LED lights, a message) can be ordered (owner): no price on the site, articles say “send us a request” with a link that opens the form.
 - 2026-12-28 — Permits (owner): the client decides whether to get one and carries the responsibility; if they ask, we apply for it. Terms, pricing FAQ and the cherry blossom post say the same. Who pays the fee is unchanged (the client), waiting for the owner to confirm.
 - 2026-12-28 — Home area tiles open the area pages, not the form (owner). An area without a page (Upstate) still opens the form with the area filled in; so do all tiles on the live build while `/locations/` is hidden (`src/lib/launch.mjs`). Turn on `hub` for an area and its tile switches by itself.

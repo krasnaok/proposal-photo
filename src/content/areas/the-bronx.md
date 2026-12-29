@@ -1,6 +1,6 @@
 ---
 name: "The Bronx"
-teaser: "Botanical Garden, Wave Hill"
+teaser: "New York Botanical Garden"
 cover: {"src": "/images/draft/spring-blossoms-embrace.webp", "alt": "Couple embracing under spring blossoms", "position": "center 30%"}
 order: 5
 hub: true
