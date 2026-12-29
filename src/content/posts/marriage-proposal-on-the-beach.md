@@ -19,8 +19,10 @@ blocks:
       Read further and we’ll share ideas for a classic and romantic beach proposal.
   - type: photos
     items:
-      - src: /images/blog/romanticheskoe-predlozhenie-na-plyazhe-1.webp
-        alt: Woman leaning down to kiss kneeling man on Asbury Park beach
+      - src: /images/blog/ok3_1088.webp
+        alt: Man proposing on one knee on the sandy beach in Asbury Park with the ocean behind
+      - src: /images/blog/ok3_1136.webp
+        alt: Couple kissing on a sandy beach in Asbury Park while man holds an open ring box
   - type: text
     h2: Picnic
     id: picnic
@@ -57,8 +59,10 @@ blocks:
     md: Invite your partner to a beach picnic under the pretense of a date. When you arrive, settle in comfortably, open a bottle of champagne, and after a few sips, pretend to notice something along the shoreline. Decide to approach and take a closer look. Seize the opportunity to pull out a small bottle from your pocket containing a letter with your proposal. Hand the bottle to your partner, asking them to open it and read the note inside. As they do so, take the ring out of your pocket. Once your partner realizes what’s happening, do the asking.
   - type: photos
     items:
-      - src: /images/blog/gallery/beach-blanket-toast.webp
-        alt: Couple with champagne on a beach blanket
+      - src: /images/blog/ook_6278.webp
+        alt: Man proposing on one knee on the sandy beach in Asbury Park with the ocean behind
+      - src: /images/blog/ook_6565.webp
+        alt: Smiling engaged couple walking hand in hand along the sunny beach in Asbury Park
   - type: text
     h2: Treasure Hunt
     id: treasure-hunt
