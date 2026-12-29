@@ -98,7 +98,7 @@ blocks:
       For more privacy and better photographs, weekday mornings are generally preferable at popular locations. If Christmas lights are essential to your proposal, choose an evening and plan for larger crowds.
   - type: photos
     items:
-      - src: /images/blog/ook23253_websize.webp
+      - src: /images/blog/ook23253-websize.webp
         alt: Man proposing on one knee on an ice rink in front of a lit Christmas tree at night
       - src: /images/blog/gallery/bench-christmas-wreath.webp
         alt: Couple on a bench under a Christmas wreath with a red bow
@@ -124,7 +124,7 @@ blocks:
       **Planning to propose in NYC this Christmas?** [**Contact Proposal.photo**](/about/#contact) **to book your proposal photographer and start planning your unforgettable moment.**
   - type: photos
     items:
-      - src: /images/blog/ook23620_websize.webp
+      - src: /images/blog/ook23620-websize.webp
         alt: Excited woman showing off her engagement ring on an ice rink at night
   - type: faq
   - type: text
