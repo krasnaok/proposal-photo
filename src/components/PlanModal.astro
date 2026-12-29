@@ -324,7 +324,7 @@ const { spot: pageSpot } = Astro.props;
 
   // Openers anywhere on the page
   document.addEventListener('click', (e) => {
-    const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-plan]');
+    const trigger = (e.target as HTMLElement).closest<HTMLElement>('[data-plan], a[href="#plan"]'); // plain #plan links: from article text
     if (!trigger) return;
     e.preventDefault();
     open(trigger);

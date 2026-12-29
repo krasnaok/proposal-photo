@@ -4,12 +4,12 @@ author: eugene
 cover:
   src: /images/blog/unique-proposal-ideas-in-new-york.webp
   alt: "Couple taking a selfie at night with string lights behind"
-excerpt: "Explore unique New York proposal ideas, from a quiet moment on the Brooklyn Bridge to a surprise setup with flowers, candles, and a discreet photographer."
+excerpt: "Explore unique New York proposal ideas, from a quiet moment by the Brooklyn Bridge to a surprise setup with flowers, candles, and a discreet photographer."
 related: ["new-york-city-of-dreams-the-most-beautiful-places-to-propose", "how-to-plan-the-perfect-secret-proposal-photoshoot", "marriage-proposal-on-the-beach"]
 published_at: 2026-05-04
 seo:
   title: "Unique Proposal Ideas in New York · proposal.photo"
-  description: "Explore unique New York proposal ideas, from a quiet moment on the Brooklyn Bridge to a surprise setup with flowers, candles, and a discreet photographer."
+  description: "Explore unique New York proposal ideas, from a quiet moment by the Brooklyn Bridge to a surprise setup with flowers, candles, and a discreet photographer."
 blocks:
   - type: text
     md: |
@@ -24,7 +24,9 @@ blocks:
     id: the-moment-before-the-moment
     h2: "The Moment Before the Moment"
     md: |
-      Imagine this. It’s early morning on the Brooklyn Bridge. The city hasn’t fully woken up yet. The air is quiet, the light is soft, and the skyline looks almost unreal. It feels like the city paused — just for you. Your partner thinks it’s just a walk. Maybe you said you wanted photos, or coffee, or just time together. But as you reach a certain spot, something feels different. There’s a subtle setup — nothing overwhelming. A few flowers. Candles placed just right. Maybe a simple sign, maybe nothing at all. And somewhere nearby, a New York proposal photographer you’ve never noticed is already capturing everything. That’s what makes it unique. Not the scale — but the intention.
+      You tell your partner you’re going to DUMBO for coffee. You walk down to the water early, before the crowds, with the Brooklyn Bridge in front of you. Your photographer is already there and looks like one more person taking pictures of the bridge.
+
+      You can keep it simple: stop by the water and ask. Or you can have flowers waiting at a spot that looks out on the bridge. Decor works better there than on the bridge itself, where the walkway is narrow and busy. It depends on the exact place and the park’s approval, so tell us what you have in mind early.
   - type: photos
     items:
       - src: /images/blog/gallery/torch-ring-look.webp

@@ -35,6 +35,8 @@ blocks:
       This is one of my “Top 3 places to go” when it’s Cherry blossom season. There are 200 trees and varieties of cherry trees. They typically bloom in April. Brooklyn Botanic Garden located near Prospect Park in Brooklyn have a tree [**map**](https://www.bbg.org/collections/cherries)  on their website where you can track when it’s time for cherry trees to bloom and where each type of Sakura grows.
 
       **Please note, the garden charges admission. Check the current price on its website.**
+
+      **About permits:** the [Brooklyn Botanic Garden](https://www.bbg.org/visit/photo_session_permit) and the [New York Botanical Garden](https://www.nybg.org/visit/tips/) ask for a permit for engagement photos. If you want a calm proposal, get one before the day. If you decide to go without it, that’s at your own risk: the staff can stop the photo session. We can help you with the application, but the decision and the responsibility for the permit are yours.
   - type: photos
     items:
       - src: /images/blog/ook21242.webp

@@ -23,7 +23,7 @@ blocks:
   - type: text
     h2: 'What a marriage proposal photo session with a professional photographer includes:'
     id: what-a-marriage-proposal-photo-session-w
-    md: '**PREPARATION**'
+    md: Before the day we agree on how we shoot, where, and what to wear. After it you get your photos.
   - type: text
     h2: 'The shooting format:'
     id: the-shooting-format
@@ -63,11 +63,9 @@ blocks:
     h2: How to arrange a secret proposal photo session?
     id: how-to-arrange-a-secret-proposal-photo-s
     md: |-
-      Simply fill out the [**application**](/about/#contact), and we’ll organize the shoot of your marriage proposal. Even if you’re planning to propose today, ask us. If a photographer is free, we can do it, with a deposit for shoots less than 24 hours away. Before you write, [see what’s included in each package](/pricing/).
+      Fill out [our short form](#plan), and we’ll organize the shoot of your marriage proposal. Even if you’re planning to propose today, ask us. If a photographer is free, we can do it, with a deposit for shoots less than 24 hours away. Before you write, [see what’s included in each package](/pricing/).
 
       However, we recommend allowing a week for calm preparation 🙂
-
-      Leave your details, and a manager will contact you shortly to discuss all the details.
   - type: cta
 seo:
   title: Why Hire a Proposal Photographer? · proposal.photo

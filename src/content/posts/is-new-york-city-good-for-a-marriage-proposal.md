@@ -50,7 +50,7 @@ blocks:
     md: |
       Another thing that is great to mention is that New York City is filled with unique places that can make your proposal stand out. Let’s say some of them are right under your nose, or maybe you just need to look up!
 
-      **Unique proposal spots in New York** like a private gondola ride in Central Park or the Whispering Gallery in Grand Central Terminal offer a distinct and memorable experience.
+      **Unique proposal spots in New York** like a rowboat ride on the Lake in Central Park or the Whispering Gallery in Grand Central Terminal offer a distinct and memorable experience.
 
       Check out **NYC rooftop proposal spots** that provide stunning views of the city skyline, adding a touch of glamour and sophistication.
   - type: photos
