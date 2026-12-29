@@ -13,7 +13,7 @@ blocks:
     md: 'Proposing to your partner is such a huge moment, right? It’s one of those once-in-a-lifetime things, and you want this proposal to be absolutely perfect. But believe me, there are some common mistakes people make that can really mess things up. So, here are seven mistakes you absolutely want to avoid when planning your proposal:'
   - type: photos
     items:
-      - src: /images/blog/ook_0591.webp
+      - src: /images/blog/ook-0591.webp
         alt: Man in a blue suit proposing on one knee to a smiling woman in a rust dress outside a white building with columns
   - type: text
     h2: 1. Keep it Secret
