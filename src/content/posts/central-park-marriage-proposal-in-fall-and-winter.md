@@ -4,7 +4,7 @@ crumb: Central Park in fall and winter
 excerpt: Where to propose from October through February, how to time it, and what to prepare before you arrive.
 short_answer: Fall and winter both work for a marriage proposal in Central Park if you plan around daylight and weather. We’d start with Bow Bridge or the Lake for fall color, and Bethesda Terrace or Gapstow Bridge for winter. Choose a weekday morning for a better chance of space, or arrive well before sunset if afternoon light matters more to you.
 cover:
-  src: /images/blog/ook_6681.webp
+  src: /images/blog/ook-6681.webp
   alt: Man proposing on one knee in the rain overlooking Bow Bridge in Central Park
 author: eugene
 published_at: 2025-11-03
@@ -34,15 +34,15 @@ blocks:
     md: '[Bow Bridge](/locations/central-park/bow-bridge/) is a good starting point if you want the bridge and fall trees in the same set of photographs. The decision is whether you want to stand on it or have it behind you. On the bridge, people need room to cross. From the shoreline, we can put more of the structure in the frame. We’ll agree on the position before you arrive so you don’t have to decide while holding the ring.'
   - type: photos
     items:
-      - src: /images/blog/ok3_9549.webp
+      - src: /images/blog/ok3-9549.webp
         alt: Engaged couple holding hands and walking beside The Pond and Gapstow Bridge in autumn Central Park
   - type: text
     md: The Lake is another option if you want water and the San Remo towers behind you. Send us the photo you like, and we’ll work out where it was taken and whether that position is accessible for your date. We check the park’s alerts before your date, because paths around the Lake sometimes close.
   - type: photos
     items:
-      - src: /images/blog/ook_3226.webp
+      - src: /images/blog/ook-3226.webp
         alt: Man proposing on one knee beside the water overlooking Bow Bridge in sunny Central Park
-      - src: /images/blog/ook_1493_websize.webp
+      - src: /images/blog/ook-1493-websize.webp
         alt: Man in a suit proposing on one knee beside the water overlooking Bow Bridge in sunny Central Park
   - type: text
     md: Leave time for portraits among the leaves afterward. We can choose an open patch near the route instead of making a long detour. Sitting photos depend on whether the ground is dry and the area is open.
@@ -71,7 +71,7 @@ blocks:
     md: For fewer people, we’d choose a weekday morning. Bow Bridge and Bethesda Terrace are popular stops, so a weekend afternoon calls for more flexibility about the exact position. An early start improves your chances of space, but the location remains open to everyone. Tell us which matters more to you, the background or having fewer people close by.
   - type: photos
     items:
-      - src: /images/blog/ook_5583.webp
+      - src: /images/blog/ook-5583.webp
         alt: Laughing engaged woman showing her ring as her smiling fiance points at it outdoors
       - src: /images/blog/ook24177.webp
         alt: Smiling engaged couple embracing on rocks beside a pond with autumn trees
@@ -82,7 +82,7 @@ blocks:
       We suggest reaching the agreed park entrance about 20–30 minutes before the proposal, with the walk included in your schedule. We’ll adjust that timing to your route. Your Central Park proposal photographer arrives ahead of you and waits where the agreed view is clear. We can look like another visitor taking pictures as you approach. You’ll know where to stop and what signal we’ve agreed on before you kneel.
   - type: photos
     items:
-      - src: /images/blog/ook_2967.webp
+      - src: /images/blog/ook-2967.webp
         alt: Man in a tan coat proposing on one knee on a Central Park lawn with skyline behind
   - type: text
     h2: What happens if it rains or snows?
