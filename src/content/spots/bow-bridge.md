@@ -45,35 +45,45 @@ rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at the arches of Bethesda Terrace, the rain backup
 address: Bow Bridge, Central Park, New York, NY
-answer: Bow Bridge is busiest on weekend afternoons. For a quiet moment, come on a weekday before 9am or in winter. If it rains, it’s a short walk to the covered Bethesda Terrace Arcade.
+answer: 'You can propose on Bow Bridge itself or with the bridge behind you. We have three places by the Lake where the whole bridge is in the photo. Pick the place and the hour you like. We’ll make it work.'
 badges:
   - Iconic New York
   - By the water
-  - Spring & fall
-best_time: Early weekday mornings, or the hour before sunset
+  - Flower urns
+best_time: 'Any time you like, morning to evening'
 coords:
   lat: 40.7756
   lng: -73.9719
 cost: A secret proposal here starts at {from} for {duration}. Most couples choose an hour, so there is time for portraits after the yes. Your exact price before you sign.
-crowds_summary: Busy at midday and on weekends
-crowds:
-  fall: Busy on weekends, calm on weekday mornings.
-  spring: Popular, so go early.
-  summer: The park is full by noon.
-  winter: The fewest people of the year.
+crowds_summary: 'A popular spot, with room by the water nearby'
 faq:
-  - a: On weekdays before 9am, and in winter. Weekend afternoons are the busiest time.
-    q: When is Bow Bridge least crowded?
+  - a: Both work. On the bridge you have the flower urns and the Lake around you. From the side you get the whole bridge in the photo. We can do the proposal in one place and portraits in the other.
+    q: Should we propose on the bridge or next to it?
+  - a: Yes. We have three places around the bridge and choose one with more room. If you’d like the bridge to yourselves, come early in the morning.
+    q: Can I propose here if there are people around?
   - a: Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park.
     q: Do we need a permit to propose here?
   - a: The bridge is narrow and people cross it all day, so we plan it photo only. Decor elsewhere in the park needs a check with the park first.
     q: Can we bring flowers or a setup?
   - a: Bethesda Terrace is a short walk away and its arcade is covered. We can plan it as your backup, and we shoot in the rain too, with umbrellas.
     q: What if it rains?
-  - a: No. We stay out of sight until the yes. Shh, your secret is safe with us.
+  - a: We plan it so they won’t notice. In Central Park we look like any other visitor with a camera. Shh, your secret is safe with us.
     q: Will my partner see the photographer?
 getting_there: Mid-park at about 74th Street. The closest entrance is Central Park West at 72nd Street, a few minutes from the B and C trains at 72 St.
-honest: On a sunny weekend afternoon you will share the bridge with dozens of people, and some will stop to watch. If you want it to feel private, come early or pick a quieter spot nearby, like Wagner Cove.
+details:
+  - title: With the bridge behind you
+    text: 'From the side you see the whole bridge over the water. We have three places around it for this, and they work well for the proposal itself.'
+  - title: On the bridge
+    text: 'The flower urns look great in couple photos, and they change with the season. If you’d like to propose on the bridge with nobody around, come early in the morning. Or propose close by, and we walk onto the bridge for photos after the yes.'
+  - title: Morning
+    text: 'Beautiful light on the bridge and the Lake.'
+  - title: Daytime
+    text: 'Big, shady trees grow around the Lake. We take photos in their shade, even in full sun.'
+  - title: Evening
+    text: 'The sun goes down behind you, and we choose the angle to suit it.'
+  - title: People around
+    text: 'Many visitors come here, and that makes it easy for me to go unnoticed. I walk around like any other tourist, a stranger with a camera. If the bridge is full, we use one of the places around it.'
+memory: 'One January morning, around 7:30, he proposed right on the bridge. It was freezing, the Lake was almost frozen, and there was nobody else in the park. I still don’t know how he talked her into coming. Maybe they were walking through the park on the way to work.'
 listed: true
 maps_query: Bow Bridge Central Park New York
 nearby:
@@ -81,7 +91,7 @@ nearby:
   - gapstow-bridge
   - bethesda-terrace
   - wagner-cove
-note: Cast-iron bridge over the Lake with the skyline behind.
+note: 'Cast-iron bridge over the Lake, with trees all around.'
 order: 1
 permits_decor:
   decor: Props and setups are a different case and need a check with the park first. Tell us what you have in mind before you book.
@@ -90,23 +100,23 @@ permits_decor:
 rain_plan: bethesda-terrace
 rain_short: Bethesda Terrace, covered, a short walk away
 rain_text: A short walk away, and its arcade is covered. We can plan it as your backup, and we shoot in the rain too, with umbrellas.
-season: All year. Best in spring and fall
-seasons_intro: Early weekday mornings are the calmest all year. The hour before sunset gives warm light, with more people around.
+season: 'All year'
+seasons_intro: 'The flower urns on the bridge are decorated differently for each season. Come in the one that suits you.'
 seasons:
   - months: Mar–May
     name: Spring
-    text: Soft light and trees in bloom around the Lake in April. Popular, so go early.
+    text: Soft light and trees in bloom around the Lake in April.
   - months: Jun–Aug
     name: Summer
-    text: 'Go early: by noon the light is harsh and the park is full.'
+    text: Everything is green, and the big trees give plenty of shade for photos.
   - months: Sep–Nov
     name: Fall
-    text: Warm light and gold trees, best in October.
+    text: Golden leaves all around, and they look beautiful from the bridge.
   - months: Dec–Feb
     name: Winter
-    text: Low sun and the fewest people. Snow, if you’re lucky.
+    text: Low sun, quiet mornings and sometimes snow.
 seo:
-  description: 'Proposing at Bow Bridge in Central Park: the quietest time to go, crowds by season, a covered rain plan, how to keep it a surprise and what it costs.'
+  description: 'Proposing at Bow Bridge in Central Park: on the bridge or with it behind you, morning to evening, a covered rain plan and what it costs.'
   title: Bow Bridge proposal in Central Park · proposal.photo
 surprise:
   ideas:
@@ -117,7 +127,7 @@ surprise:
     - text: Tell your partner a friend needs a couple for a photo test in the park. It explains the camera and gets them camera-ready.
       title: A “friends’ photo shoot”.
   intro: 'Your partner needs a reason to be here, dressed for photos, without suspecting anything. Three that work for this spot:'
-tagline: Cast iron over the Lake, the skyline behind.
+tagline: 'Cast iron over the Lake, trees all around.'
 vibes:
   - iconic
   - water
