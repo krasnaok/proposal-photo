@@ -49,8 +49,8 @@ const path = Astro.url.pathname;
   .actions { display: flex; gap: 8px; align-items: center; }
   /* Fixed width: a shorter label (/thanks/) must not move the menu. */
   .cta { min-width: 176px; }
-  /* Left padding: the same 24 px to the button as to the envelope (its icon sits in a 44 px box). */
-  .phone { text-decoration: none; font-size: 17px; font-weight: 600; color: var(--pine); padding: 10px 4px 10px 16px; white-space: nowrap; }
+  /* Left padding: the same 25 px to the button as to the envelope (its icon sits in a 44 px box). */
+  .phone { text-decoration: none; font-size: 17px; font-weight: 600; color: var(--pine); padding: 10px 4px 10px 17px; white-space: nowrap; }
   .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--pine); }
   /* Shown instead of the number where it does not fit; phones have it in the bottom bar. */
   .phone-icon { display: none; }
@@ -59,7 +59,9 @@ const path = Astro.url.pathname;
   @media (max-width: 1279px) {
     .links { gap: 22px; }
     .phone { display: none; }
-    .phone-icon { display: inline-flex; }
+    /* 27 px between the drawn shapes: button, phone, envelope, menu (the 44 px tap areas do not overlap) */
+    .phone-icon { display: inline-flex; margin: 0 -8px 0 5px; }
+    .menu-btn { margin-left: 6px; }
   }
   @media (max-width: 1023px) {
     .links, .phone { display: none; }
@@ -67,5 +69,6 @@ const path = Astro.url.pathname;
   }
   @media (max-width: 767px) {
     .cta, .phone-icon { display: none; }
+    .menu-btn { margin-left: 0; }
   }
 </style>
