@@ -10,10 +10,13 @@ export const isPortrait = (src: string) => {
   return d ? d.height > d.width : false;
 };
 
+/** The 800 px copy: /images/blog/a.webp -> /w800/blog/a.webp (outside /images/, so the admin never shows it). */
+export const variantUrl = (src: string, w: number) => src.replace(/^\/images\//, `/w${w}/`);
+
 /** srcset: 800 px copy + the full image (max 2000 px). */
 export function srcset(src: string): string | undefined {
   const d = manifest[src];
   if (!d) return undefined;
-  const parts = VARIANT_WIDTHS.filter((w) => d.width > w).map((w) => `${src.replace(/\.webp$/i, `.w${w}.webp`)} ${w}w`);
+  const parts = VARIANT_WIDTHS.filter((w) => d.width > w).map((w) => `${variantUrl(src, w)} ${w}w`);
   return parts.length ? [...parts, `${src} ${d.width}w`].join(', ') : undefined;
 }

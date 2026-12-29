@@ -30,6 +30,10 @@ ${prod ? '  Strict-Transport-Security: max-age=31536000\n' : ''}
 # same name shows up within 7 days; rename the file to show it at once).
 /images/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+# Phone copies of the photos (scripts/optimize-images.mjs)
+/w800/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 `;
 }
 

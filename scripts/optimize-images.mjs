@@ -19,7 +19,7 @@
 //     ("Предложение Central Park 01.JPG" -> "predlozhenie-central-park-01.webp");
 //   - metadata (EXIF, GPS, camera model) is stripped;
 //   - width and height of every image are written to src/data/images.json;
-//   - an 800 px copy (photo.w800.webp) is made for phones (srcset), from the uploaded file,
+//   - an 800 px copy (public/w800/ with the same path) is made for phones (srcset), from the uploaded file,
 //     not from the compressed one, so it is compressed once.
 
 import { readdir, stat, mkdir, readFile, writeFile, rm, rename } from 'node:fs/promises';
@@ -40,9 +40,11 @@ const SMALL_OK = [
 const KEEP_AS_IS = [/^\/images\/brand\//];
 const QUALITY = 86; // WebP quality (0–100); 78 lost hair and fabric detail (owner 2026-12-28)
 const WEBP = { quality: QUALITY, effort: 5, smartSubsample: true };
-// Smaller copies for phones (srcset): photo.webp -> photo.w800.webp
+// Smaller copies for phones (srcset): public/images/blog/photo.webp -> public/w800/blog/photo.webp.
+// They live outside public/images/ so that the admin shows only the originals (owner 2026-12-28).
 const VARIANT_WIDTHS = [800];
-const VARIANT_RE = /\.w\d+\.webp$/i;
+// Old place of the copies, next to the photo: photo.w800.webp
+const OLD_VARIANT_RE = /\.w\d+\.webp$/i;
 const SRC_DIR = 'images-src';
 const PUBLIC_DIR = 'public';
 const OUT_DIR = 'public/images';
@@ -124,7 +126,8 @@ async function encode(src, out) {
   return info;
 }
 
-const variantPath = (file, w) => file.replace(/\.webp$/i, `.w${w}.webp`);
+const variantDir = (w) => path.join(PUBLIC_DIR, `w${w}`);
+const variantPath = (file, w) => path.join(variantDir(w), path.relative(OUT_DIR, file));
 
 /** Smaller copies for srcset, straight from `src` (the upload), never from the compressed photo. */
 async function makeVariants(src, out, fullWidth) {
@@ -133,6 +136,7 @@ async function makeVariants(src, out, fullWidth) {
       await rm(variantPath(out, w), { force: true });
       continue;
     }
+    await mkdir(path.dirname(variantPath(out, w)), { recursive: true });
     await sharp(src).rotate().resize({ width: w }).webp(WEBP).toFile(variantPath(out, w));
   }
 }
@@ -204,7 +208,12 @@ async function main() {
 
   // --- B. public/images/: added directly
   for await (const file of walk(OUT_DIR, INPUT_EXT)) {
-    if (VARIANT_RE.test(file)) continue; // generated copies, handled below
+    // A copy in the old place: the original is here, so the copy goes away and links go to the original
+    if (OLD_VARIANT_RE.test(file) && (await exists(file.replace(OLD_VARIANT_RE, '.webp')))) {
+      renamed.set(toUrl(file), toUrl(file).replace(OLD_VARIANT_RE, '.webp'));
+      await rm(file);
+      continue;
+    }
     const url = toUrl(file);
     if (claimed.has(url)) continue; // just produced from images-src/ in step A
     if (KEEP_AS_IS.some((re) => re.test(url))) continue;
@@ -308,12 +317,14 @@ async function main() {
         continue;
       }
       if (await exists(variant)) continue;
+      await mkdir(path.dirname(variant), { recursive: true });
       await sharp(main).resize({ width: w }).webp(WEBP).toFile(variant);
     }
   }
-  for await (const file of walk(OUT_DIR, new Set(['.webp']))) {
-    if (!VARIANT_RE.test(file)) continue;
-    if (!manifest[toUrl(file.replace(VARIANT_RE, '.webp'))]) await rm(file);
+  for (const w of VARIANT_WIDTHS) {
+    for await (const file of walk(variantDir(w), new Set(['.webp']))) {
+      if (!manifest[toUrl(path.join(OUT_DIR, path.relative(variantDir(w), file)))]) await rm(file);
+    }
   }
 
   const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)));

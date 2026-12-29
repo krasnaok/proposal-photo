@@ -37,7 +37,7 @@ If you forget your password: ask Claude. Claude sets a new admin secret, then yo
 - **Move a photo:** drag the block by the ≡ handle to another place between paragraphs.
 - **Main photo:** upload a horizontal photo if you have one. If you only have a vertical photo, upload it and set **Crop** under it (usually Top or Upper part): the stories list cuts photos to fit its tiles, Crop says which part stays. The story page and the location page fit their frame to the photo: a vertical photo is cut to a square, a horizontal one to 4:3.
 - **Story gallery:** **All photos** at the bottom, 10–20 photos; drag to change the order.
-- Large photos are shrunk in the browser. About 2 minutes after saving, GitHub makes the phone copies on its own.
+- Large photos are shrunk in the browser. About 2 minutes after saving, GitHub makes the phone copies on its own. You never see them in the admin: every photo is there once, the original.
 
 ## SEO (for each story and article)
 

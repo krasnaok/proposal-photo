@@ -23,7 +23,7 @@ Astro 7, static output, URLs with a trailing slash (`/pricing/`). Hosted on Clou
 - Page copy: `src/content/pages/<page>.json`, imported by the page.
 - Draft placeholders: write `[[text]]` in data and render with `rich()` (`set:html`) → yellow `.ph`. Production builds fail while any `.ph` remains.
 - Helpers: `src/lib/content.ts` (getters, URLs), `src/lib/data.ts`, `src/lib/schema.ts` (JSON-LD), `src/lib/images.ts`.
-- Images: originals in `images-src/…` → `npm run images` → `public/images/…` WebP (+ `.w800.webp`), dimensions in `src/data/images.json`.
+- Images: originals in `images-src/…` → `npm run images` → `public/images/…` WebP (+ a phone copy with the same path in `public/w800/…`), dimensions in `src/data/images.json`.
   Draft photos: `/images/draft/<name>.webp`. Image fields are `{ src, alt, position? }`.
 
 ## Shared components (`src/components/`)
