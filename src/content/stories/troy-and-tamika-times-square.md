@@ -99,7 +99,7 @@ sections:
         text: After that they had dinner and a play, and then back to Chicago in the morning, and they were already talking about the wedding, Tamika told us Troy is hoping for early spring.
       - type: photos
         items:
-          - src: /images/stories/7-1.w800.webp
+          - src: /images/stories/7-1.webp
             alt: Troy and Tamika hugging in a Times Square roadway at night
       - type: text
         text: If you're thinking about doing it somewhere busy too, we wrote some tips on [planning a proposal in a public place](https://draft-proposal-photo.krasnaok.workers.dev/blog/planning-a-proposal-in-a-public-place-read/).
