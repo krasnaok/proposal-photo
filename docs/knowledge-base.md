@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-28 — Packages (owner): 20 / 50 / 75 edited photos (was 15 / 30 / 60). The video of the moment is filmed on a phone: +$70 in Basic, included in Best Seller and Best Value. The consultation line is gone from Best Value (everyone gets one). Bouquet shown as "$150, flowers + delivery", musician $450, champagne last in the list. Package prices did not change.
 - 2026-12-28 — Area tile captions (`teaser`) name only places that are on the area page (owner). Change the caption when the places change.
 - 2026-12-28 — Rooftops and decor (flowers, candles, LED lights, a message) can be ordered (owner): no price on the site, articles say “send us a request” with a link that opens the form.
 - 2026-12-28 — Permits (owner): the client decides whether to get one and carries the responsibility; if they ask, we apply for it. Terms, pricing FAQ and the cherry blossom post say the same. Who pays the fee is unchanged (the client), waiting for the owner to confirm.

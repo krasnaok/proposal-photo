@@ -25,13 +25,13 @@
       "name": "Basic",
       "duration": "30 min",
       "price": 450,
-      "video": 55,
+      "video": 70,
       "popular": false,
       "includes": [
         "Spot ideas and a step-by-step plan",
         "Hidden photographer",
         "Up to 30 minutes, 1 location",
-        "15 edited photos"
+        "20 edited photos"
       ]
     },
     {
@@ -40,14 +40,18 @@
       "name": "Best Seller",
       "duration": "1 hour",
       "price": 650,
-      "video": 110,
+      "video": 70,
       "popular": true,
       "includes": [
         "Spot ideas and a step-by-step plan",
         "Hidden photographer",
         "Up to 60 minutes, 1–2 locations",
-        "30 edited photos",
+        "50 edited photos",
+        "Phone video of the moment",
         "Sneak peek: 5 unedited photos right after the shoot"
+      ],
+      "included_extras": [
+        "video"
       ]
     },
     {
@@ -56,19 +60,20 @@
       "name": "Best Value",
       "duration": "1.5 hours",
       "price": 950,
-      "video": 180,
+      "video": 70,
       "popular": false,
       "includes": [
         "Spot ideas and a step-by-step plan",
         "Hidden photographer",
         "Up to 90 minutes, several locations",
-        "60 edited photos",
+        "75 edited photos",
+        "Phone video of the moment",
         "Sneak peek: 5 unedited photos right after the shoot",
         "All unedited JPEGs included",
-        "Edited photos in 24 hours",
-        "A consultation before the day"
+        "Edited photos in 24 hours"
       ],
       "included_extras": [
+        "video",
         "rush"
       ]
     },

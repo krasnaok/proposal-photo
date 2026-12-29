@@ -49,7 +49,7 @@ blocks:
     md: |-
       - 30, 60 or 90 minutes of shooting, depending on your package, for the couple or with family and friends.
       - 5 unedited photos that you’ll receive immediately after the photo shoot to share with close ones (Best Seller and Best Value packages).
-      - 15 to 60 edited photos in 5 days, depending on your package, presented in a high-quality digital gallery format. These can be used for a wedding website, invitations, card printing, and prints.
+      - 20 to 75 edited photos in 5 days, depending on your package, presented in a high-quality digital gallery format. These can be used for a wedding website, invitations, card printing, and prints.
   - type: text
     h2: Why is professional photography better than amateur shots?
     id: why-professional-photography-is-better-t
