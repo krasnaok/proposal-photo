@@ -48,7 +48,8 @@ const path = Astro.url.pathname;
   .actions { display: flex; gap: 8px; align-items: center; }
   /* Fixed width: a shorter label (/thanks/) must not move the menu. */
   .cta { min-width: 176px; }
-  .phone { text-decoration: none; font-size: 17px; font-weight: 600; color: var(--pine); padding: 10px 4px; white-space: nowrap; }
+  /* Left padding: the same 24 px to the button as to the envelope (its icon sits in a 44 px box). */
+  .phone { text-decoration: none; font-size: 17px; font-weight: 600; color: var(--pine); padding: 10px 4px 10px 16px; white-space: nowrap; }
   .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--pine); }
   .menu-btn { display: none; width: 44px; height: 44px; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: var(--r-btn); background: var(--white); color: var(--ink); cursor: pointer; }
   /* Six menu items: tighter gaps and no phone number on small laptops, so nothing overflows. */
