@@ -29,7 +29,7 @@ blocks:
     md: I get it, you’re nervous, but if you start acting weird, your partner is going to pick up on it. Your partner knows you from tip to toe, am I right?! If you’re overly anxious or texting constantly, it might give away your plans. Just take a deep breath, stay calm, and act like your usual self. Confidence is everything here.
   - type: photos
     items:
-      - src: /images/blog/ook_8524_websize-1.webp
+      - src: /images/blog/ook-8524-websize-1.webp
         alt: Smiling man placing an engagement ring on a woman's finger on the Empire State Building observation deck
   - type: text
     h2: 3. Get a Photographer to capture the Proposal
