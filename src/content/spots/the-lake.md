@@ -14,10 +14,14 @@ photos:
     alt: Engagement portrait overlooking The Lake and Loeb Boathouse, Central Park
   - src: /images/locations/6-4.webp
     alt: Rowboat proposal on The Lake beneath Bow Bridge, Central Park
+  - src: /images/locations/9-2.webp
+    alt: Engaged couple kissing in rowboat on The Lake in Central Park wearing white dress and grey blazer
   - src: /images/locations/ok3-9575-2.webp
     alt: Smiling engaged couple showing off the ring in Central Park after a proposal
   - src: /images/locations/1-3.webp
     alt: Couple kissing with champagne by The Lake with The San Remo behind
+  - src: /images/locations/7-4.webp
+    alt: Engaged couple in rowboat on The Lake showing ring in white top and grey blazer
 points:
   - title: 'Spot 1: Rowboat Shoreline'
     text: The shoreline with open views of the water and rowboats passing by. The San Remo towers can be seen in the distance
