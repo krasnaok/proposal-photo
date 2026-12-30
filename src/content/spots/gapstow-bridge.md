@@ -20,6 +20,14 @@ photos:
     alt: Summer proposal with the stone arch of Gapstow Bridge in the background
   - src: /images/locations/7-1.webp
     alt: Romantic post-proposal portrait with the stone arch of Gapstow Bridge in the background
+  - src: /images/locations/8-2.webp
+    alt: Engaged couple kissing under white umbrella near Gapstow Bridge in navy suit and white skirt
+  - src: /images/locations/10-2.webp
+    alt: Engaged couple holding hands walking by water with Gapstow Bridge in camel blazer and white dress
+  - src: /images/locations/11-2.webp
+    alt: Couple embracing and kissing near water by Gapstow Bridge wearing grey jacket and jeans
+  - src: /images/locations/11-3.webp
+    alt: Smiling couple sitting on stone ledge near Gapstow Bridge wearing black jacket and beige coat
 points:
   - title: 'Spot 1: Gapstow Bridge'
     text: Photos taken directly on the bridge, with its rugged stone railings and the city skyline in the background.
