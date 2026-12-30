@@ -6,6 +6,7 @@ meta: November · [Best Seller, 1 hour](/pricing/)
 cover:
   src: /images/stories/ok3-1106-2.webp
   alt: Ryan proposing to Maddy on the beach in Asbury Park
+  position: 50% 100%
 date: 2026-11-01
 spot: asbury-park
 spot_label: Asbury Park, New Jersey

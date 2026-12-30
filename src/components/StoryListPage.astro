@@ -1,13 +1,13 @@
 ---
 // Stories list (handoff static/stories.html): /stories/, /stories/page/N/ and /stories/<filter>/.
-// Every tile is 4:5, the same crop as the top of the story page (owner). Rows of 3; when the
-// number doesn't divide by 3, the first row or two hold 2 bigger tiles, so no row has a hole.
+// Equal 4:5 tiles, 3 in a row (owner); a call-to-action tile fills what is left of the last row.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import Pagination from './Pagination.astro';
 import StoryCard from './StoryCard.astro';
 import StoryHelpBand from './StoryHelpBand.astro';
 import { rich } from '../lib/data';
+import storiesPage from '../content/pages/stories.json';
 import type { Story } from '../lib/content';
 import type { Crumb } from '../lib/schema';
 
@@ -29,8 +29,9 @@ interface Props {
 }
 const { seo, crumbs, title, lead, stories, placeOf, chips, filtersLabel, draftNote, help, pager, noindex = false } = Astro.props;
 
-/** How many tiles at the start sit 2 in a row: 5 = 2 + 3, 4 = 2 + 2, 7 = 2 + 2 + 3. */
-const pairs = stories.length % 3 === 0 ? 0 : stories.length % 3 === 2 ? 2 : Math.min(4, stories.length);
+/** Empty places in the last row of 3: the call-to-action tile takes them, so the grid has no hole. */
+const free = (3 - (stories.length % 3)) % 3;
+const ctaTile = storiesPage.cta_tile;
 const showNote = draftNote && stories.some((s) => s.data.draft);
 ---
 
@@ -55,15 +56,15 @@ const showNote = draftNote && stories.some((s) => s.data.draft);
   <section class="container list">
     <div class="tiles">
       {stories.map((s, i) => (
-        <StoryCard
-          story={s}
-          place={placeOf(s)}
-          size={i < pairs ? 'xl' : 'md'}
-          class={i < pairs ? 'half' : 'third'}
-          eager={i < 2}
-          sizes={i < pairs ? '(min-width: 1280px) 590px, (min-width: 768px) 48vw, 100vw' : '(min-width: 1280px) 387px, (min-width: 768px) 32vw, 100vw'}
-        />
+        <StoryCard story={s} place={placeOf(s)} eager={i < 3} sizes="(min-width: 1280px) 384px, (min-width: 768px) 32vw, 100vw" />
       ))}
+      {free > 0 && (
+        <aside class:list={['next', { wide: free === 2 }]}>
+          <p class="next-title">{ctaTile.title}</p>
+          <p class="next-text">{ctaTile.text}</p>
+          <a href="#plan" data-plan class="btn btn-light">{ctaTile.button}</a>
+        </aside>
+      )}
     </div>
     {pager && <div class="pager"><Pagination {...pager} /></div>}
     {showNote && <p class="note" set:html={rich(draftNote!)} />}
@@ -82,23 +83,27 @@ const showNote = draftNote && stories.some((s) => s.data.draft);
   .chips .chip { padding: 0 18px; font-size: 17px; font-weight: 400; }
 
   .list { padding-top: 48px; padding-bottom: 96px; }
-  .tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-  .tiles > :global(.half) { grid-column: span 3; }
-  .tiles > :global(.third) { grid-column: span 2; }
+  .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .next { align-self: start; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; gap: 12px; padding: 32px; border-radius: var(--r-card); background: var(--pine); color: var(--white); }
+  .next.wide { grid-column: span 2; aspect-ratio: auto; align-self: stretch; }
+  .next-title { font-family: var(--serif); font-size: 36px; line-height: 1.1; }
+  .next-text { color: var(--lg); }
+  .next .btn { margin-top: 8px; }
   .pager { margin-top: 48px; }
   .note { margin-top: 24px; font-size: 14px; }
 
   @media (max-width: 1023px) {
     .head-grid { grid-template-columns: minmax(0, 1fr); }
-    .tiles > :global(.half .names) { font-size: 36px; }
-    .tiles > :global(.third .names) { font-size: 24px; }
+    .next { padding: 20px; }
+    .next-title { font-size: 26px; }
+    .next-text { font-size: 15px; line-height: 1.4; }
+    .next .btn { padding-inline: 14px; font-size: 15px; }
   }
   @media (max-width: 767px) {
     .head-wrap { padding-top: 56px; padding-bottom: 56px; }
     .head-grid { gap: 24px; }
     .list { padding-top: 56px; padding-bottom: 56px; }
-    .tiles { grid-template-columns: minmax(0, 1fr); }
-    .tiles > :global(.story-card) { grid-column: auto; }
-    .tiles > :global(.story-card .names) { font-size: 32px; }
+    .tiles { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .next, .next.wide { grid-column: auto; aspect-ratio: auto; padding: 28px 24px; }
   }
 </style>

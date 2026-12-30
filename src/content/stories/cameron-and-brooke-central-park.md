@@ -6,6 +6,7 @@ meta: Visiting from Texas · [[Season]] · [[Package]]
 cover:
   src: /images/stories/dsc09885.webp
   alt: Cameron and Brooke in Central Park with the San Remo towers behind them
+  position: 50% 100%
 date: 2026-01-01
 spot: san-remo
 spot_label: Central Park, Manhattan

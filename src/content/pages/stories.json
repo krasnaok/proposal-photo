@@ -73,6 +73,11 @@
     "more_title": "More stories",
     "all_link": "All stories"
   },
+  "cta_tile": {
+    "title": "Your story could be next",
+    "text": "Tell us your date, and we’ll plan it with you.",
+    "button": "Plan my proposal"
+  },
   "help": {
     "title": "Not sure where yet?",
     "text": "Tell us your date and what you both love. We’ll recommend a spot that fits, free.",
