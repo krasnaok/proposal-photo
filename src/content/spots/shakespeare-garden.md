@@ -7,17 +7,23 @@ cover:
   alt: '[[Cover sample: swap for a Shakespeare Garden photo]]'
 photos:
   - src: /images/locations/1-8.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Shakespeare Garden photo]]'
+    alt: Engaged couple standing by stone steps under clear umbrella in Shakespeare Garden
   - src: /images/locations/2-10.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Shakespeare Garden photo]]'
+    alt: Man proposing on one knee to surprised woman along Shakespeare Garden path
   - src: /images/locations/3-12.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Shakespeare Garden photo]]'
+    alt: Engaged couple kissing surrounded by greenery near wooden railing in Shakespeare Garden
   - src: /images/locations/4-9.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Shakespeare Garden photo]]'
+    alt: Engaged couple embracing on wooded path near vintage lamppost in Shakespeare Garden
   - src: /images/locations/5-11.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Shakespeare Garden photo]]'
+    alt: Smiling couple posing together showing engagement ring in Shakespeare Garden
   - src: /images/locations/6-9.webp
-    alt: '[[Gallery sample 6 (horizontal): swap for a Shakespeare Garden photo]]'
+    alt: Engaged couple standing near greenery and low stone wall in Shakespeare Garden
+  - src: /images/locations/ok3_1848.webp
+    alt: Laughing couple embracing showing engagement ring in Shakespeare Garden
+  - src: /images/locations/ok3_2455.webp
+    alt: Engaged couple holding hands before stone steps and wooden railings in Shakespeare Garden
+  - src: /images/locations/ok3_2484.webp
+    alt: Engaged couple sitting on stone border by pathway in Shakespeare Garden
 points:
   - title: 'Spot 1: Shakespeare Garden Entrance & Lower Steps'
     text: The lower entrance with its wooden fence and winding stone steps, surrounded by flowers and greenery on the hillside below Belvedere Castle.
