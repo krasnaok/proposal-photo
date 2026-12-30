@@ -113,6 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-29 — Home hero photos keep their shape at any width (owner: they turned into strips): the big one is 4:5 from 600 px up, 7:5 above the text on phones (the title stays on the first screen). The small second photo shows from 1024 px (`src/pages/index.astro`).
 - 2026-12-29 — Story covers are 4:5 everywhere (owner): the stories list, "More stories", location pages and the top of the story. The mosaic with tiles of different shapes is gone (it cut heads off vertical photos). The list has rows of 3; when the number doesn't divide by 3, the first row or two hold 2 bigger tiles (`StoryListPage.astro`), so there are no holes.
 - 2026-12-28 — Header: where the phone number does not fit (768–1279 px) a phone icon stands next to the envelope (owner). Phones have the call button in the bottom bar.
 - 2026-12-28 — New top of story and spot pages (owner): every cover is cut to 4:5, horizontal ones too; the text sits on the white page without the gray card, names bigger, normal-size button (`CoverHero.astro`). Replaces the square, 4:3 and gray card versions below. The gallery link says "See the gallery", without the number.
