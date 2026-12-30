@@ -16,8 +16,16 @@ photos:
     alt: Happy couple celebrating their proposal on Asbury Park beach
   - src: /images/locations/5-8.webp
     alt: Romantic winter engagement portrait with waves and rocks at Asbury Park beach
-  - src: /images/locations/ok3-1136-redakt.webp
-    alt: Romantic beach proposal celebration at Asbury Park
+  - src: /images/locations/6-11.webp
+    alt: Engaged couple embracing on Asbury Park beach wearing beige top and blue shirt
+  - src: /images/locations/7-5.webp
+    alt: Smiling couple posing piggyback style showing engagement ring in Asbury Park
+  - src: /images/locations/8-3.webp
+    alt: Couple dancing and twirling on Asbury Park boardwalk near historic building
+  - src: /images/locations/9-3.webp
+    alt: Engaged couple embracing on sandy beach by ocean waves in Asbury Park
+  - src: /images/locations/10-3.webp
+    alt: Engaged couple smiling at ring on beach in black hoodie and burgundy coat
 points:
   - title: 'Spot 1: Asbury Park Beach'
     text: The sandy beach and stone jetties along the ocean, with open views of the water and sky.
