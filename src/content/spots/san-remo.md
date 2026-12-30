@@ -8,16 +8,22 @@ cover:
 photos:
   - src: /images/locations/1-2.webp
     alt: Summer proposal overlooking The Lake and The San Remo twin towers in Central Park
+  - src: /images/locations/3-2-2.webp
+    alt: Engaged couple kissing by the water with The San Remo towers behind them
   - src: /images/locations/3-4.webp
     alt: Engaged couple smiling and showing off the ring by The Lake with The San Remo behind
   - src: /images/locations/4-3.webp
     alt: Golden hour engagement portrait by The Lake with The San Remo behind
+  - src: /images/locations/5-1.webp
+    alt: Happy couple looking up and smiling by the water near The San Remo
   - src: /images/locations/5-2-1.webp
     alt: Man proposing on one knee by The Lake with The San Remo behind
   - src: /images/locations/5-3-1.webp
     alt: Post-proposal portrait by The Lake with The San Remo in the background
   - src: /images/locations/5-6.webp
     alt: Man proposing by The Lake with red petals and The San Remo behind
+  - src: /images/locations/7-2-2.webp
+    alt: Smiling woman showing engagement ring near her face beside partner in brown blazer
   - src: /images/locations/7-2.webp
     alt: Couple kissing under umbrellas by The Lake with The San Remo behind
 rain_image:
