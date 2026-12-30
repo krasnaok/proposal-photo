@@ -4,7 +4,7 @@ page: true
 area: central-park
 cover:
   src: /images/locations/ook-190405.webp
-  alt: '[[Cover sample: swap for a Shakespeare Garden photo]]'
+  alt: Engaged couple kissing under clear umbrella on stone steps in Shakespeare Garden
 photos:
   - src: /images/locations/1-8.webp
     alt: Engaged couple standing by stone steps under clear umbrella in Shakespeare Garden
@@ -29,17 +29,17 @@ points:
     text: The lower entrance with its wooden fence and winding stone steps, surrounded by flowers and greenery on the hillside below Belvedere Castle.
     photo:
       src: /images/locations/ook-190309.webp
-      alt: '[[Spot 1 photo alt]]'
+      alt: Man proposing on one knee under clear umbrella on stone steps in Shakespeare Garden
   - title: 'Spot 2: Swedish Cottage'
     text: A charming 19th-century wooden cottage just west of Shakespeare Garden, with a detailed facade and flower beds nearby
     photo:
       src: /images/locations/ok3-2471.webp
-      alt: '[[Spot 2 photo alt]]'
+      alt: Engaged couple holding hands while walking up wooden steps beside Swedish Cottage in Central Park
   - title: 'Spot 3: Belvedere Summerhouse & The Ramble Trails'
     text: A quiet wooden gazebo and nearby stone arches tucked away among the wooded paths of The Ramble.
     photo:
       src: /images/locations/ok3-1848.webp
-      alt: '[[Spot 3 photo alt]]'
+      alt: Smiling engaged couple embracing and showing ring along The Ramble trails near Belvedere Summerhouse
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
