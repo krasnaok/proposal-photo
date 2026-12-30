@@ -4,7 +4,7 @@ page: true
 area: manhattan
 cover:
   src: /images/locations/ook26972.webp
-  alt: '[[Cover sample: swap for a Rockefeller Center photo]]'
+  alt: Engaged couple ice skating below gold Prometheus statue and fountain at Rockefeller Center
 photos:
   - src: /images/locations/1ook22365.webp
     alt: Smiling couple posing in front of Rockefeller Center Christmas tree wearing navy and white coats
