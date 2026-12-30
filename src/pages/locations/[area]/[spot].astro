@@ -104,7 +104,7 @@ const placeSchema = clean({
     <Breadcrumbs crumbs={crumbs} />
 
     <!-- Hero -->
-    <CoverHero cover={d.cover} facts={facts.map((f) => ({ k: f.k, html: rich(f.v!) }))}>
+    <CoverHero wide cover={d.cover} facts={facts.map((f) => ({ k: f.k, html: rich(f.v!) }))}>
         <p class="eyebrow">{fill(t.eyebrow, vars)}</p>
         <h1 class="hero-name">{d.name}</h1>
         {(d.tagline ?? d.note) && <p class="hero-text" set:html={rich((d.tagline ?? d.note)!)} />}

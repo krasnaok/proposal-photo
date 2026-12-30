@@ -14,7 +14,7 @@ interface Props {
   showExcerpt?: boolean;
   ratio?: string;
   sizes?: string;
-  /** Phones (≤767): 96px thumbnail left, text right, divider below (blog grids). */
+  /** Phones (≤767): 120px thumbnail left, text right, divider below (blog grids). */
   listOnPhone?: boolean;
   /** First article of the blog grid: a full row, photo left, large title right (from 768 px up). */
   lead?: boolean;
@@ -24,7 +24,7 @@ const d = post.data;
 ---
 
 <article class:list={['article-card', { 'list-phone': listOnPhone, lead }]}>
-  <a href={postUrl(post)} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt="" eager={lead} sizes={listOnPhone ? `(max-width: 767px) 96px, ${sizes}` : sizes} style={`aspect-ratio: ${ratio}`} /></a>
+  <a href={postUrl(post)} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt="" eager={lead} sizes={listOnPhone ? `(max-width: 767px) 120px, ${sizes}` : sizes} style={`aspect-ratio: ${ratio}`} /></a>
   <div class="txt">
     <p class="meta">{meta ?? cardMeta(post)}</p>
     <h3><a href={postUrl(post)}>{d.title}</a></h3>
@@ -47,8 +47,7 @@ const d = post.data;
     .lead .meta { margin-top: 0; }
   }
   @media (max-width: 767px) {
-    .list-phone { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .list-phone .img :global(img) { aspect-ratio: 4 / 5 !important; }
+    .list-phone { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
     .list-phone .meta { margin-top: 0; }
     .list-phone h3 { font-size: 20px; }
   }

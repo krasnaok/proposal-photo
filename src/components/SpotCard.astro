@@ -3,7 +3,7 @@
 // Owner: locations pages. Other pages only import it.
 //   default: photo 3/2, area, serif name, note; with `planLabel` also "Plan here" (opens the form
 //            with this spot) + "See the spot" (`seeLabel`).
-//   mini:    "Nearby and similar" — photo 4/3 (radius 10), bold name, note.
+//   mini:    "Nearby and similar" — photo 3/2 (radius 10), bold name, note.
 // Extra attributes (e.g. data-area / data-vibes for the filters) go on the <article>.
 import Photo from './Photo.astro';
 import { spotHref, type Spot } from '../lib/content';
@@ -28,7 +28,7 @@ const href = spotHref(spot) ?? undefined;
 /** No page to open yet: plain text instead of a link. */
 const L = href ? 'a' : 'span';
 const mini = variant === 'mini';
-const r = ratio ?? (mini ? '4 / 3' : '3 / 2');
+const r = ratio ?? '3 / 2';
 ---
 
 {mini ? (

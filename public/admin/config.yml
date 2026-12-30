@@ -72,7 +72,7 @@ collections:
       - name: cover
         label: Main photo
         widget: object
-        hint: 'Best: a vertical photo with the couple near the center. It is cut to 4:5 (portrait) everywhere on the site. If a head or feet get cut, move the frame in Crop below.'
+        hint: 'VERTICAL photo (portrait). The site shows it 4:5. If a head or feet get cut, move the frame in Crop below.'
         fields:
           - &photo_src { name: src, label: Photo, widget: image }
           - &photo_alt { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }
@@ -222,8 +222,8 @@ collections:
       - name: cover
         label: Main photo
         widget: object
-        hint: 'Best: a horizontal photo. The blog list shows it 3:2, small cards cut it to 4:5.'
-        fields: [*photo_src, *photo_alt, { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Blog list, ratio: 1.5 }, { label: Small cards, ratio: 0.8 }] }]
+        hint: 'HORIZONTAL photo (landscape), 3:2 like the camera makes it. The site shows it whole.'
+        fields: [*photo_src, *photo_alt, { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Blog, ratio: 1.5 }] }]
       - { name: author, label: Author, widget: relation, collection: authors, value_field: '{{slug}}', search_fields: [name], display_fields: [name], default: eugene }
       - { name: published_at, label: Published, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: updated_at, label: Updated, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
@@ -322,8 +322,8 @@ collections:
         label: Main photo
         widget: object
         required: false
-        hint: 'The big photo at the top of the page and on location cards. Best: someone on one knee with the place clearly visible.'
-        fields: [*photo_src, *photo_alt, { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Top of the page, ratio: 0.8 }, { label: Location cards, ratio: 1.5 }] }]
+        hint: 'HORIZONTAL photo (landscape), 3:2 like the camera makes it. Shown at the top of the page and on location cards. Best: someone on one knee with the place clearly visible.'
+        fields: [*photo_src, *photo_alt, { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Location, ratio: 1.5 }] }]
       - { name: cover_note, label: Draft note under the main photo, widget: string, required: false, hint: 'Yellow note on the draft site. Clear it once the main photo is yours.' }
       - name: photos
         label: Gallery

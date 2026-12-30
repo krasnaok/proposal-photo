@@ -66,6 +66,7 @@ Progress and plans live in [TODO.md](../TODO.md), not here.
 ### Photos
 - `npm run images`: `images-src/` → `public/images/` as WebP, 2000 px long side + 800 px copy (both made from the upload), quality 86, Latin names, no EXIF/GPS.
 - The GitHub Action does the same automatically for photos pushed to `draft`.
+- Covers, one format per section (owner, 2026-12-29): stories vertical 4:5; blog and locations horizontal 3:2. The shape is set in `CoverHero.astro` (`wide` = locations), `StoryCard.astro`, `ArticleCard.astro`, `SpotCard.astro` and in the crop `frames` of `public/admin/config.yml`; keep them the same. Manager's guide: [how-to-cover-photos.md](how-to-cover-photos.md). Exceptions: the top of an article on a computer follows the height of the text (about 4:3), and the mosaic on area pages (see TODO).
 - Owner guide: [how-to-upload-photos.md](how-to-upload-photos.md). File names and alt texts (manager): [how-to-name-photos.md](how-to-name-photos.md).
 
 ### Inquiry form
@@ -113,7 +114,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
-- 2026-12-29 — One section, one cover format (owner): stories = vertical 4:5, blog = horizontal 3:2, locations = horizontal 3:2. Photographers' portraits stay as they are. Article cards are 3:2 everywhere now (home shows 3 per view instead of 4). The tops of articles and of location pages follow after the owner sees them.
+- 2026-12-29 — One section, one cover format (owner): stories = vertical 4:5, blog = horizontal 3:2, locations = horizontal 3:2. Photographers' portraits stay as they are. Article cards are 3:2 everywhere now (home shows 3 per view instead of 4). The tops of location pages are 3:2 now (were 4:5), the tops of articles are 3:2 on tablets and phones, blog thumbnails on phones and "Nearby" cards are 3:2 too.
 - 2026-12-29 — Admin: the crop of main photos is a frame you drag over the photo (owner: a frame, not a focal point). Our own Sveltia field `public/admin/crop-field.js`; the shapes per collection are `frames` in `public/admin/config.yml`: keep them in step with the site's tiles. It saves the same `position` ("22% 25%") as before. Other photos keep the Top–Bottom list.
 - 2026-12-29 — Blog list (owner, agreed on a mockup): 3:2 photos because the covers are horizontal, first article large, then 3 in a row; 12 articles + the green tile fill every row (`pages/blog.json` → `grid`). Same grid on author pages. Phones keep the thumbnail list (`ArticleGrid.astro`, `ArticleCard.astro` → `lead`).
 - 2026-12-29 — Home hero on narrow windows (owner): both photos stay and keep their shape at any width, they never stretch to the height of the text. From 940 px: text left, photos right. 700–939 px: the title across the top, text and photos under it. Below 700 px: one 7:5 photo above the title (`src/pages/index.astro`).

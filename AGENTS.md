@@ -16,4 +16,5 @@
 - Owner is not a developer: chat in Russian, short answers, numbered steps for manual actions.
 - Everything in the repo (site, code, comments, docs, commits) in American English.
 - Work on `draft`; `main` only via Pull request with the owner's OK.
+- Covers: one section, one format. Stories = vertical 4:5; blog and locations = horizontal 3:2, in every place the cover is shown. Don't add a tile with another shape without the owner's OK.
 - No secrets in the repo; never invent business facts (leave TODO-DATA).

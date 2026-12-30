@@ -1,6 +1,6 @@
 ---
 // Top of a story and of a spot page (owner 2026-12-28: both look the same): main photo + text on the white page.
-// Every cover is cut to 4:5, vertical or horizontal; Crop in the admin places the couple. Slots: default (heading, text), "cta" (button at the bottom).
+// Story covers are vertical, 4:5. Location covers are horizontal, 3:2 (`wide`). Crop in the admin places the couple. Slots: default (heading, text), "cta" (button at the bottom).
 import Photo from './Photo.astro';
 import { isPortrait } from '../lib/images';
 import type { Image } from '../content/schemas/common';
@@ -9,13 +9,15 @@ interface Props {
   cover?: Image;
   /** Two-column facts above the button; `html` is ready to print. */
   facts?: { k: string; html: string }[];
+  /** Horizontal 3:2 photo (location pages); default is vertical 4:5 (stories). */
+  wide?: boolean;
 }
-const { cover, facts = [] } = Astro.props;
-// A horizontal photo is cut at the sides, so it is drawn almost twice as wide as the frame.
-const sizes = cover && isPortrait(cover.src) ? '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 1110px, (min-width: 768px) 95vw, 185vw';
+const { cover, facts = [], wide = false } = Astro.props;
+// A horizontal photo in the 4:5 frame is cut at the sides, so it is drawn almost twice as wide as the frame.
+const sizes = wide ? '(min-width: 1280px) 670px, (min-width: 1024px) 55vw, 100vw' : cover && isPortrait(cover.src) ? '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw' : '(min-width: 1024px) 1110px, (min-width: 768px) 95vw, 185vw';
 ---
 
-<div class="hc">
+<div class:list={['hc', { wide }]}>
   <div class="hc-img">{cover && <Photo img={cover} eager sizes={sizes} />}</div>
   <div class="hcp">
     <slot />
@@ -39,9 +41,12 @@ const sizes = cover && isPortrait(cover.src) ? '(min-width: 1024px) 600px, (min-
   .hfacts dt { font-size: 14px; font-weight: 600; }
   .hfacts dd { margin: 2px 0 0; font-size: 17px; line-height: 1.4; color: var(--mut); }
   .hcp > :global(.btn) { align-self: flex-start; padding-inline: 32px; }
+  @media (min-width: 1024px) { .wide { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
+  .wide .hc-img { align-self: center; aspect-ratio: 3 / 2; }
   @media (max-width: 1279px) { .hc { gap: 40px; } }
   @media (min-width: 768px) and (max-width: 1023px) {
     .hc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    .hc.wide { grid-template-columns: minmax(0, 1fr); }
     .hcp { gap: 14px; }
     .hcp :global(.hero-text), .hfacts dd { font-size: 16px; }
     .hfacts > div { padding: 10px 0; }
