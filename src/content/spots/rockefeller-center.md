@@ -5,7 +5,6 @@ area: manhattan
 cover:
   src: /images/locations/ook26972.webp
   alt: '[[Cover sample: swap for a Rockefeller Center photo]]'
-cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
   - src: /images/locations/1ook22365.webp
     alt: Smiling couple posing in front of Rockefeller Center Christmas tree wearing navy and white coats
@@ -27,7 +26,6 @@ photos:
     alt: Smiling couple walking arm in arm before Rockefeller Center Christmas tree
   - src: /images/locations/ook27861.webp
     alt: Engaged couple embracing before festive clock display at Rockefeller Center
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Rockefeller Center photos in the admin]]'
 points:
   - title: 'Spot 1: Channel Gardens'
     text: A landscaped walkway with fountains, seasonal flowers, and a symmetrical view of the 30 Rockefeller Plaza building
