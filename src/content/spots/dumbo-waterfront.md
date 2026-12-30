@@ -4,7 +4,7 @@ page: true
 area: brooklyn
 cover:
   src: /images/locations/predlozhenie-na-fone-bruklinskogo-mosta.webp
-  alt: Woman kissing man on the cheek by the waterfront near Brooklyn Bridge
+  alt: Man in white shirt proposing on one knee by Brooklyn Bridge waterfront to woman in black dress
 photos:
   - src: /images/portfolio/old-portfolio-26.webp
     alt: Man proposing on one knee at sunset by Brooklyn Bridge, red roses setup
@@ -16,12 +16,16 @@ photos:
     alt: Happy couple hugging at night near Brooklyn Bridge, woman raising ring hand
   - src: /images/locations/5-7.webp
     alt: Couple smiling on Brooklyn Bridge at night, glowing city skyline in background
-  - src: /images/locations/ok3-3996-2.webp
-    alt: Man in beige shirt proposing on one knee by Brooklyn Bridge waterfront to woman in black top and denim skirt
-  - src: /images/locations/ook20361.webp
-    alt: Engaged couple embracing in front of illuminated carousel at dusk in Brooklyn
-  - src: /images/locations/ook24218.webp
-    alt: Man in white shirt proposing on one knee beneath Manhattan Bridge to woman in floral maxi dress
+  - src: /images/locations/9-1.webp
+    alt: Man in white shirt proposing at night near Brooklyn Bridge to surprised woman in white coat
+  - src: /images/locations/10-1.webp
+    alt: Woman in pink coat kissing man in camel coat and navy turban on Brooklyn Bridge
+  - src: /images/locations/11.webp
+    alt: Man proposing on one knee by Brooklyn Bridge to woman in floral dress
+  - src: /images/locations/12.webp
+    alt: Couple at waterfront proposal with red heart balloons, candles, and violinist
+  - src: /images/locations/13.webp
+    alt: Laughing couple taking piggyback photo in front of Jane’s Carousel at sunset
 points:
   - title: 'Spot 1: Brooklyn Bridge Park'
     text: A waterfront area with views of the Brooklyn Bridge, Manhattan skyline, and harbor.
