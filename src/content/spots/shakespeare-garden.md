@@ -18,11 +18,11 @@ photos:
     alt: Smiling couple posing together showing engagement ring in Shakespeare Garden
   - src: /images/locations/6-9.webp
     alt: Engaged couple standing near greenery and low stone wall in Shakespeare Garden
-  - src: /images/locations/ok3_1848.webp
+  - src: /images/locations/ok3-1848-2.webp
     alt: Laughing couple embracing showing engagement ring in Shakespeare Garden
-  - src: /images/locations/ok3_2455.webp
+  - src: /images/locations/ok3-2455.webp
     alt: Engaged couple holding hands before stone steps and wooden railings in Shakespeare Garden
-  - src: /images/locations/ok3_2484.webp
+  - src: /images/locations/ok3-2484.webp
     alt: Engaged couple sitting on stone border by pathway in Shakespeare Garden
 points:
   - title: 'Spot 1: Shakespeare Garden Entrance & Lower Steps'

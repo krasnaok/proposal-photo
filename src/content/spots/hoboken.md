@@ -3,7 +3,7 @@ name: Hoboken
 page: true
 area: new-jersey
 cover:
-  src: /images/locations/ook_4869.webp
+  src: /images/locations/ook-4869.webp
   alt: Man proposing on one knee by waterfront railing in Pier A Park overlooking Manhattan skyline
 photos:
   - src: /images/locations/1-11.webp

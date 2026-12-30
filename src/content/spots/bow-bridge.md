@@ -26,9 +26,9 @@ photos:
     alt: Engaged couple smiling and showing ring by Bow Bridge
   - src: /images/locations/10.webp
     alt: Smiling couple embracing on Bow Bridge in Central Park wearing navy suit and floral dress
-  - src: /images/locations/ook_1548_websize.webp
+  - src: /images/locations/ook-1548-websize.webp
     alt: Engaged couple kissing by the water near Bow Bridge wearing beige dress and grey suit
-  - src: /images/locations/ook_6593.webp
+  - src: /images/locations/ook-6593-2.webp
     alt: Smiling couple posing by wooden railing with Bow Bridge behind them in Central Park
 points:
   - title: 'Spot 1: On the Bridge'

@@ -26,9 +26,9 @@ photos:
     alt: Couple at waterfront proposal with red heart balloons, candles, and violinist
   - src: /images/locations/13.webp
     alt: Laughing couple taking piggyback photo in front of Jane’s Carousel at sunset
-  - src: /images/locations/ok3_3355.webp
+  - src: /images/locations/ok3-3355.webp
     alt: Engaged couple holding hands walking along rocky shoreline by Brooklyn Bridge
-  - src: /images/locations/ok3_5300.webp
+  - src: /images/locations/ok3-5300.webp
     alt: Smiling couple embracing near Brooklyn Bridge showing engagement ring in white dress and blue shirt
 points:
   - title: 'Spot 1: Brooklyn Bridge Park'

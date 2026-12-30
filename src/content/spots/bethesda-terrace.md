@@ -20,15 +20,15 @@ photos:
     alt: Proposal moment on the tiled floor of Bethesda Terrace Arcade
   - src: /images/locations/ook-4926.webp
     alt: Couple smiling together in front of the Grand Staircase after a proposal
-  - src: /images/locations/ook_3226.webp
+  - src: /images/locations/ook-3226.webp
     alt: Smiling couple walking down the Grand Staircase through autumn leaves in plaid and black coats
-  - src: /images/locations/ook_4450.webp
+  - src: /images/locations/ook-4450.webp
     alt: Engaged couple holding hands walking through Bethesda Terrace Arcade in Central Park
-  - src: /images/locations/ook_5996.webp
+  - src: /images/locations/ook-5996.webp
     alt: Man in grey shirt proposing on one knee in Bethesda Terrace Arcade
-  - src: /images/locations/ook_5014.webp
+  - src: /images/locations/ook-5014.webp
     alt: Engaged couple holding hands walking past the Grand Staircase in black dress
-  - src: /images/locations/ook_111003.webp
+  - src: /images/locations/ook-111003.webp
     alt: Engaged couple embracing in Bethesda Terrace Arcade during rain wearing beige trench coat and blue shirt
 points:
   - title: 'Spot 1: The Arcade'
