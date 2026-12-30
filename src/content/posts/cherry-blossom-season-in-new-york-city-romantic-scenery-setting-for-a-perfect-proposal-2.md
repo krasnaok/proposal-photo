@@ -4,6 +4,7 @@ excerpt: 'Where to propose under the cherry blossoms in New York: Brooklyn Botan
 cover:
   src: /images/blog/ook21199.webp
   alt: Couple kissing under blooming pink cherry blossom branches outdoors in spring
+  position: 50% 66%
 author: eugene
 published_at: 2024-03-27
 significant_update: false
