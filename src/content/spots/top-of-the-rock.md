@@ -7,19 +7,25 @@ cover:
   alt: '[[Cover sample: swap for a Top of the Rock photo]]'
 photos:
   - src: /images/locations/1-7.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Top of the Rock photo]]'
+    alt: Man proposing on one knee holding bouquet at Top of the Rock with skyline view
   - src: /images/locations/2-9.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Top of the Rock photo]]'
+    alt: Smiling couple embracing and showing engagement ring at Top of the Rock observation deck
   - src: /images/locations/3-2-1.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Top of the Rock photo]]'
+    alt: Engaged couple holding hands facing each other with Empire State Building behind them
   - src: /images/locations/3-11.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Top of the Rock photo]]'
+    alt: Engaged couple kissing holding bouquet near glass railing at Top of the Rock
   - src: /images/locations/4-8.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Top of the Rock photo]]'
+    alt: Engaged couple leaning into kiss on Top of the Rock terrace overlooking skyscrapers
   - src: /images/locations/5-10.webp
-    alt: '[[Gallery sample 6 (horizontal): swap for a Top of the Rock photo]]'
+    alt: Engaged couple embracing by stone ledge with Empire State Building in background
   - src: /images/locations/6-8.webp
-    alt: н
+    alt: Man kissing partner gently while embracing at Top of the Rock overlooking Manhattan
+  - src: /images/locations/7-6.webp
+    alt: Smiling engaged couple holding bouquet and showing ring at Top of the Rock
+  - src: /images/locations/8-4.webp
+    alt: Man proposing on one knee holding ring before woman in white dress at Top of the Rock
+  - src: /images/locations/9-4.webp
+    alt: Laughing engaged couple embracing on Top of the Rock observation deck overlooking Manhattan
 points:
   - title: 'Spot 1: 70th Floor Open-Air Deck'
     text: The top-level terrace offers 360-degree city views with low stone railings and no glass panels.
