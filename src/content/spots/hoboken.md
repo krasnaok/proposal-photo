@@ -6,19 +6,30 @@ cover:
   src: /images/locations/ook_4869.webp
   alt: Man proposing on one knee by waterfront railing in Pier A Park overlooking Manhattan skyline
 photos:
-  - src: /images/draft/flower-arch-setup-kiss.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Hoboken photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Hoboken photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Hoboken photo]]'
-  - src: /images/draft/couple-skyline-view.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Hoboken photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Hoboken photo]]'
-  - src: /images/draft/rooftop-skyline-couple.webp
-    alt: '[[Gallery sample 6 (horizontal): swap for a Hoboken photo]]'
-photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Hoboken photos in the admin]]'
+  - src: /images/locations/1-11.webp
+    alt: Engaged couple embracing by waterfront railing in Hoboken overlooking Manhattan skyline
+  - src: /images/locations/2-13.webp
+    alt: Engaged couple embracing in Hoboken while showing engagement ring
+  - src: /images/locations/3-14.webp
+    alt: Man proposing on one knee before woman in tan coat on Hoboken waterfront
+  - src: /images/locations/4-11.webp
+    alt: Engaged couple holding bouquet at night in Hoboken before glowing city skyline
+  - src: /images/locations/5-13.webp
+    alt: Engaged couple standing under white umbrella on Hoboken waterfront facing misty skyline
+  - src: /images/locations/6-12.webp
+    alt: Smiling engaged couple embracing in matching tan coats on Hoboken waterfront
+  - src: /images/locations/7-8.webp
+    alt: Engaged couple standing by lighted heart display at night overlooking Manhattan skyline
+  - src: /images/locations/8-6.webp
+    alt: Man proposing on one knee before woman in white dress by Hoboken waterfront
+  - src: /images/locations/9-6.webp
+    alt: Engaged couple sitting and embracing in tan coats along Hoboken waterfront
+  - src: /images/locations/10-5.webp
+    alt: Engaged couple looking at ring at night on Hoboken waterfront with city lights
+  - src: /images/locations/11-5.webp
+    alt: Smiling engaged couple embracing by railing in Hoboken overlooking Manhattan skyline
+  - src: /images/locations/12-2.webp
+    alt: Engaged couple sitting by railing in Hoboken as man points toward view
 points:
   - title: 'Spot 1: Pier A Park'
     text: A waterfront pier with open lawns, walking paths, and a gazebo, offering beautiful views of Lower Manhattan and One World Trade Center.
