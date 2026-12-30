@@ -1,5 +1,5 @@
 ---
-// Article card: text under photo — meta (category, read time), title (SPEC 4.8).
+// Article card: 3:2 photo (blog covers are horizontal), text under it — meta (category, read time), title (SPEC 4.8).
 // Owner: blog pages. Other pages only import it.
 //   <ArticleCard post={p} />                  stacked card (Keep reading, /thanks/)
 //   <ArticleCard post={p} listOnPhone />      in the blog grid: thumbnail row on phones
@@ -19,7 +19,7 @@ interface Props {
   /** First article of the blog grid: a full row, photo left, large title right (from 768 px up). */
   lead?: boolean;
 }
-const { post, meta, showExcerpt = false, ratio = '4 / 5', sizes = '(min-width: 1280px) 282px, (min-width: 768px) 33vw, 100vw', listOnPhone = false, lead = false } = Astro.props;
+const { post, meta, showExcerpt = false, ratio = '3 / 2', sizes = '(min-width: 1280px) 390px, (min-width: 768px) 48vw, 100vw', listOnPhone = false, lead = false } = Astro.props;
 const d = post.data;
 ---
 

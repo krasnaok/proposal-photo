@@ -165,7 +165,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   {guides.length > 0 && (
     <section id="guides" class="container sec guides">
       <div class="sec-head"><h2 class="h2-faq">{guidesText.title}</h2><div class="head-links"><a href="/blog/" class="link-strong guides-all">{guidesText.all_link}</a><SliderArrows for="guides-row" label="guides" /></div></div>
-      <div class="guides-row"><Slider id="guides-row" label={guidesText.title} perView={4} perViewTablet={2}>{guides.map((p) => <ArticleCard post={p} />)}</Slider></div>
+      <div class="guides-row"><Slider id="guides-row" label={guidesText.title} perView={3} perViewTablet={2}>{guides.map((p) => <ArticleCard post={p} />)}</Slider></div>
     </section>
   )}
 
