@@ -4,7 +4,7 @@ excerpt: Seven common proposal mistakes that can spoil the moment, and how to av
 cover:
   src: /images/blog/ook-8476-websize.webp
   alt: Man proposing on one knee on a waterfront walkway in Brooklyn with city skyline behind
-  position: 50% 25%
+  position: 50% 57%
 author: eugene
 published_at: 2024-12-23
 significant_update: false
