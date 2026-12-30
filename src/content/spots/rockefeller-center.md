@@ -31,22 +31,22 @@ points:
     text: A landscaped walkway with fountains, seasonal flowers, and a symmetrical view of the 30 Rockefeller Plaza building
     photo:
       src: /images/locations/ook22388.webp
-      alt: '[[Spot 1 photo alt]]'
+      alt: Man proposing on one knee by Rockefeller monument in Channel Gardens with Christmas tree behind them
   - title: 'Spot 2: Rockefeller Center Christmas Tree'
     text: The iconic Christmas tree above the Prometheus statue, with proposal photo spots around the plaza and near the ice rink.
     photo:
       src: /images/locations/dsc01847.webp
-      alt: '[[Spot 3 photo alt]]'
+      alt: Man proposing on one knee before illuminated Rockefeller Center Christmas tree and Prometheus statue
   - title: 'Spot 3: The Rink & Prometheus Plaza'
     text: The famous lower plaza with the golden Prometheus statue, surrounding flags, and the ice rink in winter
     photo:
       src: /images/locations/ook20022.webp
-      alt: '[[Spot 2 photo alt]]'
+      alt: Engaged couple ice skating on The Rink showing ring before lit Christmas tree
   - title: 'Spot 4: Radio City Music Hall & 6th Avenue'
     text: The area around Radio City Music Hall, known for its bright neon sign, seasonal decorations, and iconic Art Deco facade.
     photo:
       src: /images/locations/dsc01898.webp
-      alt: '[[Spot 4 photo alt]]'
+      alt: Engaged couple walking hand in hand at night past Radio City Music Hall neon marquee
 address: Rockefeller Center, New York, NY
 answer: 'Rockefeller Center is New York at its most famous: the Channel Gardens, the gold Prometheus statue and, in winter, the tree and the rink. It is one of the busiest places in the city, so come early in the morning for a moment that feels like yours.'
 badges:
