@@ -72,21 +72,12 @@ collections:
       - name: cover
         label: Main photo
         widget: object
-        hint: 'Best: a vertical photo with the couple near the center. It is cut to 4:5 (portrait) everywhere on the site. If a head or feet get cut, change Crop below.'
-        fields: &image
-          - { name: src, label: Photo, widget: image }
-          - { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }
-          - name: position
-            label: Crop (which part stays in view when the photo is cut to fit a tile)
-            widget: select
-            required: false
-            hint: 'Empty = center. For a vertical photo in the stories list, pick the part with the couple, usually Top or Upper part.'
-            options:
-              - { label: Top, value: '50% 0%' }
-              - { label: Upper part, value: '50% 25%' }
-              - { label: Center, value: '50% 50%' }
-              - { label: Lower part, value: '50% 75%' }
-              - { label: Bottom, value: '50% 100%' }
+        hint: 'Best: a vertical photo with the couple near the center. It is cut to 4:5 (portrait) everywhere on the site. If a head or feet get cut, move the frame in Crop below.'
+        fields:
+          - &photo_src { name: src, label: Photo, widget: image }
+          - &photo_alt { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }
+          # A frame to drag over the photo (public/admin/crop-field.js); `frames` = the shapes the site cuts it to.
+          - { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Stories list, ratio: 0.8, top: 0.14 }, { label: Story page, ratio: 0.8 }] }
       - { name: date, label: Proposal date, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: spot, label: Location page, widget: relation, collection: spots, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, hint: Links the story to a location guide. }
       - { name: spot_label, label: Place name on cards, widget: string, required: false, hint: 'E.g. “Times Square, Manhattan”. Wins over the location page name.' }
@@ -121,7 +112,26 @@ collections:
                 label: Photos (1–3 in a row)
                 widget: object
                 fields:
-                  - { name: items, label: Photos, label_singular: photo, widget: list, min: 1, max: 3, fields: *image }
+                  - name: items
+                    label: Photos
+                    label_singular: photo
+                    widget: list
+                    min: 1
+                    max: 3
+                    fields: &image
+                      - *photo_src
+                      - *photo_alt
+                      - name: position
+                        label: Crop (which part stays in view when the photo is cut to fit a tile)
+                        widget: select
+                        required: false
+                        hint: 'Empty = center. Only matters where the site cuts the photo to fit.'
+                        options:
+                          - { label: Top, value: '50% 0%' }
+                          - { label: Upper part, value: '50% 25%' }
+                          - { label: Center, value: '50% 50%' }
+                          - { label: Lower part, value: '50% 75%' }
+                          - { label: Bottom, value: '50% 100%' }
                   - { name: caption, label: Caption, widget: string, required: false }
               - name: quote
                 label: Quote
@@ -209,7 +219,11 @@ collections:
       - { name: crumb, label: Short name in breadcrumbs, widget: string, required: false }
       - { name: excerpt, label: Lead (also on cards), widget: text, required: false }
       - { name: short_answer, label: Short answer box, widget: text, required: false }
-      - { name: cover, label: Main photo, widget: object, fields: *image }
+      - name: cover
+        label: Main photo
+        widget: object
+        hint: 'Best: a horizontal photo. The blog list shows it 3:2, small cards cut it to 4:5.'
+        fields: [*photo_src, *photo_alt, { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Blog list, ratio: 1.5 }, { label: Small cards, ratio: 0.8 }] }]
       - { name: author, label: Author, widget: relation, collection: authors, value_field: '{{slug}}', search_fields: [name], display_fields: [name], default: eugene }
       - { name: published_at, label: Published, widget: datetime, type: date, format: YYYY-MM-DD }
       - { name: updated_at, label: Updated, widget: datetime, type: date, format: YYYY-MM-DD, required: false }
@@ -309,7 +323,7 @@ collections:
         widget: object
         required: false
         hint: 'The big photo at the top of the page and on location cards. Best: someone on one knee with the place clearly visible.'
-        fields: *image
+        fields: [*photo_src, *photo_alt, { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Top of the page, ratio: 0.8 }, { label: Location cards, ratio: 1.5 }] }]
       - { name: cover_note, label: Draft note under the main photo, widget: string, required: false, hint: 'Yellow note on the draft site. Clear it once the main photo is yours.' }
       - name: photos
         label: Gallery
@@ -363,7 +377,7 @@ collections:
         widget: object
         required: false
         hint: 'A vertical photo, face clearly visible, 1200 px or more on the long side. Rename the file first, e.g. name-surname-proposal-photographer-new-york.jpg.'
-        fields: *image
+        fields: [*photo_src, *photo_alt, { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Team card, ratio: 0.8 }] }]
       - { name: role, label: Role, widget: string, required: false, default: Proposal photographer }
       - name: areas
         label: Where they shoot mostly
