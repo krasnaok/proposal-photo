@@ -16,7 +16,7 @@ photos:
     alt: Happy couple hugging at night near Brooklyn Bridge, woman raising ring hand
   - src: /images/locations/5-7.webp
     alt: Couple smiling on Brooklyn Bridge at night, glowing city skyline in background
-  - src: /images/locations/ok3_3996.webp
+  - src: /images/locations/ok3-3996-2.webp
     alt: Man in beige shirt proposing on one knee by Brooklyn Bridge waterfront to woman in black top and denim skirt
   - src: /images/locations/ook20361.webp
     alt: Engaged couple embracing in front of illuminated carousel at dusk in Brooklyn
