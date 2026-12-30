@@ -113,7 +113,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
-- 2026-12-29 — Home hero photos keep their shape at any width (owner: they turned into strips): the big one is 4:5 from 600 px up, 7:5 above the text on phones (the title stays on the first screen). The small second photo shows from 1024 px (`src/pages/index.astro`).
+- 2026-12-29 — Home hero on narrow windows (owner): both photos stay and keep their shape at any width, they never stretch to the height of the text. From 940 px: text left, photos right. 700–939 px: the title across the top, text and photos under it. Below 700 px: one 7:5 photo above the title (`src/pages/index.astro`).
 - 2026-12-29 — Story covers are 4:5 everywhere (owner): the stories list, "More stories", location pages and the top of the story. The mosaic with tiles of different shapes is gone (it cut heads off vertical photos). The list has equal tiles, 3 in a row; a green "Your story could be next" tile fills what is left of the last row (`StoryListPage.astro`, text in `pages/stories.json` → `cta_tile`).
 - 2026-12-29 — Story tiles: the text stays on the photo (owner; text under the photo was tried). The photo is lifted by 14% (`--lift` in `StoryCard.astro`) so couples stand above the text; below it the photo's own ground continues, mirrored and blurred, under a see-through shade.
 - 2026-12-28 — Header: where the phone number does not fit (768–1279 px) a phone icon stands next to the envelope (owner). Phones have the call button in the bottom bar.

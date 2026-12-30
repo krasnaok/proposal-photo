@@ -53,8 +53,8 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
         <p class="pay">{settings.pay_line}</p>
       </div>
       <div class="hero-img">
-        <Photo img={hero.image_main} eager sizes="(min-width: 1024px) 500px, (min-width: 600px) 52vw, 100vw" class="img-main" />
-        <Photo img={hero.image_small} sizes="220px" class="img-small" />
+        <Photo img={hero.image_main} eager sizes="(min-width: 940px) 430px, (min-width: 700px) 42vw, 100vw" class="img-main" />
+        <Photo img={hero.image_small} sizes="(min-width: 940px) 231px, 24vw" class="img-small" />
       </div>
     </div>
   </section>
@@ -199,10 +199,10 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
 
 <style>
   /* Hero */
-  .hero-wrap { padding-top: 40px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .hero-wrap { padding-top: 40px; padding-bottom: 96px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px clamp(36px, 5.625vw, 72px); align-items: start; }
   .hero-copy { display: flex; flex-direction: column; gap: 28px; padding-bottom: 8px; }
   .pay { margin-top: -16px; font-weight: 600; color: var(--pine); }
-  .hero-lead { max-width: 470px; font-size: 22px; line-height: 1.5; color: var(--mut); }
+  .hero-lead { max-width: 470px; font-size: clamp(19px, 1.72vw, 22px); line-height: 1.5; color: var(--mut); }
   .ticks { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
   .ticks li { display: flex; gap: 12px; }
   .ticks :global(svg) { margin-top: 4px; }
@@ -211,10 +211,10 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   .link-btn.small { font-size: var(--small); text-underline-offset: 3px; }
   .from { font-size: var(--small); color: var(--mut); }
   .from a { color: var(--mut); }
-  /* The photos keep their shape at any width: the big one is always 4:5, never stretched to the text. */
-  .hero-img { position: relative; aspect-ratio: 86 / 105; }
-  .hero-img :global(.img-main) { position: absolute; top: 0; right: 0; width: 86%; aspect-ratio: 4 / 5; object-fit: cover; }
-  .hero-img :global(.img-small) { position: absolute; left: 0; bottom: 0; width: 38%; aspect-ratio: 4 / 5; object-fit: cover; border: 8px solid var(--white); }
+  /* The photos keep their shape at any width: never stretched to the height of the text. Two photos from 700 px up (owner). */
+  .hero-img { position: relative; aspect-ratio: 550 / 757; }
+  .hero-img :global(.img-main) { position: absolute; top: 0; right: 0; width: 78%; height: 88%; object-fit: cover; }
+  .hero-img :global(.img-small) { position: absolute; left: 0; bottom: 0; width: 42%; aspect-ratio: 4 / 5; object-fit: cover; border: 8px solid var(--white); }
 
   /* Sections */
   .sec { padding-top: 104px; padding-bottom: 104px; }
@@ -301,13 +301,17 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   .vd-frame :global(iframe) { border: 0; }
   .vd-close { display: block; margin-left: auto; background: none; border: 0; color: var(--white); font-size: 36px; cursor: pointer; }
 
+  /* Tablet and narrow windows: the title runs across the top; the text and both photos under it are about one height. */
+  @media (min-width: 700px) and (max-width: 939px) {
+    .hero-wrap { grid-template-columns: minmax(0, 1fr) min(50%, 400px); grid-template-rows: repeat(5, auto) 1fr; gap: 20px clamp(24px, 4vw, 40px); padding-bottom: 72px; }
+    .hero-copy { display: contents; }
+    :global(.h1-home) { grid-column: 1 / -1; margin-bottom: 8px; font-size: clamp(48px, 7.6vw, 72px); }
+    .hero-img { grid-column: 2; grid-row: 2 / 7; }
+    .hero-lead { font-size: clamp(17px, 2.3vw, 21px); }
+    .hero-wrap .pay { margin-top: -12px; }
+  }
   /* Tablet */
   @media (max-width: 1023px) {
-    .hero-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 32px; padding-bottom: 72px; }
-    .hero-lead { font-size: 19px; }
-    .hero-img { aspect-ratio: 4 / 5; }
-    .hero-img :global(.img-main) { width: 100%; height: 100%; aspect-ratio: auto; }
-    .hero-img :global(.img-small) { display: none; }
     .areas { grid-template-columns: 1fr 1fr; grid-template-rows: auto; grid-auto-rows: 200px; }
     .areas :global(.t-big) { grid-column: 1 / -1; grid-row: auto; min-height: 320px; }
     .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -316,9 +320,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   }
   /* Phone */
   @media (max-width: 767px) {
-    .hero-wrap { gap: 24px; padding-top: 24px; padding-bottom: 64px; }
-    .hero-copy { padding: 0; gap: 20px; }
-    :global(.h1-home) { font-size: 40px; }
+    .hero-wrap { padding-top: 24px; padding-bottom: 64px; }
     .pill { font-size: 14px; }
     .sec, .sec-80, .for-you, .faq-wrap, .final { padding-top: 64px; padding-bottom: 64px; }
     .sec.next { padding-top: 72px; padding-bottom: 72px; }
@@ -331,10 +333,13 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     .next { grid-template-columns: 1fr; }
   }
   /* Phone: the photo goes above the text, 7:5, so the title is on the first screen (owner 2026-12-25) */
-  @media (max-width: 599px) {
+  @media (max-width: 699px) {
     .hero-wrap { grid-template-columns: minmax(0, 1fr); padding-top: 16px; gap: 28px; }
+    .hero-copy { padding: 0; gap: 20px; }
+    :global(.h1-home) { font-size: 40px; }
     .hero-img { order: -1; aspect-ratio: 7 / 5; }
-    .hero-img :global(.img-main) { object-position: 50% 70%; }
+    .hero-img :global(.img-main) { width: 100%; height: 100%; object-position: 50% 70%; }
+    .hero-img :global(.img-small) { display: none; }
   }
 </style>
 
