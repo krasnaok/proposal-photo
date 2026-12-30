@@ -8,19 +8,25 @@ cover:
 cover_note: '[[Draft: sample cover and gallery; add our own photos from this spot in the admin]]'
 photos:
   - src: /images/locations/1ook22365.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Rockefeller Center photo]]'
+    alt: Smiling couple posing in front of Rockefeller Center Christmas tree wearing navy and white coats
   - src: /images/locations/2-8.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Rockefeller Center photo]]'
+    alt: Engaged couple posing by ice rink below gold Prometheus statue at Rockefeller Center
   - src: /images/locations/3-10.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Rockefeller Center photo]]'
+    alt: Engaged couple embracing in winter coats with Rockefeller Center tree glowing behind them
   - src: /images/locations/4-7.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Rockefeller Center photo]]'
+    alt: Smiling woman showing engagement ring beside partner in grey blazer near Rockefeller Center
   - src: /images/locations/5-9.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Rockefeller Center photo]]'
+    alt: Couple embracing in winter gear in front of Rockefeller Center Christmas tree
   - src: /images/locations/6-7.webp
-    alt: '[[Gallery sample 6 (horizontal): swap for a Rockefeller Center photo]]'
+    alt: Engaged couple smiling at night with engagement ring outside Radio City Music Hall
   - src: /images/locations/7-3.webp
-    alt: nm,
+    alt: Man kissing smiling woman on cheek with Rockefeller Center Christmas tree behind them
+  - src: /images/locations/dsc01732.webp
+    alt: Engaged couple celebrating on Rockefeller Center ice rink before glowing Prometheus statue
+  - src: /images/locations/ook22674.webp
+    alt: Smiling couple walking arm in arm before Rockefeller Center Christmas tree
+  - src: /images/locations/ook27861.webp
+    alt: Engaged couple embracing before festive clock display at Rockefeller Center
 photos_note: '[[Draft: sample photos (vertical and horizontal) added to show the layout; swap for Rockefeller Center photos in the admin]]'
 points:
   - title: 'Spot 1: Channel Gardens'
@@ -62,7 +68,7 @@ faq:
     q: Can we propose by the Christmas tree?
   - a: '[[Owner: confirm how we work at the rink]]'
     q: Can we propose on the ice?
-  - a: "Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free."
+  - a: 'Don’t worry about the rain: we shoot in it, and it can add some magic to the photos. Bring an umbrella, a clear one if you can, and a good mood. If a storm makes it unsafe, we move the date for free.'
     q: What if it rains?
   - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
     q: Will my partner see the photographer?
@@ -76,8 +82,8 @@ order: 32
 permits_decor:
   decor: Decor needs the property’s approval. Tell us what you have in mind before you book.
   decor_badge: Ask first
-  permit: "Rockefeller Center is private property with its own rules. We work with one handheld camera and no setup."
-rain_short: "We shoot in the rain. Bring umbrellas, clear ones if you can"
+  permit: Rockefeller Center is private property with its own rules. We work with one handheld camera and no setup.
+rain_short: We shoot in the rain. Bring umbrellas, clear ones if you can
 season: All year. Most famous at Christmas
 seasons_intro: Winter is the famous season here. The rest of the year it is calmer and the gardens change with the months.
 seasons:
