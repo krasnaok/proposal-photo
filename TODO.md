@@ -4,7 +4,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
 ## ▶ Now / Next
-_Updated 2026-12-28._
+_Updated 2026-12-29._
 
 **Now**
 - **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: Jessica's portrait, partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
@@ -177,7 +177,7 @@ New ideas go here with a date and one line on why.
 | Telegram inquiries to group chats instead of the owner's DM | 2026-11-29 | Code already supports several chats: add the bot to each group, put the group ids (with the minus) into `TELEGRAM_CHAT_ID`, comma-separated |
 | Photographer portfolio pages `/photographers/{name}/` | 2026-12-02 | Owner's idea. Each story shows "Photographed by {name}" with a link to the photographer's page. The page: about the photographer, number of shoots, and all their stories below. Used to send a client a link to one photographer's work. Needs a `photographer` field on stories (+ photographer profiles; check reuse of `authors`) |
 | Square corners on cards and blocks | 2026-12-03 | Photos in articles, stories, location pages and galleries are square since 2026-12-28 (`--r-photo`). Still rounded (owner: keep on covers): page covers, cards, bands, price cards (`--r-card`, `--r-tile`, `--r-band` in `src/styles/tokens.css`) |
-| One format for the stories and locations lists | 2026-12-28 | Postponed by the owner, discuss before building. Suggested: square tiles in both lists (keeps 67% of a vertical and of a horizontal photo; 3:2 keeps only 44% of a vertical one) and stories in the same even grid as locations, text under the photo. Show it on temporary draft pages first. An earlier 3:4 version is in commit `ae835ec` (reverted) |
+| Locations list tiles in 4:5 | 2026-12-28 | Stories are 4:5 everywhere since 2026-12-29. Location tiles are still 3:2, which keeps only 44% of a vertical photo. Suggested: 4:5 too; show the owner before building |
 | Blog article: "When is Central Park least crowded? Best times for a proposal" | 2026-12-08 | Embed the crowd chart (Central Park Conservancy data, by season / day / 2-hour block, weather toggle). Source: https://claude.ai/artifact/M8UjiCfDWD21yQuLwoRXsy |
 | Shoots DB: field "crowd at spot" (empty / few people / busy) | 2026-12-08 | Builds our own per-spot crowd data from real shoots |
 | Per-spot crowd charts (Bow Bridge, Bethesda Terrace, Gapstow Bridge…) | 2026-12-08 | Phase 2, with location pages. Data: Google Popular Times + our shoots ("crowd at spot" field) |

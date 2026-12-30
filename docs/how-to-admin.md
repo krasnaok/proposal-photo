@@ -35,7 +35,7 @@ If you forget your password: ask Claude. Claude sets a new admin secret, then yo
 - **Rename the file before uploading**, e.g. `bow-bridge-proposal-one-knee-1.jpg`. Rules and examples for names and alts: [how-to-name-photos.md](how-to-name-photos.md).
 - **Always fill in "Photo description (alt)"**: what is in the photo, in English, e.g. "Troy proposing to Tamika in Times Square". Google reads it.
 - **Move a photo:** drag the block by the ≡ handle to another place between paragraphs.
-- **Main photo:** upload a horizontal photo if you have one. If you only have a vertical photo, upload it and set **Crop** under it (usually Top or Upper part): the stories list cuts photos to fit its tiles, Crop says which part stays. The story page and the location page cut every main photo to 4:5 (portrait), so keep the couple near the center.
+- **Main photo:** for a story, a vertical photo with the couple near the center is best. It is cut to 4:5 (portrait) everywhere on the site; if a head or feet get cut, change **Crop** under the photo. A location's main photo is 4:5 at the top of its page, but horizontal (3:2) in the locations list.
 - **Story gallery:** **All photos** at the bottom, 10–20 photos; drag to change the order.
 - Large photos are shrunk in the browser. About 2 minutes after saving, GitHub makes the phone copies on its own. You never see them in the admin: every photo is there once, the original.
 

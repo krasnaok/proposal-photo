@@ -72,7 +72,7 @@ collections:
       - name: cover
         label: Main photo
         widget: object
-        hint: 'Best: a horizontal photo. No horizontal one? Upload a vertical photo and set Crop below (usually Top or Upper part), so it looks right in the stories list. The story page cuts every main photo to 4:5 (portrait), so keep the couple near the center.'
+        hint: 'Best: a vertical photo with the couple near the center. It is cut to 4:5 (portrait) everywhere on the site. If a head or feet get cut, change Crop below.'
         fields: &image
           - { name: src, label: Photo, widget: image }
           - { name: alt, label: Photo description (alt), widget: string, hint: 'What is in the photo, for Google and screen readers: “Troy proposing to Tamika in Times Square”.' }

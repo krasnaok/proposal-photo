@@ -186,7 +186,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
           <a href="/stories/" class="link-strong">{t.all_link}</a>
         </div>
         <div class="more-grid">
-          {more.map((s) => <StoryCard story={s} place={placeOf(s)} ratio="2 / 3" size="lg" sizes="(min-width: 1024px) 380px, 62vw" />)}
+          {more.map((s) => <StoryCard story={s} place={placeOf(s)} size="lg" sizes="(min-width: 1024px) 380px, 62vw" />)}
         </div>
       </div>
     </section>
@@ -233,7 +233,7 @@ const ratio = (p: { src: string }) => { const x = dims(p.src); return x ? (x.wid
   /* Spot card + quote */
   .place { margin-top: 20px; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 20px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: var(--r-tile); text-decoration: none; }
   .place:hover { border-color: var(--pine); }
-  .place :global(img) { width: 120px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r-btn); }
+  .place :global(img) { width: 120px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-btn); }
   .place > span > span { display: block; }
   .pl-label { font-size: 15px; color: var(--mut); line-height: 1.5; }
   .pl-name { margin-top: 2px; font-family: var(--serif); font-size: 26px; line-height: 1.25; }
