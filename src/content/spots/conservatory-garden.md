@@ -4,43 +4,55 @@ page: true
 area: central-park
 cover:
   src: /images/locations/ook20899.webp
-  alt: '[[Cover sample: swap for a Conservatory Garden photo]]'
+  alt: Man proposing on one knee in Conservatory Garden before surprised woman in striped dress
 photos:
   - src: /images/locations/1-9.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Conservatory Garden photo]]'
+    alt: Man proposing on one knee in Conservatory Garden before woman in blue dress
   - src: /images/locations/2-11.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Conservatory Garden photo]]'
+    alt: Engaged couple sitting on stone border smiling among greenery in Conservatory Garden
   - src: /images/locations/3-13.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Conservatory Garden photo]]'
+    alt: Engaged couple kissing in Conservatory Garden with trees and buildings behind them
   - src: /images/locations/4-10.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Conservatory Garden photo]]'
+    alt: Man proposing on one knee beneath blooming arbor in Conservatory Garden
   - src: /images/locations/5-12.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Conservatory Garden photo]]'
+    alt: Couple sitting on garden bench beside blooming flowers in Conservatory Garden
   - src: /images/locations/6-10.webp
-    alt: '[[Gallery sample 6 (horizontal): swap for a Conservatory Garden photo]]'
+    alt: Man proposing on one knee along stone walkway in Conservatory Garden
   - src: /images/locations/7-2-1.webp
-    alt: ктктт
+    alt: Engaged couple holding hands in front of ivy covered brick wall
+  - src: /images/locations/7-7.webp
+    alt: Engaged couple standing beneath metal pergola overlooking lawn in Conservatory Garden
+  - src: /images/locations/8-5.webp
+    alt: Smiling engaged couple posing with two dogs in Conservatory Garden
+  - src: /images/locations/9-5.webp
+    alt: Engaged couple standing together beside blooming bushes in Conservatory Garden
+  - src: /images/locations/10-4.webp
+    alt: Engaged couple sitting beside lily pond in Conservatory Garden
+  - src: /images/locations/11-4.webp
+    alt: Smiling couple embracing and showing engagement ring in Conservatory Garden
+  - src: /images/locations/12-1.webp
+    alt: Engaged couple walking arm in arm past blooming flowers in Conservatory Garden
 points:
   - title: 'Spot 1: Vanderbilt Gate'
     text: The ornate 19th-century iron gates that form the main entrance to the garden, with a symmetrical view of the central walkway.
     photo:
       src: /images/locations/ook23969.webp
-      alt: '[[Spot 1 photo alt]]'
+      alt: Engaged couple standing on steps before open wrought iron Vanderbilt Gate
   - title: 'Spot 2: North Garden & Untermyer Fountain'
     text: A formal French-style garden with geometric flower beds, a circular walkway, and the bronze Three Dancing Maidens fountain.
     photo:
       src: /images/locations/ook21220.webp
-      alt: '[[Spot 3 photo alt]]'
+      alt: Engaged couple kissing holding champagne flutes before Untermyer Fountain in North Garden
   - title: 'Spot 3: South Garden & Burnett Fountain'
     text: A quiet English-style garden tucked behind tall hedges, with colorful flower beds, a lily pond, and a bronze fountain.
     photo:
       src: /images/locations/ok3-0255.webp
-      alt: '[[Spot 2 photo alt]]'
+      alt: Engaged couple sitting by lily pond reflection before Burnett Fountain in South Garden
   - title: "Spot 4: Harlem Meer Overlook (Fort Clinton / McGown's Pass)"
     text: A rocky lookout on the south shore of Harlem Meer, with rustic wooden railings and log benches. It offers panoramic views of the lake, Central Park North, and nearby Fifth Avenue buildings.
     photo:
       src: /images/locations/ook21786.webp
-      alt: '[[Spot 4 photo alt]]'
+      alt: Engaged couple standing by rustic wooden railing overlooking Harlem Meer and city skyline
 address: Conservatory Garden, Fifth Avenue & 105th Street, New York, NY
 answer: Conservatory Garden is the only formal garden in Central Park, at the north end by Fifth Avenue and 105th Street. You enter through the iron Vanderbilt Gate into three gardens with fountains, hedges and seasonal flowers. It is far from the tourist routes, so it feels calm and private. Spring is its best season.
 badges:
