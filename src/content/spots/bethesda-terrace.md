@@ -20,6 +20,16 @@ photos:
     alt: Proposal moment on the tiled floor of Bethesda Terrace Arcade
   - src: /images/locations/ook-4926.webp
     alt: Couple smiling together in front of the Grand Staircase after a proposal
+  - src: /images/locations/ook_3226.webp
+    alt: Smiling couple walking down the Grand Staircase through autumn leaves in plaid and black coats
+  - src: /images/locations/ook_4450.webp
+    alt: Engaged couple holding hands walking through Bethesda Terrace Arcade in Central Park
+  - src: /images/locations/ook_5996.webp
+    alt: Man in grey shirt proposing on one knee in Bethesda Terrace Arcade
+  - src: /images/locations/ook_5014.webp
+    alt: Engaged couple holding hands walking past the Grand Staircase in black dress
+  - src: /images/locations/ook_111003.webp
+    alt: Engaged couple embracing in Bethesda Terrace Arcade during rain wearing beige trench coat and blue shirt
 points:
   - title: 'Spot 1: The Arcade'
     text: A covered hall with stone arches and a colorful Minton tile ceiling.
@@ -47,12 +57,25 @@ badges:
   - Iconic New York
   - Rain-proof
   - All year
-best_time: 'Any time you like, morning to evening'
+best_time: Any time you like, morning to evening
 coords:
   lat: 40.774
   lng: -73.9708
 cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
-crowds_summary: 'Lively by day, calmer in the early morning and near sunset'
+crowds_summary: Lively by day, calmer in the early morning and near sunset
+details:
+  - text: They give the photo its rhythm. There is no other place like it in Central Park.
+    title: The arches
+  - text: Take photos on the steps, by the water, or among the urns and trees nearby. From the upper terrace you have a beautiful view of the Lake.
+    title: The stairs, the water and the upper terrace
+  - text: The light comes in through the arches and sometimes lights up the whole arcade. On early summer mornings we can catch the rays right on your faces.
+    title: Morning
+  - text: 'The terrace is full of life: musicians, artists, photographers, balloons. If you like the energy of New York, it is all here.'
+    title: Daytime
+  - text: Closer to sunset it gets calmer, with soft light. The middle of the park gets dark about 30–40 minutes earlier than the waterfront, and we plan your start time around that.
+    title: Evening
+  - text: 'I look like one more tourist with a camera, so hardly anyone would guess I came for you. We agree on the place in advance and wait for the right moment. If something changes, we play it by ear: you improvise, and we are always ready to shoot.'
+    title: People around
 faq:
   - a: The terrace is open. The fountain is being restored, and the work is expected to last into 2027. Until then we frame your photos with the arches, the stairs and the Lake.
     q: Is Bethesda Fountain open?
@@ -65,22 +88,9 @@ faq:
   - a: We plan it so they won’t notice. We agree on the place in advance and look like any other visitor with a camera.
     q: Will my partner see the photographer?
 getting_there: Mid-park at 72nd Street. Take the B or C to 72 St and walk east into the park, or enter from Fifth Avenue at 72nd Street.
-details:
-  - title: The arches
-    text: 'They give the photo its rhythm. There is no other place like it in Central Park.'
-  - title: The stairs, the water and the upper terrace
-    text: 'Take photos on the steps, by the water, or among the urns and trees nearby. From the upper terrace you have a beautiful view of the Lake.'
-  - title: Morning
-    text: 'The light comes in through the arches and sometimes lights up the whole arcade. On early summer mornings we can catch the rays right on your faces.'
-  - title: Daytime
-    text: 'The terrace is full of life: musicians, artists, photographers, balloons. If you like the energy of New York, it is all here.'
-  - title: Evening
-    text: 'Closer to sunset it gets calmer, with soft light. The middle of the park gets dark about 30–40 minutes earlier than the waterfront, and we plan your start time around that.'
-  - title: People around
-    text: 'I look like one more tourist with a camera, so hardly anyone would guess I came for you. We agree on the place in advance and wait for the right moment. If something changes, we play it by ear: you improvise, and we are always ready to shoot.'
-memory: 'It was the middle of the day. The couple arrived, and he was eating ice cream, with a bottle of water in his other hand. I thought he would finish it first. I didn’t expect him to be ready right then. He just stopped, put the bottle on the ground, ate the ice cream in one bite, put the stick in his pocket, took out the ring, got down on one knee and proposed. It was the most confident proposal I’ve seen. The people around didn’t bother him at all. And the photos turned out well.'
 listed: true
 maps_query: Bethesda Terrace Central Park New York
+memory: It was the middle of the day. The couple arrived, and he was eating ice cream, with a bottle of water in his other hand. I thought he would finish it first. I didn’t expect him to be ready right then. He just stopped, put the bottle on the ground, ate the ice cream in one bite, put the stick in his pocket, took out the ring, got down on one knee and proposed. It was the most confident proposal I’ve seen. The people around didn’t bother him at all. And the photos turned out well.
 nearby:
   - bow-bridge
   - san-remo
@@ -92,8 +102,8 @@ permits_decor:
   decor_badge: Photo only
   permit: For photos with a handheld camera or a tripod, the [Central Park Conservancy](https://centralparknyc.org/film) says you don’t need a permit.
 rain_short: 'Already covered: stay in the arcade'
-season: 'All year'
-seasons_intro: 'The arches and the stairs are here all year, and the arcade is covered. Come in the season that suits you.'
+season: All year
+seasons_intro: The arches and the stairs are here all year, and the arcade is covered. Come in the season that suits you.
 seasons:
   - months: Mar–May
     name: Spring
