@@ -50,7 +50,7 @@
   "grid": {
     "title": "All guides",
     "meta": "{minutes} min read",
-    "per_page": 11,
+    "per_page": 12,
     "cta_after": 6
   },
   "help": {

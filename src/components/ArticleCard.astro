@@ -16,13 +16,15 @@ interface Props {
   sizes?: string;
   /** Phones (≤767): 96px thumbnail left, text right, divider below (blog grids). */
   listOnPhone?: boolean;
+  /** First article of the blog grid: a full row, photo left, large title right (from 768 px up). */
+  lead?: boolean;
 }
-const { post, meta, showExcerpt = false, ratio = '4 / 5', sizes = '(min-width: 1280px) 282px, (min-width: 768px) 33vw, 100vw', listOnPhone = false } = Astro.props;
+const { post, meta, showExcerpt = false, ratio = '4 / 5', sizes = '(min-width: 1280px) 282px, (min-width: 768px) 33vw, 100vw', listOnPhone = false, lead = false } = Astro.props;
 const d = post.data;
 ---
 
-<article class:list={['article-card', { 'list-phone': listOnPhone }]}>
-  <a href={postUrl(post)} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt="" sizes={listOnPhone ? `(max-width: 767px) 96px, ${sizes}` : sizes} style={`aspect-ratio: ${ratio}`} /></a>
+<article class:list={['article-card', { 'list-phone': listOnPhone, lead }]}>
+  <a href={postUrl(post)} class="img" tabindex="-1" aria-hidden="true"><Photo img={d.cover} alt="" eager={lead} sizes={listOnPhone ? `(max-width: 767px) 96px, ${sizes}` : sizes} style={`aspect-ratio: ${ratio}`} /></a>
   <div class="txt">
     <p class="meta">{meta ?? cardMeta(post)}</p>
     <h3><a href={postUrl(post)}>{d.title}</a></h3>
@@ -39,6 +41,11 @@ const d = post.data;
   h3 a { text-decoration: none; }
   .excerpt { margin-top: 6px; font-size: var(--small); color: var(--mut); }
 
+  @media (min-width: 768px) {
+    .lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 3.2vw, 40px); align-items: center; padding-bottom: 12px; }
+    .lead h3 { font-size: clamp(28px, 3.3vw, 42px); line-height: 1.08; }
+    .lead .meta { margin-top: 0; }
+  }
   @media (max-width: 767px) {
     .list-phone { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
     .list-phone .img :global(img) { aspect-ratio: 4 / 5 !important; }
