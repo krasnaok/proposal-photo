@@ -43,12 +43,12 @@ points:
     text: The quieter northern shore and stone steps near the base of the bridge’s arch, offering a closer view from the water’s edge
     photo:
       src: /images/locations/ook29539.webp
-      alt: '[[Spot 4 photo alt]]'
+      alt: Man proposing on one knee by water with Gapstow Bridge in background in Central Park
   - title: 'Spot 4: The Pond Shoreline & Lawns'
     text: The open areas along the pond, including the shoreline, nearby paths, and lawns, with views of the water and surrounding greenery.
     photo:
       src: /images/locations/ook-5448.webp
-      alt: '[[Spot 3 photo alt]]'
+      alt: Man proposing on one knee by pond in Central Park with Manhattan skyline behind them
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
