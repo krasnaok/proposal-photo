@@ -68,7 +68,8 @@ _Updated 2026-12-30._
 **Blog check 2026-12-30 (18 articles)**
 - [x] "Read more / Read next" lines at the end of articles removed, links with clear words put into the text: other articles, ready location pages, stories (owner)
 - [ ] "Staged vs. Surprise Proposal" sits at a cherry blossom address: move to `/blog/staged-vs-surprise-proposal/` before launch, both old addresses redirect in one hop (waits for the owner's OK)
-- [ ] Weak texts: `unique-proposal-ideas-in-new-york` (almost no ideas), `is-new-york-city-good-for-a-marriage-proposal`, `new-york-city-of-dreams-the-most-beautiful-places-to-propose`; `7-most-dangerous-mistakes-to-avoid` tells people to skip public proposals, against the public place article and the owner's tone rule
+- [ ] Weak texts: `unique-proposal-ideas-in-new-york` (almost no ideas), `new-york-city-of-dreams-the-most-beautiful-places-to-propose`; `7-most-dangerous-mistakes-to-avoid` tells people to skip public proposals, against the public place article and the owner's tone rule
+- [~] `is-new-york-city-good-for-a-marriage-proposal`: rewritten 2026-12-30 from the owner's voice answers, on the draft, waits for the owner's reading; open: a story that could only happen in New York
 - [ ] Merge three similar ones 6–8 weeks after launch: `why-hire-a-professional-photographer-for-a-marriage-proposal`, `what-is-proposal-photography`, `what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc`
 
 **Blog topics by priority** (from Search Console, 16 months; queries and numbers in [docs/blog-ideas.md](docs/blog-ideas.md))
