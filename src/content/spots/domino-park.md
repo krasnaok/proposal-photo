@@ -3,8 +3,8 @@ name: Domino Park
 page: true
 area: brooklyn
 cover:
-  src: /images/draft/pier-proposal-skyline.webp
-  alt: '[[Cover sample: swap for a Domino Park photo]]'
+  src: /images/locations/williamsburg-bridge-promenade-proposal-one-knee-1.webp
+  alt: Man proposing on one knee by waterfront railing with Williamsburg Bridge in background
 photos:
   - src: /images/locations/1williamsburg-bridge-promenade-proposal-one-knee-1-1.webp
     alt: Man proposing on one knee by waterfront promenade with Williamsburg Bridge in background
