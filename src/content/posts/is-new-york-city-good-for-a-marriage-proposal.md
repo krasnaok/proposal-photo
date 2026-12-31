@@ -22,8 +22,8 @@ blocks:
       December is when we see the most proposals. People come for the Christmas lights and that holiday feeling. If that’s your plan too, see [where to propose in NYC at Christmas](/blog/best-places-to-propose-in-nyc-during-christmas-2026/).
   - type: photos
     items:
-      - src: /images/blog/gallery/rockefeller-tree-couple.webp
-        alt: Couple hugging in front of the Rockefeller Center Christmas tree
+      - src: /images/blog/1.webp
+        alt: Engaged couple kissing by waterfront railing overlooking Lower Manhattan skyline
   - type: text
     h2: Which places from the movies can you visit?
     toc: Movie places
@@ -37,10 +37,10 @@ blocks:
       - **Home Alone 2.** Not a romance, but very much Christmas in New York. Kevin’s mom finds him by the Rockefeller Center tree.
   - type: photos
     items:
-      - src: /images/blog/ook-8524-websize-1.webp
-        alt: Smiling man placing an engagement ring on a woman's finger on the Empire State Building observation deck
-      - src: /images/blog/ook-4705-websize.webp
-        alt: Man in plaid jacket kneeling to kiss smiling woman's hand in front of Bethesda Terrace
+      - src: /images/blog/2.webp
+        alt: Man proposing on one knee on observation deck overlooking New York City skyline
+      - src: /images/blog/3.webp
+        alt: Engaged couple embracing beside glass wall on observation deck above Manhattan
   - type: text
     h2: How do people around you react?
     toc: People around
@@ -51,8 +51,8 @@ blocks:
       When Troy proposed to Tamika in Times Square, everybody around started clapping when they kissed. People kept walking up to congratulate them the whole time we were taking photos. Read [Troy and Tamika’s proposal in Times Square](/stories/troy-and-tamika-times-square/).
   - type: photos
     items:
-      - src: /images/blog/ok3-3642.webp
-        alt: Man in a blazer proposing on one knee on a Times Square street at night
+      - src: /images/blog/4.webp
+        alt: Smiling engaged couple embracing by waterfront railing facing Manhattan skyline
   - type: text
     h2: Can you find a quiet place in New York?
     toc: Quiet places
@@ -63,8 +63,10 @@ blocks:
       I’ve noticed one thing. Couples who live in New York often ask for something calm and tucked away in Central Park. Visitors want photos where you can see right away that it’s New York, with the tall buildings behind them. You can have both: propose in a quiet corner or a gazebo, then take photos with the city.
   - type: photos
     items:
-      - src: /images/blog/ok3-4642-websize-1.webp
-        alt: Happy couple embracing inside a rustic wooden pavilion over a rose petal heart, woman raising hand with ring
+      - src: /images/blog/5.webp
+        alt: Man proposing on one knee before city skyscrapers and greenery
+      - src: /images/blog/6.webp
+        alt: Engaged couple embracing at night before glowing Empire State Building skyline
   - type: text
     h2: What if you only have two or three days in the city?
     toc: Short trip
@@ -75,10 +77,8 @@ blocks:
       One day is enough for almost anything: the park, the streets, a famous view and a rooftop. If you’re still choosing, here are [the most romantic places to propose in NYC](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/).
   - type: photos
     items:
-      - src: /images/blog/ook-8115-websize.webp
-        alt: Man proposing on one knee on a rooftop with the Empire State Building at sunset behind
-      - src: /images/blog/ook-8351-websize.webp
-        alt: Smiling engaged couple embracing on a rooftop with flowers and the Empire State Building behind
+      - src: /images/blog/7.webp
+        alt: Surprised engaged couple embracing by waterfront railing with Brooklyn Bridge behind them
   - type: text
     h2: What do people worry about before a proposal?
     toc: Before the day
@@ -99,8 +99,10 @@ blocks:
       From there it depends on what you want. A musician, decorations, a rooftop, a table in a restaurant all add to the price. Some places need a ticket or a permit, and a restaurant needs a word with the manager. Tell us your idea, and we’ll tell you what it takes.
   - type: photos
     items:
-      - src: /images/blog/ook-3103-websize.webp
-        alt: Man in a suit proposing on one knee on a pier before Brooklyn Bridge
+      - src: /images/blog/8-2.webp
+        alt: Woman leaning in to kiss kneeling man by waterfront railing facing city skyline
+      - src: /images/blog/8.webp
+        alt: Man proposing on one knee beside water beneath Manhattan Bridge
   - type: text
     h2: Who is New York not for?
     toc: Is it for you?
