@@ -5,9 +5,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ArticleGrid from '../../components/ArticleGrid.astro';
 import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
-import PortfolioCard from '../../components/PortfolioCard.astro';
-import { getPosts } from '../../lib/content';
-import { fill, portfolio } from '../../lib/data';
+import StoryCard from '../../components/StoryCard.astro';
+import { getPosts, getStories } from '../../lib/content';
+import { fill } from '../../lib/data';
 import { blogCopy as page, pageCount, pageSlice } from './_blog';
 
 interface Props { current: number }
@@ -15,7 +15,8 @@ const { current } = Astro.props;
 
 const posts = await getPosts();
 const total = pageCount(posts.length);
-const stories = portfolio.slice(0, 4);
+// Published stories only, newest first (drafts stay out on the draft site too).
+const stories = (await getStories()).filter((s) => !s.data.draft).slice(0, 4);
 
 const crumbs = current === 1 ? [{ name: 'Home', href: '/' }, { name: page.crumb }] : [{ name: 'Home', href: '/' }, { name: page.crumb, href: '/blog/' }, { name: String(current) }];
 const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page: String(current) });
@@ -42,9 +43,9 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
   {stories.length > 0 && (
     <section>
       <div class="container sec">
-        <div class="head"><h2 class="h2">{page.stories.title}</h2><a href="/portfolio/" class="link-strong">{page.stories.all_link}</a></div>
+        <div class="head"><h2 class="h2">{page.stories.title}</h2><a href="/stories/" class="link-strong">{page.stories.all_link}</a></div>
         <div class="sgrid4" role="region" aria-label={page.stories.title} tabindex="0">
-          {stories.map((s) => <PortfolioCard shoot={s} ratio="2 / 3" sizes="(min-width: 1024px) 285px, 62vw" />)}
+          {stories.map((s) => <StoryCard story={s} sizes="(min-width: 1024px) 285px, 62vw" />)}
         </div>
       </div>
     </section>

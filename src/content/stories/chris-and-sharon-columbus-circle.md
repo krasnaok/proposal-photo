@@ -2,12 +2,13 @@
 couple: Chris & Sharon
 title: A proposal at Center Bar, Columbus Circle
 teaser: They had tickets to their first opera together. Chris had also arranged flowers, a photographer, and a surprise beforehand.
-meta: Winter · [[Package]]
+meta: Winter
 cover:
   src: /images/stories/dsc01712.webp
   alt: Chris proposing to Sharon at Center Bar in Columbus Circle
   position: 50% 100%
 date: 2026-01-01
+hide_month: true
 spot_label: Center Bar, Columbus Circle, Manhattan
 photographer: eugene
 lede: So Chris and Sharon came into the city that Friday because they had tickets to the opera at Lincoln Center, their first opera together, and as far as Sharon knew that was the whole night, the opera and that's it. She had no idea Chris had been working on this for about a month.
@@ -108,11 +109,10 @@ photos:
     alt: Chris standing behind Sharon as she smiles at camera at Center Bar
   - src: /images/stories/8-chris-and-sharon-center-bar-columbus-circle-foreheads-1.webp
     alt: Chris and Sharon touching foreheads and smiling close together at Center Bar
-note: '[[Waiting for: the date, the package and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is a portrait, change its alt to “Chris and Sharon together at Center Bar after their engagement”.]]'
 seo:
   title: Chris & Sharon’s Columbus Circle Proposal | proposal.photo
   description: Chris nearly gave away the surprise in a text. Read how he planned a Center Bar proposal at Columbus Circle before their first opera together.
 consent: true
 featured: false
-draft: true
+draft: false
 ---

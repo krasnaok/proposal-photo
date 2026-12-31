@@ -4,9 +4,10 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
 ## ▶ Now / Next
-_Updated 2026-12-29._
+_Updated 2026-12-30._
 
 **Now**
+- **2026-12-30, done on draft** (owner): 5 stories open for the launch, the blog block shows real stories. Waiting: photos for Manny & Marla; month and package for Cameron & Brooke and Chris & Sharon.
 - **2026-12-29, done on draft** (owner): stories list with equal tiles, home hero with two photos at any width, blog list with horizontal photos, crop frame for main photos in the admin. Cover rule: stories vertical 4:5, blog and locations horizontal 3:2. Checked on all pages at 390, 820 and 1280 px. Next: the mosaic on area pages cuts horizontal covers (Manhattan shows 25% of the Rockefeller Center photo, without the couple): show the owner a variant first; horizontal covers for "7 Most Dangerous Proposal Mistakes" and the second cherry blossom article.
 - **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: Jessica's portrait, partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
 - **Launch checklist: [docs/launch-checklist.md](docs/launch-checklist.md)** (2026-12-25), the one list of what is left before the site goes live. The owner is going through it on a private page and may cancel items: https://claude.ai/artifact/MuoBFyXomH8qcHyQo934cE (temporary, delete after applying).

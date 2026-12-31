@@ -131,5 +131,5 @@ seo:
   description: Tamika said it’d be cool if Troy proposed in New York. He already had a Times Square plan. How the surprise went on their short trip from Chicago.
 consent: true
 featured: false
-draft: true
+draft: false
 ---

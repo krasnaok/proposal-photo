@@ -18,17 +18,17 @@ Draft site: https://draft-proposal-photo.krasnaok.workers.dev
 | Privacy / Terms | `/privacy/`, `/terms/` | built |
 | Thanks | `/thanks/` | built |
 | 404 | any unknown URL | built |
+| Stories | `/stories/…` (5 stories with `draft: false`; the rest stay on the draft site) | built |
 
 ## Hidden on live, for later
 | Page | URL |
 |---|---|
 | Locations, areas, spots | `/locations/…` |
 | Setups | `/setups/` |
-| Stories | `/stories/…` (then `/portfolio/` gets a 301 to `/stories/`) |
 | Blog author | `/blog/authors/…` (author names link to `/about/` in v0) |
 
 ## How it works
-- v0 pages never link to the hidden sections: area tiles, idea cards and "from afar / for someone else" cards on home open the quiz (area or idea prefilled in "Your idea"); story links go to `/portfolio/`.
+- v0 pages never link to the hidden sections: area tiles, idea cards and "from afar / for someone else" cards on home open the quiz (area or idea prefilled in "Your idea"); story links go to `/stories/` or `/portfolio/`.
 - Safety net: sections in `V2_SECTIONS` (`src/lib/launch.mjs`) are removed from the live build and the sitemap, and any leftover link to them becomes plain text.
 - See the live page set locally: `HIDE_V2=1 npm run build`, then `node scripts/check-links.mjs` (must say "All internal links OK").
 - To open a section later: remove it from `V2_SECTIONS` and put the links back per the approved mockups.

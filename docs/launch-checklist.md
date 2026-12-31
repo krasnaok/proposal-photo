@@ -61,7 +61,7 @@ First week: days 1, 3 and 7 look at Search Console → Pages and clicks. Some mo
 
 ## 6. After launch, not blocking
 - [ ] Manager's tasks: review photos, DUMBO photo and alts ([list](manager-tasks.md))
-- [ ] Photos for Justin & Anastasia and the other three stories
+- [ ] Stories: month and package for Cameron & Brooke, package for Chris & Sharon (month too), own photos for Manny & Marla
 - [ ] Location pages one by one, Bethesda Terrace first
 - [ ] Email to the client after a request ([draft](inquiry-email.md)), together with the CRM
 - [ ] Search Console errors and requests after 1–2 weeks

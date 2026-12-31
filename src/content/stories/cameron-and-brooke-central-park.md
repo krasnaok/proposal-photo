@@ -2,12 +2,13 @@
 couple: Cameron & Brooke
 title: A surprise proposal in Central Park
 teaser: Brooke thought an engagement was at least a year away. Cameron had already picked up the ring.
-meta: Visiting from Texas · [[Season]] · [[Package]]
+meta: Visiting from Texas
 cover:
   src: /images/stories/dsc09885.webp
-  alt: Cameron and Brooke in Central Park with the San Remo towers behind them
+  alt: Cameron proposing to Brooke in Central Park with the San Remo towers behind them
   position: 50% 100%
 date: 2026-01-01
+hide_month: true
 spot: san-remo
 spot_label: Central Park, Manhattan
 photographer: eugene
@@ -100,11 +101,10 @@ photos:
     alt: Cameron hugging Brooke from behind under a colonnade, Brooke smiling at camera
 tags:
   - central-park
-note: '[[Waiting for: the date, season and package, and the photos. Gray boxes show where each photo goes (6 in the text + 10–20 in the gallery). Yellow text needs a fix. If the cover is the proposal moment, change its alt to “Cameron proposing to Brooke in Central Park with the San Remo towers behind them”.]]'
 seo:
   title: Cameron & Brooke’s Central Park Proposal | proposal.photo
   description: Brooke thought they’d wait another year. Cameron had the ring ready. Read their Central Park proposal story with views of the San Remo towers.
 consent: true
 featured: false
-draft: true
+draft: false
 ---

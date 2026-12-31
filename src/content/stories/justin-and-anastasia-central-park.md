@@ -87,11 +87,10 @@ photos:
     alt: Anastasia raising her hand with engagement ring while hugging Justin
 tags:
   - central-park
-note: '[[Waiting for the photos: 6 in the text and 10–20 in the gallery. Then set draft: false.]]'
 seo:
   title: Justin & Anastasia’s Central Park Proposal | proposal.photo
   description: An early start made Anastasia suspicious. Read how Justin planned a Central Park proposal with San Remo views during their return trip to New York.
 consent: true
 featured: false
-draft: true
+draft: false
 ---
