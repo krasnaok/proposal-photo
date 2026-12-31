@@ -34,13 +34,13 @@ points:
     photo:
       src: /images/locations/ook24348.webp
       alt: Couple hugging by the stone railing on Gapstow Bridge after a proposal in Central Park
-  - title: 'Spot 2: The Pond East Shore'
-    text: The open eastern shore, offering a clear, front-facing view of the bridge’s stone arch across the water
+  - title: 'Spot 2: Behind the Bridge'
+    text: A small, quiet clearing a little deeper into the park, with the bridge and the city buildings behind it.
     photo:
       src: /images/locations/ook27111.webp
-      alt: Proposal moment on the rocky shore of the Pond East Shore in Central Park
-  - title: 'Spot 3: The Pond North Shore'
-    text: The quieter northern shore and stone steps near the base of the bridge’s arch, offering a closer view from the water’s edge
+      alt: Man proposing on one knee in a quiet clearing behind Gapstow Bridge, with city buildings above the trees
+  - title: 'Spot 3: Down by the Pond'
+    text: The rocks at the water’s edge, with the whole bridge behind you across the Pond.
     photo:
       src: /images/locations/ook29539.webp
       alt: Man proposing on one knee by water with Gapstow Bridge in background in Central Park
