@@ -24,6 +24,8 @@ export const storySchema = z.object({
   /** Place label on cards ("Pier 45, Hudson River"). Wins over the spot name. */
   spot_label: z.string().optional(),
   date: z.coerce.date(), // month/year shown
+  /** The real month is not known yet: the card shows no month, `date` only sets the order. */
+  hide_month: z.boolean().default(false),
   cover: image,
   /** H1 on the story page ("A sunset surprise proposal at Pier 45"). */
   title: z.string().optional(),

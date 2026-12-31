@@ -8,6 +8,7 @@ cover:
   alt: Chris proposing to Sharon at Center Bar in Columbus Circle
   position: 50% 100%
 date: 2026-01-01
+hide_month: true
 spot_label: Center Bar, Columbus Circle, Manhattan
 photographer: eugene
 lede: So Chris and Sharon came into the city that Friday because they had tickets to the opera at Lincoln Center, their first opera together, and as far as Sharon knew that was the whole night, the opera and that's it. She had no idea Chris had been working on this for about a month.

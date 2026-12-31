@@ -45,7 +45,7 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
       <div class="container sec">
         <div class="head"><h2 class="h2">{page.stories.title}</h2><a href="/stories/" class="link-strong">{page.stories.all_link}</a></div>
         <div class="sgrid4" role="region" aria-label={page.stories.title} tabindex="0">
-          {stories.map((s) => <StoryCard story={s} sizes="(min-width: 1024px) 285px, 62vw" />)}
+          {stories.map((s) => <StoryCard story={s} placeFirst sizes="(min-width: 1024px) 285px, 62vw" />)}
         </div>
       </div>
     </section>
