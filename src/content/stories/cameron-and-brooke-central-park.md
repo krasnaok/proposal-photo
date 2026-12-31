@@ -8,7 +8,6 @@ cover:
   alt: Cameron proposing to Brooke in Central Park with the San Remo towers behind them
   position: 50% 100%
 date: 2026-01-01
-hide_month: true
 spot: san-remo
 spot_label: Central Park, Manhattan
 photographer: eugene

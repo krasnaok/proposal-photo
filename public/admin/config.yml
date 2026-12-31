@@ -79,7 +79,6 @@ collections:
           # A frame to drag over the photo (public/admin/crop-field.js); `frames` = the shapes the site cuts it to.
           - { name: position, label: Crop, widget: crop, required: false, frames: [{ label: Stories list, ratio: 0.8, top: 0.14 }, { label: Story page, ratio: 0.8 }] }
       - { name: date, label: Proposal date, widget: datetime, type: date, format: YYYY-MM-DD }
-      - { name: hide_month, label: Month not known yet (hide it on the card), widget: boolean, default: false, required: false }
       - { name: spot, label: Location page, widget: relation, collection: spots, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false, hint: Links the story to a location guide. }
       - { name: spot_label, label: Place name on cards, widget: string, required: false, hint: 'E.g. “Times Square, Manhattan”. Wins over the location page name.' }
       - { name: photographer, label: Photographer, widget: relation, collection: photographers, value_field: '{{slug}}', search_fields: [name], display_fields: [name], required: false }
