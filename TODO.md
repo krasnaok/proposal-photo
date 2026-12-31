@@ -64,12 +64,12 @@ _Updated 2026-12-30._
 5. [ ] AI visibility pack: llms.txt + one consistent facts block (site, GBP, Instagram, directories)
 
 **Articles to rewrite (queue)**
-- [ ] "Unique Proposal Ideas in New York" (`unique-proposal-ideas-in-new-york`): the whole text sounds AI-written; rewrite in plain words, same address, the owner reads it before it goes live (owner 2026-12-28). Only the Brooklyn Bridge part is redone
+- [~] "Unique Proposal Ideas in New York" (`unique-proposal-ideas-in-new-york`): rewritten 2026-12-31 from the owner's real stories, on the draft, waits for the owner's reading
 
 **Blog check 2026-12-30 (18 articles)**
 - [x] "Read more / Read next" lines at the end of articles removed, links with clear words put into the text: other articles, ready location pages, stories (owner)
 - [x] "Staged vs. Surprise Proposal" moved from the cherry blossom address to `/blog/staged-vs-surprise-proposal/` (2026-12-30), old addresses redirect in one hop. The cherry blossom article is at `/blog/…-perfect-proposal/`, without the old `-2`
-- [ ] Weak texts: `unique-proposal-ideas-in-new-york` (almost no ideas), `new-york-city-of-dreams-the-most-beautiful-places-to-propose`; `7-most-dangerous-mistakes-to-avoid` tells people to skip public proposals, against the public place article and the owner's tone rule
+- [ ] Weak texts: `new-york-city-of-dreams-the-most-beautiful-places-to-propose`; `7-most-dangerous-mistakes-to-avoid` tells people to skip public proposals, against the public place article and the owner's tone rule
 - [~] `is-new-york-city-good-for-a-marriage-proposal`: rewritten 2026-12-30 from the owner's voice answers, on the draft, waits for the owner's reading; open: a story that could only happen in New York
 - [ ] Merge three similar ones 6–8 weeks after launch: `why-hire-a-professional-photographer-for-a-marriage-proposal`, `what-is-proposal-photography`, `what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc`
 

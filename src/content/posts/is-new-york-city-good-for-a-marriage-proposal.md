@@ -72,7 +72,7 @@ blocks:
     md: |-
       That’s enough. Write to us ahead of time, two days before or even the same day. Tell us what you’d like to see in the photos, and we’ll pick a few places and talk them through with you. Or choose the place yourself.
 
-      One day is enough for almost anything: the park, the streets, a famous view, a rooftop, even a helicopter. If you’re still choosing, here are [the most romantic places to propose in NYC](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/).
+      One day is enough for almost anything: the park, the streets, a famous view and a rooftop. If you’re still choosing, here are [the most romantic places to propose in NYC](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/).
   - type: photos
     items:
       - src: /images/blog/ook-8115-websize.webp
