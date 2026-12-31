@@ -53,37 +53,50 @@ rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
 address: Gapstow Bridge, Central Park, New York, NY
-answer: 'Gapstow Bridge is the easiest big Central Park view to reach: it stands a few minutes from Fifth Avenue and 59th Street. That also makes it busy, so come on a weekday morning. Propose on the bridge for the skyline, or by the Pond below to have the whole bridge behind you.'
+answer: 'Gapstow Bridge gives you greenery, water, an old stone bridge and skyscrapers in one place, with the Plaza Hotel right behind. You can propose down by the Pond, on the bridge itself or in a quieter spot behind it. Pick the place and the hour you like. We’ll make it work.'
 badges:
   - Iconic New York
   - By the water
-  - Fall & winter
-best_time: Weekday mornings
+  - Skyline view
+best_time: 'Any time you like, morning to evening'
 coords:
   lat: 40.7669
   lng: -73.9738
 cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
-crowds_summary: Busy from midday, especially on weekends
+crowds_summary: 'A popular bridge, with a quieter spot right behind it'
 faq:
-  - a: On weekday mornings, and on cold days in winter. Weekend afternoons are the busiest.
-    q: When is Gapstow Bridge least crowded?
-  - a: On the bridge you get Midtown behind you. From the path by the Pond you get the bridge itself in the frame, and more room. We choose with you before the day.
+  - a: Yes. You can wait for the right moment, ask the photographer next to you for a picture, or use the quieter spot behind the bridge. We agree on it with you in advance.
+    q: Can I propose here if there are people around?
+  - a: Both work. On the bridge you get the Plaza Hotel and the skyscrapers behind you. By the Pond you get the bridge itself in the photo. We can do the proposal in one place and portraits in the other.
     q: Should we propose on the bridge or beside it?
   - a: Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park.
     q: Do we need a permit to propose here?
   - a: We shoot in the rain, with umbrellas. If you’d rather stay dry, we move to the covered arcade at Bethesda Terrace.
     q: What if it rains?
-  - a: No. We agree on the spot and a signal in advance, and we stay out of sight until the yes.
+  - a: We plan it so they won’t notice. In Central Park we look like any other visitor with a camera.
     q: Will my partner see the photographer?
 getting_there: Southeast corner of Central Park. Take the N, R or W to 5 Av/59 St, enter at 60th Street and Fifth Avenue, and follow the path down to the Pond.
-honest: The bridge is short and people cross it all day. You may wait for a clear minute, and someone may walk through the background. If you would rather have space around you, we would use the path by the Pond and keep the bridge as the view.
+details:
+  - title: Down by the Pond
+    text: 'The whole bridge is behind you, across the water, with a skyscraper rising above it.'
+  - title: On the bridge
+    text: 'You have the Plaza Hotel and the skyscrapers behind you. In the early morning there are very few people. During the day, stop for a photo with your back to the Plaza, and propose right after it.'
+  - title: Behind the bridge
+    text: 'A small clearing a little deeper into the park, for couples who like it more private. You see the bridge and the buildings behind it. The view is most open in spring, fall and winter, when there are fewer leaves.'
+  - title: People around
+    text: 'We blend in. Your photographer hangs around like any other tourist watching people, and takes the photos at the right moment.'
+  - title: If the bridge is full
+    text: 'We agree on this in advance. Take your time, or ask the photographer next to you to take a picture of you two. The photographer takes your camera, asks people to step aside, makes sure nobody is in the way, and that’s your moment to propose.'
+  - title: What to know in advance
+    text: 'Nothing special. Come as you are, and we’ll take care of the rest.'
+memory: 'The girl was quite shy. When he stopped and started talking to her, she understood that he was about to propose and began pulling him away, further from the people. He couldn’t wait any longer. He got down on one knee right there, a little off to the side, with people in the background. It didn’t go quite to plan. Then we went down to our quiet spot behind the bridge, with a view of the city, took a few posed photos of the proposal and went on with their photo session.'
 listed: true
 maps_query: Gapstow Bridge Central Park New York
 nearby:
   - bow-bridge
   - bethesda-terrace
   - san-remo
-note: Stone bridge over the Pond, calm in the morning.
+note: 'Stone bridge over the Pond, with the Plaza Hotel and skyscrapers behind.'
 order: 2
 permits_decor:
   decor: Props and setups are a different case and need a check with the park first. Tell us what you have in mind before you book.
@@ -92,23 +105,23 @@ permits_decor:
 rain_plan: bethesda-terrace
 rain_short: Bethesda Terrace, covered, further into the park
 rain_text: The terrace arcade is covered. It is a longer walk from here, so if the forecast looks bad we change the meeting point before you leave.
-season: All year. Strongest in fall and after snow
-seasons_intro: The trees around the Pond change this view more than anything else, so choose the season first and the hour second.
+season: 'All year'
+seasons_intro: 'The trees around the Pond change this view all year. Come in the season that suits you.'
 seasons:
   - months: Mar–May
     name: Spring
-    text: Fresh green around the Pond. Milder days bring more visitors, so start early.
+    text: New leaves open around the Pond, and a couple of trees nearby are in bloom.
   - months: Jun–Aug
     name: Summer
-    text: Thick leaves hide part of the skyline. The shade by the water is welcome in July.
+    text: Everything is green, with shade by the water.
   - months: Sep–Nov
     name: Fall
-    text: 'The classic Gapstow picture: gold and red trees, gray stone and the towers above.'
+    text: 'Fall color all around: gold and red trees, gray stone and the towers above.'
   - months: Dec–Feb
     name: Winter
-    text: Bare branches open the view of Midtown. Fresh snow on the stone is worth changing your hour for.
+    text: Bare branches open the view of the buildings. Lots of visitors come for the holidays, and the city feels festive.
 seo:
-  description: 'Proposing at Gapstow Bridge in Central Park: where to stand, the quietest hours, each season, a rain plan and how to keep it a surprise.'
+  description: 'Proposing at Gapstow Bridge in Central Park: by the Pond, on the bridge or in a quiet spot behind it, each season, a rain plan and what it costs.'
   title: Gapstow Bridge proposal in Central Park · proposal.photo
 surprise:
   ideas:
