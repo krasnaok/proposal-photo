@@ -66,8 +66,12 @@ crowds_summary: Lively by day, calmer in the early morning and near sunset
 details:
   - text: They give the photo its rhythm. There is no other place like it in Central Park.
     title: The arches
-  - text: Take photos on the steps, by the water, or among the urns and trees nearby. From the upper terrace you have a beautiful view of the Lake.
-    title: The stairs, the water and the upper terrace
+  - text: 'Wide stone steps, with urns and trees nearby. They work for the proposal and for portraits after it.'
+    title: The stairs
+  - text: 'The plaza opens to the Lake, so you have the water next to you.'
+    title: By the water
+  - text: 'From up here you have a beautiful view of the Lake.'
+    title: The upper terrace
   - text: The light comes in through the arches and sometimes lights up the whole arcade. On early summer mornings we can catch the rays right on your faces.
     title: Morning
   - text: 'The terrace is full of life: musicians, artists, photographers, balloons. If you like the energy of New York, it is all here.'
@@ -81,10 +85,12 @@ faq:
     q: Is Bethesda Fountain open?
   - a: Yes. The terrace can be full one minute and almost empty the next. We talk it through with you in advance and wait for the right moment together.
     q: Can I propose here if there are people around?
-  - a: Yes. The arcade is covered, and on a rainy day there is often almost nobody around.
-    q: Can we propose here in the rain?
   - a: Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park.
     q: Do we need a permit to propose here?
+  - a: 'Decor needs a check with the park first. Tell us what you have in mind before you book.'
+    q: Can we bring flowers or a setup?
+  - a: Yes. The arcade is covered, and on a rainy day there is often almost nobody around.
+    q: Can we propose here in the rain?
   - a: We plan it so they won’t notice. We agree on the place in advance and look like any other visitor with a camera.
     q: Will my partner see the photographer?
 getting_there: Mid-park at 72nd Street. Take the B or C to 72 St and walk east into the park, or enter from Fifth Avenue at 72nd Street.

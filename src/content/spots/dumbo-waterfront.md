@@ -74,8 +74,16 @@ coords:
 cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: Few at sunrise, more in the evening, friendly all day
 details:
-  - text: Usually very few people. In December, visitors come to watch the sunrise too, but most of them stay up on the bridge, and the waterfront below is open for a walk and a proposal.
-    title: Sunrise
+  - text: 'You see both bridges here, the Manhattan Bridge and the Brooklyn Bridge.'
+    title: By the Manhattan Bridge
+  - text: 'A rocky beach right by the water, with the Brooklyn Bridge and the Manhattan skyline close behind you.'
+    title: Pebble Beach
+  - text: 'A boardwalk by the historic carousel, with the bridge and the skyline in view.'
+    title: Next to Jane’s Carousel
+  - text: 'You face the Brooklyn Bridge, with Lower Manhattan across the river.'
+    title: On the waterfront
+  - text: At sunrise there are usually very few people. In December, visitors come to watch the sunrise too, but most of them stay up on the bridge, and the waterfront below is open for a walk and a proposal.
+    title: Morning
   - text: The sun goes down behind the city and lights everything from the back. It looks great with decorations.
     title: Evening
   - text: 'There are people around in the evening, and they are kind about it. They don’t step into the frame, and they respect couples who are proposing or taking photos. New York also changes fast: a full spot can be empty three minutes later. If you’d like more room, wait a moment or choose a spot nearby. I’ll adjust to you.'
@@ -83,10 +91,14 @@ details:
   - text: 'We usually see each other first, so you know I’m in place. You choose the spot, and I photograph the proposal as it happens. Then we take posed photos in the right place, from the right angle: hair fixed, no bags, no jackets, no nerves. You get both the real moment and a picture for your cards.'
     title: How it goes
 faq:
-  - a: Yes. People are friendly and give couples space. You can wait a few minutes or pick a spot nearby, and we adjust to you.
-    q: Can I propose here if there are people around?
   - a: Whichever suits you two. Sunrise usually has very few people. In the evening the sun goes down behind Manhattan, and the city lights come on after. We photograph both, and any hour between.
     q: Sunrise or sunset?
+  - a: Yes. People are friendly and give couples space. You can wait a few minutes or pick a spot nearby, and we adjust to you.
+    q: Can I propose here if there are people around?
+  - a: 'Brooklyn Bridge Park says non-commercial engagement photos need no permit for up to 20 people with handheld gear. We go over it with you before you book.'
+    q: Do we need a permit to propose here?
+  - a: 'It depends on the exact place and the park’s approval. Tell us what you have in mind before you book.'
+    q: Can we bring flowers or a setup?
   - a: The Archway under the Manhattan Bridge is covered and close. We shoot in the rain too, with umbrellas.
     q: What if it rains?
   - a: Stay in DUMBO for dinner, or take the ferry across the river. If family is waiting nearby, we time the portraits around them.
