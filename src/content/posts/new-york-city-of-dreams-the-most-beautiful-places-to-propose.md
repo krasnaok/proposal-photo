@@ -13,7 +13,7 @@ blocks:
   - type: text
     h2: 'Central Park: Oasis of Romance'
     id: central-park-oasis-of-romance
-    md: '[Central Park](/locations/central-park/), the green heart of Manhattan, is a sanctuary of tranquility and romance. With over 20 picturesque spots to choose from, you can tailor your proposal to your unique style. Embark on a romantic boat ride on the serene *Central Park Lake*, or propose amidst the grandeur of [Bethesda Terrace](/locations/central-park/bethesda-terrace/). The iconic [Bow Bridge](/locations/central-park/bow-bridge/), adorned with intricate ironwork, offers a breathtaking backdrop for a heartfelt declaration of love. For a touch of springtime magic, propose beneath the delicate blooms of [the cherry blossom trees](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/).'
+    md: '[Central Park](/locations/central-park/), the green heart of Manhattan, is a sanctuary of tranquility and romance. With over 20 picturesque spots to choose from, you can tailor your proposal to your unique style. Embark on a romantic boat ride on the serene *Central Park Lake*, or propose amidst the grandeur of [Bethesda Terrace](/locations/central-park/bethesda-terrace/). The iconic [Bow Bridge](/locations/central-park/bow-bridge/), adorned with intricate ironwork, offers a breathtaking backdrop for a heartfelt declaration of love. For a touch of springtime magic, propose beneath the delicate blooms of [the cherry blossom trees](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/).'
   - type: photos
     items:
       - src: /images/blog/ok3-4193.webp

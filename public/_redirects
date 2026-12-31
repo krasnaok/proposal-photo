@@ -42,8 +42,8 @@
 /services/what-is-a-marriage-proposal/   /blog/what-is-a-marriage-proposal/   301
 /services/unique-proposal-ideas-in-new-york    /blog/unique-proposal-ideas-in-new-york/   301
 /services/unique-proposal-ideas-in-new-york/   /blog/unique-proposal-ideas-in-new-york/   301
-/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2    /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/   301
-/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/   /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/   301
+/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2    /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/   301
+/services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal-2/   /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/   301
 /services/is-new-york-city-good-for-a-marriage-proposal    /blog/is-new-york-city-good-for-a-marriage-proposal/   301
 /services/is-new-york-city-good-for-a-marriage-proposal/   /blog/is-new-york-city-good-for-a-marriage-proposal/   301
 /services/7-most-dangerous-mistakes-to-avoid    /blog/7-most-dangerous-mistakes-to-avoid/   301
@@ -60,9 +60,7 @@
 /services/central-park-marriage-proposal-in-fall-and-winter-2/   /blog/central-park-marriage-proposal-in-fall-and-winter/   301
 /services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal    /blog/staged-vs-surprise-proposal/   301
 /services/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/   /blog/staged-vs-surprise-proposal/   301
-# Its address on the draft before 2026-12-30
-/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal    /blog/staged-vs-surprise-proposal/   301
-/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/   /blog/staged-vs-surprise-proposal/   301
+# Never redirect /blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/ : it is the cherry blossom article now
 /services/what-is-proposal-photography    /blog/what-is-proposal-photography/   301
 /services/what-is-proposal-photography/   /blog/what-is-proposal-photography/   301
 /services/what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc    /blog/what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc/   301
