@@ -114,6 +114,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-30 — Bow Bridge is the model for every spot page (owner): same blocks in the same order, so clients always know where to look. In the content file: `answer` (the places + "Pick the place and the hour you like. We’ll make it work."); `details` in this order: the places, Morning, Daytime, Evening, People around (skip what we have no facts for); 4 seasons; `memory`; photos; `points` named "Spot N: …", 3–4 of them, the same places as in `details`; `faq` in the Bow Bridge order: which place, people around, permit, flowers or a setup, rain, will my partner see the photographer. A page may have more spots when the place is big (DUMBO has 6).
 - 2026-12-30 — "Staged vs. Surprise Proposal" lives at `/blog/staged-vs-surprise-proposal/`; the cherry blossom article keeps its old slug without the `-2` (owner). Careful: on the old site `/services/…-perfect-proposal/` was Staged and `…-2/` was cherry blossom, and each redirects to its own article.
 - 2026-12-30 — Movies in articles: name the film and the place, show our own photo from there. No film stills (copyright).
 - 2026-12-30 — Articles (owner): no "Read more / Read next" lines at the end. Links sit inside the text, on words that say where they lead (never "link" or "here"). The "Keep reading" cards under the article stay.

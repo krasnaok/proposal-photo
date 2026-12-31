@@ -28,27 +28,24 @@ photos:
     alt: Couple embracing and kissing near water by Gapstow Bridge wearing grey jacket and jeans
   - src: /images/locations/11-3.webp
     alt: Smiling couple sitting on stone ledge near Gapstow Bridge wearing black jacket and beige coat
+  - src: /images/locations/ook-5448.webp
+    alt: Man proposing on one knee by pond in Central Park with Manhattan skyline behind them
 points:
-  - title: 'Spot 1: Gapstow Bridge'
+  - title: 'Spot 1: On the Bridge'
     text: Photos taken directly on the bridge, with its rugged stone railings and the city skyline in the background.
     photo:
       src: /images/locations/ook24348.webp
       alt: Couple hugging by the stone railing on Gapstow Bridge after a proposal in Central Park
-  - title: 'Spot 2: Behind the Bridge'
-    text: A small, quiet clearing a little deeper into the park, with the bridge and the city buildings behind it.
-    photo:
-      src: /images/locations/ook27111.webp
-      alt: Man proposing on one knee in a quiet clearing behind Gapstow Bridge, with city buildings above the trees
-  - title: 'Spot 3: Down by the Pond'
+  - title: 'Spot 2: Down by the Pond'
     text: The rocks at the water’s edge, with the whole bridge behind you across the Pond.
     photo:
       src: /images/locations/ook29539.webp
       alt: Man proposing on one knee by water with Gapstow Bridge in background in Central Park
-  - title: 'Spot 4: The Pond Shoreline & Lawns'
-    text: The open areas along the pond, including the shoreline, nearby paths, and lawns, with views of the water and surrounding greenery.
+  - title: 'Spot 3: Behind the Bridge'
+    text: A small, quiet clearing a little deeper into the park, with the bridge and the city buildings behind it.
     photo:
-      src: /images/locations/ook-5448.webp
-      alt: Man proposing on one knee by pond in Central Park with Manhattan skyline behind them
+      src: /images/locations/ook27111.webp
+      alt: Man proposing on one knee in a quiet clearing behind Gapstow Bridge, with city buildings above the trees
 rain_image:
   src: /images/portfolio/old-portfolio-47.webp
   alt: Proposal at Bethesda Terrace in Central Park
@@ -65,30 +62,32 @@ coords:
 cost: A secret proposal here starts at {from} for {duration}. A longer package leaves time for portraits after the yes. Your exact price before you sign.
 crowds_summary: 'A popular bridge, with a quieter spot right behind it'
 faq:
-  - a: Yes. You can wait for the right moment, ask the photographer next to you for a picture, or use the quieter spot behind the bridge. We agree on it with you in advance.
-    q: Can I propose here if there are people around?
   - a: Both work. On the bridge you get the Plaza Hotel and the skyscrapers behind you. By the Pond you get the bridge itself in the photo. We can do the proposal in one place and portraits in the other.
     q: Should we propose on the bridge or beside it?
+  - a: Yes. You can wait for the right moment, ask the photographer next to you for a picture, or use the quieter spot behind the bridge. We agree on it with you in advance.
+    q: Can I propose here if there are people around?
   - a: Not for photos with a handheld camera or a tripod, according to the Central Park Conservancy. Decor and extra equipment need a separate check with the park.
     q: Do we need a permit to propose here?
+  - a: Decor needs a check with the park first. Tell us what you have in mind before you book.
+    q: Can we bring flowers or a setup?
   - a: We shoot in the rain, with umbrellas. If you’d rather stay dry, we move to the covered arcade at Bethesda Terrace.
     q: What if it rains?
   - a: We plan it so they won’t notice. In Central Park we look like any other visitor with a camera.
     q: Will my partner see the photographer?
 getting_there: Southeast corner of Central Park. Take the N, R or W to 5 Av/59 St, enter at 60th Street and Fifth Avenue, and follow the path down to the Pond.
 details:
-  - title: Down by the Pond
-    text: 'The whole bridge is behind you, across the water, with a skyscraper rising above it.'
+  - title: With the bridge behind you
+    text: 'Down by the Pond, the whole bridge is behind you, across the water, with a skyscraper rising above it.'
   - title: On the bridge
-    text: 'You have the Plaza Hotel and the skyscrapers behind you. In the early morning there are very few people. During the day, stop for a photo with your back to the Plaza, and propose right after it.'
+    text: 'You stand by the old stone railings, with the Plaza Hotel and the skyscrapers behind you.'
   - title: Behind the bridge
     text: 'A small clearing a little deeper into the park, for couples who like it more private. You see the bridge and the buildings behind it. The view is most open in spring, fall and winter, when there are fewer leaves.'
+  - title: Morning
+    text: 'Early in the morning there are very few people, even on the bridge.'
+  - title: Daytime
+    text: 'Stop on the bridge for a photo with your back to the Plaza and the sun, and propose right after it.'
   - title: People around
-    text: 'We blend in. Your photographer hangs around like any other tourist watching people, and takes the photos at the right moment.'
-  - title: If the bridge is full
-    text: 'We agree on this in advance. Take your time, or ask the photographer next to you to take a picture of you two. The photographer takes your camera, asks people to step aside, makes sure nobody is in the way, and that’s your moment to propose.'
-  - title: What to know in advance
-    text: 'Nothing special. Come as you are, and we’ll take care of the rest.'
+    text: 'Your photographer hangs around like any other tourist. If the bridge is full, take your time, or ask the photographer next to you to take a picture of you two. The photographer takes your camera, asks people to step aside, and that’s your moment to propose. We agree on all of this in advance.'
 memory: 'The girl was quite shy. When he stopped and started talking to her, she understood that he was about to propose and began pulling him away, further from the people. He couldn’t wait any longer. He got down on one knee right there, a little off to the side, with people in the background. It didn’t go quite to plan. Then we went down to our quiet spot behind the bridge, with a view of the city, took a few posed photos of the proposal and went on with their photo session.'
 listed: true
 maps_query: Gapstow Bridge Central Park New York
