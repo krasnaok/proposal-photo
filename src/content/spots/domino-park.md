@@ -6,18 +6,34 @@ cover:
   src: /images/draft/pier-proposal-skyline.webp
   alt: '[[Cover sample: swap for a Domino Park photo]]'
 photos:
-  - src: /images/draft/flower-arch-setup-kiss.webp
-    alt: '[[Gallery sample 1 (vertical): swap for a Domino Park photo]]'
-  - src: /images/draft/sunset-proposal-hudson.webp
-    alt: '[[Gallery sample 2 (horizontal): swap for a Domino Park photo]]'
-  - src: /images/draft/spring-blossoms-embrace.webp
-    alt: '[[Gallery sample 3 (vertical): swap for a Domino Park photo]]'
-  - src: /images/draft/couple-skyline-view.webp
-    alt: '[[Gallery sample 4 (horizontal): swap for a Domino Park photo]]'
-  - src: /images/draft/pier-proposal-skyline.webp
-    alt: '[[Gallery sample 5 (vertical): swap for a Domino Park photo]]'
-  - src: /images/draft/rooftop-skyline-couple.webp
-    alt: '[[Gallery sample 6 (horizontal): swap for a Domino Park photo]]'
+  - src: /images/locations/1williamsburg-bridge-promenade-proposal-one-knee-1-1.webp
+    alt: Man proposing on one knee by waterfront promenade with Williamsburg Bridge in background
+  - src: /images/locations/2north-waterfront-promenade-couple-smiling-hug-2.webp
+    alt: Engaged couple smiling and hugging by waterfront railing overlooking East River and bridges
+  - src: /images/locations/3south-williamsburg-ferry-landing-yellow-beanie-touch-3.webp
+    alt: Engaged couple sharing tender moment in yellow beanie near South Williamsburg waterfront
+  - src: /images/locations/4williamsburg-bridge-promenade-couple-standing-railing-4.webp
+    alt: Engaged couple standing together by railing on waterfront promenade
+  - src: /images/locations/5williamsburg-bridge-promenade-yes-sign-kiss-5.webp
+    alt: Engaged couple holding yes sign and kissing by waterfront with city view
+  - src: /images/locations/6williamsburg-bridge-promenade-piggyback-laughing-6.webp
+    alt: Smiling engaged couple having piggyback moment near bridge and waterfront
+  - src: /images/locations/7williamsburg-bridge-promenade-proposal-one-knee-7.webp
+    alt: Man proposing on one knee along waterfront with bridge in background
+  - src: /images/locations/8-south-williamsburg-ferry-landing-proposal-kiss-8.webp
+    alt: Man proposing on one knee along waterfront with bridge in background
+  - src: /images/locations/9-north-waterfront-promenade-couple-walking-view-9.webp
+    alt: Engaged couple standing on North Waterfront Promenade facing each other
+  - src: /images/locations/10-williamsburg-bridge-promenade-proposal-ring-10.webp
+    alt: Man proposing on one knee by railing with bridge behind them
+  - src: /images/locations/11-north-waterfront-promenade-kiss-cheek-water-11.webp
+    alt: Engaged couple kissing on cheek by water along waterfront promenade
+  - src: /images/locations/12-williamsburg-bridge-promenade-couple-posing-bridge-12.webp
+    alt: Engaged couple posing playfully by railing beneath bridge view
+  - src: /images/locations/13-williamsburg-bridge-promenade-couple-looking-water-13.webp
+    alt: Engaged couple looking at each other by waterfront railing with bridge view
+  - src: /images/locations/14-grand-ferry-park-couple-embracing-trees-14.webp
+    alt: Engaged couple embracing on paved path surrounded by green trees in park
 points:
   - title: 'Spot 1: Waterfront Promenade & Williamsburg Bridge View'
     text: A waterfront walkway with open views of the East River and the Williamsburg Bridge.
