@@ -30,8 +30,8 @@ blocks:
       The Brooklyn Bridge, the top of the Empire State Building, the [Top of the Rock](/locations/manhattan/top-of-the-rock/) or the Edge.
   - type: photos
     items:
-      - src: /images/blog/ook-7020-websize.webp
-        alt: Smiling engaged couple sitting on a park bench admiring the ring beside blooming white flowers
+      - src: /images/blog/1-1.webp
+        alt: Smiling engaged couple sitting in red restaurant booth showing engagement ring
   - type: text
     h2: 2. Timing
     id: 2-timing
@@ -48,18 +48,18 @@ blocks:
     md: Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have tremendous experience in proposal photography and planning services. Compare our [NYC proposal packages](/pricing/) to see what fits.
   - type: photos
     items:
-      - src: /images/blog/ook-4196-websize.webp
-        alt: Woman leaning down to kiss proposing man inside a stone pavilion overlooking a rainy lake
+      - src: /images/blog/2-1.webp
+        alt: Man proposing on one knee behind glass railing on outdoor observation deck
   - type: text
     h2: 4. Prepare for the Unexpected
     id: 4-prepare-for-the-unexpected
     md: Public places can be unpredictable, especially in New York. From weather changes to unexpected crowds, it’s essential to have a backup plan. Scout the location beforehand and identify alternative spots nearby. This ensures that even if something goes awry, you have a plan B.
   - type: photos
     items:
-      - src: /images/blog/ook-8143-websize.webp
-        alt: Smiling engaged man embracing woman in blue dress showing her ring in a park
-      - src: /images/blog/ook-8445-websize.webp
-        alt: Engaged couple sitting together on a brick wall surrounded by green park foliage
+      - src: /images/blog/3-1.webp
+        alt: Man proposing on one knee at sunset by glass railing at Edge in NYC
+      - src: /images/blog/4-1.webp
+        alt: Engaged couple at night by glass railing at Edge showing engagement ring
   - type: text
     h2: 5. Keep It Personal
     id: 5-keep-it-personal
@@ -70,8 +70,8 @@ blocks:
     md: Proposing in a public setting can be very stressful, but it’s important to stay calm. Focus on your partner and the moment rather than the people around you. Remember, in this moment it is only you and your other half and all this is about your love story.
   - type: photos
     items:
-      - src: /images/blog/ook-6641-websize.webp
-        alt: Man proposing on one knee beside a stone arch in Central Park as woman holds red flowers
+      - src: /images/blog/5-1.webp
+        alt: Engaged couple standing on warmly lit indoor stairs during proposal session
   - type: text
     h2: 7. Celebration
     id: 7-celebration
@@ -91,8 +91,8 @@ blocks:
     items:
       - src: /images/blog/ook-9760-websize.webp
         alt: Engaged couple kissing at an outdoor cafe table as woman rests her ringed hand on his chest
-      - src: /images/blog/ook-8889-websize.webp
-        alt: Smiling engaged couple walking hand in hand out of the Bethesda Terrace arcade in Central Park
+      - src: /images/blog/6-1.webp
+        alt: Engaged couple holding hands smiling on city street with tall tower behind them
   - type: text
     md: |-
       Planning a public proposal requires a bit more effort, but with careful planning and consideration, it can be an unforgettable experience. Good luck with your proposal!
