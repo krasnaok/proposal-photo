@@ -10,7 +10,7 @@ significant_update: false
 blocks:
   - type: text
     md: |-
-      Planning to pop the question on the busy streets of New York City?! It is an exciting yet nerve-wracking experience, especially when it involves crowds staring at you. As a professional photographer, I’ve witnessed countless public proposals, each with unique charm and challenges.
+      Planning to pop the question on the busy streets of New York City?! It is an exciting yet nerve-wracking experience, especially when it involves crowds staring at you. As a professional photographer, I’ve witnessed countless public proposals, each with unique charm and challenges. For a real example, read [Troy and Tamika’s proposal in Times Square](/stories/troy-and-tamika-times-square/).
 
       I would love to share with you some tips to ensure your public proposal goes smoothly and becomes a cherished memory for both of you. Read further.
   - type: photos
@@ -25,9 +25,9 @@ blocks:
     md: |-
       It’s important to choose the perfect spot. Think about places that hold special meaning for both of you. It could be the park where you had your first picnic date, a landmark you first visited together, or a scenic viewpoint. Some public places that work well:
 
-      Central Park, overflowing with beautiful spots, and sometimes these spots are not crowded.
+      Central Park, overflowing with beautiful spots, and sometimes these spots are not crowded. We cover them in our guide to [proposing in Central Park in fall and winter](/blog/central-park-marriage-proposal-in-fall-and-winter/).
 
-      The Brooklyn Bridge, the top of the Empire State Building, the Top of the Rock or the Edge.
+      The Brooklyn Bridge, the top of the Empire State Building, the [Top of the Rock](/locations/manhattan/top-of-the-rock/) or the Edge.
   - type: photos
     items:
       - src: /images/blog/ook-7020-websize.webp
@@ -98,8 +98,6 @@ blocks:
       Planning a public proposal requires a bit more effort, but with careful planning and consideration, it can be an unforgettable experience. Good luck with your proposal!
 
       By following these tips, you can ensure that your public proposal is not only successful but also a moment that you will cherish forever.
-
-      Read next: [planning a Central Park proposal in fall and winter](/blog/central-park-marriage-proposal-in-fall-and-winter/)
   - type: cta
 seo:
   title: Planning a Proposal in a Public Place · proposal.photo

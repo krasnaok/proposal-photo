@@ -65,6 +65,12 @@ _Updated 2026-12-30._
 **Articles to rewrite (queue)**
 - [ ] "Unique Proposal Ideas in New York" (`unique-proposal-ideas-in-new-york`): the whole text sounds AI-written; rewrite in plain words, same address, the owner reads it before it goes live (owner 2026-12-28). Only the Brooklyn Bridge part is redone
 
+**Blog check 2026-12-30 (18 articles)**
+- [x] "Read more / Read next" lines at the end of articles removed, links with clear words put into the text: other articles, ready location pages, stories (owner)
+- [ ] "Staged vs. Surprise Proposal" sits at a cherry blossom address: move to `/blog/staged-vs-surprise-proposal/` before launch, both old addresses redirect in one hop (waits for the owner's OK)
+- [ ] Weak texts: `unique-proposal-ideas-in-new-york` (almost no ideas), `is-new-york-city-good-for-a-marriage-proposal`, `new-york-city-of-dreams-the-most-beautiful-places-to-propose`; `7-most-dangerous-mistakes-to-avoid` tells people to skip public proposals, against the public place article and the owner's tone rule
+- [ ] Merge three similar ones 6–8 weeks after launch: `why-hire-a-professional-photographer-for-a-marriage-proposal`, `what-is-proposal-photography`, `what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc`
+
 **Blog topics by priority** (from Search Console, 16 months; queries and numbers in [docs/blog-ideas.md](docs/blog-ideas.md))
 1. [ ] Proposal planner in NYC: what they do and do you need one (~1,950 impressions, pos. ~50)
 2. [ ] Surprise proposal in Brooklyn: DUMBO, Brooklyn Bridge Park and more (~700, main query pos. 13)

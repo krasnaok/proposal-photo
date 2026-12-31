@@ -12,7 +12,7 @@ blocks:
     md: |-
       Everyone knows that New York City is a magical place, brimming with iconic landmarks, scenes from famous movies, romantic settings, and unique locations that make it an excellent choice for a wedding proposal. If you have dreamed about making your proposal unforgettable, this city can make your dream come true!
 
-      Our team of proposal photographers has had the privilege of capturing numerous engagements, and we can confidently say that the city offers many beautiful locations for popping the question. Here’s why New York City is perfect for your proposal and some tips to make it unforgettable.
+      Our team of proposal photographers has had the privilege of capturing numerous engagements, and we can confidently say that the city offers [many beautiful locations for popping the question](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/). Here’s why New York City is perfect for your proposal and some tips to make it unforgettable.
   - type: photos
     items:
       - src: /images/blog/ook-8115-websize.webp
@@ -38,7 +38,7 @@ blocks:
 
       **Romantic NYC proposal locations** can be found in the tranquil paths of Central Park, the scenic views along the High Line, or the intimate corners of the West Village.
 
-      **Hidden gems for proposals in NYC** include the serene Conservatory Garden, the picturesque [Bow Bridge](/locations/central-park/bow-bridge/), Cop Cot or Boat ride in Central Park, or a cozy rooftop with a skyline view and more.
+      **Hidden gems for proposals in NYC** include the serene [Conservatory Garden](/locations/central-park/conservatory-garden/), the picturesque [Bow Bridge](/locations/central-park/bow-bridge/), Cop Cot or Boat ride in Central Park, or a cozy rooftop with a skyline view and more.
   - type: photos
     items:
       - src: /images/blog/080947-ook-5221-websize.webp
@@ -51,7 +51,7 @@ blocks:
     md: |-
       Another thing that is great to mention is that New York City is filled with unique places that can make your proposal stand out. Let’s say some of them are right under your nose, or maybe you just need to look up!
 
-      **Unique proposal spots in New York** like a rowboat ride on the Lake in Central Park or the Whispering Gallery in Grand Central Terminal offer a distinct and memorable experience.
+      **[Unique proposal spots in New York](/blog/unique-proposal-ideas-in-new-york/)** like a rowboat ride on the Lake in Central Park or the Whispering Gallery in Grand Central Terminal offer a distinct and memorable experience.
 
       Check out **NYC rooftop proposal spots** that provide stunning views of the city skyline, adding a touch of glamour and sophistication.
   - type: photos
@@ -64,7 +64,7 @@ blocks:
     md: |-
       One of the best things is that New York City has all four seasons. It brings its own beauty, enhancing the proposal experience:
 
-      **Proposals in Central Park** vary with the seasons, from the vibrant foliage in the fall to the blooming flowers in the spring.
+      **Proposals in Central Park** vary with the seasons, from the [vibrant foliage in the fall](/blog/central-park-marriage-proposal-in-fall-and-winter/) to the blooming flowers in the spring.
 
       **NYC waterfront proposals** along the Hudson River or East River offer picturesque views of Brooklyn and New Jersey. If you would like the Manhattan view, the Hoboken waterfront or the Brooklyn Bridge walkway are perfect to pop the question.
   - type: photos
@@ -106,8 +106,6 @@ blocks:
       New York City’s vibrant energy, iconic landmarks, and diverse landscapes make it an ideal location for a wedding proposal. Whether you choose a famous spot or a hidden gem, planning with attention to detail and personal touches will ensure that your proposal is a moment to remember. Good luck with your engagement!
 
       By following these insights and tips, your New York City proposal will be a magical and unforgettable experience.
-
-      Read more about [New York Proposals](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)
   - type: cta
 seo:
   title: Is New York City Good for a Proposal? · proposal.photo

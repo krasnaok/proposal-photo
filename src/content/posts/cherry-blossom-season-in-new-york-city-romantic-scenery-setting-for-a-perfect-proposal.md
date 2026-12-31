@@ -9,7 +9,7 @@ published_at: 2024-02-08
 significant_update: false
 blocks:
   - type: text
-    md: Planning a proposal with the involvement of a professional photographer is a big deal. Whether you decide on a staged or surprise proposal, think about hiring a professional proposal photographer, because it can elevate the experience and create lasting memories. In this article, we will explore the key differences between staged and surprise proposals, providing insights to help you make an informed decision for your unique moment.
+    md: Planning a proposal with the involvement of a professional photographer is a big deal. Whether you decide on a staged or surprise proposal, think about [hiring a professional proposal photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/), because it can elevate the experience and create lasting memories. In this article, we will explore the key differences between staged and surprise proposals, providing insights to help you make an informed decision for your unique moment.
   - type: text
     h2: Staged Proposal
     id: staged-proposal

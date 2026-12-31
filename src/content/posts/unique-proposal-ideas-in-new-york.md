@@ -10,7 +10,7 @@ published_at: 2026-05-04
 significant_update: false
 blocks:
   - type: text
-    md: New York has a way of turning ordinary moments into something cinematic. The noise, the lights, the skyline — it all feels like it’s part of a story already in motion. And that’s exactly why proposals here have changed. It’s no longer about getting down on one knee in the busiest place possible. It’s about creating a moment that feels like it belongs to just two people — even in a city of millions. The most searched phrase right now, “unique proposal ideas in New York,” isn’t about doing something bigger. It’s about doing something more personal. And no place does that better than New York.
+    md: New York has a way of turning ordinary moments into something cinematic. The noise, the lights, the skyline — it all feels like it’s part of a story already in motion. And that’s exactly why proposals here have changed. It’s no longer about getting down on one knee in the busiest place possible. It’s about creating a moment that feels like it belongs to just two people — even in a city of millions. The most searched phrase right now, “unique proposal ideas in New York,” isn’t about doing something bigger. It’s about doing something more personal. And [no place does that better than New York](/blog/is-new-york-city-good-for-a-marriage-proposal/).
   - type: photos
     items:
       - src: /images/blog/ook-2835-websize.webp
@@ -21,7 +21,7 @@ blocks:
     h2: The Moment Before the Moment
     id: the-moment-before-the-moment
     md: |-
-      You tell your partner you’re going to DUMBO for coffee. You walk down to the water early, before the crowds, with the Brooklyn Bridge in front of you. Your photographer is already there and looks like one more person taking pictures of the bridge.
+      You tell your partner you’re going to [DUMBO](/locations/brooklyn/dumbo-waterfront/) for coffee. You walk down to the water early, before the crowds, with the Brooklyn Bridge in front of you. Your photographer is already there and looks like one more person taking pictures of the bridge.
 
       You can keep it simple: stop by the water and ask. Or you can have flowers waiting at a spot that looks out on the bridge. Decor works better there than on the bridge itself, where the walkway is narrow and busy. It depends on the exact place and the park’s approval, so tell us what you have in mind early.
   - type: photos
@@ -45,7 +45,7 @@ blocks:
   - type: text
     h2: The City as Your Backdrop
     id: the-city-as-your-backdrop
-    md: New York gives you contrast in a way no other place can. Central Park. Rooftops. DUMBO. Hidden corners you’d never notice unless someone showed you. Each location becomes part of your story. That’s what makes it unique — not just where you propose, but how it reflects you.
+    md: New York gives you contrast in a way no other place can. Central Park. Rooftops. DUMBO. Hidden corners you’d never notice unless someone showed you. Each location becomes part of your story. That’s what makes it unique — not just where you propose, but how it reflects you. If you’re still choosing, see [the most romantic places to propose in NYC](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/).
   - type: photos
     items:
       - src: /images/blog/ook-5076-websize.webp
@@ -69,8 +69,6 @@ blocks:
     id: let-s-create-your-moment
     md: |-
       If you’re thinking about planning a proposal in New York and want it to feel effortless, natural, and truly yours — [Contact us](/about/#contact) to start planning, or give us a call at +1 347-357-8018, and we’ll walk you through the best locations, timing, and setup. We’ll help you create something that doesn’t just look good — it feels right.
-
-      Read more about [New York Proposals](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)
   - type: cta
 seo:
   title: Unique Proposal Ideas in New York · proposal.photo

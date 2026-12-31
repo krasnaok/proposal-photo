@@ -40,7 +40,7 @@ blocks:
     md: |-
       Once you have an engagement ring, pick a date for your surprise proposal. There is no right or wrong time to propose! Only you know when it is the right moment for you both.
 
-      According to statistics, the most popular month for marriage proposals is December – especially during Christmas. The festive atmosphere and twinkling backdrop of Christmas lights create an ideal moment to kneel down and propose. But let’s not stick with that! You can choose any day that feels perfect to you, selecting a date that will create an enduring memory of your love.
+      According to statistics, the most popular month for marriage proposals is December – especially [during Christmas](/blog/best-places-to-propose-in-nyc-during-christmas-2026/). The festive atmosphere and twinkling backdrop of Christmas lights create an ideal moment to kneel down and propose. But let’s not stick with that! You can choose any day that feels perfect to you, selecting a date that will create an enduring memory of your love.
   - type: photos
     items:
       - src: /images/blog/ook-9283-websize.webp
@@ -51,7 +51,7 @@ blocks:
     h2: Location
     id: location
     md: |-
-      Choosing the right location for a marriage proposal is crucial, as it sets the stage for one of life’s most significant moments that you two will always remember. Let’s dive into it!
+      Choosing [the right location for a marriage proposal](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/) is crucial, as it sets the stage for one of life’s most significant moments that you two will always remember. Let’s dive into it!
 
       **Meaningful Setting**: Choose a place that holds significance for your relationship, such as where you first met, had your first date, or shared a special moment together.
 
@@ -69,7 +69,7 @@ blocks:
   - type: text
     h2: Photographer
     id: photographer
-    md: For the best results make sure to hire a professional photographer who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
+    md: For the best results make sure to [hire a professional photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
   - type: photos
     items:
       - src: /images/blog/ook-9892-websize.webp
@@ -88,7 +88,7 @@ blocks:
     h2: Practice Your Speech
     id: practice-your-speech
     md: |-
-      The moment when you get down on one knee and are about to say those important words is certainly terrifying. That is why you need to keep in mind some things that I’ll mention further…
+      The moment when you get down on one knee and are about to [say those important words](/blog/important-words-what-to-say-when-making-a-marriage-proposal/) is certainly terrifying. That is why you need to keep in mind some things that I’ll mention further…
 
       1. It will be helpful to write down some thoughts on paper.
       2. You can write about how you two first met, how you felt next to your partner, how you fell in love, or what qualities you love.

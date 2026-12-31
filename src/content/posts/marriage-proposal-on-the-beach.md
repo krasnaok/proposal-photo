@@ -46,7 +46,7 @@ blocks:
     md: |-
       Part of a great proposal is creating a memory that your partner will remember for the rest of their life. Take a leisurely barefoot stroll along the water’s edge, wait for the right moment, stop, and carefully get down on one knee. Just this gesture alone will thrill your partner, as they will know exactly what is about to happen next. Choose your words carefully, sincerely and confidently to reach the main phrase… “Will you marry me?”
 
-      Isn’t it beautiful?!
+      Isn’t it beautiful?! For a real example, read [Ryan and Maddy’s proposal on the beach in Asbury Park](/stories/ryan-and-maddy-asbury-park/).
 
       The marriage proposal can also be creative. Let’s look closely, there are plenty of creative ways to propose on the beach.
   - type: photos
@@ -71,7 +71,7 @@ blocks:
 
       The professional photographer will capture the moments of pure emotion between you and your partner when the treasure is found or the letter is read.
 
-      Having a professional photographer is essential for capturing the essence of your secret proposal. Their expertise ensures that every heartfelt moment is preserved beautifully and candidly. Here is what matters when hiring a photographer:
+      Having a professional photographer is essential for capturing the essence of your secret proposal. Their expertise ensures that every heartfelt moment is preserved beautifully and candidly. Here is what matters when [hiring a photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/):
 
       - **Discreet Positioning**: Our photographers know how to remain unnoticed to keep the element of surprise.
       - **Timing**: We will guide you through our timing plan before the proposal.
@@ -82,7 +82,8 @@ blocks:
       - src: /images/blog/ook-7877.webp
         alt: Man proposing on one knee on a blanket with rose petals at Asbury Park beach
   - type: text
-    md: Having a professional photographer is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends. Take a look at [our proposal photography packages and prices](/pricing/).
+    md: |-
+      [Having a professional photographer](/blog/why-hire-a-professional-photographer-for-a-marriage-proposal/) is crucial because they can capture the spontaneous reactions and emotions that make the proposal unforgettable. These photos will be cherished memories that you can look back on and share with family and friends. Take a look at [our proposal photography packages and prices](/pricing/).
   - type: text
     h2: Final Thoughts
     id: final-thoughts
@@ -90,8 +91,6 @@ blocks:
       A picnic proposal combines the beauty of nature with the intimacy of a private setting, making it an unforgettable way to ask the most important question of your life. By carefully planning the location, setup, photographer, and personal touches, you can create a magical experience that will be remembered forever.
 
       Here’s to a lifetime of love and happiness!
-
-      Read next: [Why hire a professional photographer for a marriage proposal?](/blog/why-hire-a-professional-photographer-for-a-marriage-proposal/)
   - type: cta
 seo:
   title: A Beautiful Beach Proposal · proposal.photo

@@ -17,7 +17,7 @@ blocks:
     h2: 1. Rockefeller Center Christmas Tree – The Classic NYC Christmas Proposal
     id: 1-rockefeller-center-christmas-tree-the
     md: |-
-      Nothing says Christmas in New York quite like the Rockefeller Center Christmas Tree. With thousands of sparkling lights, a towering Christmas tree, and the famous ice skating rink, it’s one of the most iconic places to propose in NYC.
+      Nothing says Christmas in New York quite like the [Rockefeller Center](/locations/manhattan/rockefeller-center/) Christmas Tree. With thousands of sparkling lights, a towering Christmas tree, and the famous ice skating rink, it’s one of the most iconic places to propose in NYC.
 
       The **2026 Rockefeller Center Christmas Tree Lighting takes place on December 2**, making early December through Christmas a particularly beautiful time for a holiday proposal.
 
@@ -34,7 +34,7 @@ blocks:
     md: |-
       If you prefer something more private, Central Park offers a peaceful escape from Manhattan’s busy holiday streets.
 
-      [Bow Bridge](/locations/central-park/bow-bridge/), [Bethesda Terrace](/locations/central-park/bethesda-terrace/), and [Gapstow Bridge](/locations/central-park/gapstow-bridge/) are among the most romantic proposal locations in Central Park. Even without snow, the park’s winter scenery creates a beautiful backdrop for engagement photos.
+      [Bow Bridge](/locations/central-park/bow-bridge/), [Bethesda Terrace](/locations/central-park/bethesda-terrace/), and [Gapstow Bridge](/locations/central-park/gapstow-bridge/) are among the most romantic proposal locations in Central Park. Even without snow, the park’s winter scenery creates a beautiful backdrop for engagement photos. We go spot by spot in our guide to a [winter proposal in Central Park](/blog/central-park-marriage-proposal-in-fall-and-winter/).
 
       **Photography tip:** Gapstow Bridge is especially picturesque in winter, with views of the Manhattan skyline. For a quieter proposal, consider a weekday morning.
   - type: text
@@ -127,8 +127,6 @@ blocks:
       - src: /images/blog/ook23620-websize.webp
         alt: Excited woman showing off her engagement ring on an ice rink at night
   - type: faq
-  - type: text
-    md: 'Read next: [Planning a Central Park proposal in fall and winter](/blog/central-park-marriage-proposal-in-fall-and-winter/)'
   - type: cta
 faq:
   - q: Where is the best place to propose in NYC at Christmas?

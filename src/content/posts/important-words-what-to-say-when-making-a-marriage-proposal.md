@@ -10,7 +10,7 @@ significant_update: false
 blocks:
   - type: text
     md: |-
-      Making a marriage proposal is a significant event that you and your partner will remember for many years. By being true to yourself and expressing your genuine feelings, you can definitely make your speech perfect. You don’t need fancy words or something rehearsed. Just speak from the heart. The most meaningful part is the love behind the moment, not the script.
+      Making a [marriage proposal](/blog/what-is-a-marriage-proposal/) is a significant event that you and your partner will remember for many years. By being true to yourself and expressing your genuine feelings, you can definitely make your speech perfect. You don’t need fancy words or something rehearsed. Just speak from the heart. The most meaningful part is the love behind the moment, not the script.
 
       **See below for a few simple examples of what you can say during the proposal.**
   - type: text
@@ -68,7 +68,7 @@ blocks:
     md: |-
       With all the thoughts and emotions swirling in your mind, it’s crucial to end with these important words. Consider writing down your proposal beforehand to organize your thoughts and feelings. Practicing in front of a mirror can also boost your confidence for the big moment.
 
-      Please don’t forget to hire a professional photographer to capture this significant moment of your marriage proposal. Click this **[link](/pricing/)** to see our package options.
+      Please don’t forget to [hire a professional photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) to capture this significant moment of your marriage proposal. See [our proposal photography packages](/pricing/).
   - type: photos
     items:
       - src: /images/blog/ook21965-websize.webp

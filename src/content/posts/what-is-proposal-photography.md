@@ -9,7 +9,7 @@ published_at: 2024-01-31
 significant_update: false
 blocks:
   - type: text
-    md: In the history of love stories, few moments are as magical as the one where a romantic journey takes an amazing turn – the marriage proposal. It’s a fascinating instance filled with connection, love, and the promise of a lifetime together. These moments will last forever, and to ensure that this chapter of your life is frozen in time, you should consider hiring a professional photographer.
+    md: In the history of love stories, few moments are as magical as the one where a romantic journey takes an amazing turn – the marriage proposal. It’s a fascinating instance filled with connection, love, and the promise of a lifetime together. These moments will last forever, and to ensure that this chapter of your life is frozen in time, you should consider [hiring a professional photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/).
   - type: photos
     items:
       - src: /images/blog/ook-1493-websize-2.webp

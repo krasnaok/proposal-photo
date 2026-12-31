@@ -41,7 +41,7 @@ blocks:
 
       - **Faces.** Can you see both of you, or only the back of the person kneeling? That depends on where the photographer stood, and it has to be planned.
       - **Different places and light.** Bridges, streets, rooftops, evening, rain. One sunny lawn doesn’t tell you much.
-      - **A full set.** Ask to see one proposal from start to finish, not only the best frames. You can also look through [our portfolio](/portfolio/).
+      - **A full set.** Ask to see one proposal from start to finish, not only the best frames. You can also look through [our portfolio](/portfolio/) or read [real proposal stories](/stories/).
   - type: photos
     items:
       - src: /images/portfolio/old-portfolio-50.webp

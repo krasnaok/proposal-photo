@@ -18,7 +18,7 @@ blocks:
   - type: text
     h2: 1. Keep it Secret
     id: 1-keep-it-secret
-    md: I know, it’s so tempting to share your excitement, but trust me, keep it to yourself. Even the most trustworthy people, like family or friends, can accidentally slip up. If your partner finds out beforehand, the surprise is ruined and for some, it’s crucial to have this as a surprise. Just imagine how they’d feel knowing others knew about the engagement before they did. Not so great. So, keep it a secret—it’ll be worth it.
+    md: I know, it’s so tempting to share your excitement, but trust me, keep it to yourself. Even the most trustworthy people, like family or friends, can accidentally slip up. If your partner finds out beforehand, the surprise is ruined and for some, it’s crucial to have this as a surprise. Just imagine how they’d feel knowing others knew about the engagement before they did. Not so great. So, [keep it a secret](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/)—it’ll be worth it.
   - type: photos
     items:
       - src: /images/blog/gallery/central-park-rowboat-proposal.webp
@@ -46,7 +46,7 @@ blocks:
   - type: text
     h2: 5. Prepare What You are going to Say
     id: 5-prepare-what-you-are-going-to-say
-    md: When the moment comes, emotions can overwhelm you, and you might forget what you wanted to say. Take some time to think about why you love your partner and what makes them so special to you. Even if you go blank and just say something simple, that’s okay—just speak from the heart.
+    md: When the moment comes, emotions can overwhelm you, and you might forget [what you wanted to say](/blog/important-words-what-to-say-when-making-a-marriage-proposal/). Take some time to think about why you love your partner and what makes them so special to you. Even if you go blank and just say something simple, that’s okay—just speak from the heart.
   - type: photos
     items:
       - src: /images/blog/gallery/waterfront-lawn-roses-violinist.webp
@@ -70,8 +70,6 @@ blocks:
   - type: text
     md: |-
       Proposing is such a personal and unforgettable moment. If you avoid these mistakes, you’re setting yourself up for a proposal that’ll be just as perfect as your love story. And hey, if you need help with planning or photography, send us a message and we will make sure your proposal is perfect.
-
-      Read more [How To Plan The Perfect Secret Proposal Photoshoot](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/)
   - type: cta
 seo:
   title: 7 Most Dangerous Proposal Mistakes to Avoid · proposal.photo

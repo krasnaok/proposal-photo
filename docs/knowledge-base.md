@@ -114,6 +114,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-30 — Articles (owner): no "Read more / Read next" lines at the end. Links sit inside the text, on words that say where they lead (never "link" or "here"). The "Keep reading" cards under the article stay.
 - 2026-12-30 — Story cards in the blog block only (owner): the place in big type (12% of the card width; the part before the first comma), the couple's names under it, no month, no season icons (`placeFirst` in `StoryCard.astro`). The stories section, "More stories" and location pages keep the old caption: month, names, place. An unknown month is hidden with `hide_month: true`, never guessed.
 - 2026-12-30 — Stories are open (owner): Justin & Anastasia, Troy & Tamika, Cameron & Brooke, Chris & Sharon join Ryan & Maddy (`draft: false`). Manny & Marla stays a draft until it has its own photos (it holds other couples' photos for now). The "Real proposal stories" block on the blog shows the 4 newest published stories and links to `/stories/`, instead of 4 portfolio photos without links.
 - 2026-12-29 — One section, one cover format (owner): stories = vertical 4:5, blog = horizontal 3:2, locations = horizontal 3:2. Photographers' portraits stay as they are. Article cards are 3:2 everywhere now (home shows 3 per view instead of 4). The tops of location pages are 3:2 now (were 4:5), the tops of articles are 3:2 on tablets and phones, blog thumbnails on phones and "Nearby" cards are 3:2 too.

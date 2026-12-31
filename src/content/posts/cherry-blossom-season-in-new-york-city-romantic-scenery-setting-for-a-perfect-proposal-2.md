@@ -33,7 +33,7 @@ blocks:
     h2: Brooklyn Botanic Garden
     id: brooklyn-botanic-garden
     md: |-
-      This is one of my “Top 3 places to go” when it’s Cherry blossom season. There are 200 cherry trees of different varieties. They typically bloom in April. Brooklyn Botanic Garden, located near Prospect Park in Brooklyn, has a tree [**map**](https://www.bbg.org/collections/cherries)  on their website where you can track when it’s time for cherry trees to bloom and where each type of Sakura grows.
+      This is one of my “Top 3 places to go” when it’s Cherry blossom season. There are 200 cherry trees of different varieties. They typically bloom in April. Brooklyn Botanic Garden, located near Prospect Park in Brooklyn, has a tree [cherry tree map](https://www.bbg.org/collections/cherries) on their website where you can track when it’s time for cherry trees to bloom and where each type of Sakura grows.
 
       **Please note, the garden charges admission. Check the current price on its website.**
 
@@ -45,7 +45,7 @@ blocks:
   - type: text
     h2: Central Park
     id: central-park
-    md: One of the most beautiful places to propose among cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Have a picnic, rent a boat or just walk around, then get down on one knee and propose to your partner. Don’t forget to book a professional photographer to capture this significant moment.
+    md: One of the most beautiful places to propose among cherry blossoms is in front of the Belvedere Castle. The pink flowers make the building even more magical. Have a picnic, rent a boat or just walk around, then get down on one knee and propose to your partner. Don’t forget to [book a professional photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) to capture this significant moment.
   - type: photos
     items:
       - src: /images/blog/ook21147-websize.webp
@@ -53,7 +53,7 @@ blocks:
       - src: /images/blog/ok3-5118-websize.webp
         alt: Couple standing close with foreheads touching under blooming white cherry blossoms
   - type: text
-    md: On the Central Park website, there is also a [**map**](https://www.centralpark.com/things-to-do/attractions/map-of-cherry-blossom-trees-in-central-park/#page=1) that can be used to find cherry trees. The main advantages of the park are its size and free entrance.
+    md: On the Central Park website, there is also a [map of cherry blossom trees in Central Park](https://www.centralpark.com/things-to-do/attractions/map-of-cherry-blossom-trees-in-central-park/#page=1) that can be used to find cherry trees. The main advantages of the park are its size and free entrance.
   - type: photos
     items:
       - src: /images/blog/gallery/cherry-petals-bouquet.webp
@@ -65,16 +65,16 @@ blocks:
       - **Dene Slope** (East Side from 65th to 67th Street)
       - **Pilgrim Hill** (72nd Street East)
       - **Cherry Hill** (Mid-Park at 72nd Street)
-      - **Shakespeare Garden** (West Side from 79th to 80th Street)
+      - **[Shakespeare Garden](/locations/central-park/shakespeare-garden/)** (West Side from 79th to 80th Street)
       - **The Reservoir** (from 85th Street to 96th Street)
-      - **Conservatory Garden** (East Side from 104th to 106th Street)
+      - **[Conservatory Garden](/locations/central-park/conservatory-garden/)** (East Side from 104th to 106th Street)
   - type: text
     h2: New York Botanical Garden
     id: new-york-botanical-garden
     md: |-
       In the Bronx, the New York Botanical Garden boasts over 200 cherry trees, featuring a picturesque line of pink weeping cherry trees near the Enid A. Haupt Conservatory.
 
-      Just imagine, you and your other half having a romantic picnic surrounded by beautiful trees. How could anyone say no? Admission tickets can be found through this [**link**](https://www.nybg.org/visit/admission/). Bloom map [**here**](https://www.nybg.org/garden/cherries/).
+      Just imagine, you and your other half having a romantic picnic surrounded by beautiful trees. How could anyone say no? See the [garden’s admission tickets](https://www.nybg.org/visit/admission/) and its [cherry bloom map](https://www.nybg.org/garden/cherries/).
   - type: photos
     items:
       - src: /images/blog/ook21305-websize.webp
@@ -96,7 +96,7 @@ blocks:
     md: |-
       One day, in two decades, when sharing photos from the day of your marriage proposal, your children or friends will be very surprised that it happened in a cemetery. How exotic, right?
 
-      Don’t miss out on the chance to make your proposal truly special. Take a look at our exclusive [**packages**](/pricing/) to plan your dream engagement amidst the enchanting cherry blossoms of New York City.
+      Don’t miss out on the chance to make your proposal truly special. Take a look at our [proposal photography packages](/pricing/) to plan your dream engagement amidst the enchanting cherry blossoms of New York City.
   - type: cta
 seo:
   title: Cherry Blossom Proposal in New York City · proposal.photo

@@ -21,7 +21,8 @@ blocks:
   - type: text
     h2: Selecting the Ideal Photographer
     id: selecting-the-ideal-photographer
-    md: Choosing a photographer specializing in proposals is essential to capturing the most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to high-quality photos and great service, documenting the journey of your relationship. Here are [our proposal photography packages and prices](/pricing/).
+    md: |-
+      [Choosing a photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) specializing in proposals is essential to capturing the most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to high-quality photos and great service, documenting the journey of your relationship. Here are [our proposal photography packages and prices](/pricing/).
   - type: text
     h2: Find The Right Location
     id: find-the-right-location
@@ -34,9 +35,9 @@ blocks:
         alt: Engaged couple embracing beside the historic carved stone arches of Bethesda Terrace
   - type: text
     md: |-
-      If you don’t have a place like that, look at the Brooklyn Bridge, DUMBO or Central Park, take a sunset boat ride around Manhattan, go to a quiet beach, or book a cozy restaurant for dinner. Bow Bridge in Central Park and the waterfront at Battery Park are good options too.
+      If you don’t have a place like that, look at the Brooklyn Bridge, [DUMBO](/locations/brooklyn/dumbo-waterfront/) or Central Park, take a sunset boat ride around Manhattan, go to [a quiet beach](/blog/marriage-proposal-on-the-beach/), or book a cozy restaurant for dinner. [Bow Bridge](/locations/central-park/bow-bridge/) in Central Park and the waterfront at Battery Park are good options too.
 
-      If you need more location inspiration, check out “[New York: The Most Romantic Proposal Destinations.](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/)”
+      If you need more location inspiration, see [the most romantic places to propose in NYC](/blog/new-york-city-of-dreams-the-most-beautiful-places-to-propose/).
   - type: text
     h2: Perfect Timing
     id: perfect-timing
@@ -49,10 +50,10 @@ blocks:
     md: |-
       **Plan Every Detail**
 
-      To make it perfect:
+      To make it perfect and avoid [common proposal mistakes](/blog/7-most-dangerous-mistakes-to-avoid/):
 
       1. Prepare every detail for your proposal, or if you are not sure what to do we can help you with that.
-      2. Plan your words for your other half, how you’ll present the ring, and how to get your partner to the location without suspicion, maybe as a romantic walk or casual outing.
+      2. [Plan your words](/blog/important-words-what-to-say-when-making-a-marriage-proposal/) for your other half, how you’ll present the ring, and how to get your partner to the location without suspicion, maybe as a romantic walk or casual outing.
       3. Rehearse if needed.
       4. Check the weather and have a backup plan. You may consider indoor locations as alternatives.
   - type: text

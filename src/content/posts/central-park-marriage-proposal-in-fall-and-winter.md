@@ -38,7 +38,7 @@ blocks:
       - src: /images/blog/ok3-9549.webp
         alt: Engaged couple holding hands and walking beside The Pond and Gapstow Bridge in autumn Central Park
   - type: text
-    md: The Lake is another option if you want water and the San Remo towers behind you. Send us the photo you like, and we’ll work out where it was taken and whether that position is accessible for your date. We check the park’s alerts before your date, because paths around the Lake sometimes close.
+    md: The Lake is another option if you want water and the [San Remo](/locations/central-park/san-remo/) towers behind you. For a real example, read [Justin and Anastasia’s proposal at San Remo](/stories/justin-and-anastasia-central-park/). Send us the photo you like, and we’ll work out where it was taken and whether that position is accessible for your date. We check the park’s alerts before your date, because paths around the Lake sometimes close.
   - type: photos
     items:
       - src: /images/blog/ook-3226.webp
@@ -122,15 +122,15 @@ blocks:
     h2: Ready to choose your spot?
     toc: Choose your spot
     id: choose-your-spot
-    md: Send us your date, where you’re staying, and a photo of the kind of setting you like. If you’re comparing the park with other seasonal options, browse our [winter and Christmas proposal articles](/blog/). We’ll help you choose a place and time, then work out how to get there without giving away the surprise.
+    md: Send us your date, where you’re staying, and a photo of the kind of setting you like. If you’re comparing the park with other seasonal options, see [where to propose in NYC at Christmas](/blog/best-places-to-propose-in-nyc-during-christmas-2026/). We’ll help you choose a place and time, then work out how to get there without giving away the surprise.
   - type: cta
 faq:
   - q: Do we need a permit for a Central Park proposal?
-    a: For ordinary photos with handheld equipment, the Conservancy says visitors don’t need a permit. Decor, additional equipment, and organized events need a separate permissions check, and Conservatory Garden has its own permit rules. Tell us what you want to bring before you book.
+    a: For ordinary photos with handheld equipment, the Conservancy says visitors don’t need a permit. Decor, additional equipment, and organized events need a separate permissions check, and [Conservatory Garden](/locations/central-park/conservatory-garden/) has its own permit rules. Tell us what you want to bring before you book.
   - q: Is Bethesda Terrace crowded on weekends?
     a: It can be, particularly around the stairs and Arcade. We’d choose a weekday morning if space is your priority and agree on another position nearby in case the first is occupied.
   - q: Can we keep the photographer a secret?
-    a: Yes. We’ll agree on your route and stopping point before the day, and the photographer will wait nearby without approaching you. If your partner expects a couple’s photo session, we can plan the proposal within that session instead.
+    a: Yes. We’ll agree on your route and stopping point before the day, and the photographer will wait nearby without approaching you. If your partner expects a couple’s photo session, we can [plan the proposal within that session](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/) instead.
   - q: Can family join us after the proposal?
     a: Yes. We can include portraits with friends or family afterward. Tell us who’s coming before we choose the route, especially if anyone needs a shorter walk.
 seo:
