@@ -114,6 +114,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2026-12-30 — "Staged vs. Surprise Proposal" lives at `/blog/staged-vs-surprise-proposal/`; the cherry blossom article keeps the slug it had on the old site, ending in `-2` (owner). Both `/services/` addresses redirect.
 - 2026-12-30 — Movies in articles: name the film and the place, show our own photo from there. No film stills (copyright).
 - 2026-12-30 — Articles (owner): no "Read more / Read next" lines at the end. Links sit inside the text, on words that say where they lead (never "link" or "here"). The "Keep reading" cards under the article stay.
 - 2026-12-30 — Story cards in the blog block only (owner): the place in big type (12% of the card width; the part before the first comma), the couple's names under it, no month, no season icons (`placeFirst` in `StoryCard.astro`). The stories section, "More stories" and location pages keep the old caption: month, names, place. An unknown month is hidden with `hide_month: true`, never guessed.

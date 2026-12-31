@@ -67,7 +67,7 @@ blocks:
   - type: text
     h2: Staged vs. surprise photos
     id: stage-vs-surprise-photos
-    md: Decide if you want the photographer to take staged photos or capture the surprise during the actual proposal. We say more about this in [Staged vs. Surprise Proposal](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/)
+    md: Decide if you want the photographer to take staged photos or capture the surprise during the actual proposal. We say more about this in [Staged vs. Surprise Proposal](/blog/staged-vs-surprise-proposal/)
   - type: photos
     items:
       - src: /images/blog/ook27846-websize.webp
@@ -92,5 +92,5 @@ draft: false
 related:
   - how-to-find-a-proposal-photographer-criteria-for-the-right-choice
   - how-to-plan-the-perfect-secret-proposal-photoshoot
-  - cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal
+  - staged-vs-surprise-proposal
 ---

@@ -49,5 +49,5 @@ draft: false
 related:
   - how-to-find-a-proposal-photographer-criteria-for-the-right-choice
   - why-hire-a-professional-photographer-for-a-marriage-proposal
-  - cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal
+  - staged-vs-surprise-proposal
 ---

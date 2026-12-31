@@ -130,7 +130,7 @@ faq:
   - q: Is Bethesda Terrace crowded on weekends?
     a: It can be, particularly around the stairs and Arcade. We’d choose a weekday morning if space is your priority and agree on another position nearby in case the first is occupied.
   - q: Can we keep the photographer a secret?
-    a: Yes. We’ll agree on your route and stopping point before the day, and the photographer will wait nearby without approaching you. If your partner expects a couple’s photo session, we can [plan the proposal within that session](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/) instead.
+    a: Yes. We’ll agree on your route and stopping point before the day, and the photographer will wait nearby without approaching you. If your partner expects a couple’s photo session, we can [plan the proposal within that session](/blog/staged-vs-surprise-proposal/) instead.
   - q: Can family join us after the proposal?
     a: Yes. We can include portraits with friends or family afterward. Tell us who’s coming before we choose the route, especially if anyone needs a shorter walk.
 seo:
