@@ -53,7 +53,7 @@ blocks:
       - **[Long Island City](/locations/queens/long-island-city/) and Williamsburg.** Far fewer people, wonderful sunsets, and the city looks amazing in the evening.
       - **[Domino Park](/locations/brooklyn/domino-park/).** A great place by the water in Williamsburg.
       - **[DUMBO](/locations/brooklyn/dumbo-waterfront/).** Everybody goes to the Brooklyn Bridge side. There is a calmer spot to the right of the Manhattan Bridge.
-      - **[Hoboken](/locations/new-jersey/hoboken/), Jersey City and Weehawken.** The view from the New Jersey side. In Weehawken there is a hill with few people and a very cool view of New York.
+      - **[Hoboken](/locations/new-jersey/hoboken/), Jersey City and Weehawken.** The view from the New Jersey side. In Weehawken, go up to Hamilton Park. It’s on a hill, with few people and a very cool view of New York.
   - type: photos
     items:
       - src: /images/locations/9-nyc-waterfront-proposal-silhouette-sunset-skyline-10.webp
@@ -83,7 +83,7 @@ blocks:
     md: |-
       The views are unique, and at sunset you share them with a lot of people. Each deck has its own character:
 
-      - **Edge.** For an extra fee you can get a separate place at the very top, on the steps, just for your proposal.
+      - **Edge.** You can propose on a regular ticket. For an extra fee, Edge also offers a [private proposal](https://www.edgenyc.com/visit/private-events/): 45 minutes before the deck opens, with nobody else there. Ask them for the price and dates.
       - **Summit One Vanderbilt.** One of the coolest ones, with an incredible view of the Empire State Building. You wear shoe covers there, and the staff ask you to keep them on, also for photos.
       - **Empire State Building.** Usually one of the calmer decks. Maybe because it’s the only one where you can’t see the Empire State Building.
       - **One World Observatory.** A huge room with huge windows. Our clients often reserved a place by the view in advance.
@@ -97,6 +97,11 @@ blocks:
     id: rooftops
     md: |-
       Many rooftop bars and restaurants with a balcony let you in before they open if you agree on it with the manager. If they open at 5, you propose before 5, and the whole place is yours. We’ve had proposals like that.
+
+      Two places we’ve worked at:
+
+      - **SAGA, 70 Pine Street.** A restaurant downtown with a terrace on the 63rd floor and an amazing view. When our couple was there, the terrace was free with a dinner reservation. Ask about it when you book.
+      - **Arlo Williamsburg.** A hotel in Brooklyn, with the Water Tower Bar up high. We photographed a proposal there.
   - type: photos
     items:
       - src: /images/blog/ook-4034-websize-1.webp
@@ -129,7 +134,7 @@ faq:
   - q: Where can we propose without a crowd?
     a: Try a wooden shelter in Central Park, or the waterfront in Long Island City, Hoboken or Weehawken. Early morning is calmer almost everywhere.
   - q: Can we have a popular place to ourselves?
-    a: Sometimes. Edge offers a separate place for an extra fee, and some rooftop bars let you in before they open. Tell us where you’d like to be, and we’ll help you ask.
+    a: Sometimes. Edge offers private proposals before it opens, for an extra fee, and some rooftop bars let you in before they open. Tell us where you’d like to be, and we’ll help you ask.
   - q: What is the most romantic time of day?
     a: Many couples choose sunset for the light and the view. Early morning is quieter. Any time works, so choose the one that feels like you.
 seo:

@@ -114,7 +114,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
-- 2026-12-31 — Romantic places article: grouped by feeling, no ranking. The High Line and Grand Central are out (owner: never photographed there, wouldn't pick them), Arlo Williamsburg too (no answer about it).
+- 2026-12-31 — Romantic places article: grouped by feeling, no ranking. The High Line and Grand Central are out (owner: never photographed there, wouldn't pick them), Arlo Williamsburg stays (one proposal at its Water Tower Bar). SAGA (70 Pine St) is named in the text, but the couple's photos are private: only a photo of the view may be used. Edge sells a private proposal, 45 minutes before opening, price on request (edgenyc.com, checked 2026-12-31).
 - 2026-12-31 — "7 Most Dangerous Proposal Mistakes" keeps its title and address; the text has only mistakes the owner has seen. The advice to skip public proposals is removed: it went against the other articles.
 - 2026-12-31 — Helicopter proposals: we had a request but never did one (owner), so the site doesn't promise them; the line is removed from the NYC article.
 - 2026-12-30 — After comparing the finished spot pages: copy the Gapstow Bridge content file (`src/content/spots/gapstow-bridge.md`) for new places. It has the Bow Bridge block order, and each place in `details` is its own item and matches a card in `points`. Bethesda Terrace and DUMBO brought in line; a page-specific question may open the `faq`, and big places may have extra items ("How it goes" in DUMBO).
