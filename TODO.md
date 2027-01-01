@@ -64,13 +64,14 @@ _From the owner:_
 - [ ] DUMBO page: text about the daytime
 - [ ] A story that could only happen in New York, for the "Is New York good" article
 - [ ] Terms: does the client pay in full if a session without a permit is stopped
-- [ ] Studio Ninja: press Submit on the test lead and say if it arrived
+- [ ] Mail: in admin.google.com → Account → Domains check if proposal.photo is there (its first MX record already points to Google). If not, add it as a user alias domain, so hello@ works on both domains in one inbox. Proposed 2026-12-31, waits for the owner's OK: requests and the address on the site = hello@proposal.photo, replies still go from hello@krasnaok.com (the word "proposal" in the sender could give the secret away)
+- [ ] Does the manager get requests in Telegram too: a shared group or a second chat
 
 _To do after that, or after launch:_
 - [ ] Open locations one page at a time (now the whole section is hidden at once): first Bow Bridge, Gapstow Bridge, Bethesda Terrace, DUMBO
 - [ ] New location page: Hamilton Park in Weehawken
 - [ ] When the new couple's story is published (the one who guessed the evening before), link to it from the proposal mistakes article
-- [ ] Studio Ninja: a button that fills in their form with our request (the owner presses Submit)
+- [ ] After the domain moves: turn on email for requests (`INQUIRY_TO`, `INQUIRY_FROM`), remove the old hosting's mail records, set SPF and DKIM for Google, change the address on the site (now proposalphoto@gmail.com)
 - [ ] Offered, no answer yet: San Remo instead of two identical "Central Park" captions in the blog block; real stories instead of portfolio photos on the thank-you page
 
 Launch steps live in [docs/launch-checklist.md](docs/launch-checklist.md), ideas in the Backlog below.
