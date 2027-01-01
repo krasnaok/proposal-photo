@@ -4,7 +4,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
 ## ▶ Now / Next
-_Updated 2026-12-31._
+_Updated 2027-01-01._
 
 **Now**
 - **2026-12-30, done on draft** (owner): 5 stories open for the launch, the blog block shows real stories. Waiting: photos for Manny & Marla; month and package for Cameron & Brooke and Chris & Sharon.
@@ -26,7 +26,7 @@ _Updated 2026-12-31._
   - **Launch day test:** the owner sends one request from their phone; check the D1 record, Telegram and the GA event, delete the test; the owner marks `generate_lead` as a key event in GA4.
   - **Every October:** check the Christmas article (year in the title, tree and rink dates).
   - **To discuss with the owner:** counting inquiries in GA4, area links that lead to 404 (Manhattan, New Jersey, Queens, Long Island, Staten Island, The Bronx), venue photo rules, "See the spot" on 5 cards without a page, rain plans for 36 spots (show what we find), rain wording, reviews and day plans on spot pages, length of the locations hub, opening order, empty Stories on live, photos on review cards, photo credits, package names (owner: not tied to time on purpose), reviews above prices on home (show first), portfolio viewer (show first), last button label, email typo hint, client auto-reply with an editable text, seasonal posts on home, main photo speed, screen reader details.
-  - **Inquiry email:** waits for the CRM; inquiries will go there too (owner 2026-12-24).
+  - **Email to the client after a request:** waits for the CRM (owner 2026-12-24). The letter to us about each request is separate: on after the domain moves, see Postponed.
 - **Location pages, SEO check 2026-12-28 (44 spot pages on the draft):** AI-assisted text is fine for Google, near-identical pages without first-hand detail are not. They stay hidden at launch. Order after launch: hubs Central Park and Brooklyn (most of our location searches, little text of their own) with 7 spots: Bow Bridge, Bethesda Terrace, Gapstow Bridge, Conservatory Garden, Shakespeare Garden, DUMBO, Top of the Rock; then 3–5 at a time, each with own photos and Eugene's own details.
   - [~] Voice questions for Eugene about these 7 spots sent in the SEO chat 2026-12-28; add his answers to the pages, facts only
   - [~] DUMBO: voice answer on the draft page 2026-12-28, owner reviews the look; open: exact place by the Manhattan Bridge (owner not sure it is John Street, don't name it). Rain photo `4-4.webp` is the couple from the storm story (owner confirmed), shown next to it.
@@ -44,7 +44,6 @@ _Updated 2026-12-31._
 - Photographer on-site guide: written 2026-11-30, owner's answers added (`private/photographer-guide.md`, Mac mini only); example photos being added as the owner sends them (profile angle done 2026-12-01)
 - Design update 2 (owner's SPEC update 2, 2026-12-02) built on the draft: new prices and calculator (home + /pricing/), /about/, home reviews/guides rows, years counter, photographer model, `/blog/authors/`. Owner to review on the draft URL
 - Owner reviews the design build page by page on the draft URL (all pages from the design handoff `handoff/proposal-photo-handoff/SPEC.md` are built, checked against the mockups at 390/1440, pushed 2026-11-29; conventions: [docs/dev-conventions.md](docs/dev-conventions.md))
-- Inquiry email delivery to proposalphoto@gmail.com: ask the owner where we host (Cloudflare now) and which email service; set `INQUIRY_TO`, `INQUIRY_FROM` (+ optional Telegram, [guide](docs/how-to-telegram-inquiries.md))
 
 **Next**
 - Portfolio: add month, couple and place to the photos (from the content DB, status `pub`)
@@ -53,6 +52,29 @@ _Updated 2026-12-31._
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
 **Postponed: one list, so nothing gets lost** (owner 2026-12-31; anything put off in chat goes here the same day)
+
+_Before launch: the 21 points of the owner's launch page (checked 2027-01-01, no answers there yet; 3 and 4 are settled and removed from the page). Tick both here and in the launch checklist:_
+- [ ] 1. Owner: full copy of the old site from cPanel ([steps](docs/how-to-backup.md))
+- [ ] 2. Owner: exact end date of the old hosting (Namecheap → Hosting List, about January 19, 2027); renew for a month or move before it. The domain's DNS lives there too
+- [x] 3. Mail on @proposal.photo: hello@ added, a test letter from Gmail arrived in the owner's inbox (2027-01-01). Sending from it: after the domain moves (details below)
+- [x] 4. Where requests go: Telegram + email until the CRM (owner 2026-12-31). Email is turned on after the domain moves
+- [ ] 5. Owner: prices of extras are right
+- [ ] 6. Owner: read the five rewritten articles
+- [ ] 7. Owner: cancellation and deposit rules in the contract match the site
+- [ ] 8. Owner: show the Terms to a New York lawyer before launch, or launch as is
+- [ ] 9. Owner: does the client pay in full if a session without a permit is stopped
+- [ ] 10. Thank-you page: next to "save our contact" add "Save it under a name that won't raise questions" (needs the owner's OK)
+- [ ] 11. Packages: the label "How long we stay" → "Package" (needs the owner's OK)
+- [ ] 12. Service area in the FAQ: add Upstate New York, the home page has a tile for it (needs the owner's OK)
+- [ ] 13. Domain to Cloudflare, together (launch checklist, part 4)
+- [ ] 14. Owner's "yes" to the launch
+- [ ] 15. Launch day: one test request from the owner's phone, then delete it
+- [ ] 16. Owner: look at the site in Safari on a real iPhone (can be done now on the draft)
+- [ ] 17. After launch: sitemap to Google and Bing, `generate_lead` as the key event in GA4
+- [ ] 18. Second copy of the data: Time Machine or an external disk on the Mac mini (last copy December 26, on the same disk)
+- [ ] 19. Owner decides: make the GitHub repo private or leave it public
+- [ ] 20. Jessica's portrait (vertical, 1200 px or wider); without it the card stays hidden on the live site
+- [ ] 21. Google Business Profile: address, phone and site are the same as on the new site
 
 _From the owner:_
 - [ ] Read the rewritten articles: proposal mistakes, romantic places, unique ideas, is New York good for a proposal, how to find a photographer
@@ -63,8 +85,7 @@ _From the owner:_
 - [ ] Manny & Marla: own photos and consent, then open the story
 - [ ] DUMBO page: text about the daytime
 - [ ] A story that could only happen in New York, for the "Is New York good" article
-- [ ] Terms: does the client pay in full if a session without a permit is stopped
-- [ ] Mail (owner 2027-01-01): one address everywhere, hello@proposal.photo, on the site and for replies, in the same inbox as hello@krasnaok.com. Done 2027-01-01 in Google admin: proposal.photo was already there (secondary domain, verified), hello@proposal.photo added to the owner's mailbox as a free alias, the unused yes@proposal.photo removed. Next: a test letter to hello@proposal.photo (a new alias can take up to 24 hours). Until the domain moves, replies go from hello@krasnaok.com
+- [ ] Mail (owner 2027-01-01): one address everywhere, hello@proposal.photo, on the site and for replies, in the same inbox as hello@krasnaok.com. Done 2027-01-01 in Google admin: proposal.photo was already there (secondary domain, verified), hello@proposal.photo added to the owner's mailbox as a free alias, the unused yes@proposal.photo removed. A test letter arrived the same day. Until the domain moves, replies go from hello@krasnaok.com
 - [ ] Studio Ninja scripts: the owner sends them, we check that the sender name, the subject and the first line have no "proposal", "engagement" or "ring" (that is what a phone notification shows)
 - [ ] Does the manager get requests in Telegram too: a shared group or a second chat
 

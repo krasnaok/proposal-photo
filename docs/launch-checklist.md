@@ -20,7 +20,7 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 - [x] Terms: cancellation, moving the date, deposit (owner's text, 2026-12-27)
 - [ ] A New York lawyer reviews the Terms (the reminder line on the page is removed)
 - [ ] The same cancellation and deposit rules are in the contract clients sign
-- [ ] Which mailbox gets requests, and whether any @proposal.photo mailbox is in use (the domain has mail records)
+- [x] Mailbox: hello@proposal.photo, an alias of the owner's Google mailbox, receives mail (tested 2027-01-01). When the domain moves, keep the Google MX record and drop the three `jellyfish` ones
 
 ## 3. Claude: before launch
 - [x] `llms.txt` (2026-12-25)
