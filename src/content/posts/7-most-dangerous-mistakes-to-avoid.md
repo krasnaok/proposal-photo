@@ -1,7 +1,7 @@
 ---
 title: 7 Most Dangerous Proposal Mistakes to Avoid
 excerpt: 'What really goes wrong at proposals, from a photographer who stands nearby: long waits, a box in the back pocket, a ring on the wrong hand.'
-short_answer: The most common mistake is waiting too long for the perfect moment. I’ve seen people stand there for 20 minutes before they asked. The others are acting strange the day before, a ring box sticking out of a pocket, a vague meeting place, changing the plan at the last minute, not asking about family traditions and having no photos. All of them are easy to avoid.
+short_answer: The most common mistake is waiting too long for the perfect moment. I’ve seen people stand there for 20 minutes before they asked. The others are acting strange the day before, a ring box sticking out of a pocket, a vague meeting place, changing the plan at the last minute, getting up from your knee too fast and not asking about family traditions. All of them are easy to avoid.
 cover:
   src: /images/blog/ook-8476-websize.webp
   alt: Man proposing on one knee on a waterfront walkway in Brooklyn with city skyline behind
@@ -72,7 +72,15 @@ blocks:
 
       If the place is taken before you arrive, that’s my job too. I once came and there was already a ceremony there. I quickly found another spot, sent it to the client, and everything went smoothly.
   - type: text
-    h2: 6. Not asking about family traditions
+    h2: 6. Getting up too fast
+    toc: Getting up too fast
+    id: getting-up-too-fast
+    md: |-
+      When I talk to my clients on the phone before the day, I ask them not to jump right back up. Stay on your knee and feel the moment. Look at her, say your words, wait for her reaction and hear the yes.
+
+      If you’re very nervous and don’t know what to do, count to 15 in your head and keep looking at her. Don’t worry about what’s going on around you, and don’t worry about the photos. That part is on me.
+  - type: text
+    h2: 7. Not asking about family traditions
     toc: Family traditions
     id: family-traditions
     md: |-
@@ -80,7 +88,7 @@ blocks:
 
       In some families the parents’ blessing comes first. In others nobody expects it. Find out before the day, and talk about where you two are going, so that you’re on the same page.
   - type: text
-    h2: 7. No photos of the day
+    h2: 'And one more: no photos of the day'
     toc: No photos
     id: no-photos
     md: |-
