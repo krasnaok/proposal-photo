@@ -9,6 +9,7 @@
 - Finished or started something → update TODO.md (checkboxes + "Now / Next" with the date).
 - Changed how something works or where it lives → update the knowledge base section.
 - Made a decision (owner's or technical) → one dated line in the knowledge base Decision log.
+- Anything put off in chat (by the owner or by you) → a line in TODO.md "Postponed" the same day; tick it when done.
 - New idea or feature for later → a row in the TODO.md Backlog, don't start it unasked.
 - New manual step for the owner → a short guide in `docs/how-to-*.md`.
 

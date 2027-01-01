@@ -52,6 +52,29 @@ _Updated 2026-12-31._
 - Replace draft placeholders (yellow `[[ ]]` / `.ph`): prices, photos, stories, VSL, author bio/portrait, legal entity, socials, reply time, deposit terms — the production build fails while any remain
 - Phase 3 (content) — real data from the owner (see TODO-DATA below)
 
+**Postponed: one list, so nothing gets lost** (owner 2026-12-31; anything put off in chat goes here the same day)
+
+_From the owner:_
+- [ ] Read the rewritten articles: proposal mistakes, romantic places, unique ideas, is New York good for a proposal, how to find a photographer
+- [ ] Photo of the view from the SAGA terrace, without people (the owner is looking for it), then add it to the romantic places article
+- [ ] The hidden place few people know and the most romantic proposal: two stories for the romantic places article
+- [ ] Mistakes other photographers mention (wrong knee, ring in food, ring in the water, wrong ring size, a message on the phone screen, friends who tell): which ones the owner has seen too
+- [ ] Month and package for Cameron & Brooke and Chris & Sharon, then a real `date` and no `hide_month`
+- [ ] Manny & Marla: own photos and consent, then open the story
+- [ ] DUMBO page: text about the daytime
+- [ ] A story that could only happen in New York, for the "Is New York good" article
+- [ ] Terms: does the client pay in full if a session without a permit is stopped
+- [ ] Studio Ninja: press Submit on the test lead and say if it arrived
+
+_To do after that, or after launch:_
+- [ ] Open locations one page at a time (now the whole section is hidden at once): first Bow Bridge, Gapstow Bridge, Bethesda Terrace, DUMBO
+- [ ] New location page: Hamilton Park in Weehawken
+- [ ] When the new couple's story is published (the one who guessed the evening before), link to it from the proposal mistakes article
+- [ ] Studio Ninja: a button that fills in their form with our request (the owner presses Submit)
+- [ ] Offered, no answer yet: San Remo instead of two identical "Central Park" captions in the blog block; real stories instead of portfolio photos on the thank-you page
+
+Launch steps live in [docs/launch-checklist.md](docs/launch-checklist.md), ideas in the Backlog below.
+
 **SEO / AI visibility growth points** (2026-12-04, full list and data in [docs/seo-growth-plan.md](docs/seo-growth-plan.md)), easiest with biggest result first:
 1. [ ] Bing (ChatGPT and Copilot search use Bing; ChatGPT is already our #2 search source). Owner thinks the site may already be in Bing Webmaster Tools — check first:
    - [ ] Bing Webmaster Tools: site present and verified (else "Import from Google Search Console"); sitemap submitted; look at Bing queries and index errors
@@ -70,7 +93,7 @@ _Updated 2026-12-31._
 - [x] "Read more / Read next" lines at the end of articles removed, links with clear words put into the text: other articles, ready location pages, stories (owner)
 - [x] "Staged vs. Surprise Proposal" moved from the cherry blossom address to `/blog/staged-vs-surprise-proposal/` (2026-12-30), old addresses redirect in one hop. The cherry blossom article is at `/blog/…-perfect-proposal/`, without the old `-2`
 - [~] `new-york-city-of-dreams-the-most-beautiful-places-to-propose`: rewritten 2026-12-31 from the owner's voice answers, on the draft, waits for the owner's reading. Open: the hidden place few people know and the most romantic story (owner thinks about them); a photo of the view from SAGA (owner sends it, the couple's photos can't be published, none without people in the Lightroom catalog); a location page for Hamilton Park in Weehawken
-- [~] `7-most-dangerous-mistakes-to-avoid`: rewritten 2026-12-31 from the owner's voice answers, on the draft, waits for the owner's reading; no more "skip the public proposal". Open: which ideas from other photographers the owner has seen too; link to Connor's story when it is published
+- [~] `7-most-dangerous-mistakes-to-avoid`: rewritten 2026-12-31 from the owner's voice answers, on the draft, waits for the owner's reading; no more "skip the public proposal". Open: which ideas from other photographers the owner has seen too; link to the new couple's story when it is published
 - [~] `is-new-york-city-good-for-a-marriage-proposal`: rewritten 2026-12-30 from the owner's voice answers, on the draft, waits for the owner's reading; open: a story that could only happen in New York
 - [ ] Merge three similar ones 6–8 weeks after launch: `why-hire-a-professional-photographer-for-a-marriage-proposal`, `what-is-proposal-photography`, `what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc`
 

@@ -15,7 +15,7 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 ## 2. Owner: check before launch
 - [ ] Prices of extras: video $55 / $110 / $180, bouquet $75 flowers + $75 delivery (owner 2026-12-27), non-alcoholic champagne: price on request (owner), musician $400, photos in 24 hours $100 (entered as test values on 2026-12-02)
 - [x] Photos from the design are all the studio's own (2026-12-25)
-- [ ] Rewritten article "How to Find and Hire a Proposal Photographer in NYC": the owner reads it
+- [ ] Rewritten article "How to Find and Hire a Proposal Photographer in NYC": the owner reads it, and the four articles rewritten on 2026-12-30 and 31 (list in TODO.md, Postponed)
 - [ ] Texts of the other 17 old articles (moved as they were)
 - [x] Terms: cancellation, moving the date, deposit (owner's text, 2026-12-27)
 - [ ] A New York lawyer reviews the Terms (the reminder line on the page is removed)
