@@ -69,7 +69,7 @@ _Updated 2026-12-31._
 **Blog check 2026-12-30 (18 articles)**
 - [x] "Read more / Read next" lines at the end of articles removed, links with clear words put into the text: other articles, ready location pages, stories (owner)
 - [x] "Staged vs. Surprise Proposal" moved from the cherry blossom address to `/blog/staged-vs-surprise-proposal/` (2026-12-30), old addresses redirect in one hop. The cherry blossom article is at `/blog/…-perfect-proposal/`, without the old `-2`
-- [ ] Weak text: `new-york-city-of-dreams-the-most-beautiful-places-to-propose`
+- [~] `new-york-city-of-dreams-the-most-beautiful-places-to-propose`: rewritten 2026-12-31 from the owner's voice answers, on the draft, waits for the owner's reading. Open: the hidden place few people know and the most romantic story (owner thinks about them), price and terms of the separate place on Edge, name of the downtown restaurant with a free terrace for dinner guests, the hill in Weehawken (add to locations), check that the shelter near Cherry Hill is Wagner Cove
 - [~] `7-most-dangerous-mistakes-to-avoid`: rewritten 2026-12-31 from the owner's voice answers, on the draft, waits for the owner's reading; no more "skip the public proposal". Open: which ideas from other photographers the owner has seen too; link to Connor's story when it is published
 - [~] `is-new-york-city-good-for-a-marriage-proposal`: rewritten 2026-12-30 from the owner's voice answers, on the draft, waits for the owner's reading; open: a story that could only happen in New York
 - [ ] Merge three similar ones 6–8 weeks after launch: `why-hire-a-professional-photographer-for-a-marriage-proposal`, `what-is-proposal-photography`, `what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc`

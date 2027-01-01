@@ -1,74 +1,140 @@
 ---
 title: 'New York: the Most Romantic Proposal Destinations'
-excerpt: The most romantic places to propose in New York City, from Central Park to DUMBO.
+excerpt: 'Romantic places to propose in New York, from a photographer who works there: wooden shelters in Central Park, sunrise on the Brooklyn Bridge, rooftops, boats and quiet waterfronts.'
+short_answer: For something quiet, choose a wooden shelter in Central Park or the waterfront in Long Island City, Hoboken or Weehawken. For the big view, there are observation decks, rooftop bars before they open and the Brooklyn Bridge at sunrise. You can also propose in a rowboat or on a yacht, or under the cherry blossoms in spring.
 cover:
   src: /images/blog/predlozhenie-na-fone-bruklinskogo-mosta.webp
-  alt: The Brooklyn Bridge walkway and its stone arches
+  alt: Man proposing on one knee on the waterfront at sunset with the Brooklyn Bridge behind
 author: eugene
 published_at: 2024-01-31
-significant_update: false
+updated_at: 2026-12-31
+significant_update: true
 blocks:
   - type: text
-    md: Proposal destinations in New York City offer some of the most unforgettable backdrops you could imagine. Hidden within the vibrant energy of the city are spots perfect for creating a meaningful and romantic moment. From iconic landmarks to quiet tucked-away corners, New York provides countless opportunities to plan a proposal that feels personal and memorable. Each location holds its own atmosphere, allowing you to choose the one that reflects your story best.
+    md: |-
+      Romantic means different things. For some couples it’s the whole city at their feet at sunset, with people around. For others it’s a small wooden shelter in the park and nobody near. New York has both, so I grouped the places by feeling. Pick yours, and we’ll make it work.
   - type: text
-    h2: 'Central Park: Oasis of Romance'
-    id: central-park-oasis-of-romance
-    md: '[Central Park](/locations/central-park/), the green heart of Manhattan, is a sanctuary of tranquility and romance. With over 20 picturesque spots to choose from, you can tailor your proposal to your unique style. Embark on a romantic boat ride on the serene *Central Park Lake*, or propose amidst the grandeur of [Bethesda Terrace](/locations/central-park/bethesda-terrace/). The iconic [Bow Bridge](/locations/central-park/bow-bridge/), adorned with intricate ironwork, offers a breathtaking backdrop for a heartfelt declaration of love. For a touch of springtime magic, propose beneath the delicate blooms of [the cherry blossom trees](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/).'
+    h2: A quiet corner in Central Park
+    toc: Quiet Central Park
+    id: quiet-central-park
+    md: |-
+      If you want something cozy, without the big view and with only green behind you, [Central Park](/locations/central-park/) has small wooden shelters, many of them up on little hills. Wagner Cove, by the water near Cherry Hill, is one of them. There are a few more by the big rocks.
+
+      Umpire Rock is another nice one. You see the city from there, and there are usually fewer tourists. The rocks by [Gapstow Bridge](/locations/central-park/gapstow-bridge/) are beautiful too, with more people around.
+
+      And there are the places everybody knows from photos: [Bow Bridge](/locations/central-park/bow-bridge/) and [Bethesda Terrace](/locations/central-park/bethesda-terrace/).
   - type: photos
     items:
-      - src: /images/blog/ok3-4193.webp
-        alt: Smiling engaged couple standing under a white umbrella beside a Central Park pond admiring the ring
-      - src: /images/blog/ok3-9084.webp
-        alt: Man proposing on one knee in autumn Central Park while surprised woman covers her face
+      - src: /images/blog/ok3-4642-websize-1.webp
+        alt: Engaged couple in a wooden park shelter with a heart of rose petals, the woman raising her hand with the ring
+      - src: /images/blog/ook-5339-websize.webp
+        alt: Smiling engaged couple sitting on a large rock in the park with green trees around
   - type: text
-    h2: 'Observation Decks: A Bird’s-Eye View'
-    id: observation-decks-a-bird-s-eye-view
-    md: Soar above the city skyline on one of New York’s iconic observation decks. The Empire State Building Observatory, One World Observatory, and [Top of the Rock](/locations/manhattan/top-of-the-rock/) at Rockefeller Center provide panoramic views that will leave you breathless. The Edge at Hudson Yards offers a thrilling glass-bottomed experience, while Arlo Williamsburg in Brooklyn boasts stunning vistas of the Manhattan skyline. Great places to have your photographer capture THE MOMENT.
+    h2: Sunrise on the Brooklyn Bridge
+    toc: Brooklyn Bridge
+    id: brooklyn-bridge
+    md: |-
+      It’s one of the most unusual places in the city and one of the most popular. Early morning is the calmest time. In summer you can come at 4 or 5 a.m. and have it almost to yourselves. From November on, people come for the sunrise too, and it gets quieter again right after it.
+
+      The city, the first light and the two of you. For me it’s one of the most romantic places in New York.
+
+      How do you get your partner out of bed that early? You need a reason. The easiest one is to book a photo shoot at sunrise and propose during it.
+  - type: photos
+    items:
+      - src: /images/blog/ok3-6000.webp
+        alt: Smiling engaged couple looking at each other on the Brooklyn Bridge boardwalk under a pink sky
+  - type: text
+    h2: Quiet waterfronts with the Manhattan skyline
+    toc: Waterfronts
+    id: waterfronts
+    md: |-
+      You don’t have to be in Manhattan to have Manhattan behind you.
+
+      - **[Long Island City](/locations/queens/long-island-city/) and Williamsburg.** Far fewer people, wonderful sunsets, and the city looks amazing in the evening.
+      - **[Domino Park](/locations/brooklyn/domino-park/).** A great place by the water in Williamsburg.
+      - **[DUMBO](/locations/brooklyn/dumbo-waterfront/).** Everybody goes to the Brooklyn Bridge side. There is a calmer spot to the right of the Manhattan Bridge.
+      - **[Hoboken](/locations/new-jersey/hoboken/), Jersey City and Weehawken.** The view from the New Jersey side. In Weehawken there is a hill with few people and a very cool view of New York.
+  - type: photos
+    items:
+      - src: /images/locations/9-nyc-waterfront-proposal-silhouette-sunset-skyline-10.webp
+        alt: Silhouettes of an engaged couple and a violinist at sunset on the Long Island City waterfront with the Manhattan skyline
+  - type: photos
+    items:
+      - src: /images/blog/8.webp
+        alt: Man proposing on one knee by the water under the Manhattan Bridge in DUMBO
+      - src: /images/locations/1williamsburg-bridge-promenade-proposal-one-knee-1.webp
+        alt: Man proposing on one knee on the waterfront with the Williamsburg Bridge behind
+  - type: text
+    h2: On the water
+    toc: On the water
+    id: on-the-water
+    md: |-
+      In Central Park you can take a rowboat and ask in the middle of the lake. See how it looked in [unique proposal ideas from our couples](/blog/unique-proposal-ideas-in-new-york/).
+
+      You can also rent a yacht on the Hudson, the East River or out on Long Island. Where does the photographer hide on a yacht? Nowhere. I can be the captain’s assistant, for example.
+  - type: photos
+    items:
+      - src: /images/blog/ook-6537-websize-1.webp
+        alt: Man proposing on one knee on the deck of a boat at sunset
+  - type: text
+    h2: Which observation deck should you choose?
+    toc: Observation decks
+    id: observation-decks
+    md: |-
+      The views are unique, and at sunset you share them with a lot of people. Each deck has its own character:
+
+      - **Edge.** For an extra fee you can get a separate place at the very top, on the steps, just for your proposal.
+      - **Summit One Vanderbilt.** One of the coolest ones, with an incredible view of the Empire State Building. You wear shoe covers there, and the staff ask you to keep them on, also for photos.
+      - **Empire State Building.** Usually one of the calmer decks. Maybe because it’s the only one where you can’t see the Empire State Building.
+      - **One World Observatory.** A huge room with huge windows. Our clients often reserved a place by the view in advance.
   - type: photos
     items:
       - src: /images/blog/ook-3398-websize.webp
-        alt: Smiling engaged couple embracing on a rooftop as woman shows her ring with skyline behind
+        alt: Smiling engaged couple on an observation deck, the woman showing her ring, with the Empire State Building behind
   - type: text
-    h2: 'Brooklyn Bridge: A Symbol of Love and Resilience'
-    id: brooklyn-bridge-a-symbol-of-love-and-res
-    md: Spanning the East River, the Brooklyn Bridge is an architectural marvel that has witnessed countless love stories. For a romantic marriage proposal with a touch of history, stroll along the pedestrian walkway and find a secluded spot to pop the question. The early morning hours offer a quieter atmosphere, allowing you to savor the moment without the crowds.
-  - type: photos
-    items:
-      - src: /images/blog/ook29801.webp
-        alt: Man proposing on one knee surrounded by candles and red heart balloons by the Brooklyn Bridge
-      - src: /images/blog/ook29504.webp
-        alt: Man placing engagement ring on smiling woman's finger near the Brooklyn Bridge with red heart balloons
-  - type: text
-    h2: 'The High Line: A Unique and Elevated Proposal'
-    id: the-high-line-a-unique-and-elevated-prop
-    md: The High Line, a former elevated train line transformed into a vibrant park, offers a unique and picturesque setting for a proposal. With its lush greenery and stunning views of the Hudson River and Manhattan skyline, you can create a memorable moment amidst the urban landscape. If you are traveling to New York check it out before making the final decision to do the proposal there. The High Line is more than a few blocks walk.
-  - type: text
-    h2: 'DUMBO and Brooklyn Bridge Park: Waterfront Charm and Cobblestone Romance'
-    id: dumbo-and-brooklyn-bridge-park-waterfron
-    md: The waterfront neighborhoods of [DUMBO](/locations/brooklyn/dumbo-waterfront/) and Brooklyn Bridge Park exude a charming and historic ambiance. Cobblestone streets, scenic views of Manhattan, and the iconic Brooklyn and Manhattan Bridges create a romantic backdrop for your proposal. Hire a photographer to capture the surprise as your loved one strolls through the picturesque streets. Here are [our proposal photography packages and prices](/pricing/). You can **[contact us](/about/#contact)** to find out more.
-  - type: photos
-    items:
-      - src: /images/blog/ok3-5050.webp
-        alt: Man proposing on one knee surrounded by candles and rose petals along the DUMBO waterfront
-      - src: /images/blog/ok3-6000.webp
-        alt: Smiling engaged couple looking at each other on the Brooklyn Bridge boardwalk at sunset
-  - type: text
-    h2: 'Grand Central Terminal: A Grandiose Setting for a Grand Gesture'
-    id: grand-central-terminal-a-grandiose-setti
+    h2: A rooftop or a restaurant balcony, before it opens
+    toc: Rooftops
+    id: rooftops
     md: |-
-      Grand Central Terminal stands as one of the magnificent landmarks of NYC, a bustling transportation hub and architectural masterpiece, offering a grand and unforgettable setting for a proposal. The soaring ceilings, intricate details, and iconic movie scenes provide a dramatic backdrop for your special moment. Consider your partner’s preferences and choose a spot that reflects their personality and style.
-
-      New York City, with its endless possibilities and breathtaking landmarks, is the ultimate destination for couples seeking the perfect proposal setting. From the tranquil oasis of Central Park to the soaring heights of the Empire State Building, the city offers an array of unforgettable locations to create a memory that will last a lifetime. Whether you prefer a romantic stroll through a park, a breathtaking view from a skyscraper, or a unique and elevated experience, New York City has the perfect spot to make your proposal a moment to cherish forever.
-
-      **[Contact us](/about/#contact)** today to plan your dream proposal in New York City!
+      Many rooftop bars and restaurants with a balcony let you in before they open if you agree on it with the manager. If they open at 5, you propose before 5, and the whole place is yours. We’ve had proposals like that.
   - type: photos
     items:
-      - src: /images/blog/ook-4581-websize.webp
-        alt: Smiling engaged couple embracing beneath the arches of Bethesda Terrace Arcade showing the ring
+      - src: /images/blog/ook-4034-websize-1.webp
+        alt: Man proposing on one knee on a rooftop with candles and flowers, city buildings behind
+      - src: /images/blog/ook-5301-websize.webp
+        alt: Smiling man lifting his partner in a floral dress on a candlelit rooftop
+  - type: text
+    h2: Under the cherry blossoms
+    toc: Cherry blossoms
+    id: cherry-blossoms
+    md: |-
+      This is not a place but a time, and one of the most romantic ones. It starts in late March and goes on through April, depending on the weather. Take a walk in Central Park or go to the Brooklyn Botanic Garden. You can book a photo shoot and propose during it, or just stroll and ask among the flowers.
+
+      Here is [where and when the cherry trees bloom in New York](/blog/cherry-blossom-season-in-new-york-city-romantic-scenery-setting-for-a-perfect-proposal/).
+  - type: photos
+    items:
+      - src: /images/blog/gallery/cherry-blossom-walk.webp
+        alt: Couple walking hand in hand under cherry blossoms
+  - type: text
+    h2: How do you choose the place?
+    toc: How to choose
+    id: how-to-choose
+    md: |-
+      Most of our couples already know what they want. If you don’t, I’ll send you our map of places. You look through it and pick the one you like. Any place and any time.
+
+      [Tell us about the two of you](/about/#contact), or see [our packages and prices](/pricing/) first.
+  - type: faq
   - type: cta
+faq:
+  - q: Where can we propose without a crowd?
+    a: Try a wooden shelter in Central Park, or the waterfront in Long Island City, Hoboken or Weehawken. Early morning is calmer almost everywhere.
+  - q: Can we have a popular place to ourselves?
+    a: Sometimes. Edge offers a separate place for an extra fee, and some rooftop bars let you in before they open. Tell us where you’d like to be, and we’ll help you ask.
+  - q: What is the most romantic time of day?
+    a: Many couples choose sunset for the light and the view. Early morning is quieter. Any time works, so choose the one that feels like you.
 seo:
   title: Most Romantic Places to Propose in NYC · proposal.photo
-  description: 'The most romantic places to propose in New York City: Central Park, observation decks, the Brooklyn Bridge, the High Line, DUMBO and Grand Central.'
+  description: 'Romantic places to propose in New York: quiet shelters in Central Park, the Brooklyn Bridge at sunrise, rooftops, boats, observation decks and waterfronts.'
 home: false
 home_order: 0
 draft: false
