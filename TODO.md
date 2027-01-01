@@ -4,7 +4,7 @@ Legend: `[x]` done, `[~]` in progress / waiting on the owner, `[ ]` not started.
 How the project works, where things are, and why decisions were made: [docs/knowledge-base.md](docs/knowledge-base.md).
 
 ## ▶ Now / Next
-_Updated 2026-12-30._
+_Updated 2026-12-31._
 
 **Now**
 - **2026-12-30, done on draft** (owner): 5 stories open for the launch, the blog block shows real stories. Waiting: photos for Manny & Marla; month and package for Cameron & Brooke and Chris & Sharon.
@@ -69,7 +69,8 @@ _Updated 2026-12-30._
 **Blog check 2026-12-30 (18 articles)**
 - [x] "Read more / Read next" lines at the end of articles removed, links with clear words put into the text: other articles, ready location pages, stories (owner)
 - [x] "Staged vs. Surprise Proposal" moved from the cherry blossom address to `/blog/staged-vs-surprise-proposal/` (2026-12-30), old addresses redirect in one hop. The cherry blossom article is at `/blog/…-perfect-proposal/`, without the old `-2`
-- [ ] Weak texts: `new-york-city-of-dreams-the-most-beautiful-places-to-propose`; `7-most-dangerous-mistakes-to-avoid` tells people to skip public proposals, against the public place article and the owner's tone rule
+- [ ] Weak text: `new-york-city-of-dreams-the-most-beautiful-places-to-propose`
+- [~] `7-most-dangerous-mistakes-to-avoid`: rewritten 2026-12-31 from the owner's voice answers, on the draft, waits for the owner's reading; no more "skip the public proposal". Open: which ideas from other photographers the owner has seen too; link to Connor's story when it is published
 - [~] `is-new-york-city-good-for-a-marriage-proposal`: rewritten 2026-12-30 from the owner's voice answers, on the draft, waits for the owner's reading; open: a story that could only happen in New York
 - [ ] Merge three similar ones 6–8 weeks after launch: `why-hire-a-professional-photographer-for-a-marriage-proposal`, `what-is-proposal-photography`, `what-you-should-be-aware-of-when-planning-engagement-proposal-photos-in-nyc`
 

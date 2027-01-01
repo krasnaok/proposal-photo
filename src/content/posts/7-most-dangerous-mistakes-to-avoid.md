@@ -1,79 +1,124 @@
 ---
 title: 7 Most Dangerous Proposal Mistakes to Avoid
-excerpt: Seven common proposal mistakes that can spoil the moment, and how to avoid each one when you plan your proposal in New York City.
+excerpt: 'What really goes wrong at proposals, from a photographer who stands nearby: long waits, a box in the back pocket, a ring on the wrong hand.'
+short_answer: The most common mistake is waiting too long for the perfect moment. I’ve seen people stand there for 20 minutes before they asked. The others are acting strange the day before, a ring box sticking out of a pocket, a vague meeting place, changing the plan at the last minute, not asking about family traditions and having no photos. All of them are easy to avoid.
 cover:
   src: /images/blog/ook-8476-websize.webp
   alt: Man proposing on one knee on a waterfront walkway in Brooklyn with city skyline behind
   position: 50% 57%
 author: eugene
 published_at: 2024-12-23
-significant_update: false
+updated_at: 2026-12-31
+significant_update: true
 blocks:
   - type: text
-    md: 'Proposing to your partner is such a huge moment, right? It’s one of those once-in-a-lifetime things, and you want this proposal to be absolutely perfect. But believe me, there are some common mistakes people make that can really mess things up. So, here are seven mistakes you absolutely want to avoid when planning your proposal:'
+    md: I photograph proposals in New York, so I see what happens in the last minutes before the question. “Dangerous” is a big word for it. Most of what’s below is small, and we find a way around it.
+  - type: text
+    h2: 1. Waiting for the perfect moment
+    toc: Waiting too long
+    id: waiting-too-long
+    md: |-
+      This is the one I see most. He’s very nervous, and it feels like something is not right yet. Maybe there should be fewer people. Maybe a different corner. So they stand in one place, or walk from one spot to another, and it can go on for 10, 15, even 20 minutes.
+
+      But you’ve already decided. Come to the place and pop the question. If you’re worried about the words, here is [what to say when you propose](/blog/important-words-what-to-say-when-making-a-marriage-proposal/).
+
+      Some people wait longer than 20 minutes. One woman heard the question and said, “Finally!” I asked how long they’d been together. They had known each other for 11 years and been a couple for seven.
   - type: photos
     items:
       - src: /images/blog/ook-0591.webp
         alt: Man in a blue suit proposing on one knee to a smiling woman in a rust dress outside a white building with columns
   - type: text
-    h2: 1. Keep it Secret
-    id: 1-keep-it-secret
-    md: I know, it’s so tempting to share your excitement, but trust me, keep it to yourself. Even the most trustworthy people, like family or friends, can accidentally slip up. If your partner finds out beforehand, the surprise is ruined and for some, it’s crucial to have this as a surprise. Just imagine how they’d feel knowing others knew about the engagement before they did. Not so great. So, [keep it a secret](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/)—it’ll be worth it.
-  - type: photos
-    items:
-      - src: /images/blog/gallery/central-park-rowboat-proposal.webp
-        alt: Proposal in a rowboat on the Central Park lake
+    h2: 2. Acting not like yourself
+    toc: Acting strange
+    id: acting-strange
+    md: |-
+      Many partners guess in advance, and it’s usually the behavior that gives it away.
+
+      One of our recent couples is a good example. The evening before, he told her they had a thing to do tomorrow at 11. She told me later that she understood everything right then. He never plans anything, and suddenly there’s a thing at 11.
+
+      So invite your partner the way you always do. If you never make plans, don’t announce one. There’s more in [how to plan a secret proposal](/blog/how-to-plan-the-perfect-secret-proposal-photoshoot/). And if your partner does guess, that’s fine too. It happens all the time.
   - type: text
-    h2: 2. Don’t Act Suspicious
-    id: 2-don-t-act-suspicious
-    md: I get it, you’re nervous, but if you start acting weird, your partner is going to pick up on it. Your partner knows you from tip to toe, am I right?! If you’re overly anxious or texting constantly, it might give away your plans. Just take a deep breath, stay calm, and act like your usual self. Confidence is everything here.
+    h2: 3. The ring box in the back pocket
+    toc: The ring box
+    id: ring-box
+    md: |-
+      Very often the ring comes in its box in the back pocket of his pants, and everybody can see it sticking out. A jacket pocket or a bag hides it better.
+
+      One man brought two boxes. I still don’t know how that happened. Others opened the box upside down, with the ring facing the ground. Nothing terrible, nobody has ever dropped one in front of me.
   - type: photos
     items:
       - src: /images/blog/ook-8524-websize-1.webp
         alt: Smiling man placing an engagement ring on a woman's finger on the Empire State Building observation deck
   - type: text
-    h2: 3. Get a Photographer to capture the Proposal
-    id: 3-get-a-photographer-to-capture-the-prop
-    md: You’ll want to remember this moment forever, and let’s face it, memories fade, but pictures do not. A professional photographer can discreetly capture the moment without you having to stress. Plus, they’ll make sure the lighting and angles are just right, and trust me, it’s worth it. Here are [our proposal photography packages and prices](/pricing/).
-  - type: photos
-    items:
-      - src: /images/blog/gallery/rooftop-empire-state-proposal.webp
-        alt: Man kneeling on a rooftop terrace with the Empire State Building in view
-  - type: text
-    h2: 4. Skip the Public Proposal
-    id: 4-skip-the-public-proposal
-    md: Sure, proposing in front of a crowd might seem romantic, but not everyone loves the attention. Your partner might prefer a private, intimate moment. You know better what your partner prefers. Pick a spot that’s meaningful to both of you, like where you had your first date or a favorite quiet place. It’ll feel so much more special.
-  - type: text
-    h2: 5. Prepare What You are going to Say
-    id: 5-prepare-what-you-are-going-to-say
-    md: When the moment comes, emotions can overwhelm you, and you might forget [what you wanted to say](/blog/important-words-what-to-say-when-making-a-marriage-proposal/). Take some time to think about why you love your partner and what makes them so special to you. Even if you go blank and just say something simple, that’s okay—just speak from the heart.
-  - type: photos
-    items:
-      - src: /images/blog/gallery/waterfront-lawn-roses-violinist.webp
-        alt: Couple with roses and a violinist on a waterfront lawn across from Hudson Yards
-  - type: text
-    h2: 6. Hide the Ring Box Better
-    id: 6-hide-the-ring-box-better
-    md: 'Okay, those traditional ring boxes? They’re bulky and kind of obvious to spot. If it’s sticking out of your pocket, the surprise could be ruined. Your partner can figure out what it is. Look for a slim ring box or come up with a creative way to keep it hidden. Pro tip: jackets or bags can be lifesavers here.'
-  - type: photos
-    items:
-      - src: /images/blog/gallery/holiday-lights-couple.webp
-        alt: Couple hugging under the holiday lights in Midtown
-  - type: text
-    h2: 7. Hold On to the Ring
-    id: 7-avoid-risky-spots
-    md: This one’s big. A lake, a boat or a beach can be a beautiful place to propose, but near the water, hold on to the ring. You don’t want to be the person who drops it into the water or loses it in the grass. Keep the box closed until the moment, stand back from the edge, and maybe even practice opening the ring box beforehand. Better safe than sorry, right?
+    h2: 4. Not agreeing on the exact place
+    toc: The exact place
+    id: exact-place
+    md: |-
+      “By the lake in Central Park” can mean a lot of places. Sometimes people come to the wrong one. That’s why we talk the location through and send each other a Google Maps link, so we both know the exact point.
+
+      Leave some extra time for the walk, too. One couple needed about 45 minutes to reach me. She didn’t know where they were going and wanted to sit on every bench along the way. He sat down with her on each one, then tried to get her to the next. They made it.
   - type: photos
     items:
       - src: /images/blog/gallery/bow-bridge-proposal.webp
         alt: Man kneeling by Bow Bridge in Central Park
   - type: text
+    h2: 5. Changing the plan at the last minute
+    toc: Changing the plan
+    id: changing-the-plan
     md: |-
-      Proposing is such a personal and unforgettable moment. If you avoid these mistakes, you’re setting yourself up for a proposal that’ll be just as perfect as your love story. And hey, if you need help with planning or photography, send us a message and we will make sure your proposal is perfect.
+      In New York I can write to you that the place is empty, and three minutes later a tour group walks in, a huge ship pulls up, a car parks and a family arrives with kids. All at once.
+
+      Go on with the plan anyway. I try not to text you in the last moment, because it only throws you off. If somebody steps in front of my camera, I move, walk around them or tap them on the shoulder. I have 15 to 30 seconds while you’re on your knee, and that’s enough for good photos.
+
+      If the place is taken before you arrive, that’s my job too. I once came and there was already a ceremony there. I quickly found another spot, sent it to the client, and everything went smoothly.
+  - type: text
+    h2: 6. Not asking about family traditions
+    toc: Family traditions
+    id: family-traditions
+    md: |-
+      This happened only once, but I remember it. He asked, and she didn’t say yes. She asked if he had talked to her father. He hadn’t, and she said she couldn’t answer until he did.
+
+      In some families the parents’ blessing comes first. In others nobody expects it. Find out before the day, and talk about where you two are going, so that you’re on the same page.
+  - type: text
+    h2: 7. No photos of the day
+    toc: No photos
+    id: no-photos
+    md: |-
+      Of course a photographer will say this. But most couples I meet have never had a photo shoot together. A proposal is a good reason for one. You get the moment itself, and then a calm walk with photos of the two of you, on the day you’ll remember all your life.
+
+      Here is [how to choose a proposal photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/), and here are [our packages and prices](/pricing/).
+  - type: photos
+    items:
+      - src: /images/blog/gallery/holiday-lights-couple.webp
+        alt: Couple hugging under the holiday lights in Midtown
+  - type: text
+    h2: What if you forget everything we agreed on?
+    toc: If you forget
+    id: if-you-forget
+    md: |-
+      Most people do. I send the location and explain how to stand, and in about 80% of cases it’s all forgotten, because you’re nervous. That’s okay.
+
+      We have the real moment as it was, with the real emotions. After that we take our time: put away the extra bags, stand nicely, and photograph the ring, the box and the pose again. Those are staged, and they look great on a card.
+  - type: text
+    h2: 'Fun fact: the ring on the wrong hand'
+    toc: Wrong hand
+    id: wrong-hand
+    md: |-
+      At a recent proposal we had been taking photos for 20 or 30 minutes, and I couldn’t understand why she kept standing on the wrong side. I thought it was a religious tradition. Then I asked which hand the ring should be on. It turned out they had just mixed up the hands, and they moved it from the right to the left.
+
+      And one man walked up to me before the proposal and asked, “Can you take a picture of us?” He handed me his phone. I took the picture, he took the phone back and left. Then he proposed. The main thing is not to get lost and to get to the question.
+  - type: faq
   - type: cta
+faq:
+  - q: What if somebody else is at our spot?
+    a: If the place is taken when I come, I find another one and send you the location.
+  - q: Which hand does the engagement ring go on?
+    a: In the US, usually the left hand, on the ring finger. Some countries and families wear it on the right, so choose what is right for you.
+  - q: What if my partner already suspects something?
+    a: That happens a lot, and it doesn’t spoil anything. Go on with your plan.
 seo:
   title: 7 Most Dangerous Proposal Mistakes to Avoid · proposal.photo
-  description: Seven common proposal mistakes that can spoil the moment, and how to avoid each one when you plan your proposal in New York City.
+  description: 'Proposal mistakes a New York photographer really sees: waiting 20 minutes to ask, a ring box in the back pocket, the wrong place, the ring on the wrong hand.'
 home: false
 home_order: 0
 draft: false
