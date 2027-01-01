@@ -64,7 +64,7 @@ _From the owner:_
 - [ ] DUMBO page: text about the daytime
 - [ ] A story that could only happen in New York, for the "Is New York good" article
 - [ ] Terms: does the client pay in full if a session without a permit is stopped
-- [ ] Mail (owner 2027-01-01): one address everywhere, hello@proposal.photo, on the site and for replies, in the same inbox as hello@krasnaok.com. First step: in admin.google.com → Account → Domains check if proposal.photo is there (its first MX record already points to Google); if not, add it as a user alias domain. Until the domain moves, replies go from hello@krasnaok.com
+- [ ] Mail (owner 2027-01-01): one address everywhere, hello@proposal.photo, on the site and for replies, in the same inbox as hello@krasnaok.com. Checked in Google admin 2027-01-01: proposal.photo is already there (secondary domain, verified, email setup "Action needed"), and the owner's mailbox already has the free alias yes@proposal.photo. Next: with the owner's OK add hello@proposal.photo as one more alias of the same mailbox (no new user, no domain change). Until the domain moves, replies go from hello@krasnaok.com
 - [ ] Studio Ninja scripts: the owner sends them, we check that the sender name, the subject and the first line have no "proposal", "engagement" or "ring" (that is what a phone notification shows)
 - [ ] Does the manager get requests in Telegram too: a shared group or a second chat
 
