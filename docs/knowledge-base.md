@@ -114,6 +114,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2027-01-01 — One page for the owner (owner): the launch page now also lists everything postponed and the ideas, after the 18 launch points. TODO.md stays the source; the page is updated with it.
 - 2027-01-01 — No full cPanel copy of the old site (owner): pages and photos are already saved in `private/old-site/`. It no longer holds up the domain move.
 - 2027-01-01 — One email address, hello@proposal.photo, for the site and for replies (owner): a phone notification usually shows the sender name, subject and first line, not the address, so those three stay neutral. Switch only after the domain moves and SPF/DKIM are set; until then replies go from hello@krasnaok.com. The address is an alias of that mailbox in Google Workspace (admin.google.com → Users → Alternate email addresses), added 2027-01-01; yes@proposal.photo is removed.
 - 2026-12-31 — Requests until our own CRM is ready (owner): the form sends each one to Telegram and by email, the manager adds the lead to Studio Ninja by hand, and the reply script goes out from Studio Ninja as now. No connector or prefill button for Studio Ninja. Later leads move to our CRM.
