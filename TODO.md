@@ -123,7 +123,7 @@ Launch steps live in [docs/launch-checklist.md](docs/launch-checklist.md), ideas
 5. [ ] AI visibility pack: llms.txt + one consistent facts block (site, GBP, Instagram, directories)
 
 **Articles to rewrite (queue)**
-- [~] "Unique Proposal Ideas in New York" (`unique-proposal-ideas-in-new-york`): rewritten 2026-12-31 from the owner's real stories, on the draft, waits for the owner's reading
+- [~] "Unique Proposal Ideas in New York" (`unique-proposal-ideas-in-new-york`): rewritten 2026-12-31 from the owner's real stories, on the draft; owner confirmed 2027-01-01: cover with the egg couple is OK, puppy and July 4 rooftop photos match the stories, lab, book and lanterns were our shoots (lab: video only, no photos); waits for the owner's reading
 
 **Blog check 2026-12-30 (18 articles)**
 - [x] "Read more / Read next" lines at the end of articles removed, links with clear words put into the text: other articles, ready location pages, stories (owner)

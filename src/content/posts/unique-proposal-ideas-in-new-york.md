@@ -27,7 +27,7 @@ blocks:
     h2: Candles in the lab where they met
     toc: Where you met
     id: where-you-met
-    md: They met while studying, in a lab. He filled the whole lab with candles. She came in as usual, opened the door, and there were the candles, the music and him.
+    md: They met while studying, in a lab. He filled the whole lab with candles. She came in as usual, opened the door, and there were the candles, the music and him. We were there too, filming it.
   - type: text
     h2: How do you propose with a dog?
     toc: With a dog
@@ -82,7 +82,7 @@ blocks:
     id: holidays
     md: |-
       - **Christmas.** The tree at Rockefeller Center is one of the most popular choices we see. Here is [where to propose in NYC at Christmas](/blog/best-places-to-propose-in-nyc-during-christmas-2026/).
-      - **Independence Day.** We had a proposal on the Fourth of July.
+      - **Independence Day.** We had a proposal on the Fourth of July, on a rooftop with fireworks over the city.
       - **Halloween.** One couple got engaged in a cemetery. Yes, really.
       - **A lantern festival.** Everybody lit their lanterns and let them go. When they were all up in the sky, he got down on one knee.
   - type: photos
