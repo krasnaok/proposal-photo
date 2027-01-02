@@ -2,7 +2,7 @@
 
 The owner asked for a check of the whole site (links, underlines, layout, house rules) **without changing anything**. Checked on the production build (35 pages that open at launch) at 8 widths from 320 to 1920 px, plus the hidden sections on the draft build. Each finding was seen in a browser, not only in the code.
 
-The owner answers on a private page with screenshots: https://claude.ai/artifact/Wcw3CZ8KkK4Qa9Zydn9oeq (answers in its `answers` collection, ids below). Fix only what the owner approves there, then delete the page.
+The owner answered on a private page with screenshots; it was deleted the same day, after every answer was applied or moved to TODO.md.
 
 ## Status, 2027-01-01
 The owner answered all 23 the same day. The tables below describe the site **before** the fixes.
