@@ -123,6 +123,9 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2027-01-01 — The old hosting ends January 14, 2027 and is not renewed (owner): the DNS move and the launch happen before that day.
+- 2027-01-01 — Small fixes (owner): label "Packages" above the package names, "More photos" in stories, square checkboxes, no bold links in articles; on phones an article's breadcrumbs stop at "Blog".
+- 2027-01-01 — Known problems of the hidden locations are fixed together with opening each page (owner); list in TODO.md.
 - 2027-01-01 — Design review answers (owner): key phrases on the thank-you page are a sand marker, not underlined; the studio address on About is plain text, email and phone are links; "Text us" and "Call" under the prices are removed (the number stays in the header or menu and in the footer); hover must be obvious.
 - 2027-01-01 — Questions and answers use the article look (serif) on every page (the owner left the choice to us): it is the look the owner sent as the example.
 - 2027-01-01 — One name for each thing across the site, article titles in Title Case without "!" (owner, after an SEO check: no loss expected; page addresses and search titles unchanged).

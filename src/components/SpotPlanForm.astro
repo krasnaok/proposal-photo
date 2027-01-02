@@ -63,7 +63,7 @@ const { errors } = formText;
   [aria-invalid='true'] { border-color: var(--error); }
   .err { font-size: 14px; font-weight: 400; color: var(--error); }
   .check { display: flex; align-items: center; gap: 6px; font-weight: 400; color: var(--mut); cursor: pointer; }
-  .check input { width: 16px; min-height: 0; height: 16px; padding: 0; flex: none; }
+  .field .check input, .check input { width: 16px; min-height: 0; height: 16px; padding: 0; border-radius: 3px; flex: none; }
   .promise { font-size: 14px; color: var(--mut); }
   .hint { font: 400 15px/1.4 var(--sans); min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; overflow-wrap: anywhere; }
   .hint[hidden] { display: none; }

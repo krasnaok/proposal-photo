@@ -121,7 +121,7 @@ blocks:
 
       At **Proposal.photo**, we specialize in surprise proposals and engagement photography in New York City. Whether you’re planning a Rockefeller Center Christmas proposal, a romantic moment in Central Park, or a private rooftop experience, we can help you coordinate the perfect moment and capture it naturally.
 
-      **Planning to propose in NYC this Christmas?** [**Contact Proposal.photo**](/about/#contact) **to book your proposal photographer and start planning your unforgettable moment.**
+      **Planning to propose in NYC this Christmas?** [Contact Proposal.photo](/about/#contact) to book your proposal photographer and start planning your unforgettable moment.
   - type: photos
     items:
       - src: /images/blog/ook23620-websize.webp

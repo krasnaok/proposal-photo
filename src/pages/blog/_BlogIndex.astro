@@ -18,7 +18,7 @@ const total = pageCount(posts.length);
 // Published stories only, newest first (drafts stay out on the draft site too).
 const stories = (await getStories()).filter((s) => !s.data.draft).slice(0, 4);
 
-const crumbs = current === 1 ? [{ name: 'Home', href: '/' }, { name: page.crumb }] : [{ name: 'Home', href: '/' }, { name: page.crumb, href: '/blog/' }, { name: String(current) }];
+const crumbs = current === 1 ? [{ name: 'Home', href: '/' }, { name: page.crumb }] : [{ name: 'Home', href: '/' }, { name: page.crumb, href: '/blog/' }, { name: `Page ${current}` }];
 const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page: String(current) });
 ---
 

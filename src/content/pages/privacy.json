@@ -15,7 +15,7 @@
     ] },
     { "id": "collect", "title": "What we collect", "blocks": [
       { "p": "**What you give us.** When you send a request or message us, we collect your first name, phone number, email address and the details you choose to share about your plans, such as the date, the spot and your ideas. We never ask for your partner’s contact details." },
-      { "p": "**What your device sends.** Like most websites, we collect basic technical data: pages visited, approximate location by city, device and browser type, and how you arrived on the site. We use cookies and similar tools for this (see Cookies below)." },
+      { "p": "**What your device sends.** Like most websites, we collect basic technical data: pages visited, approximate location by city, device and browser type, and how you arrived on the site. We use cookies and similar tools for this (see [Cookies](#cookies) below)." },
       { "p": "**Photos and video.** If you book a session, we create photos and video of you and your partner. How we use them is covered in our [Terms of Service](/terms/)." }
     ] },
     { "id": "use", "title": "How we use it", "blocks": [
@@ -46,7 +46,7 @@
       { "p": "We use cookies to keep the site working and to count visits. You can block or delete cookies in your browser settings. The site will still work, but some measurements will not." }
     ] },
     { "id": "keep", "title": "How long we keep it", "blocks": [
-      { "p": "We keep request details for as long as we need them to plan and deliver your session, and for our business records after that. We don’t set a fixed deletion date. You can ask us to delete your information sooner (see Your choices)." }
+      { "p": "We keep request details for as long as we need them to plan and deliver your session, and for our business records after that. We don’t set a fixed deletion date. You can ask us to delete your information sooner (see [Your choices](#rights))." }
     ] },
     { "id": "rights", "title": "Your choices", "blocks": [
       { "p": "You can ask us to show you the information we hold about you, correct it or delete it. Write to us and we’ll reply within 30 days. Depending on where you live, for example in California, you may have additional rights under local law, and we will honor them." }

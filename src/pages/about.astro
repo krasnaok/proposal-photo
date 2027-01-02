@@ -26,7 +26,7 @@ const author = (await getAuthors()).find((a) => a.id === 'eugene');
 const founderPhoto = author?.data.portrait ?? lead?.data.portrait;
 const instagram = author?.data.profiles.find((p) => p.label === 'Instagram')?.url || settings.socials.find((s) => s.name === 'Instagram')?.url || '';
 const plain = (s: string) => s.replace(/\[\[|\]\]/g, '');
-const shootsIn = (areas: string[]) => (areas.length ? ` · shoots mostly in ${areas.join(', ')}` : '');
+const shootsIn = (areas: string[]) => (areas.length ? `Shoots mostly in ${areas.join(', ')}` : '');
 
 const aboutSchema = { '@type': 'AboutPage', '@id': abs('/about/#page'), url: abs('/about/'), name: page.seo.title, about: { '@id': ORG_ID }, mainEntity: { '@id': ORG_ID } };
 const people = photographers.map((p) => personSchema({
@@ -95,7 +95,8 @@ const people = photographers.map((p) => personSchema({
             ? <Photo img={p.data.portrait} sizes="(min-width: 1024px) 370px, 50vw" class="tm-img" />
             : <div class="tm-img ph-box"><span set:html={rich(team.portrait_note)} /></div>}
           <h3 class="tm-name" set:html={rich(p.data.name)} />
-          <p class="muted tm-role" set:html={rich(p.data.role + shootsIn(p.data.areas))} />
+          <p class="muted tm-role" set:html={rich(p.data.role)} />
+          {p.data.areas.length > 0 && <p class="muted tm-role">{shootsIn(p.data.areas)}</p>}
         </article>
       ))}
     </div>

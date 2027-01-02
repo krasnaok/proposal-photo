@@ -22,7 +22,7 @@ blocks:
     h2: Selecting the Ideal Photographer
     id: selecting-the-ideal-photographer
     md: |-
-      [Choosing a photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) specializing in proposals is essential to capturing the most genuine and spontaneous moments of your proposal. Check out our **[portfolio](/portfolio/)** which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to high-quality photos and great service, documenting the journey of your relationship. Here are [our proposal photography packages and prices](/pricing/).
+      [Choosing a photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) specializing in proposals is essential to capturing the most genuine and spontaneous moments of your proposal. Check out our [portfolio](/portfolio/) which focuses on proposal photography, portraying the most intimate moments of a love story. We’ve been photographing since 2009 and proposals in New York since 2020, and we provide expert advice on locations, poses, outfits and ideas of the ways to propose. We make sure that your photos are sincere and touching. We are committed to high-quality photos and great service, documenting the journey of your relationship. Here are [our proposal photography packages and prices](/pricing/).
   - type: text
     h2: Find The Right Location
     id: find-the-right-location

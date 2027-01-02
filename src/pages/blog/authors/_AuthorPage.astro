@@ -24,7 +24,7 @@ const total = pageCount(posts.length);
 const facts = [...a.facts, { value: String(posts.length), label: copy.guides_written }];
 
 // Visible crumbs include "Authors" (no index page yet); markup crumbs skip it.
-const crumbs = [{ name: 'Home', href: '/' }, { name: blogCopy.crumb, href: '/blog/' }, { name: a.name, href: current > 1 ? url : undefined }, ...(current > 1 ? [{ name: String(current) }] : [])];
+const crumbs = [{ name: 'Home', href: '/' }, { name: blogCopy.crumb, href: '/blog/' }, { name: a.name, href: current > 1 ? url : undefined }, ...(current > 1 ? [{ name: `Page ${current}` }] : [])];
 const shownCrumbs = [crumbs[0], crumbs[1], { name: copy.crumb_authors }, ...crumbs.slice(2)];
 
 // Job title in markup = the role on /about/ ("photographer since 2009" is a byline, not a title).

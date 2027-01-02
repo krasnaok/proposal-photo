@@ -69,7 +69,7 @@ blocks:
   - type: text
     h2: Photographer
     id: photographer
-    md: For the best results make sure to [hire a professional photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [**request form**](/about/#contact) and we will get back to you!
+    md: For the best results make sure to [hire a professional photographer](/blog/how-to-find-a-proposal-photographer-criteria-for-the-right-choice/) who has experience in secret proposals. That will help you fully immerse yourself in the moment without feeling intruded upon. Here is [how much a proposal photographer costs in NYC](/pricing/). If you’re looking for a proposal photographer, I can help with that. Send us some information through our [request form](/about/#contact) and we will get back to you!
   - type: photos
     items:
       - src: /images/blog/ook-9892-websize.webp

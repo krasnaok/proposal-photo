@@ -7,7 +7,7 @@ How the project works, where things are, and why decisions were made: [docs/know
 _Updated 2027-01-01._
 
 **Now**
-- **2027-01-01, design and links review:** the owner answered 19 of 23 points, 17 are fixed on the draft ([list and status](docs/design-review-2027-01-01.md)). Waiting for answers on the private page https://claude.ai/artifact/Wcw3CZ8KkK4Qa9Zydn9oeq: `r-bold`, `r-linksmall`, `r-small`, `r-loc`; to discuss: `r-setups`. Delete the page when they are settled.
+- **2027-01-01, design and links review:** all 23 points answered, 20 fixed on the draft ([list and status](docs/design-review-2027-01-01.md)). Left: locations (with opening each page, below), home tile photos (owner), Setups (to discuss).
 - **2026-12-30, done on draft** (owner): 5 stories open for the launch, the blog block shows real stories. Waiting: photos for Manny & Marla; month and package for Cameron & Brooke and Chris & Sharon.
 - **2026-12-29, done on draft** (owner): stories list with equal tiles, home hero with two photos at any width, blog list with horizontal photos, crop frame for main photos in the admin. Cover rule: stories vertical 4:5, blog and locations horizontal 3:2. Checked on all pages at 390, 820 and 1280 px. Next: the mosaic on area pages cuts horizontal covers (Manhattan shows 25% of the Rockefeller Center photo, without the couple): show the owner a variant first; horizontal covers for "7 Most Dangerous Proposal Mistakes" and the second cherry blossom article.
 - **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
@@ -58,7 +58,7 @@ _The owner reads all of this on one private page (owner 2027-01-01): the launch 
 
 _Before launch: the 21 points of the owner's launch page (checked 2027-01-01; 1, 3, 4, 20 and 21 are settled and removed from the page). Tick both here and in the launch checklist:_
 - [x] 1. Full copy of the old site from cPanel: not needed (owner, 2027-01-01), pages and photos are already saved
-- [ ] 2. Owner: exact end date of the old hosting (Namecheap → Hosting List, about January 19, 2027); renew for a month or move before it. The domain's DNS lives there too
+- [x] 2. Old hosting ends **January 14, 2027** (owner, 2027-01-01), no renewal: "we'll make it". The domain's DNS lives there too, so the DNS move to Cloudflare must be finished before that day
 - [x] 3. Mail on @proposal.photo: hello@ added, a test letter from Gmail arrived in the owner's inbox (2027-01-01). Sending from it: after the domain moves (details below)
 - [x] 4. Where requests go: Telegram + email until the CRM (owner 2026-12-31). Email is turned on after the domain moves
 - [ ] 5. Owner: prices of extras are right
@@ -67,7 +67,7 @@ _Before launch: the 21 points of the owner's launch page (checked 2027-01-01; 1,
 - [ ] 8. Owner: show the Terms to a New York lawyer before launch, or launch as is
 - [ ] 9. Owner: does the client pay in full if a session without a permit is stopped
 - [ ] 10. Thank-you page: next to "save our contact" add "Save it under a name that won't raise questions" (needs the owner's OK)
-- [ ] 11. Packages: the label "How long we stay" → "Package": asked on the design review page now (`r-small`)
+- [x] 11. Packages: the label "How long we stay" is now "Packages" (owner, 2027-01-01)
 - [ ] 12. Service area in the FAQ: add Upstate New York, the home page has a tile for it (needs the owner's OK)
 - [ ] 13. Domain to Cloudflare, together (launch checklist, part 4)
 - [ ] 14. Owner's "yes" to the launch
@@ -97,6 +97,13 @@ _From the owner:_
 
 _To do after that, or after launch:_
 - [ ] Open locations one page at a time (now the whole section is hidden at once): first Bow Bridge, Gapstow Bridge, Bethesda Terrace, DUMBO
+  Fix together with opening each page (owner 2027-01-01: must not be forgotten, details in `r-loc` of the [review](docs/design-review-2027-01-01.md)):
+  - [ ] Own photos instead of placeholders: 35 of 49 spots use 10 repeated ones
+  - [ ] "Every spot has its own guide": 5 have none (Belvedere Castle, Cherry Hill, Wagner Cove, Washington Street, Pebble Beach), write them or change the line
+  - [ ] Texts that steer ("go early", "quietest one"): the client decides
+  - [ ] "Clear filters" only when a filter is on
+  - [ ] A heading above the Central Park questions
+  - [ ] Yellow notes: 39 pages have them
 - [ ] New location page: Hamilton Park in Weehawken
 - [ ] When the new couple's story is published (the one who guessed the evening before), link to it from the proposal mistakes article
 - [ ] Mail after the domain moves, in this order: remove the old hosting's mail records, set SPF, DKIM and DMARC for Google; turn on email for requests (`INQUIRY_TO`, `INQUIRY_FROM`); test letters both ways; the owner switches the sender address in Gmail and Studio Ninja; then change the address on the site (now proposalphoto@gmail.com)

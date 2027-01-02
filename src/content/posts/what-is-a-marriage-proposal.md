@@ -64,7 +64,7 @@ blocks:
       - src: /images/blog/ook-4034-websize-1.webp
         alt: Man proposing on one knee on a rooftop with candles, flowers, and city buildings behind
   - type: text
-    md: At [**Proposal.Photo**](/), we witness these moments from the inside. We help shape the experience, anticipate the emotions, and quietly document the instant when two lives shift into a new chapter. Not by scripting love — but by honoring it. You can [see what’s included in each package](/pricing/).
+    md: At [Proposal.Photo](/), we witness these moments from the inside. We help shape the experience, anticipate the emotions, and quietly document the instant when two lives shift into a new chapter. Not by scripting love — but by honoring it. You can [see what’s included in each package](/pricing/).
   - type: photos
     items:
       - src: /images/blog/ook-3085.webp

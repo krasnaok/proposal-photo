@@ -2,11 +2,12 @@
 // Breadcrumbs on every inner page: "Home / …" (SPEC 4.7). BreadcrumbList markup is added
 // by BaseLayout from the same list.
 import type { Crumb } from '../lib/schema';
-interface Props { crumbs: Crumb[]; class?: string }
-const { crumbs, class: className } = Astro.props;
+// `shortOnPhone`: the current page is left out on phones, its title stands right below (articles).
+interface Props { crumbs: Crumb[]; class?: string; shortOnPhone?: boolean }
+const { crumbs, class: className, shortOnPhone = false } = Astro.props;
 ---
 
-<nav aria-label="Breadcrumb" class:list={['crumbs', className]}>
+<nav aria-label="Breadcrumb" class:list={['crumbs', className, { short: shortOnPhone }]}>
   <ol>
     {crumbs.map((c, i) => {
       const last = i === crumbs.length - 1;
@@ -22,4 +23,5 @@ const { crumbs, class: className } = Astro.props;
   a { color: var(--mut); text-decoration: none; position: relative; padding: 13px 0; } /* 44 px to tap, the line stays as high as the text */
   @media (hover: hover) { a:hover { color: var(--pine); text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; } }
   [aria-current='page'] { color: var(--ink); }
+  @media (max-width: 767px) { .short li:last-child { display: none; } }
 </style>

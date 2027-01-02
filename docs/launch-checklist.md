@@ -1,6 +1,6 @@
 # Launch checklist
 
-_Made 2026-12-25, updated 2026-12-27 with the owner's answers. Launch: as soon as everything is ready (owner), and before the old hosting ends (about January 19, 2027, to be checked at Namecheap) or with the hosting renewed for a month._ Tick items here; [TODO.md](../TODO.md) points to this file.
+_Made 2026-12-25, updated 2026-12-27 with the owner's answers. Launch: as soon as everything is ready (owner), and before the old hosting ends (**January 14, 2027**, owner 2027-01-01, no renewal)._ Tick items here; [TODO.md](../TODO.md) points to this file.
 What goes live first: home, portfolio, pricing, about, blog, stories, privacy, terms, thanks, 404. Locations stay hidden ([launch-pages.md](launch-pages.md)).
 
 ## 1. Owner: the live build stops without these
@@ -56,7 +56,7 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 11. [ ] Search Console: submit `https://proposal.photo/sitemap-index.xml`, remove the old one, Request indexing for home, pricing, portfolio, the hiring guide, the Central Park post. Bing Webmaster Tools: the same sitemap
 12. [ ] Daily rebuild ([steps](how-to-daily-rebuild.md))
 
-Rollback: Cloudflare → proposal-photo → Deployments → Rollback for a bad build; the old A record back for a bad move. Keep the old hosting for a month after launch if possible: it may end around January 19, 2027 (owner, to be checked). Mail on @proposal.photo may live on the same hosting.
+Rollback: Cloudflare → proposal-photo → Deployments → Rollback for a bad build; the old A record back for a bad move. The old hosting ends January 14, 2027 (owner): going back to the old A record works only until then. Mail on @proposal.photo may live on the same hosting.
 
 First week: days 1, 3 and 7 look at Search Console → Pages and clicks. Some movement for a few weeks is normal; don't change titles or addresses then. Act at once only on 404s, noindex or a wrong canonical. Baseline: home 55 clicks and 9,639 impressions in the last 90 days, average position 29.
 

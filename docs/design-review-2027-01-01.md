@@ -5,13 +5,13 @@ The owner asked for a check of the whole site (links, underlines, layout, house 
 The owner answers on a private page with screenshots: https://claude.ai/artifact/Wcw3CZ8KkK4Qa9Zydn9oeq (answers in its `answers` collection, ids below). Fix only what the owner approves there, then delete the page.
 
 ## Status, 2027-01-01
-The owner answered 19 of 23 the same day. The tables below describe the site **before** the fixes.
+The owner answered all 23 the same day. The tables below describe the site **before** the fixes.
 
-- **Fixed on the draft:** `r-draft`, `r-thanks`, `r-fake`, `r-close`, `r-arrows`, `r-tap`, `r-hover`, `r-contacts`, `r-plain`, `r-ext`, `r-names`, `r-date`, `r-h1`, `r-faq`, `r-titles`, `r-xmas`, `r-gaps`.
-- **Done differently from the suggestion:** `r-fake` is a sand marker behind dark text (owner). `r-tap`: "Text us" and "Call" under the prices are removed (owner doubted they are needed). `r-contacts`: the address is plain text, not a link (owner). `r-names`: the stories block is "Real proposal stories", the same as the Stories page (SEO check).
+- **Fixed on the draft:** `r-draft`, `r-thanks`, `r-fake`, `r-close`, `r-arrows`, `r-tap`, `r-hover`, `r-contacts`, `r-plain`, `r-ext`, `r-names`, `r-date`, `r-h1`, `r-faq`, `r-titles`, `r-xmas`, `r-gaps`, `r-bold`, `r-linksmall`, `r-small`.
+- **Done differently from the suggestion:** `r-fake` is a sand marker behind dark text (owner). `r-tap`: "Text us" and "Call" under the prices are removed (owner doubted they are needed). `r-contacts`: the address is plain text, not a link (owner). `r-names`: the stories block is "Real proposal stories", the same as the Stories page (SEO check). `r-small`: the label is "Packages", plural (owner); on About the areas stand on their own line, so nothing starts with "·".
 - **Leave as is:** `r-tiles`, draft photos, the owner replaces them.
 - **To discuss:** `r-setups`, the section stays closed.
-- **No answer yet, not touched:** `r-bold`, `r-linksmall`, `r-small`, `r-loc`.
+- **Later, agreed:** `r-loc` is fixed together with opening each location page (owner: make sure it is not forgotten). It is a list in TODO.md, "After launch".
 
 **Fine as it is:** no broken links, 13 outside addresses answer 200, every link inside text is underlined, no sideways scroll, one H1 per page, visible focus, form errors are clear, menu, form and photo viewer work from the keyboard.
 
