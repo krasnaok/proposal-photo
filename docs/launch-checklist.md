@@ -27,6 +27,7 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 - [x] Structured data and link previews on all 28 live pages (SEO chat, 2026-12-25). After the domain moves: Rich Results Test and real messages in iMessage, WhatsApp, Telegram
 - [x] Mobile speed (Lighthouse on the draft, 2026-12-25): home 98–99, pricing, portfolio and a post 100. Nothing to fix
 - [x] Home page against Search Console queries (SEO chat): title and H1 stay; pricing H1, home texts, service area and the "Proposal Scenario" title changed with the owner's OK
+- [ ] Design and links review of 2027-01-01: fix the 7 errors from [the list](design-review-2027-01-01.md), after the owner's OK
 - [~] Daily rebuild: code ready, turn it on after launch ([steps](how-to-daily-rebuild.md))
 - [x] Full test pass on the live page set, 2026-12-25: 35 pages at 4 widths, form, menu, viewer, links. Repeat the form on launch day
 - [x] Old addresses redirect to the new ones (checked on the draft 2026-12-25)

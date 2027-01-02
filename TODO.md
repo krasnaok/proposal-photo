@@ -7,6 +7,7 @@ How the project works, where things are, and why decisions were made: [docs/know
 _Updated 2027-01-01._
 
 **Now**
+- **2027-01-01, design and links review** (the owner asked for a list, nothing on the site was changed): 23 findings with screenshots on a private page, https://claude.ai/artifact/Wcw3CZ8KkK4Qa9Zydn9oeq (answer ids `r-…`); the same list with files is in [docs/design-review-2027-01-01.md](docs/design-review-2027-01-01.md). Waiting for the owner's answers. Fix only what the owner approves, 7 of them before launch, then delete the page.
 - **2026-12-30, done on draft** (owner): 5 stories open for the launch, the blog block shows real stories. Waiting: photos for Manny & Marla; month and package for Cameron & Brooke and Chris & Sharon.
 - **2026-12-29, done on draft** (owner): stories list with equal tiles, home hero with two photos at any width, blog list with horizontal photos, crop frame for main photos in the admin. Cover rule: stories vertical 4:5, blog and locations horizontal 3:2. Checked on all pages at 390, 820 and 1280 px. Next: the mosaic on area pages cuts horizontal covers (Manhattan shows 25% of the Rockefeller Center photo, without the couple): show the owner a variant first; horizontal covers for "7 Most Dangerous Proposal Mistakes" and the second cherry blossom article.
 - **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
@@ -66,7 +67,7 @@ _Before launch: the 21 points of the owner's launch page (checked 2027-01-01; 1,
 - [ ] 8. Owner: show the Terms to a New York lawyer before launch, or launch as is
 - [ ] 9. Owner: does the client pay in full if a session without a permit is stopped
 - [ ] 10. Thank-you page: next to "save our contact" add "Save it under a name that won't raise questions" (needs the owner's OK)
-- [ ] 11. Packages: the label "How long we stay" → "Package" (needs the owner's OK)
+- [ ] 11. Packages: the label "How long we stay" → "Package": asked on the design review page now (`r-small`)
 - [ ] 12. Service area in the FAQ: add Upstate New York, the home page has a tile for it (needs the owner's OK)
 - [ ] 13. Domain to Cloudflare, together (launch checklist, part 4)
 - [ ] 14. Owner's "yes" to the launch
@@ -77,6 +78,7 @@ _Before launch: the 21 points of the owner's launch page (checked 2027-01-01; 1,
 - [ ] 19. Owner decides: make the GitHub repo private. Free; site, admin and photo processing keep working (~370 of 2,000 free Actions minutes a month). The `main` ruleset stops working for a private repo without GitHub Pro (`l4-git`)
 - [x] 20. Jessica's portrait is on /about/ (2027-01-01), the card opens on the live site with the launch
 - [x] 21. Google Business Profile: address, phone and site are the same as on the new site (owner, 2027-01-01)
+- [ ] 22. Design and links review: the owner answers on its page, then 7 errors are fixed before launch ([list](docs/design-review-2027-01-01.md))
 
 _From the owner:_
 - [ ] Read the rewritten articles: proposal mistakes, romantic places, unique ideas, is New York good for a proposal, how to find a photographer
@@ -96,7 +98,7 @@ _To do after that, or after launch:_
 - [ ] New location page: Hamilton Park in Weehawken
 - [ ] When the new couple's story is published (the one who guessed the evening before), link to it from the proposal mistakes article
 - [ ] Mail after the domain moves, in this order: remove the old hosting's mail records, set SPF, DKIM and DMARC for Google; turn on email for requests (`INQUIRY_TO`, `INQUIRY_FROM`); test letters both ways; the owner switches the sender address in Gmail and Studio Ninja; then change the address on the site (now proposalphoto@gmail.com)
-- [ ] Offered, no answer yet: San Remo instead of two identical "Central Park" captions in the blog block; real stories instead of portfolio photos on the thank-you page
+- [ ] Offered, no answer yet: San Remo instead of two identical "Central Park" captions in the blog block. Real stories on the thank-you page moved to the design review (`r-thanks`)
 
 Launch steps live in [docs/launch-checklist.md](docs/launch-checklist.md), ideas in the Backlog below.
 
