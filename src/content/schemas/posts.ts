@@ -28,7 +28,7 @@ const photosBlock = z.object({
 /** The post's `faq` list, shown here with an H2 (FAQPage markup is added automatically). */
 const faqBlock = z.object({ type: z.literal('faq'), title: z.string().optional(), toc: z.string().optional() });
 
-/** "Want us to plan it with you?" box. Copy comes from src/content/pages/blog.json unless overridden. */
+/** "Want us to plan it with you?" box. Every article has it, placed above the middle; this block only changes it. Copy comes from src/content/pages/blog.json unless overridden. */
 const ctaBlock = z.object({
   type: z.literal('cta'),
   title: z.string().optional(),

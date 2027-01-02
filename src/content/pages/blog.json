@@ -76,11 +76,10 @@
       "title": "Want us to plan it with you?",
       "text": "We pick the spot and time, hide the photographer and send you a plan for the day.",
       "button": "Plan my proposal",
-      "image": {
-        "src": "/images/draft/two-men-hugging-proposal.webp",
-        "alt": "",
-        "position": "40% 30%"
-      }
+      "images": [
+        { "src": "/images/blog/ook-1493-websize.webp", "alt": "", "position": "50% 60%" },
+        { "src": "/images/blog/ook-3103-websize.webp", "alt": "", "position": "50% 60%" }
+      ]
     },
     "all_guides": "All guides"
   },

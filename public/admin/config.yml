@@ -264,7 +264,7 @@ collections:
               - { name: title, label: Heading, widget: string, required: false }
               - { name: toc, label: Short name in “In this guide”, widget: string, required: false }
           - name: cta
-            label: Booking box
+            label: Booking box (stands in every article by itself; add only to change its words or photo)
             widget: object
             fields:
               - { name: title, label: Heading, widget: string, required: false }

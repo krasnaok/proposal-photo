@@ -13,7 +13,7 @@ import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
 import { getPosts, postUrl, fullDate, type Post } from '../../lib/content';
 import { rich } from '../../lib/data';
 import { articleSchema, faqSchema, imageObjects } from '../../lib/schema';
-import { blogCopy, cardMeta, readMinutes, isoDate, markdown, inline } from './_blog';
+import { blogCopy, cardMeta, readMinutes, isoDate, markdown, inline, ctaIndex } from './_blog';
 
 export const getStaticPaths = (async () => (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))) satisfies GetStaticPaths;
 
@@ -29,6 +29,15 @@ const aUrl = '/about/';
 // One visible date: "Updated …" only after a significant update (SPEC 8).
 const updated = d.significant_update && d.updated_at;
 const shownDate = updated ? d.updated_at! : d.published_at;
+
+// Booking box: in every article, placed by ctaIndex(). A `cta` block only changes its words or photo.
+// The photo is the first one this article doesn't show already.
+const own = d.blocks.find((b) => b.type === 'cta');
+const used = [d.cover.src, ...d.blocks.flatMap((b) => (b.type === 'photos' ? b.items.map((p) => p.src) : []))];
+const ctaImg = own?.image ?? copy.cta.images.find((p) => !used.includes(p.src)) ?? copy.cta.images[0];
+const body = d.blocks.filter((b) => b.type !== 'cta');
+const at = ctaIndex(body);
+const blocks = [...body.slice(0, at), { type: 'cta' as const, title: own?.title, text: own?.text }, ...body.slice(at)];
 
 // Table of contents from the H2s.
 const faqBlock = d.blocks.find((b) => b.type === 'faq');
@@ -113,7 +122,7 @@ const schema = [
           </details>
         )}
 
-        {d.blocks.map((b) => {
+        {blocks.map((b) => {
           if (b.type === 'text')
             return (
               <>
@@ -124,7 +133,6 @@ const schema = [
           if (b.type === 'photos') return <PhotoRow items={b.items} caption={b.caption} />;
           if (b.type === 'faq') return showFaq && <PostFaq items={d.faq} title={b.title ?? copy.faq_title} />;
           if (b.type === 'cta') {
-            const ctaImg = b.image ?? copy.cta.image;
             return (
               <div class="pcta">
                 <div>

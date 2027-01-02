@@ -98,6 +98,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 - `scripts/check-links.mjs` also fails on a link to the draft address (`workers.dev`).
 - Same names everywhere: "All stories", "All guides", "All {count} reviews on Google", "Couples who said yes", "Real proposal stories", "Need help picking a spot?".
 - Questions and answers: one look on every page, `Faq.astro` (serif, drawn arrow).
+- Booking box in articles ("Want us to plan it with you?"): stands by itself before the section closest to 36% of the text (`ctaIndex()` in `_blog.ts`), its place in the admin doesn't matter. Photos: `blog.json` → `cta.images`, the first one the article doesn't show already.
 - Blog list: the first article is picked by season (`home_months`, `blogPosts()` in `_blog.ts`), then the newest.
 - Page spacing: `--page-top` above the breadcrumbs, `--band-gap` above the green band (`tokens.css`).
 
@@ -123,6 +124,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2027-01-02 — The booking box in articles moved from the end to above the middle (owner: few readers get to the end), with a photo of a proposal on one knee.
 - 2027-01-01 — The old hosting ends January 14, 2027 and is not renewed (owner): the DNS move and the launch happen before that day.
 - 2027-01-01 — Small fixes (owner): label "Packages" above the package names, "More photos" in stories, square checkboxes, no bold links in articles; on phones an article's breadcrumbs stop at "Blog".
 - 2027-01-01 — Known problems of the hidden locations are fixed together with opening each page (owner); list in TODO.md.

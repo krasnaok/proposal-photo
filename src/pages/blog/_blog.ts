@@ -24,6 +24,22 @@ export function readMinutes(post: Post): number {
   return Math.max(1, Math.ceil(n / 230));
 }
 
+/** Where the booking box goes: before the section heading closest to 36% of the text, so most readers reach it
+ *  (owner 2027-01-02). Returns the index of the block it stands before. */
+const CTA_AT = 0.36;
+export function ctaIndex(blocks: Post['data']['blocks']): number {
+  const size = blocks.map((b) => (b.type === 'text' ? words(`${b.h2 ?? ''} ${b.md}`) : 0));
+  const total = size.reduce((a, b) => a + b, 0) || 1;
+  let read = 0;
+  const spots: { i: number; h2: boolean; off: number }[] = [];
+  blocks.forEach((b, i) => {
+    if (i > 0 && read > 0 && b.type === 'text') spots.push({ i, h2: !!b.h2, off: Math.abs(read / total - CTA_AT) });
+    read += size[i];
+  });
+  const list = spots.some((s) => s.h2) ? spots.filter((s) => s.h2) : spots;
+  return list.sort((a, b) => a.off - b.off)[0]?.i ?? blocks.length;
+}
+
 /** "8 min read" — only the read time in v0 (no categories, SPEC update 2 §7). */
 export const cardMeta = (post: Post) => fill(page.grid.meta, { minutes: String(readMinutes(post)) });
 
