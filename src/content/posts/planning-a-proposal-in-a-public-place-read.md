@@ -1,5 +1,5 @@
 ---
-title: Planning a Proposal in a Public Place? Read this!
+title: Planning a Proposal in a Public Place? Read This
 excerpt: Planning a public proposal takes more work, but it can be unforgettable. Here is how to choose the place and time, and stay calm.
 cover:
   src: /images/blog/ook-7821-websize.webp
@@ -45,7 +45,7 @@ blocks:
   - type: text
     h2: 3. Photographer
     id: 3-photographer
-    md: Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at 347-357-8018. The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have tremendous experience in proposal photography and planning services. Compare our [NYC proposal packages](/pricing/) to see what fits.
+    md: Having a photographer to capture the moment is essential. Our team can help you arrange a professional photographer, just send us a few words or give us a call at [+1 (347) 357-8018](tel:+13473578018). The photographer will be discreetly present at the location so that no one notices and captures the pure emotions of the couple. Our team specializes in surprise engagements and we have tremendous experience in proposal photography and planning services. Compare our [NYC proposal packages](/pricing/) to see what fits.
   - type: photos
     items:
       - src: /images/blog/2-1.webp

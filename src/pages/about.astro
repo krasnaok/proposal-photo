@@ -1,7 +1,7 @@
 ---
 // About (SPEC update 2 §1, mockup PageAbout): hero (text only, no team photo), who we are + facts (years counter),
 // founder, photographers (src/content/photographers/), how we work, contact (#contact),
-// "Not sure where yet?" band. /contact/ redirects here (public/_redirects).
+// "Need help picking a spot?" band. /contact/ redirects here (public/_redirects).
 // Markup: AboutPage + Organization/LocalBusiness + Person for each photographer.
 // Copy: src/content/pages/about.json.
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -11,6 +11,7 @@ import Icon from '../components/Icon.astro';
 import PricingCtaBand from '../components/PricingCtaBand.astro';
 import page from '../content/pages/about.json';
 import { settings, addressLine, fill, rich } from '../lib/data';
+import { richLinks, withArrow } from '../lib/links';
 import { getPhotographers, getAuthors } from '../lib/content';
 import { abs, ORG_ID, personSchema } from '../lib/schema';
 import { yearsBehindCamera } from '../lib/years.mjs';
@@ -78,7 +79,7 @@ const people = photographers.map((p) => personSchema({
         <p class="f-text" set:html={rich(founder.text)} />
         <p class="f-links">
           <a href="/blog/" class="link-strong">{founder.guides_link}</a>
-          <a href={instagram || '#'} rel="me noopener" class="link-strong">Instagram</a>
+          <a href={instagram || '#'} target="_blank" rel="me noopener" class="link-strong" set:html={withArrow('Instagram')} />
         </p>
       </div>
     </div>
@@ -112,31 +113,31 @@ const people = photographers.map((p) => personSchema({
   <section id="contact" class="container band band-last">
     <div class="row-head">
       <h2 class="h2">{contact.title}</h2>
-      <p class="socials">{settings.socials.map((s) => <a href={s.url || '#'} rel="me noopener" class="link-strong">{s.name}</a>)}</p>
+      <p class="socials">{settings.socials.map((s) => <a href={s.url || '#'} target="_blank" rel="me noopener" class="link-strong" set:html={withArrow(rich(s.name))} />)}</p>
     </div>
     <div class="contact">
       <div class="c-card">
         <Icon name="mail" size={24} />
         <p class="c-label">{contact.email_label}</p>
-        <p class="c-value"><a href={`mailto:${settings.email}`}>{settings.email}</a></p>
+        <p class="c-value tap"><a href={`mailto:${settings.email}`}>{settings.email}</a></p>
         <p class="c-note" set:html={rich(contact.email_note)} />
       </div>
       <div class="c-card">
         <Icon name="phone" size={24} />
         <p class="c-label">{contact.phone_label}</p>
-        <p class="c-value"><a href={`tel:${settings.phone_e164}`}>{settings.phone}</a></p>
+        <p class="c-value tap"><a href={`tel:${settings.phone_e164}`}>{settings.phone}</a></p>
         <p class="c-note" set:html={rich(contact.phone_note)} />
       </div>
       <div class="c-card">
         <Icon name="pin" size={24} />
         <p class="c-label">{contact.studio_label}</p>
-        <p class="c-value"><a href={settings.maps_url} rel="noopener">{addressLine}</a></p>
+        <p class="c-value">{addressLine}</p>
         {contact.studio_note && <p class="c-note" set:html={rich(contact.studio_note)} />}
       </div>
     </div>
     <div class="ctas">
       <a href="#plan" data-plan class="btn btn-primary">{contact.cta}</a>
-      <p class="muted">{contact.cta_note}</p>
+      <p class="muted" set:html={richLinks(contact.cta_note)} />
     </div>
   </section>
 
@@ -145,13 +146,13 @@ const people = photographers.map((p) => personSchema({
 
 <style>
   .hero { border-bottom: 1px solid var(--line); }
-  .hero-in { padding-top: 28px; padding-bottom: 64px; }
+  .hero-in { padding-top: var(--page-top); padding-bottom: 64px; }
   .hero-text { margin-top: 28px; max-width: 760px; }
   .lead { margin-top: 18px; font-size: 20px; color: var(--mut); max-width: 560px; }
   .ctas { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
   .ph-box { background: var(--line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px; box-sizing: border-box; }
   .band { padding-top: 88px; }
-  .band-last { padding-bottom: 96px; }
+  .band-last { padding-bottom: var(--band-gap); }
   .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
   .who { max-width: 680px; }
   .who-text { line-height: 1.7; }
@@ -186,7 +187,6 @@ const people = photographers.map((p) => personSchema({
   .c-card { display: flex; flex-direction: column; gap: 8px; padding: 28px; border: 1px solid var(--line); border-radius: var(--r-card); }
   .c-label { margin-top: 8px; font-size: 15px; color: var(--mut); }
   .c-value { font-weight: 600; }
-  .c-value a { text-decoration: none; }
   .c-note { font-size: 15px; color: var(--mut); }
   .band-last .ctas { margin-top: 32px; }
   .band-last .ctas p { font-size: 17px; }
@@ -205,9 +205,7 @@ const people = photographers.map((p) => personSchema({
     .three .team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
-    .hero-in { padding-top: 16px; }
     .band { padding-top: 56px; }
-    .band-last { padding-bottom: 64px; }
     .team { gap: 28px 12px; }
     .tm-name { font-size: 21px; }
     .how { grid-template-columns: minmax(0, 1fr); }

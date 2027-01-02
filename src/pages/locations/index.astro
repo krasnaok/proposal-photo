@@ -74,14 +74,14 @@ const firstTile = withSpots[0]?.area;
 
 <style>
   .top { border-bottom: 1px solid var(--line); }
-  .top-in { padding-top: 28px; padding-bottom: 56px; }
+  .top-in { padding-top: var(--page-top); padding-bottom: 56px; }
   .top :global(.crumbs) { font-size: 15px; }
   .lh { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px 64px; align-items: end; }
   h1 { font-size: var(--h1-page); line-height: 1.04; }
   .lead { font-size: 20px; line-height: 1.6; color: var(--mut); }
   .tiles { margin-top: 40px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
-  .list { padding-top: 56px; padding-bottom: 88px; }
+  .list { padding-top: 56px; padding-bottom: var(--band-gap); }
   .list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
   .count { font-size: var(--small); font-weight: 600; }
   .clear { margin-top: 14px; }
@@ -101,7 +101,6 @@ const firstTile = withSpots[0]?.area;
     .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
-    .top-in, .list { padding-top: 56px; padding-bottom: 56px; }
     .tiles { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
     .tiles > :global(*) { flex: 0 0 62%; scroll-snap-align: start; }
     .sgrid { grid-template-columns: minmax(0, 1fr); }

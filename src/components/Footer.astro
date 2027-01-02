@@ -27,7 +27,7 @@ const menuRows = Math.ceil(menu.links.length / 2);
       </div>
       <div class="col">
         <p class="col-title">Follow us</p>
-        {settings.socials.map((s) => <a class="ic" href={s.url || '#'} rel="me noopener"><Icon name={s.icon} /><span>{s.name}</span></a>)}
+        {settings.socials.map((s) => <a class="ic" href={s.url || '#'} target="_blank" rel="me noopener"><Icon name={s.icon} /><span>{s.name}<span class="visually-hidden"> (opens in a new tab)</span></span></a>)}
       </div>
     </div>
     </div>
@@ -49,14 +49,14 @@ const menuRows = Math.ceil(menu.links.length / 2);
   .col-title { margin: 0; font-size: 17px; font-weight: 600; color: var(--ink); }
   .menu { display: grid; grid-template-columns: auto auto; grid-template-rows: repeat(var(--rows), auto); grid-auto-flow: column; gap: 10px 32px; justify-items: start; }
   .col a { color: var(--mut); text-decoration: none; }
-  .col a:hover { color: var(--pine); }
+  @media (hover: hover) { .col a:hover { color: var(--pine); text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; } }
   .ic { display: flex; align-items: center; gap: 10px; }
   .ic span { min-width: 0; overflow-wrap: anywhere; }
   .wordmark { margin: 64px 0 0; font-family: var(--serif); font-weight: 300; font-size: var(--wordmark); line-height: 0.9; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; overflow: hidden; }
   .legal { margin-top: 32px; padding-top: 20px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; align-items: center; font-size: var(--caption); }
   .legal-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .legal a { padding: 4px 0; color: inherit; text-underline-offset: 3px; }
-  .legal a:hover { color: var(--pine); }
+  @media (hover: hover) { .legal a:hover { color: var(--pine); } }
   @media (max-width: 899px) {
     .top { display: block; }
     .tagline { max-width: none; margin-bottom: 48px; }

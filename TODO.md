@@ -7,7 +7,7 @@ How the project works, where things are, and why decisions were made: [docs/know
 _Updated 2027-01-01._
 
 **Now**
-- **2027-01-01, design and links review** (the owner asked for a list, nothing on the site was changed): 23 findings with screenshots on a private page, https://claude.ai/artifact/Wcw3CZ8KkK4Qa9Zydn9oeq (answer ids `r-…`); the same list with files is in [docs/design-review-2027-01-01.md](docs/design-review-2027-01-01.md). Waiting for the owner's answers. Fix only what the owner approves, 7 of them before launch, then delete the page.
+- **2027-01-01, design and links review:** the owner answered 19 of 23 points, 17 are fixed on the draft ([list and status](docs/design-review-2027-01-01.md)). Waiting for answers on the private page https://claude.ai/artifact/Wcw3CZ8KkK4Qa9Zydn9oeq: `r-bold`, `r-linksmall`, `r-small`, `r-loc`; to discuss: `r-setups`. Delete the page when they are settled.
 - **2026-12-30, done on draft** (owner): 5 stories open for the launch, the blog block shows real stories. Waiting: photos for Manny & Marla; month and package for Cameron & Brooke and Chris & Sharon.
 - **2026-12-29, done on draft** (owner): stories list with equal tiles, home hero with two photos at any width, blog list with horizontal photos, crop frame for main photos in the admin. Cover rule: stories vertical 4:5, blog and locations horizontal 3:2. Checked on all pages at 390, 820 and 1280 px. Next: the mosaic on area pages cuts horizontal covers (Manhattan shows 25% of the Rockefeller Center photo, without the couple): show the owner a variant first; horizontal covers for "7 Most Dangerous Proposal Mistakes" and the second cherry blossom article.
 - **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
@@ -78,7 +78,7 @@ _Before launch: the 21 points of the owner's launch page (checked 2027-01-01; 1,
 - [ ] 19. Owner decides: make the GitHub repo private. Free; site, admin and photo processing keep working (~370 of 2,000 free Actions minutes a month). The `main` ruleset stops working for a private repo without GitHub Pro (`l4-git`)
 - [x] 20. Jessica's portrait is on /about/ (2027-01-01), the card opens on the live site with the launch
 - [x] 21. Google Business Profile: address, phone and site are the same as on the new site (owner, 2027-01-01)
-- [ ] 22. Design and links review: the owner answers on its page, then 7 errors are fixed before launch ([list](docs/design-review-2027-01-01.md))
+- [x] 22. Design and links review: everything the owner approved is fixed on the draft, 2027-01-01 ([list](docs/design-review-2027-01-01.md))
 
 _From the owner:_
 - [ ] Read the rewritten articles: proposal mistakes, romantic places, unique ideas, is New York good for a proposal, how to find a photographer
@@ -92,13 +92,15 @@ _From the owner:_
 - [ ] Mail (owner 2027-01-01): one address everywhere, hello@proposal.photo, on the site and for replies, in the same inbox as hello@krasnaok.com. Done 2027-01-01 in Google admin: proposal.photo was already there (secondary domain, verified), hello@proposal.photo added to the owner's mailbox as a free alias, the unused yes@proposal.photo removed. A test letter arrived the same day. Until the domain moves, replies go from hello@krasnaok.com
 - [ ] Studio Ninja scripts: the owner sends them, we check that the sender name, the subject and the first line have no "proposal", "engagement" or "ring" (that is what a phone notification shows)
 - [ ] Does the manager get requests in Telegram too: a shared group or a second chat
+- [ ] Home tiles "Where to propose": the photos are drafts (Long Island shows One World Trade Center, Upstate a museum), the owner replaces them
+- [ ] Setups, to discuss with the owner: real prices, what is in each setup, photos. Closed until then
 
 _To do after that, or after launch:_
 - [ ] Open locations one page at a time (now the whole section is hidden at once): first Bow Bridge, Gapstow Bridge, Bethesda Terrace, DUMBO
 - [ ] New location page: Hamilton Park in Weehawken
 - [ ] When the new couple's story is published (the one who guessed the evening before), link to it from the proposal mistakes article
 - [ ] Mail after the domain moves, in this order: remove the old hosting's mail records, set SPF, DKIM and DMARC for Google; turn on email for requests (`INQUIRY_TO`, `INQUIRY_FROM`); test letters both ways; the owner switches the sender address in Gmail and Studio Ninja; then change the address on the site (now proposalphoto@gmail.com)
-- [ ] Offered, no answer yet: San Remo instead of two identical "Central Park" captions in the blog block. Real stories on the thank-you page moved to the design review (`r-thanks`)
+- [ ] Offered, no answer yet: San Remo instead of two identical "Central Park" captions in the blog block.
 
 Launch steps live in [docs/launch-checklist.md](docs/launch-checklist.md), ideas in the Backlog below.
 

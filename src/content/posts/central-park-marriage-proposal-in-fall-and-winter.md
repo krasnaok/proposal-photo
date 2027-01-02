@@ -1,6 +1,6 @@
 ---
-title: Planning a Central Park proposal in fall and winter
-crumb: Central Park in fall and winter
+title: Planning a Central Park Proposal in Fall and Winter
+crumb: Central Park in Fall and Winter
 excerpt: Where to propose from October through February, how to time it, and what to prepare before you arrive.
 short_answer: Fall and winter both work for a marriage proposal in Central Park if you plan around daylight and weather. We’d start with Bow Bridge or the Lake for fall color, and Bethesda Terrace or Gapstow Bridge for winter. Choose a weekday morning for a better chance of space, or arrive well before sunset if afternoon light matters more to you.
 cover:

@@ -10,10 +10,10 @@ import PhotoRow from '../../components/PhotoRow.astro';
 import PostFaq from '../../components/PostFaq.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
 import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
-import { getPosts, postUrl, type Post } from '../../lib/content';
+import { getPosts, postUrl, fullDate, type Post } from '../../lib/content';
 import { rich } from '../../lib/data';
 import { articleSchema, faqSchema, imageObjects } from '../../lib/schema';
-import { blogCopy, cardMeta, readMinutes, shortDate, isoDate, markdown, inline } from './_blog';
+import { blogCopy, cardMeta, readMinutes, isoDate, markdown, inline } from './_blog';
 
 export const getStaticPaths = (async () => (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }))) satisfies GetStaticPaths;
 
@@ -83,7 +83,7 @@ const schema = [
             {author.data.portrait ? <Photo img={author.data.portrait} alt="" sizes="48px" class="avatar" /> : <span class="avatar" aria-hidden="true"></span>}
             <p>
               <a href={aUrl} rel="author" class="aname">{author.data.name}</a>, <span set:html={rich(author.data.job_title)} /><br />
-              <span class="muted">{updated ? copy.updated : copy.published} <time datetime={isoDate(shownDate)}>{shortDate(shownDate)}</time></span>
+              <span class="muted">{updated ? copy.updated : copy.published} <time datetime={isoDate(shownDate)}>{fullDate(shownDate)}</time></span>
             </p>
           </div>
         </div>
@@ -168,7 +168,7 @@ const schema = [
 <style>
   /* Header: mist band to 48px below the hero, text left (5fr) + cover right (7fr) — v0 blog-article mockup */
   .hband { background: var(--mist); padding-bottom: 48px; }
-  .phb { padding-top: 28px; }
+  .phb { padding-top: var(--page-top); }
   .ph2 { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 12px; min-height: 520px; }
   .ph2p { padding: 16px 40px 8px 0; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
   .meta { font-size: var(--small); color: var(--mut); }
@@ -187,7 +187,7 @@ const schema = [
   .toc-title { margin-bottom: 10px; font-size: 15px; font-weight: 600; }
   .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: var(--small); border-left: 1px solid var(--line); }
   .toc a { display: block; padding: 6px 0 6px 14px; color: var(--mut); text-decoration: none; line-height: 1.4; }
-  .toc a:hover { color: var(--pine); }
+  @media (hover: hover) { .toc a:hover { color: var(--pine); text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; } }
   .tocm { display: none; margin: 28px 0 0; border: 1px solid var(--line); border-radius: var(--r-tile); padding: 0 18px; }
   .tocm summary { cursor: pointer; padding: 14px 0; font-weight: 600; }
   .tocm ol { margin: 0 0 14px; padding-left: 20px; }
@@ -216,7 +216,7 @@ const schema = [
   .prose .note { margin: 24px 0 0; font-size: var(--caption); }
 
   /* Keep reading */
-  .more { padding-top: 72px; padding-bottom: 72px; }
+  .more { padding-top: 72px; padding-bottom: var(--band-gap); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
   .sgrid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 24px; }
   .sgrid :global(h3) { font-size: 24px; }
@@ -232,14 +232,13 @@ const schema = [
     .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
-    .phb { padding-top: 20px; }
     .ph2p { padding: 24px 0 8px; }
     .art { padding-top: 28px; padding-bottom: 56px; }
     .prose { font-size: 18px; }
     .prose :global(h2) { font-size: 30px; }
     .pcta { grid-template-columns: minmax(0, 1fr); }
     .pcta :global(.pcta-img) { display: none; }
-    .more { padding-top: 56px; padding-bottom: 56px; }
+    .more { padding-top: 56px; }
     .sgrid { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

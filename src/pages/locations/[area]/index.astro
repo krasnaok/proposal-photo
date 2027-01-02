@@ -112,7 +112,7 @@ const faqItems = d.faq.map((i) => ({ q: i.q, a: richLinks(i.a) }));
 </BaseLayout>
 
 <style>
-  .hub-wrap { padding-top: 28px; padding-bottom: 96px; }
+  .hub-wrap { padding-top: var(--page-top); padding-bottom: 96px; }
   .hub-wrap > :global(.crumbs) { font-size: 15px; }
   .hc { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; min-height: 520px; }
   .mos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; gap: 12px; min-height: 0; }
@@ -159,7 +159,7 @@ const faqItems = d.faq.map((i) => ({ q: i.q, a: richLinks(i.a) }));
     .sgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
-    .hub-wrap { padding-top: 56px; padding-bottom: 56px; }
+    .hub-wrap { padding-bottom: 56px; }
     .plist { display: none; }
     .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hcp { padding: 24px 20px; }

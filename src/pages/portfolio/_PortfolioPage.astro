@@ -12,7 +12,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PortfolioCard from '../../components/PortfolioCard.astro';
 import Lightbox from '../../components/Lightbox.astro';
-import CtaBand from '../../components/CtaBand.astro';
+import PricingCtaBand from '../../components/PricingCtaBand.astro';
 import page from '../../content/pages/portfolio.json';
 import { portfolio, PORTFOLIO_BATCH } from '../../lib/data';
 import { imageObjects } from '../../lib/schema';
@@ -51,19 +51,19 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
         <p class="more"><button type="button" class="btn btn-secondary" data-more>{page.more}</button></p>
       )}
       <noscript><style>.pf-grid .cell[hidden] { display: block !important; } .more { display: none; }</style></noscript>
-      <div class="help"><CtaBand title={page.help.title} text={page.help.text} button={page.help.button} /></div>
     </div>
   </section>
+  <PricingCtaBand title={page.help.title} text={page.help.text} button={page.help.button} />
   <Lightbox cta={page.viewer.cta} ideaText={page.viewer.idea} />
 </BaseLayout>
 
 <style>
   .hero { border-bottom: 1px solid var(--line); }
   /* Mockup: 7fr/5fr hero grid with an empty right column, so the title wraps at ~7/12 of the container */
-  .top { padding-top: 28px; padding-bottom: 64px; }
+  .top { padding-top: var(--page-top); padding-bottom: 64px; }
   .h1-page { margin-top: 28px; line-height: 1.02; max-width: calc((100% - 64px) * 7 / 12); }
   .lead { margin-top: 18px; font-size: 20px; color: var(--mut); max-width: 560px; }
-  .band { padding-top: 48px; padding-bottom: 96px; }
+  .band { padding-top: 48px; padding-bottom: var(--band-gap); }
   /* --cols is read by the script; CSS columns are the no-JS fallback */
   .pf-grid { --cols: 3; --gap: 12px; columns: var(--cols); column-gap: var(--gap); }
   .cell { break-inside: avoid; margin-bottom: var(--gap); }
@@ -74,12 +74,11 @@ const ratio = (src: string) => { const d = dims(src); return d ? +(d.width / d.h
   .pf-grid :global(.col) { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
   .pf-grid.js .cell { margin: 0; }
   .more { margin-top: 32px; text-align: center; }
-  .help { margin-top: 56px; }
   @media (max-width: 1023px) {
     .h1-page { max-width: none; }
   }
   @media (max-width: 767px) {
-    .band { padding-top: 24px; padding-bottom: 64px; }
+    .band { padding-top: 24px; }
     .pf-grid { --cols: 2; --gap: 8px; }
   }
 </style>

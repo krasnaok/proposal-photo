@@ -1,6 +1,6 @@
 ---
 title: How to Find and Hire a Proposal Photographer in NYC
-crumb: How to hire a proposal photographer
+crumb: How to Hire a Proposal Photographer
 excerpt: What to ask, what it costs, how early to book, and the warning signs to look for before you sign anything.
 short_answer: Look for someone who photographs proposals often, shows full sets of real ones, and can explain where they will stand and what signal you will give. Ask for the price, the number of photos and the delivery time in writing. Book as soon as you have a date. Our own packages run from $450 to $950, with no deposit in most cases.
 cover:

@@ -119,7 +119,7 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
 
 <style>
   /* Hero */
-  .hero { padding-top: 28px; }
+  .hero { padding-top: var(--page-top); }
   .su-h { margin-top: 20px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 12px; }
   .su-card { background: var(--mist); border: 1px solid var(--line); border-radius: var(--r-tile); padding: 48px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
   .title { font-size: var(--h1-page); line-height: 1.02; }
@@ -176,7 +176,7 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
   @media (max-width: 767px) {
     .el, .st4 { grid-template-columns: minmax(0, 1fr); }
     .su-img { aspect-ratio: 1 / 1; }
-    .hero { padding-top: 56px; padding-bottom: 56px; }
+    .hero { padding-bottom: 56px; }
     .band { padding-top: 56px; padding-bottom: 56px; }
     .allowed { margin-top: 56px; }
     .band-mist { padding-top: 56px; padding-bottom: 56px; }

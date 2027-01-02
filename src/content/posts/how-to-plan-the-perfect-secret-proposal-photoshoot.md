@@ -1,5 +1,5 @@
 ---
-title: How to Plan The Perfect Secret Proposal Photoshoot
+title: How to Plan the Perfect Secret Proposal Photoshoot
 excerpt: 'How to plan a secret proposal photoshoot step by step: the photographer, the location, the best light, your words and the details that keep it a surprise.'
 cover:
   src: /images/blog/ook-8204-websize.webp

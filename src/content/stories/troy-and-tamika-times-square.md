@@ -103,7 +103,7 @@ sections:
           - src: /images/stories/7-1.webp
             alt: Troy and Tamika hugging in a Times Square roadway at night
       - type: text
-        text: If you're thinking about doing it somewhere busy too, we wrote some tips on [planning a proposal in a public place](https://draft-proposal-photo.krasnaok.workers.dev/blog/planning-a-proposal-in-a-public-place-read/).
+        text: If you're thinking about doing it somewhere busy too, we wrote some tips on [planning a proposal in a public place](/blog/planning-a-proposal-in-a-public-place-read/).
   - title: Planning a proposal in Times Square?
     id: planning
     blocks:

@@ -8,6 +8,7 @@ import ArticleGrid from '../../../components/ArticleGrid.astro';
 import ArticleHelpBand from '../../../components/ArticleHelpBand.astro';
 import { authorUrl, getPhotographers, type Author } from '../../../lib/content';
 import { fill, rich } from '../../../lib/data';
+import { withArrow } from '../../../lib/links';
 import { personSchema, personId, abs } from '../../../lib/schema';
 import { blogCopy, postsByAuthor, pageCount, pageSlice, markdown } from '../_blog';
 
@@ -55,7 +56,7 @@ const title = fill(copy.seo_title, { ...vars, name: current > 1 ? `${a.name}, pa
           </dl>
           <div class="actions">
             <a href="#plan" data-plan class="btn btn-primary">{copy.cta}</a>
-            {a.profiles.map((p) => <a href={p.url || '#'} rel="me" class="link-strong">{p.label}</a>)}
+            {a.profiles.map((p) => <a href={p.url || '#'} target="_blank" rel="me noopener" class="link-strong" set:html={withArrow(rich(p.label))} />)}
           </div>
         </div>
         {a.portrait
@@ -88,7 +89,7 @@ const title = fill(copy.seo_title, { ...vars, name: current > 1 ? `${a.name}, pa
 
 <style>
   .hero { border-bottom: 1px solid var(--line); }
-  .top { padding-top: 28px; padding-bottom: 56px; }
+  .top { padding-top: var(--page-top); padding-bottom: 56px; }
   .ah { margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px 80px; align-items: center; }
   .eyebrow { font-size: var(--small); color: var(--mut); }
   .h1-page { margin-top: 6px; line-height: 1.02; }
@@ -107,7 +108,7 @@ const title = fill(copy.seo_title, { ...vars, name: current > 1 ? `${a.name}, pa
   .bio { max-width: var(--article); font-size: var(--body); line-height: 1.7; }
   .bio :global(p + p) { margin-top: 1em; }
 
-  .guides { padding-bottom: 96px; }
+  .guides { padding-bottom: var(--band-gap); }
   .guides-in { border-top: 1px solid var(--line); padding-top: 56px; }
 
   @media (max-width: 1023px) {
@@ -116,11 +117,9 @@ const title = fill(copy.seo_title, { ...vars, name: current > 1 ? `${a.name}, pa
     .two { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 767px) {
-    .top { padding-top: 56px; }
     .ah :global(.aimg) { width: 120px; height: 120px; }
     .afacts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .af { border: 0; margin: 0; padding: 0; }
     .about { padding-top: 56px; }
-    .guides { padding-bottom: 64px; }
   }
 </style>

@@ -1,6 +1,7 @@
 // Blog helpers: categories, read time, dates, light Markdown → HTML for post blocks.
 // (Underscore file: not a route.)
-import { isHiddenHref } from '../../lib/launch.mjs';
+import { links } from '../../lib/links';
+import { nyDate } from '../../lib/years.mjs';
 import page from '../../content/pages/blog.json';
 import { getPosts, type Post } from '../../lib/content';
 import { fill } from '../../lib/data';
@@ -26,9 +27,17 @@ export function readMinutes(post: Post): number {
 /** "8 min read" — only the read time in v0 (no categories, SPEC update 2 §7). */
 export const cardMeta = (post: Post) => fill(page.grid.meta, { minutes: String(readMinutes(post)) });
 
-/** "28 Nov 2026" */
-export const shortDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 export const isoDate = (d: Date) => d.toISOString().slice(0, 10);
+
+/** /blog/ opens with the article of the season, picked as on the home page (`home_months`, then `home_order`);
+ *  the rest are the newest first. No article for this month: the newest one that is not seasonal (owner 2027-01-01). */
+export async function blogPosts(): Promise<Post[]> {
+  const posts = await getPosts();
+  const month = nyDate().m;
+  const season = posts.filter((p) => p.data.home_months.includes(month)).sort((a, b) => a.data.home_order - b.data.home_order);
+  const first = season[0] ?? posts.find((p) => !p.data.home_months.length);
+  return first ? [first, ...posts.filter((p) => p !== first)] : posts;
+}
 
 /** Posts split into pages (page 1 = first `per_page`). */
 export const PER_PAGE = page.grid.per_page;
@@ -43,13 +52,7 @@ const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 /** Inline: [[placeholder]], [link](url), **bold**, *italic*. Text is escaped first. */
 export function inline(s: string): string {
-  return esc(s)
-    .replace(/\[\[(.+?)\]\]/g, '<span class="ph">$1</span>')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, href) => {
-      if (isHiddenHref(href)) return t; // e.g. /locations/ before it launches: text, no 404
-      const ext = /^https?:\/\//.test(href);
-      return `<a href="${href}"${ext ? ' rel="noopener"' : ''}>${t}</a>`;
-    })
+  return links(esc(s).replace(/\[\[(.+?)\]\]/g, '<span class="ph">$1</span>'))
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*\s][^*]*?)\*/g, '$1<em>$2</em>');
 }

@@ -3,7 +3,7 @@
 // Any element with [data-plan] opens the form modal (see PlanModal.astro).
 // Same button text and width on every page, so the menu never shifts (owner 2026-12-28);
 // spot pages only point it at their own form (pass `cta` without a label).
-// On /thanks/ the button is "Real stories" → /portfolio/ (pass `cta`).
+// On /thanks/ the button is "Real stories" → /stories/ (pass `cta`).
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { nav, settings } from '../lib/data';
@@ -70,5 +70,10 @@ const path = Astro.url.pathname;
   @media (max-width: 767px) {
     .cta, .phone-icon { display: none; }
     .menu-btn { margin-left: 0; }
+  }
+  @media (hover: hover) {
+    .links a:hover, .phone:hover { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+    .icon-btn:hover { background: var(--mist); border-radius: 50%; }
+    .menu-btn:hover { background: var(--mist); border-color: var(--pine); }
   }
 </style>

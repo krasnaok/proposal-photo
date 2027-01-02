@@ -21,8 +21,6 @@
     "extras_title": "Add extras",
     "rain_note": "Edited photos are ready in 5 days.",
     "idea_link": "Not sure? Tell us your idea",
-    "text_link": "Text us",
-    "call_link": "Call",
     "included_label": "included",
     "sum_cta": "Plan this"
   },
@@ -75,7 +73,7 @@
   "reviews": {
     "title": "Couples who said yes",
     "lead": "Real reviews from couples we planned and photographed in New York.",
-    "all_link": "All reviews on Google"
+    "all_link": "All {count} reviews on Google"
   },
   "faq": {
     "title": "Pricing questions",

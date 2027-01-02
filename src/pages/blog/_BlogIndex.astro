@@ -6,14 +6,14 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ArticleGrid from '../../components/ArticleGrid.astro';
 import ArticleHelpBand from '../../components/ArticleHelpBand.astro';
 import StoryCard from '../../components/StoryCard.astro';
-import { getPosts, getStories } from '../../lib/content';
+import { getStories } from '../../lib/content';
 import { fill } from '../../lib/data';
-import { blogCopy as page, pageCount, pageSlice } from './_blog';
+import { blogCopy as page, blogPosts, pageCount, pageSlice } from './_blog';
 
 interface Props { current: number }
 const { current } = Astro.props;
 
-const posts = await getPosts();
+const posts = await blogPosts();
 const total = pageCount(posts.length);
 // Published stories only, newest first (drafts stay out on the draft site too).
 const stories = (await getStories()).filter((s) => !s.data.draft).slice(0, 4);
@@ -34,7 +34,7 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
   </section>
 
   <section id="latest">
-    <div class="container sec">
+    <div class:list={['container', 'sec', { 'sec-last': !stories.length }]}>
       <h2 class="h2">{page.grid.title}</h2>
       <ArticleGrid posts={pageSlice(posts, current)} current={current} total={total} base="/blog/" />
     </div>
@@ -42,7 +42,7 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
 
   {stories.length > 0 && (
     <section>
-      <div class="container sec">
+      <div class="container sec sec-last">
         <div class="head"><h2 class="h2">{page.stories.title}</h2><a href="/stories/" class="link-strong">{page.stories.all_link}</a></div>
         <div class="sgrid4" role="region" aria-label={page.stories.title} tabindex="0">
           {stories.map((s) => <StoryCard story={s} placeFirst sizes="(min-width: 1024px) 285px, 62vw" />)}
@@ -55,12 +55,13 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
 </BaseLayout>
 
 <style>
-  .top { padding-top: 32px; padding-bottom: 56px; }
+  .top { padding-top: var(--page-top); padding-bottom: 56px; }
   .bA { margin-top: 28px; max-width: 760px; }
   .h1-page { line-height: 1.02; }
   .lead { margin-top: 16px; font-size: 20px; color: var(--mut); }
 
   .sec { padding-top: 56px; padding-bottom: 32px; }
+  .sec-last { padding-bottom: var(--band-gap); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; }
   .sgrid4 { margin-top: 24px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 
@@ -68,7 +69,6 @@ const title = current === 1 ? page.seo.title : fill(page.seo.title_paged, { page
     .sgrid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
-    .top { padding-top: 56px; }
     .sgrid4 { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; scrollbar-width: none; }
     .sgrid4 > :global(*) { flex: 0 0 62%; scroll-snap-align: start; }
   }

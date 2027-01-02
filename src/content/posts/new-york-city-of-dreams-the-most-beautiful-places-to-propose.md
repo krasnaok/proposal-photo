@@ -1,5 +1,5 @@
 ---
-title: 'New York: the Most Romantic Proposal Destinations'
+title: 'New York: The Most Romantic Proposal Destinations'
 excerpt: 'Romantic places to propose in New York, from a photographer who works there: wooden shelters in Central Park, sunrise on the Brooklyn Bridge, rooftops, boats and quiet waterfronts.'
 short_answer: For something quiet, choose a wooden shelter in Central Park or the waterfront in Long Island City, Hoboken or Weehawken. For the big view, there are observation decks, rooftop bars before they open and the Brooklyn Bridge at sunrise. You can also propose in a rowboat or on a yacht, or under the cherry blossoms in spring.
 cover:

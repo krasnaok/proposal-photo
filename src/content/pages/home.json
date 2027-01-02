@@ -64,9 +64,9 @@
     "included_label": "included"
   },
   "reviews": {
-    "title": "After they said yes",
+    "title": "Couples who said yes",
     "lead": "Read what couples say about planning their New York proposal with us.",
-    "all_link": "See all {count} reviews on Google"
+    "all_link": "All {count} reviews on Google"
   },
   "next": {
     "title": "How we plan your surprise proposal",
@@ -114,7 +114,7 @@
   },
   "guides": {
     "title": "Proposal planning guides",
-    "all_link": "All proposal guides"
+    "all_link": "All guides"
   },
   "team": {
     "title": "Your surprise proposal photographer in NY and NJ",
@@ -179,7 +179,7 @@
       },
       {
         "q": "How far ahead should I book a proposal photographer?",
-        "a": "As soon as you have a date. Only a few days left? We can still do it if a photographer is free. Call us, day or night, and we’ll tell you right away."
+        "a": "As soon as you have a date. Only a few days left? We can still do it if a photographer is free. [Call us](tel:+13473578018), day or night, and we’ll tell you right away."
       },
       {
         "q": "Do I need a permit to propose in Central Park?",

@@ -1,5 +1,5 @@
 ---
-title: What is proposal photography?
+title: What Is Proposal Photography?
 excerpt: What is proposal photography? How a photographer stays unnoticed, captures the real reaction and helps with the location, and what a package can include.
 cover:
   src: /images/blog/ook22292-websize.webp

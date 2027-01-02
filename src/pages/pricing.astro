@@ -1,7 +1,7 @@
 ---
 // Pricing (handoff static/pricing.html): packages + extras switcher (shared PricingBlock,
 // ?tab=setup opens the setup tab; canonical stays /pricing/), what's in every package,
-// what changes the price, reviews, FAQ (FAQPage), "Not sure where yet?" band.
+// what changes the price, reviews, FAQ (FAQPage), "Need help picking a spot?" band.
 // Copy: src/content/pages/pricing.json. Prices only from packages.json / extras.json.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -12,7 +12,8 @@ import ReviewCard from '../components/ReviewCard.astro';
 import PricingFaq from '../components/PricingFaq.astro';
 import PricingCtaBand from '../components/PricingCtaBand.astro';
 import page from '../content/pages/pricing.json';
-import { money, fromPrice, rich, settings } from '../lib/data';
+import { money, fromPrice, rich, fill, settings } from '../lib/data';
+import { withArrow } from '../lib/links';
 import { getReviews } from '../lib/content';
 import { faqSchema, serviceSchema } from '../lib/schema';
 
@@ -55,7 +56,7 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
     <div class="pk-notes">
       <p>{pk.rain_note}</p>
       <p>{settings.setups_line}</p>
-      <p><button type="button" class="link-btn" data-plan>{pk.idea_link}</button> · <a href={`sms:${settings.phone_e164}`} class="link-btn">{pk.text_link}</a> · <a href={`tel:${settings.phone_e164}`} class="link-btn">{pk.call_link}</a></p>
+      <p><button type="button" class="link-btn small" data-plan>{pk.idea_link}</button></p>
     </div>
   </section>
 
@@ -88,7 +89,7 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
       <div class="container rev-sec">
         <div class="rev-head">
           <div class="rev-intro"><h2 class="h2">{reviews.title}</h2><p class="muted rev-lead">{reviews.lead}</p></div>
-          <a href={settings.google_reviews_url || '#'} class="link-strong">{reviews.all_link}</a>
+          <a href={settings.google_reviews_url || '#'} class="link-strong" target="_blank" rel="noopener" set:html={withArrow(rich(fill(reviews.all_link, { count: String(settings.google_reviews_count) })))} />
         </div>
         <div class="rev-list snap-row">{cards.map((r) => <ReviewCard review={r} />)}</div>
       </div>
@@ -102,7 +103,7 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
 <style>
   /* Hero */
   .hero { border-bottom: 1px solid var(--line); }
-  .hero-in { padding-top: 28px; padding-bottom: 56px; }
+  .hero-in { padding-top: var(--page-top); padding-bottom: 56px; }
   .hero-grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 64px; align-items: end; }
   .lead { margin-top: 18px; font-size: 21px; color: var(--mut); max-width: 600px; }
   .lead strong { color: var(--ink); }
@@ -114,7 +115,6 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
   .pk-sec :global(.pk-h2) { margin-top: 14px; }
   .pk-sec :global(.lead:empty) { display: none; }
   .pk-notes { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: var(--small); color: var(--mut); }
-  .link-btn { padding: 0; border: 0; background: none; cursor: pointer; font-size: var(--small); color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   /* Bands */
   .band { padding-top: 88px; padding-bottom: 24px; }
   .two { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; }
@@ -138,7 +138,6 @@ const faqHtml = faq.items.map((i) => ({ q: i.q, a: rich(i.a) }));
     .hero-grid, .two, .fact3 { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 767px) {
-    .hero-in { padding-top: 56px; }
     .pk-sec { padding-top: 64px; padding-bottom: 64px; }
     .band { padding-top: 56px; padding-bottom: 0; }
     .incl { grid-template-columns: minmax(0, 1fr); }

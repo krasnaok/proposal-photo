@@ -4,6 +4,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { nav, settings, fill, money, fromPrice } from '../lib/data';
+import { withArrow } from '../lib/links';
 const instagram = settings.socials.find((s) => s.icon === 'instagram');
 ---
 
@@ -31,7 +32,7 @@ const instagram = settings.socials.find((s) => s.icon === 'instagram');
     <div class="contacts">
       <a href={`tel:${settings.phone_e164}`}>{settings.phone}</a>
       <a href={`mailto:${settings.email}`}>Email</a>
-      {instagram && <a href={instagram.url || '#'}>Instagram</a>}
+      {instagram && <a href={instagram.url || '#'} target="_blank" rel="me noopener" set:html={withArrow('Instagram')} />}
     </div>
   </div>
 </div>
@@ -56,6 +57,12 @@ const instagram = settings.socials.find((s) => s.icon === 'instagram');
   .secret { margin: 12px 0 0; text-align: center; font-size: 15px; color: var(--lg); }
   .contacts { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-on-dark); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: var(--small); }
   .contacts a { color: var(--white); }
+  @media (hover: hover) {
+    li a:hover .label { text-decoration: underline; text-decoration-color: var(--brass-soft); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+    .contacts a:hover { text-decoration-color: var(--brass-soft); }
+    .chips a:hover, .close:hover { border-color: var(--white); background: rgb(255 255 255 / 0.16); }
+    .plan:hover { background: var(--highlight); }
+  }
 </style>
 
 <script>

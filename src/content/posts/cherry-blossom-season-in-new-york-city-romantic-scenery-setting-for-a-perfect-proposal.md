@@ -1,5 +1,5 @@
 ---
-title: Cherry Blossom season in New York City. Romantic scenery setting for a perfect proposal!
+title: 'Cherry Blossom Season in New York City: Romantic Scenery Setting for a Perfect Proposal'
 excerpt: 'Where to propose under the cherry blossoms in New York: Brooklyn Botanic Garden, Central Park and more, when the trees bloom, and tips for the crowds.'
 cover:
   src: /images/blog/ook21199.webp

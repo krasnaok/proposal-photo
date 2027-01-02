@@ -13,7 +13,8 @@ import Slider from '../components/Slider.astro';
 import ArticleCard from '../components/ArticleCard.astro';
 import { nyDate, yearsBehindCamera } from '../lib/years.mjs';
 import page from '../content/pages/home.json';
-import { ideas, fill, money, fromPrice, settings } from '../lib/data';
+import { ideas, fill, money, fromPrice, settings, rich } from '../lib/data';
+import { richLinks, withArrow } from '../lib/links';
 import { getAreas, getReviews, getPosts } from '../lib/content';
 import { faqSchema } from '../lib/schema';
 
@@ -35,9 +36,10 @@ const reviewVars = { rating: settings.google_rating, count: String(settings.goog
 const quote = reviews.find((r) => r.data.quote);
 const teamQuote = reviews.find((r) => r.id === page.team.review_id);
 const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, faq, final } = page;
+const faqHtml = faq.items.map((i) => ({ q: i.q, a: richLinks(i.a) }));
 ---
 
-<BaseLayout title={page.seo.title} description={fill(page.seo.description, { from: money(fromPrice) })} image={hero.image_main.src} preload={hero.image_main.src} business schema={[faqSchema(faq.items)]}>
+<BaseLayout title={page.seo.title} description={fill(page.seo.description, { from: money(fromPrice) })} image={hero.image_main.src} preload={hero.image_main.src} business schema={[faqSchema(faqHtml)]}>
   <!-- Hero -->
   <section class="hero">
     <div class="container hero-wrap">
@@ -123,7 +125,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
       <p><strong>{settings.pay_line}</strong></p>
       <p>{pricing.rain_note}</p>
       <p>{settings.setups_line}</p>
-      <p><button type="button" class="link-btn small" data-plan>{pricing.idea_link}</button> · <a href="/pricing/" class="link-strong">{pricing.compare_link}</a></p>
+      <p class="pk-links"><button type="button" class="link-btn small" data-plan>{pricing.idea_link}</button><span class="dot"> · </span><a href="/pricing/" class="link-strong">{pricing.compare_link}</a></p>
     </div>
   </section>
 
@@ -133,7 +135,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
       <div class="sec-head">
         <div class="sec-intro narrow"><h2 class="h2-home">{page.reviews.title}</h2><p class="muted sub-14">{page.reviews.lead}</p></div>
         <div class="head-links">
-          <a href={settings.google_reviews_url || '#'} class="link-strong" target="_blank" rel="noopener">{fill(page.reviews.all_link, reviewVars)} ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a href={settings.google_reviews_url || '#'} class="link-strong" target="_blank" rel="noopener" set:html={withArrow(rich(fill(page.reviews.all_link, reviewVars)))} />
           <SliderArrows for="reviews-row" label="reviews" />
         </div>
       </div>
@@ -178,7 +180,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
         <p><a href={team.more_href} class="link-strong">{team.more_link}</a></p>
         {teamQuote && <p class="team-quote">“{teamQuote.data.short ?? teamQuote.data.text}” <span class="muted">{teamQuote.data.name}</span></p>}
       </div>
-      <div class="faq-col"><Faq items={faq.items} title={faq.title} titleClass="h2-faq" /></div>
+      <div class="faq-col"><Faq items={faqHtml} title={faq.title} titleClass="h2-faq" /></div>
     </div>
   </section>
 
@@ -207,8 +209,6 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   .ticks li { display: flex; gap: 12px; }
   .ticks :global(svg) { margin-top: 4px; }
   .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; }
-  .link-btn { padding: 0; border: 0; background: none; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-  .link-btn.small { font-size: var(--small); text-underline-offset: 3px; }
   .from { font-size: var(--small); color: var(--mut); }
   .from a { color: var(--mut); }
   /* The photos keep their shape at any width: never stretched to the height of the text. Two photos from 700 px up (owner). */
@@ -235,7 +235,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   /* Ideas */
   .ideas { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .idea { display: flex; flex-direction: column; gap: 12px; padding: 24px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r-card); text-decoration: none; }
-  .idea:hover { border-color: var(--pine); }
+  @media (hover: hover) { .idea:hover { border-color: var(--pine); box-shadow: inset 0 0 0 1px var(--pine); } }
   .idea-name { font-family: var(--serif); font-size: 24px; line-height: 1.15; color: var(--ink); }
   .idea-note { font-size: var(--small); line-height: 1.5; color: var(--mut); }
   .cta-band { margin-top: 32px; }
@@ -252,6 +252,10 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   .play-dot { color: var(--white); width: 32px; height: 32px; border-radius: 50%; background: var(--pine); display: inline-flex; align-items: center; justify-content: center; }
   .side { text-decoration: none; display: flex; flex-direction: column; gap: 12px; font-size: var(--body); font-weight: 600; }
   .side :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-card); }
+  @media (hover: hover) {
+    .video:hover .play { background: var(--highlight); }
+    .side:hover span { text-decoration: underline; text-decoration-color: var(--brass-soft); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+  }
 
   /* Pricing */
   .pk-sec { padding-top: 72px; padding-bottom: 64px; }
@@ -277,12 +281,15 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
   .for-you { padding-top: 96px; padding-bottom: 96px; }
   .fy-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
   .fy-card { text-decoration: none; border: 1px solid var(--line); border-radius: var(--r-band); padding: 32px; display: flex; flex-direction: column; gap: 10px; }
-  .fy-card:hover { border-color: var(--pine); }
   .fy-title { font-family: var(--serif); font-size: 32px; line-height: 1.15; }
   .fy-link { font-weight: 600; text-decoration: underline; margin-top: 8px; }
+  @media (hover: hover) {
+    .fy-card:hover { border-color: var(--pine); box-shadow: inset 0 0 0 1px var(--pine); }
+    .fy-card:hover .fy-link { text-decoration-color: var(--brass); text-decoration-thickness: 3px; }
+  }
 
   /* Team + FAQ */
-  .faq-wrap { padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; gap: 48px 64px; }
+  .faq-wrap { padding-top: 96px; padding-bottom: var(--band-gap); display: flex; flex-wrap: wrap; gap: 48px 64px; }
   .team { flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px; }
   .faq-col { flex: 1 1 520px; min-width: 0; }
   :global(.h2-faq) { font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; }
@@ -317,6 +324,7 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     .ideas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .idea:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .sec { padding-top: 80px; padding-bottom: 80px; }
+    .faq-wrap { padding-bottom: var(--band-gap); }
   }
   /* Phone */
   @media (max-width: 767px) {
@@ -330,6 +338,9 @@ const { hero, where, stories, pricing, next, for_you, guides: guidesText, team, 
     .idea { flex-direction: row; align-items: center; flex-wrap: wrap; }
     .idea-note { flex-basis: 100%; }
     .st-grid { grid-template-columns: minmax(0, 1fr); }
+    /* One under the other, far enough apart to tap */
+    .pk-links { display: grid; gap: 24px; justify-items: start; margin-top: 6px; }
+    .pk-links .dot { display: none; }
     .next { grid-template-columns: 1fr; }
   }
   /* Phone: the photo goes above the text, 7:5, so the title is on the first screen (owner 2026-12-25) */

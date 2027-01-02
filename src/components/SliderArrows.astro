@@ -16,4 +16,5 @@ const { for: target, label } = Astro.props;
   .arrows { display: flex; gap: 8px; }
   .arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--ink); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
   .arrow:disabled { opacity: 0.4; cursor: default; }
+  @media (hover: hover) { .arrow:not(:disabled):hover { border-color: var(--pine); background: var(--mist); } }
 </style>

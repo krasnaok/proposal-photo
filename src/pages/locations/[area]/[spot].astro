@@ -15,6 +15,7 @@ import SpotPlanForm from '../../../components/SpotPlanForm.astro';
 import { getSpots, getStories, spotHref, spotUrl, areaUrl, type Spot } from '../../../lib/content';
 import { fill, rich, money, fromPrice, packagesIn, packagesData, settings } from '../../../lib/data';
 import { faqSchema, abs, clean } from '../../../lib/schema';
+import { withArrow } from '../../../lib/links';
 import { page, richLinks, pickSpots, allAreas, allSpots } from '../_shared';
 
 export async function getStaticPaths() {
@@ -273,7 +274,7 @@ const placeSchema = clean({
               <section id="getting" class="ps">
                 <h2 class="h2p">{t.getting_title}</h2>
                 <div class="ps-body">
-                  <p><span set:html={richLinks(d.getting_there)} /> <a href={mapsUrl} class="strong" rel="noopener" target="_blank">{t.maps_link}</a></p>
+                  <p><span set:html={richLinks(d.getting_there)} /> <a href={mapsUrl} class="strong" rel="noopener" target="_blank" set:html={withArrow(rich(t.maps_link))} /></p>
                   <p class="sp">{t.visiting}</p>
                 </div>
               </section>
@@ -336,7 +337,7 @@ const placeSchema = clean({
 </BaseLayout>
 
 <style>
-  .spot { padding-top: 28px; padding-bottom: 96px; }
+  .spot { padding-top: var(--page-top); padding-bottom: 96px; }
   .spot > :global(.crumbs) { font-size: 15px; }
   .strong { font-weight: 600; color: var(--ink); }
   .draft-note { margin-top: 8px; font-size: 14px; color: var(--mut); }
@@ -388,7 +389,6 @@ const placeSchema = clean({
   .mem-img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
   .gal-sec { padding-top: 64px; }
-  .link-btn { padding: 0; border: 0; background: none; cursor: pointer; font-size: 17px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; }
   .gal { margin-top: 24px; display: flex; gap: 16px; align-items: flex-start; }
   /* Own aspect ratio, no cropping: widths grow by ratio, so one row has one height */
   .g { flex: calc(var(--r) * 100) 1 0; max-width: calc(var(--r) * 620px); position: relative; display: block; aspect-ratio: var(--r); border-radius: var(--r-photo); overflow: hidden; background: var(--mist); cursor: zoom-in; }
@@ -436,7 +436,7 @@ const placeSchema = clean({
     .rain { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 767px) {
-    .spot { padding-top: 56px; padding-bottom: 56px; }
+    .spot { padding-bottom: 56px; }
     .onpage { display: none; }
     .s4 { grid-template-columns: minmax(0, 1fr); }
     .honest { grid-template-columns: minmax(0, 1fr); padding: 20px; }

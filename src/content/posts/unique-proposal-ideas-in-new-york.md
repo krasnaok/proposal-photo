@@ -103,7 +103,7 @@ blocks:
     h2: Can we add flowers, candles or music?
     toc: Decor
     id: decor
-    md: Yes. Write to us and describe what you’d like, and we’ll be happy to help set it up. This one was in [DUMBO](/locations/brooklyn/dumbo-waterfront/), with heart balloons, candles and a violinist.
+    md: Yes. [Write to us](#plan) and describe what you’d like, and we’ll be happy to help set it up. This one was in [DUMBO](/locations/brooklyn/dumbo-waterfront/), with heart balloons, candles and a violinist.
   - type: photos
     items:
       - src: /images/locations/12.webp

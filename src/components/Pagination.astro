@@ -27,6 +27,10 @@ for (let n = 1; n <= total; n++) {
   .num { min-width: var(--chip-h); padding: 0 6px; background: var(--white); border: 1px solid var(--line); }
   .step { padding: 0 16px; }
   .on { background: var(--pine); border-color: var(--pine); color: var(--white); }
-  .on:hover { color: var(--white); }
+  @media (hover: hover) {
+    .num:hover { border-color: var(--pine); background: var(--mist); }
+    .step:hover { text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; }
+    .on:hover { background: var(--pine); color: var(--white); }
+  }
   .gap { padding: 0 4px; color: var(--mut); }
 </style>

@@ -1,5 +1,5 @@
 ---
-title: What you should be aware of when planning engagement proposal photos in NYC
+title: What You Should Be Aware of When Planning Engagement Proposal Photos in NYC
 excerpt: 'What to know before your proposal photos in NYC: choosing a photographer and location, the best light, outfits, props and staged or surprise photos.'
 cover:
   src: /images/blog/ook29213-websize.webp

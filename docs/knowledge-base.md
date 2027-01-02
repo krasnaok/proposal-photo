@@ -92,6 +92,15 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 - Those sections still build on the draft; on live they are removed (`V2_SECTIONS` in `src/lib/launch.mjs`, `integrations/indexing.mjs`), dropped from the sitemap, and leftover links become plain text. Details: [launch-pages.md](launch-pages.md).
 - Blog in v0: one list, no categories; card and post meta = read time only (words / 230, rounded up); "Keep reading" = 3 newest other posts. Home guides row: up to 3 pinned (`home: true`, `home_order`), then the newest.
 
+### Links
+- Links in texts are built in one place, `src/lib/links.ts`: outside sites open in a new tab with a drawn arrow (only the words are underlined), our own full address becomes a site path, links to hidden sections become plain text, `[Write to us](#plan)` opens the form, `tel:` calls.
+- Hover looks are in `global.css`: links get a thick brass line, buttons change color. Tap areas are at least 44 px high; single links get them from padding, without changing the look.
+- `scripts/check-links.mjs` also fails on a link to the draft address (`workers.dev`).
+- Same names everywhere: "All stories", "All guides", "All {count} reviews on Google", "Couples who said yes", "Real proposal stories", "Need help picking a spot?".
+- Questions and answers: one look on every page, `Faq.astro` (serif, drawn arrow).
+- Blog list: the first article is picked by season (`home_months`, `blogPosts()` in `_blog.ts`), then the newest.
+- Page spacing: `--page-top` above the breadcrumbs, `--band-gap` above the green band (`tokens.css`).
+
 ### Publishing
 - Push to `draft` → Cloudflare rebuilds the draft. Pull request `draft` → `main` → live. Owner guide: [how-to-publish.md](how-to-publish.md).
 
@@ -114,6 +123,9 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 
 ## 7. Decision log
 Newest first. One line: date — decision — why.
+- 2027-01-01 — Design review answers (owner): key phrases on the thank-you page are a sand marker, not underlined; the studio address on About is plain text, email and phone are links; "Text us" and "Call" under the prices are removed (the number stays in the header or menu and in the footer); hover must be obvious.
+- 2027-01-01 — Questions and answers use the article look (serif) on every page (the owner left the choice to us): it is the look the owner sent as the example.
+- 2027-01-01 — One name for each thing across the site, article titles in Title Case without "!" (owner, after an SEO check: no loss expected; page addresses and search titles unchanged).
 - 2027-01-01 — Jessica's portrait is in (owner), her card is no longer a draft. Three photographers stand in one row on tablets.
 - 2027-01-01 — One page for the owner (owner): the launch page now also lists everything postponed and the ideas, after the 18 launch points. TODO.md stays the source; the page is updated with it.
 - 2027-01-01 — No full cPanel copy of the old site (owner): pages and photos are already saved in `private/old-site/`. It no longer holds up the domain move.

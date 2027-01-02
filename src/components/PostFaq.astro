@@ -1,6 +1,7 @@
 ---
-// FAQ inside an article (blog-post mockup): serif questions, answers in body color.
+// FAQ inside an article: the shared accordion with the article's H2 and anchor.
 // Answers accept light Markdown (links, [[placeholder]]). Add faqSchema(items) to the page.
+import Faq from './Faq.astro';
 import { inline } from '../pages/blog/_blog';
 
 interface Props { items: { q: string; a: string }[]; title: string; id?: string }
@@ -8,18 +9,8 @@ const { items, title, id = 'faq' } = Astro.props;
 ---
 
 <h2 id={id} class="h2-post">{title}</h2>
-<div class="pfaq">
-  {items.map((i) => (
-    <details>
-      <summary set:html={inline(i.q)} />
-      <p set:html={inline(i.a)} />
-    </details>
-  ))}
-</div>
+<div class="pfaq"><Faq items={items.map((i) => ({ q: i.q, a: inline(i.a) }))} /></div>
 
 <style>
   .pfaq { margin-top: 8px; }
-  details { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; padding: 18px 0 18px 0.9em; text-indent: -0.9em; font-family: var(--serif); font-size: 23px; line-height: 1.3; }
-  details p { margin: 0 0 18px; color: var(--ink); }
 </style>

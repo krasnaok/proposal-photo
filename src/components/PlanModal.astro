@@ -26,10 +26,8 @@ const { spot: pageSpot } = Astro.props;
   <div class="qz-card" role="dialog" aria-modal="true" aria-labelledby="qz-title">
     <div class="qz-head">
       <h2 id="qz-title">{t.title}</h2>
-      <span class="qz-meta">
-        <span class="qz-step" aria-live="polite">Step 1 of 4</span>
-        <button type="button" class="qz-close" aria-label="Close" data-qz-close>×</button>
-      </span>
+      <span class="qz-step" aria-live="polite">Step 1 of 4</span>
+      <button type="button" class="qz-close" aria-label="Close" data-qz-close>×</button>
     </div>
     <div class="qz-bar"><div class="qz-progress" style="width: 25%"></div></div>
     <p class="qz-package" hidden><span><span class="muted">Package:</span> <strong></strong></span><button type="button" data-qz-pkg-clear>Change</button></p>
@@ -116,12 +114,16 @@ const { spot: pageSpot } = Astro.props;
   .qz-overlay { position: fixed; inset: 0; z-index: 100; background: var(--overlay); display: flex; align-items: flex-start; justify-content: center; padding: 48px 16px; overflow-y: auto; }
   .qz-overlay[hidden] { display: none; }
   .qz-card { width: 100%; max-width: 480px; background: var(--white); color: var(--ink); border-radius: var(--r-band); padding: 28px; display: flex; flex-direction: column; gap: 16px; box-shadow: var(--shadow-modal); font-size: var(--body); --input-h: 42px; --btn-h: 44px; }
-  .qz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+  .qz-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px 12px; }
   .spot-line { overflow-wrap: anywhere; }
   .qz-head h2 { font-size: 32px; line-height: 1.15; }
-  .qz-meta { display: inline-flex; align-items: center; gap: 12px; }
   .qz-step { font-size: var(--small); color: var(--mut); white-space: nowrap; }
   .qz-close { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); font-size: 24px; line-height: 1; cursor: pointer; color: var(--ink); }
+  /* × stays in the top right corner; on phones the step goes under the title */
+  @media (max-width: 429px) {
+    .qz-step { grid-column: 1 / -1; grid-row: 2; }
+    .qz-close { grid-column: 3; grid-row: 1; align-self: start; }
+  }
   .qz-bar { height: 3px; background: var(--mist); border-radius: 3px; }
   .qz-progress { height: 3px; border-radius: 3px; background: var(--brass); transition: width 200ms; }
   .qz-package { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: var(--small); background: var(--mist); border-radius: 8px; padding: 4px 10px 4px 14px; }
@@ -167,6 +169,12 @@ const { spot: pageSpot } = Astro.props;
   @media (max-width: 767px) {
     .qz-overlay { padding: 0; }
     .qz-card { max-width: none; min-height: 100vh; min-height: 100dvh; border-radius: 0; padding: 20px; --input-h: 44px; }
+  }
+  @media (hover: hover) {
+    .opt-card:hover, .qchip:hover { border-color: var(--pine); }
+    .qbtn:not(:disabled):hover, .qz-close:hover { border-color: var(--pine); background: var(--mist); }
+    .qbtn.primary:not(:disabled):hover { border-color: var(--pine-hover); background: var(--pine-hover); }
+    .qz-package button:hover, .hint:hover { text-decoration-color: var(--brass); text-decoration-thickness: 3px; }
   }
 </style>
 

@@ -5,6 +5,7 @@
 // "\n" = line break, [[draft]] = .ph placeholder.
 import Breadcrumbs from './Breadcrumbs.astro';
 import { rich, settings, addressLine } from '../lib/data';
+import { links } from '../lib/links';
 
 type Block = { p?: string; ul?: string[] };
 interface Props {
@@ -21,10 +22,7 @@ interface Props {
 const { page } = Astro.props;
 
 function inline(s: string): string {
-  let html = rich(s)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')
-    .replace(/\n/g, '<br>');
+  let html = links(rich(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')).replace(/\n/g, '<br>');
   const email = `<a href="mailto:${settings.email}">${settings.email}</a>`;
   html = html.replace(/\{email\}/g, email).replace(/\{address\}/g, rich(addressLine)).replace(/\{legal\}/g, rich(settings.legal_name));
   return html;
@@ -57,7 +55,7 @@ function inline(s: string): string {
 
 <style>
   .head { border-bottom: 1px solid var(--line); }
-  .head-in { padding-top: 28px; padding-bottom: 64px; }
+  .head-in { padding-top: var(--page-top); padding-bottom: 64px; }
   .title { margin-top: 28px; font-size: clamp(40px, 4.6vw, 64px); line-height: 1.04; }
   .lead { margin-top: 14px; font-size: 20px; color: var(--mut); max-width: var(--article); }
   .updated { margin-top: 18px; font-size: var(--small); color: var(--mut); }
@@ -66,7 +64,7 @@ function inline(s: string): string {
   .toc-title { margin-bottom: 10px; font-size: 15px; font-weight: 600; }
   .toc ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; font-size: var(--small); border-left: 1px solid var(--line); }
   .toc a { display: block; padding: 6px 0 6px 14px; color: var(--mut); text-decoration: none; }
-  .toc a:hover { color: var(--pine); }
+  @media (hover: hover) { .toc a:hover { color: var(--pine); text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 3px; } }
   .legal { font-size: 18px; line-height: 1.7; min-width: 0; }
   .legal section { scroll-margin-top: 96px; padding-top: 40px; }
   .legal h2 { font-size: 30px; line-height: 1.2; }
@@ -80,7 +78,7 @@ function inline(s: string): string {
     .toc { display: none; }
   }
   @media (max-width: 767px) {
-    .head-in { padding-top: 56px; padding-bottom: 56px; }
+    .head-in { padding-bottom: 56px; }
     .art { padding-bottom: 56px; }
   }
 </style>

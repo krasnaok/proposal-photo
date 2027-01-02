@@ -17,7 +17,8 @@
   /* Derived colors used in the approved mockups */
   --brass-soft: #d9b776;        /* brass on pine (labels, stars on dark) */
   --tile-sub: #e3eee8;          /* subtitle on area tiles */
-  --highlight: #efdfbf;         /* marker under highlighted review phrases */
+  --highlight: #efdfbf;         /* marker under highlighted phrases; white button under the pointer */
+  --pine-hover: #256652;        /* pine button under the pointer */
   --check-border: #8a9a93;      /* unchecked checkbox / switch */
   --switch-included: #8fa89c;   /* switch that is on and locked ("included") */
   --ring-pine: 0 0 0 4px rgb(15 59 46 / 0.10);    /* selected package card */
@@ -58,6 +59,8 @@
   --article: 700px; /* blog post text column (owner 2026-12-03) */
   --gap-photo: 10px;
   --header-h: 73px;
+  --page-top: 28px;             /* header → breadcrumbs, the same on every page and screen */
+  --band-gap: 96px;             /* last block of a page → full-width green band */
 
   /* Radii */
   --r-btn: 6px;
@@ -75,5 +78,5 @@
 }
 /* Breakpoints: phone ≤767, tablet 768–1023, desktop ≥1024 */
 @media (max-width: 767px) {
-  :root { --gutter: 20px; }
+  :root { --gutter: 20px; --band-gap: 64px; }
 }

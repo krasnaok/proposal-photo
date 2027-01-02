@@ -164,6 +164,11 @@ const tabs = visibleTabs;
   @media (max-width: 767px) {
     .seg-wrap { width: 100%; }
   }
+  @media (hover: hover) {
+    .card:not(.sel, .pop):hover, .tiers button:not([aria-checked='true']):hover { border-color: var(--pine); }
+    .seg button:not([aria-selected='true']):hover { background: var(--white); }
+    .x:not(.inc):hover .sw { border-color: var(--pine); box-shadow: var(--ring-pine); }
+  }
 </style>
 
 <script>

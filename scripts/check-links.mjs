@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Checks internal links in dist/ (run after a build): every href/src to /... must exist.
+// Checks links in dist/ (run after a build): every href/src to /... must exist, and no link may lead to the draft site.
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -13,8 +13,10 @@ async function* walk(d) {
 }
 const exists = async (p) => stat(p).then(() => true, () => false);
 const bad = [];
+const draft = [];
 for await (const file of walk(DIST)) {
   const html = await readFile(file, 'utf8');
+  for (const [, url] of html.matchAll(/<a\b[^>]*\shref="(https?:\/\/[^"]*workers\.dev[^"]*)"/g)) draft.push(`${file}: ${url}`);
   for (const [, url] of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
     if (url.startsWith('/api/') || url.startsWith('//')) continue;
     const target = path.join(DIST, decodeURI(url));
@@ -23,4 +25,5 @@ for await (const file of walk(DIST)) {
   }
 }
 console.log(bad.length ? `Broken links (${bad.length}):\n${[...new Set(bad)].join('\n')}` : 'All internal links OK');
-process.exitCode = bad.length ? 1 : 0;
+if (draft.length) console.log(`Links to the draft site (${draft.length}):\n${[...new Set(draft)].join('\n')}`);
+process.exitCode = bad.length || draft.length ? 1 : 0;

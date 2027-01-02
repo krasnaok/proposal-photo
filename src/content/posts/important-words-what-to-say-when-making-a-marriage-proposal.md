@@ -1,5 +1,5 @@
 ---
-title: What to say when making a heartfelt marriage proposal?
+title: What to Say When Making a Heartfelt Marriage Proposal?
 excerpt: 'What to say when you propose: six simple ideas for your speech, from the day you met to the big question, plus advice on nerves and showing emotion.'
 cover:
   src: /images/blog/ook23337-websize.webp
