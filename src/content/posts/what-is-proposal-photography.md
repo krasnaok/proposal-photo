@@ -17,7 +17,10 @@ blocks:
       - src: /images/blog/ook29236.webp
         alt: Engaged couple kissing in a dip on a city street in suit and heels
   - type: text
-    md: Our proposal photography services are designed to discreetly capture the surprise and genuine reactions of the couple during this significant moment. You can choose a beautiful outdoor spot, the bustling streets of Manhattan, your first date location, a romantic dinner setup, or rely on our creative and personalized approach. Our team of skilled photographers is dedicated to creating stunning visual narratives that tell the story of your love.
+    md: |-
+      Our proposal photography services are designed to discreetly capture the surprise and genuine reactions of the couple during this significant moment.
+
+      You can choose a beautiful outdoor spot, the bustling streets of Manhattan, your first date location, a romantic dinner setup, or rely on our creative and personalized approach. Our team of skilled photographers is dedicated to creating stunning visual narratives that tell the story of your love.
   - type: photos
     items:
       - src: /images/blog/ook23803-websize.webp

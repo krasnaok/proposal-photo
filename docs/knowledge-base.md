@@ -98,7 +98,7 @@ Shared code: `src/lib/lead-form.ts` (date check, sending with a 15-second limit)
 - `scripts/check-links.mjs` also fails on a link to the draft address (`workers.dev`).
 - Same names everywhere: "All stories", "All guides", "All {count} reviews on Google", "Couples who said yes", "Real proposal stories", "Need help picking a spot?".
 - Questions and answers: one look on every page, `Faq.astro` (serif, drawn arrow).
-- Booking box in articles ("Want us to plan it with you?"): stands by itself before the section closest to 36% of the text (`ctaIndex()` in `_blog.ts`), its place in the admin doesn't matter. Photos: `blog.json` → `cta.images`, the first one the article doesn't show already.
+- Booking box in articles ("Want us to plan it with you?"): stands by itself about a third of the way down, always between two pieces of text and never next to a photo (owner 2027-01-02, `withCta()` in `_blog.ts`), its place in the admin doesn't matter. Photos: `blog.json` → `cta.images`, the first one the article doesn't show already.
 - Blog list: the first article is picked by season (`home_months`, `blogPosts()` in `_blog.ts`), then the newest.
 - Page spacing: `--page-top` above the breadcrumbs, `--band-gap` above the green band (`tokens.css`).
 

@@ -29,7 +29,10 @@ blocks:
       - src: /images/blog/ook-5645-websize.webp
         alt: Smiling engaged couple embracing under a park pavilion as woman shows her ring
   - type: text
-    md: As society shifted toward personal choice and romantic partnership, proposals became more intimate and emotional. By the early 20th century, popular culture and cinema shaped the image we now recognize — one person kneeling, presenting a ring, asking their partner to marry them. What feels like ancient tradition today is, in many ways, a modern love story written by culture, media, and evolving ideals.
+    md: |-
+      As society shifted toward personal choice and romantic partnership, proposals became more intimate and emotional.
+
+      By the early 20th century, popular culture and cinema shaped the image we now recognize — one person kneeling, presenting a ring, asking their partner to marry them. What feels like ancient tradition today is, in many ways, a modern love story written by culture, media, and evolving ideals.
   - type: photos
     items:
       - src: /images/blog/ook-6044-websize.webp
