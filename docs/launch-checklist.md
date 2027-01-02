@@ -34,7 +34,7 @@ What goes live first: home, portfolio, pricing, about, blog, stories, privacy, t
 - [x] Telegram copy of requests in production (tested 2026-11-29)
 
 ## 4. Domain, together (Namecheap → Cloudflare)
-- [ ] Owner: full copy of the old site from cPanel ([steps](how-to-backup.md))
+- [x] Full copy of the old site from cPanel: not needed (owner, 2027-01-01), pages and photos are in `private/old-site/`
 - [ ] Add proposal.photo to Cloudflare (free plan). Copy **every** DNS record from Namecheap, compare with the full list there. Seen from outside on 2026-12-26: A `68.65.122.210` (site, mail, webmail, smtp, ftp, autodiscover, autoconfig, cpanel); MX `1 smtp.google.com`, `5 mx1`, `10 mx2`, `20 mx3-hosting.jellyfish.systems`; SPF; DKIM `default._domainkey`; two `google-site-verification`
 - [ ] Mail hosts stay "DNS only" (gray cloud), or mail breaks
 - [ ] Owner changes the nameservers at Namecheap. The old site keeps working at this point

@@ -53,8 +53,8 @@ _Updated 2027-01-01._
 
 **Postponed: one list, so nothing gets lost** (owner 2026-12-31; anything put off in chat goes here the same day)
 
-_Before launch: the 21 points of the owner's launch page (checked 2027-01-01, no answers there yet; 3 and 4 are settled and removed from the page). Tick both here and in the launch checklist:_
-- [ ] 1. Owner: full copy of the old site from cPanel ([steps](docs/how-to-backup.md))
+_Before launch: the 21 points of the owner's launch page (checked 2027-01-01, no answers there yet; 1, 3 and 4 are settled and removed from the page). Tick both here and in the launch checklist:_
+- [x] 1. Full copy of the old site from cPanel: not needed (owner, 2027-01-01), pages and photos are already saved
 - [ ] 2. Owner: exact end date of the old hosting (Namecheap → Hosting List, about January 19, 2027); renew for a month or move before it. The domain's DNS lives there too
 - [x] 3. Mail on @proposal.photo: hello@ added, a test letter from Gmail arrived in the owner's inbox (2027-01-01). Sending from it: after the domain moves (details below)
 - [x] 4. Where requests go: Telegram + email until the CRM (owner 2026-12-31). Email is turned on after the domain moves
