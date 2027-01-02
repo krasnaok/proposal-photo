@@ -1,6 +1,10 @@
 {
   "name": "Jessica",
+  "portrait": {
+    "src": "/images/photographers/jessica-proposal-photographer-new-york.webp",
+    "alt": "Jessica, proposal photographer in New York",
+    "position": "50% 0%"
+  },
   "role": "Proposal photographer",
-  "order": 3,
-  "draft": true
+  "order": 3
 }

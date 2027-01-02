@@ -85,7 +85,7 @@ const people = photographers.map((p) => personSchema({
   </section>
 
   <!-- Photographers -->
-  <section id="team" class:list={['container', 'band', { few: photographers.length <= 2 }]}>
+  <section id="team" class:list={['container', 'band', { few: photographers.length <= 2, three: photographers.length === 3 }]}>
     <div class="row-head"><h2 class="h2">{team.title}</h2><p class="muted row-lead">{team.lead}</p></div>
     <div class="team">
       {photographers.map((p) => (
@@ -199,6 +199,10 @@ const people = photographers.map((p) => personSchema({
   @media (max-width: 1023px) {
     .two, .contact { grid-template-columns: minmax(0, 1fr); }
     .team, .how { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  /* Three cards: one row on tablets, no lonely card below */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .three .team { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
   @media (max-width: 767px) {
     .hero-in { padding-top: 16px; }

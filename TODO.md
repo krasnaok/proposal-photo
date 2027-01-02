@@ -9,7 +9,7 @@ _Updated 2027-01-01._
 **Now**
 - **2026-12-30, done on draft** (owner): 5 stories open for the launch, the blog block shows real stories. Waiting: photos for Manny & Marla; month and package for Cameron & Brooke and Chris & Sharon.
 - **2026-12-29, done on draft** (owner): stories list with equal tiles, home hero with two photos at any width, blog list with horizontal photos, crop frame for main photos in the admin. Cover rule: stories vertical 4:5, blog and locations horizontal 3:2. Checked on all pages at 390, 820 and 1280 px. Next: the mosaic on area pages cuts horizontal covers (Manhattan shows 25% of the Rockefeller Center photo, without the couple): show the owner a variant first; horizontal covers for "7 Most Dangerous Proposal Mistakes" and the second cherry blossom article.
-- **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: Jessica's portrait, partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
+- **2026-12-26, night pass before launch, done on draft:** SEO recheck, buyer walkthrough, design review (phone, tablet, landscape, desktop), motion and forms, security, backups, old site saved to `private/old-site/`. The owner is answering on the launch page; first answers of 2026-12-26 applied (free text spot in the form, video cover, "your partner", Jessica, insurance, 37 reviews). Waiting: partner venues, and the rest of the page. Not tested: Safari on a real iPhone, link previews in real chats, admin upload under the owner's sign-in.
 - **Launch checklist: [docs/launch-checklist.md](docs/launch-checklist.md)** (2026-12-25), the one list of what is left before the site goes live. The owner answers on a private page: https://claude.ai/artifact/MuoBFyXomH8qcHyQo934cE (rewritten 2026-12-31 with only what is left, answer ids `l3-…`; since 2027-01-01 it also holds the whole to-do, so keep it after the launch).
 - 2026-12-24: pre-launch check of the whole site, 75 points answered by the owner. **Done on draft:** form (keeps answers until sent, phone Back, Enter, date check, 15 s timeout, contacts before the optional questions, contact method and time, no second question about the spot), pricing extras follow the package, Text us / Call on phones, "No deposit" by the main button and prices, one wording for prices, reply time, permits, tickets, payment, lateness and gallery storage, form higher on spot pages, proposal counts on 11 spot pages, Troy & Tamika form. Launch planned for January.
   - **Waiting on the owner (launch blockers):** nothing: Eugene's portrait is in (2026-12-28), the live build passes. No team photo on About (owner 2026-12-27). A lawyer's look at the Terms: owner decides.
@@ -53,9 +53,9 @@ _Updated 2027-01-01._
 
 **Postponed: one list, so nothing gets lost** (owner 2026-12-31; anything put off in chat goes here the same day)
 
-_The owner reads all of this on one private page (owner 2027-01-01): the 18 launch points, then this list and the ideas in Russian, https://claude.ai/artifact/MuoBFyXomH8qcHyQo934cE (`items.js`, `todo.js`; answer ids `l3-…` and `t-…`). When a line here is added or done, update the page too._
+_The owner reads all of this on one private page (owner 2027-01-01): the launch points still open, then this list and the ideas in Russian, https://claude.ai/artifact/MuoBFyXomH8qcHyQo934cE (`items.js`, `todo.js`; answer ids `l3-…` and `t-…`). When a line here is added or done, update the page too._
 
-_Before launch: the 21 points of the owner's launch page (checked 2027-01-01, no answers there yet; 1, 3 and 4 are settled and removed from the page). Tick both here and in the launch checklist:_
+_Before launch: the 21 points of the owner's launch page (checked 2027-01-01; 1, 3, 4, 20 and 21 are settled and removed from the page). Tick both here and in the launch checklist:_
 - [x] 1. Full copy of the old site from cPanel: not needed (owner, 2027-01-01), pages and photos are already saved
 - [ ] 2. Owner: exact end date of the old hosting (Namecheap → Hosting List, about January 19, 2027); renew for a month or move before it. The domain's DNS lives there too
 - [x] 3. Mail on @proposal.photo: hello@ added, a test letter from Gmail arrived in the owner's inbox (2027-01-01). Sending from it: after the domain moves (details below)
@@ -73,10 +73,10 @@ _Before launch: the 21 points of the owner's launch page (checked 2027-01-01, no
 - [ ] 15. Launch day: one test request from the owner's phone, then delete it
 - [ ] 16. Owner: look at the site in Safari on a real iPhone (can be done now on the draft)
 - [ ] 17. After launch: sitemap to Google and Bing, `generate_lead` as the key event in GA4
-- [ ] 18. Second copy of the data: Time Machine or an external disk on the Mac mini (last copy December 26, on the same disk)
-- [ ] 19. Owner decides: make the GitHub repo private or leave it public
-- [ ] 20. Jessica's portrait (vertical, 1200 px or wider); without it the card stays hidden on the live site
-- [ ] 21. Google Business Profile: address, phone and site are the same as on the new site
+- [ ] 18. Copy of the data outside the Mac mini: the owner asked about Dropbox and safety (2027-01-01). Suggested: a nightly encrypted copy to Cloudflare R2 like the CRM (`docs/kb/backups.md` there), key in the owner's Apple Passwords; waits for a yes (`l4-disk`)
+- [ ] 19. Owner decides: make the GitHub repo private. Free; site, admin and photo processing keep working (~370 of 2,000 free Actions minutes a month). The `main` ruleset stops working for a private repo without GitHub Pro (`l4-git`)
+- [x] 20. Jessica's portrait is on /about/ (2027-01-01), the card opens on the live site with the launch
+- [x] 21. Google Business Profile: address, phone and site are the same as on the new site (owner, 2027-01-01)
 
 _From the owner:_
 - [ ] Read the rewritten articles: proposal mistakes, romantic places, unique ideas, is New York good for a proposal, how to find a photographer
